@@ -24,6 +24,8 @@ records the legacy units. Convert explicitly at the native boundary.
 
 For floating values, the browser probe uses
 `abs(actual - expected) <= max(1e-12, 1e-12 * abs(expected))` in source units.
+For minor-body residuals, use the region mass as an additional scale because
+the residual subtracts two large masses.
 This is a numerical extraction check. Native comparisons should set tolerances
 per field and unit before accepting results. Population distributions require a
 separate defined seed corpus and statistical criteria.

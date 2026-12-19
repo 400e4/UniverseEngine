@@ -63,15 +63,20 @@ function canonicalize(value) {
 const cases = runInNewContext(generation + '\n' + capture, { inputsForFixtures: inputs },
     { filename: 'G4.5.2 generation', timeout: 5000 });
 
-function compare(actual, expected, path) {
+function compare(actual, expected, path, scale = 0) {
+    const discrete = /\.(seed|count|dwarf|initial|merged|ejected|preserved|moved|rejected|subtype)$/.test(path)
+        || (path.endsWith('.i') && !path.endsWith('.o.i'));
     if (typeof actual === 'number' && typeof expected === 'number' &&
-        !(Number.isSafeInteger(actual) && Number.isSafeInteger(expected))) {
-        const tolerance = Math.max(1e-12, 1e-12 * Math.abs(expected));
+        !discrete) {
+        const tolerance = 1e-12 * Math.max(1, Math.abs(expected), scale);
         assert(Math.abs(actual - expected) <= tolerance, `${path}: ${actual} vs ${expected}`);
     } else if (actual && expected && typeof actual === 'object' && typeof expected === 'object') {
         assert.equal(Array.isArray(actual), Array.isArray(expected), path);
         assert.deepEqual(Object.keys(actual), Object.keys(expected), path);
-        for (const key of Object.keys(actual)) compare(actual[key], expected[key], `${path}.${key}`);
+        for (const key of Object.keys(actual)) {
+            // A region residual subtracts two large masses. Scale by the budget.
+            compare(actual[key], expected[key], `${path}.${key}`, key === 'residual' ? expected.mass : 0);
+        }
     } else {
         assert.equal(actual, expected, path);
     }
