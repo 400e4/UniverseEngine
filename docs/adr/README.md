@@ -13,3 +13,4 @@
 | [0009](0009-vulkan-system-overview.md) | Native overview projection and Vulkan graphics pass |
 | [0010](0010-orbital-stability.md) | Source-matched orbital architecture and diagnostic stability audit |
 | [0011](0011-end-to-end-validation.md) | Reproducible source/native parity and bounded batch validation |
+| [0012](0012-orbital-propagation-and-reference-frames.md) | Deterministic orbital propagation and kinematic frames |

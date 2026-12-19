@@ -21,6 +21,8 @@ jobs:
       - uses: actions/setup-node@v6
         with:
           node-version: 20
+      - run: node reference/web/extract-orbit-probes.mjs
+      - run: git diff --exit-code -- reference/web/orbital-probes.v1.json
       - run: dotnet restore UniverseEngine.slnx --locked-mode
       - run: dotnet build UniverseEngine.slnx -c Release --no-restore
       - run: dotnet test UniverseEngine.slnx -c Release --no-build --no-restore
