@@ -54,12 +54,14 @@ void main() {
         float periapsis = draw.light.x;
         float node = draw.shape.z;
         float inclination = draw.shape.w;
-        vec3 orbit = vec3(cos(node) * cos(periapsis) - sin(node) * sin(periapsis) * cos(inclination),
-                          sin(periapsis) * sin(inclination),
-                          sin(node) * cos(periapsis) + cos(node) * sin(periapsis) * cos(inclination)) * x
-                    + vec3(-cos(node) * sin(periapsis) - sin(node) * cos(periapsis) * cos(inclination),
-                           cos(periapsis) * sin(inclination),
-                           -sin(node) * sin(periapsis) + cos(node) * cos(periapsis) * cos(inclination)) * z;
+        // Match KeplerianOrbit.OrbitalBasis in Universe.Core (N2 inertial XYZ).
+        vec3 periapsisAxis = vec3(cos(node) * cos(periapsis) - sin(node) * sin(periapsis) * cos(inclination),
+                                  sin(node) * cos(periapsis) + cos(node) * sin(periapsis) * cos(inclination),
+                                  sin(periapsis) * sin(inclination));
+        vec3 transverseAxis = vec3(-cos(node) * sin(periapsis) - sin(node) * cos(periapsis) * cos(inclination),
+                                   -sin(node) * sin(periapsis) + cos(node) * cos(periapsis) * cos(inclination),
+                                   cos(periapsis) * sin(inclination));
+        vec3 orbit = periapsisAxis * x + transverseAxis * z;
         if (draw.shape.x == 4) {
             float radius = length(orbit);
             orbit *= radius > 0 ? 12 * log(1 + radius / 149597870700.0 / 12) / radius : 0;

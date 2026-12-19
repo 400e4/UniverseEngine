@@ -78,7 +78,13 @@ public sealed unsafe partial class VulkanRenderer
                 Vector3 delta = lightPosition - center;
                 if (delta.LengthSquared() > 0) light = Vector3.Normalize(delta);
             }
-            draw.CenterRadius = new(center, (float)body.DrawRadius(frame.System.ScaleMode));
+            double radius = body.DrawRadius(frame.System.ScaleMode);
+            if (!frame.System.IsPhysicalScale)
+            {
+                double markerPixels = body.IsStar ? 6 : body.Key.Contains(".L", StringComparison.Ordinal) ? 2.5 : 4;
+                radius = Math.Max(radius, camera.WorldUnitsPerPixel(_extent.Height) * markerPixels);
+            }
+            draw.CenterRadius = new(center, (float)radius);
             draw.Color = new(body.Color, (float)body.RotationPhaseRadians);
             draw.Shape = new(0, 0, star ? 1 : 0, selected ? 1 : 0);
             draw.Light = new(light, gamma);

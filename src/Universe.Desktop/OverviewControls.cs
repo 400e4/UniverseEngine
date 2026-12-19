@@ -120,6 +120,8 @@ internal sealed unsafe class OverviewControls : IDisposable
         string time = FormattableString.Invariant($"t={system.TimeSeconds / DaySeconds:F2} d, {( _clock.IsPaused ? "paused" : $"{_clock.TimeScale / DaySeconds:G3} sim d/s" )}");
         _window.Title = FormattableString.Invariant(
             $"UniverseEngine | seed {configuration.Seed} · {configuration.StellarMassSolar:G4} M☉ · [Fe/H] {configuration.MetallicityDex:G3} · disk {configuration.DiskPercent:G3}% · {configuration.DiskLifetimeMyr:G3} Myr · {configuration.Population} · {_scene.Multiplicity} | {system.ScaleMode} · {time} | {Describe(selected, system.ScaleMode)}");
+        if (!system.IsPhysicalScale)
+            _window.Title = _window.Title.Replace("Compressed", "Compressed markers", StringComparison.Ordinal);
     }
 
     private static string Describe(OverviewBody? body, OverviewScaleMode mode) =>
