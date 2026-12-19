@@ -1,104 +1,95 @@
-using System.Collections.Immutable;
 using System.Numerics;
+using Universe.Core;
 using Universe.Desktop;
 using Universe.Generation;
 using Universe.Rendering;
+using Universe.Simulation;
+using static Universe.Generation.StellarUnits;
 
 namespace Universe.Headless.Tests;
 
 public sealed class SystemOverviewTests
 {
     [Theory]
-    [InlineData(31, 10, 1)] // Canonical white-dwarf system.
-    [InlineData(14, 3, 0)]  // Canonical circumbinary system.
-    [InlineData(32, 0, 0)]  // Evolved multiple with no surviving planets.
-    public void LayoutPreservesGeneratedBodiesAndIsDeterministic(int seed, int planets, int rings)
+    [InlineData(42)]
+    [InlineData(14)]
+    [InlineData(31)]
+    public void OverviewUsesN2SnapshotPositionsAndStableGeneratedIdentities(long seed)
     {
-        var (intrinsic, satellites) = Generate(seed);
-        var view = OverviewScene.Map(intrinsic, satellites);
-        var (repeat, repeatSatellites) = Generate(seed);
-        var replay = OverviewScene.Map(repeat, repeatSatellites);
-        Assert.Equal(view.Bodies.AsEnumerable(), replay.Bodies.AsEnumerable());
-        Assert.Equal(view.Extent, replay.Extent);
-        Assert.Equal((double)seed, view.Seed);
-        Assert.Equal(planets + 1, view.Bodies.Length);
-        Assert.Equal(rings, view.Bodies.Count(b => b.Ring.HasValue));
-        Assert.Equal(view.Bodies.Length, view.Bodies.Select(b => b.Id).Distinct().Count());
+        var scene = Create(seed);
+        var hierarchy = OrbitalPropagationModel.Build(scene.GeneratedSystem);
+        var first = scene.Evaluate(0, OverviewScaleMode.Physical);
+        var later = scene.Evaluate(86400, OverviewScaleMode.Physical);
+        var expected = OrbitEvaluator.Evaluate(hierarchy, 86400);
 
-        var star = view.Bodies[0];
-        Assert.Equal(default, star.Position);
-        Assert.Equal(intrinsic.Stellar.CurrentHost.MassKg, star.MassKg);
-        Assert.Equal(intrinsic.Stellar.CurrentHost.RadiusM, star.RadiusM);
-        Assert.Equal(intrinsic.Stellar.CurrentHost.TemperatureK, star.TemperatureK);
-        double previousEdge = star.DisplayRadius;
-        int index = 1;
-        foreach (var p in intrinsic.Planets.OrderBy(p => p.OrbitM).ThenBy(p => p.Ordinal))
+        Assert.Equal(first.Bodies.Select(x => x.Id), later.Bodies.Select(x => x.Id));
+        Assert.Equal(scene.GeneratedSystem.Intrinsic.Stellar.Multiple is { } m ? $"{m.Stars.Length}-star {m.Mode}-type multiple" : "single star", later.Multiplicity);
+        foreach (var body in later.Bodies)
         {
-            var drawing = view.Bodies[index++];
-            Assert.Equal(p.Id, drawing.Id);
-            Assert.Equal(p.MassKg, drawing.MassKg);
-            Assert.Equal(p.RadiusM, drawing.RadiusM);
-            Assert.Equal(p.OrbitM, drawing.OrbitM);
-            Assert.Equal(p.TemperatureK, drawing.TemperatureK);
-            Assert.Equal(0, drawing.Position.Y);
-            Assert.InRange(double.Hypot(drawing.Position.X, drawing.Position.Z) - drawing.DisplayOrbit, -1e-12, 1e-12);
-            Assert.True(drawing.DisplayOrbit - (drawing.Ring?.OuterRadius ?? drawing.DisplayRadius) > previousEdge);
-            previousEdge = drawing.DisplayOrbit + (drawing.Ring?.OuterRadius ?? drawing.DisplayRadius);
-            if (drawing.Ring is { } ring)
-            {
-                var source = Assert.IsType<PlanetRing>(satellites.Single(s => s.Planet.Id == drawing.Id).Satellites.Ring);
-                Assert.Equal(drawing.DisplayRadius * source.InnerRadiusM / p.RadiusM, ring.InnerRadius);
-                Assert.Equal(drawing.DisplayRadius * source.OuterRadiusM / p.RadiusM, ring.OuterRadius);
-            }
+            Assert.Equal(expected.Bodies[body.Id].BarycentricPositionMetres, body.PhysicalPosition);
+            Assert.True(double.IsFinite(body.PhysicalPosition.X));
         }
-        Assert.True(view.Extent >= previousEdge);
+        Assert.Equal(1, scene.GeneratedSystemCount);
+        Assert.Contains(later.Bodies, x => x.IsStar && x.Key == "A");
     }
 
     [Fact]
-    public void CameraKeepsFiniteTransformsAndSubtractsBeforeFloatConversion()
+    public void BinaryCompanionsMoonsAndRingsArePresentedFromGeneratedBodies()
     {
-        var (intrinsic, satellites) = Generate(31);
-        var scene = OverviewScene.Map(intrinsic, satellites);
-        var home = OverviewCamera.Home(scene);
-        var camera = home.Rotate(200, 150).Pan(113, 37, 540).Zoom(4, scene.Extent);
-        Assert.NotEqual(home, camera);
+        var binary = Create(14).Evaluate(0, OverviewScaleMode.Compressed);
+        var generatedBinary = Assert.IsType<MultipleStarSystem>(Create(14).GeneratedSystem.Intrinsic.Stellar.Multiple);
+        Assert.Equal(generatedBinary.Stars.Length, binary.Bodies.Count(x => x.IsStar));
 
-        foreach (var view in new[] { home, camera, camera.Focus(scene.Bodies[^1]),
-            camera.Zoom(1e6, scene.Extent), camera.Zoom(-1e6, scene.Extent) })
-        {
-            foreach (double aspect in new[] { 16.0 / 9, 9.0 / 16 })
-            {
-                var projection = view.ViewProjection(aspect, scene.Extent);
-                foreach (var body in scene.Bodies)
-                {
-                    var clip = Vector4.Transform(view.Relative(body.Position), projection);
-                    Assert.True(float.IsFinite(clip.X) && float.IsFinite(clip.Y)
-                        && float.IsFinite(clip.Z) && float.IsFinite(clip.W));
-                }
-                var target = Vector4.Transform(view.Relative(view.Target), projection);
-                Assert.InRange(target.X / target.W, -1e-5f, 1e-5f);
-                Assert.InRange(target.Y / target.W, -1e-5f, 1e-5f);
-                Assert.InRange(target.Z / target.W, 0, 1);
-            }
-        }
-        var far = new OverviewCamera(new(1e13, 1e13, 1e13), 1, 0, 0);
-        Assert.Equal(new Vector3(.25f, .5f, -1), far.Relative(new(1e13 + .25, 1e13 + .5, 1e13)));
+        var withMoon = Create(31);
+        var overview = withMoon.Evaluate(0, OverviewScaleMode.Compressed);
+        Assert.Equal(withMoon.GeneratedSystem.Planets.Sum(p => p.Satellites.Moons.Length), overview.Bodies.Count(x => x.Key.Contains(".L", StringComparison.Ordinal)));
+        Assert.Equal(withMoon.GeneratedSystem.Planets.Count(p => p.Satellites.Ring is not null), overview.Bodies.Count(x => x.Ring is not null));
     }
 
     [Fact]
-    public void ProceduralSeed42GeneratesBinaryButOverviewPresentsItsHostAsOneBody()
+    public void PresentationScaleChangesWithoutChangingPhysicalStateOrSelectionIdentity()
     {
-        var (intrinsic, satellites) = Generate(42);
-        var multiple = Assert.IsType<MultipleStarSystem>(intrinsic.Stellar.Multiple);
-        Assert.Equal(2, multiple.Stars.Length);
-        Assert.Equal("S", multiple.Mode);
-        var overview = OverviewScene.Map(intrinsic, satellites);
-        var host = Assert.Single(overview.Bodies.Where(x => x.DisplayOrbit == 0));
-        Assert.Contains("S-type host", host.Label);
-        Assert.Equal(intrinsic.Planets.Length + 1, overview.Bodies.Length);
+        var scene = Create(31);
+        var physical = scene.Evaluate(12345, OverviewScaleMode.Physical);
+        var compressed = scene.Evaluate(12345, OverviewScaleMode.Compressed);
+        Assert.True(physical.PhysicalExtentM > compressed.OverviewExtent);
+        Assert.Equal(physical.Bodies.Select(x => x.Id), compressed.Bodies.Select(x => x.Id));
+        Assert.Equal(physical.Bodies.Select(x => x.PhysicalPosition), compressed.Bodies.Select(x => x.PhysicalPosition));
+        Assert.Contains(physical.Bodies, x => x.OverviewPosition != x.PhysicalPosition);
+
+        StableId selected = compressed.Bodies[^1].Id;
+        Assert.Contains(selected, physical.Bodies.Select(x => x.Id));
+        Assert.Equal(selected, physical.Bodies.Single(x => x.Id == selected).Id);
     }
 
-    private static (PlanetarySystem, ImmutableArray<PlanetSecondaries>) Generate(double seed)
+    [Fact]
+    public void SimulationClockPauseSeekAndTimeScaleDriveArbitrarySnapshotEvaluation()
+    {
+        var clock = new SimulationTime { TimeScale = 10 };
+        Assert.Equal(100, clock.Advance(TimeSpan.FromSeconds(10)));
+        clock.IsPaused = true;
+        Assert.Equal(100, clock.Advance(TimeSpan.FromSeconds(10)));
+        clock.Seek(-86400);
+        Assert.Equal(-86400, clock.Seconds);
+        var scene = Create(42);
+        Assert.Equal(-86400, scene.Evaluate(clock.Seconds, OverviewScaleMode.Physical).TimeSeconds);
+        clock.IsPaused = false;
+        Assert.Equal(-86390, clock.Advance(TimeSpan.FromSeconds(1)));
+    }
+
+    [Fact]
+    public void PhysicalCameraRelativeMathRemainsFiniteAtExtremePositions()
+    {
+        var scene = Create(42).Evaluate(0, OverviewScaleMode.Physical);
+        var camera = new OverviewCamera(new(1e18, -1e18, 5e17), 0, .3, .7);
+        var relative = camera.Relative(new(1e18 + 128, -1e18 + 256, 5e17 - 512));
+        Assert.Equal(new Vector3(128, 256, -512), relative);
+        var projection = camera.ViewProjection(16.0 / 9, scene);
+        Assert.True(float.IsFinite(projection.M11) && float.IsFinite(projection.M22));
+        Assert.Equal(scene.Bodies.Length, scene.Bodies.Select(x => x.Id).Distinct().Count());
+    }
+
+    private static OverviewSceneModel Create(long seed)
     {
         Stream Open(string name) => File.OpenRead(Path.Combine(AppContext.BaseDirectory, name));
         using var stars = Open("stellar.v1.json");
@@ -108,7 +99,8 @@ public sealed class SystemOverviewTests
         using var secondary = Open("secondary-bodies.v1.json");
         var generator = new PlanetarySystemGenerator(StellarCatalog.Load(stars), DiskCatalog.Load(disks),
             FormationCatalog.Load(formation), PlanetCatalog.Load(planets));
-        var intrinsic = generator.Generate(new(seed));
-        return (intrinsic, new SecondarySystemGenerator(generator, SecondaryBodyCatalog.Load(secondary)).Complete(intrinsic).Planets);
+        var input = new StellarGenerationInput(seed, true, SolarMassKg, 0, 3, 3 * MyrSeconds);
+        var generated = new SecondarySystemGenerator(generator, SecondaryBodyCatalog.Load(secondary)).Generate(input);
+        return new(generated, input);
     }
 }

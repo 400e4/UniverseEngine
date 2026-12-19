@@ -4,7 +4,7 @@ layout(push_constant) uniform Draw {
     mat4 viewProjection;
     vec4 centerRadius;
     vec4 color;
-    vec4 shape; // geometry, inner radius, then sphere flags or orbit gap center and half width
+    vec4 shape; // geometry, eccentricity/inner radius, ascending node, inclination
     vec4 light;
 } draw;
 
@@ -25,15 +25,51 @@ void main() {
         float latitude = pi * surface.y;
         normal = vec3(cos(longitude) * sin(latitude), cos(latitude), sin(longitude) * sin(latitude));
         position = draw.centerRadius.xyz + normal * draw.centerRadius.w;
-    } else {
+    } else if (draw.shape.x == 1 || draw.shape.x == 2) {
         float u = float(cell + corner.x) / 128;
         float angle = draw.shape.x == 1
             ? mix(draw.shape.z + draw.shape.w, draw.shape.z + 2 * pi - draw.shape.w, u)
             : 2 * pi * u;
         surface = vec2(corner.y, angle);
         float radius = mix(draw.shape.y, draw.centerRadius.w, surface.x);
+        if (draw.shape.x == 1) {
+            normal = vec3(0, 1, 0);
+            position = draw.centerRadius.xyz + vec3(cos(angle), 0, sin(angle)) * radius;
+        } else {
+            vec3 axis = normalize(draw.light.xyz);
+            vec3 reference = abs(axis.y) < .9 ? vec3(0, 1, 0) : vec3(1, 0, 0);
+            vec3 tangent = normalize(cross(axis, reference));
+            vec3 bitangent = normalize(cross(axis, tangent));
+            normal = axis;
+            position = draw.centerRadius.xyz + (tangent * cos(angle) + bitangent * sin(angle)) * radius;
+        }
+    } else {
+        float mean = 2 * pi * float(cell + corner.x) / 128;
+        float eccentricity = clamp(draw.shape.y, 0, .999);
+        float eccentric = mean;
+        for (int i = 0; i < 5; i++)
+            eccentric -= (eccentric - eccentricity * sin(eccentric) - mean) / (1 - eccentricity * cos(eccentric));
+        float x = draw.centerRadius.w * (cos(eccentric) - eccentricity);
+        float z = draw.centerRadius.w * sqrt(1 - eccentricity * eccentricity) * sin(eccentric);
+        float periapsis = draw.light.x;
+        float node = draw.shape.z;
+        float inclination = draw.shape.w;
+        vec3 orbit = vec3(cos(node) * cos(periapsis) - sin(node) * sin(periapsis) * cos(inclination),
+                          sin(periapsis) * sin(inclination),
+                          sin(node) * cos(periapsis) + cos(node) * sin(periapsis) * cos(inclination)) * x
+                    + vec3(-cos(node) * sin(periapsis) - sin(node) * cos(periapsis) * cos(inclination),
+                           cos(periapsis) * sin(inclination),
+                           -sin(node) * sin(periapsis) + cos(node) * cos(periapsis) * cos(inclination)) * z;
+        if (draw.shape.x == 4) {
+            float radius = length(orbit);
+            orbit *= radius > 0 ? 12 * log(1 + radius / 149597870700.0 / 12) / radius : 0;
+        }
+        float orbitRadius = length(orbit);
+        if (orbitRadius > 0)
+            orbit += orbit / orbitRadius * ((corner.y * 2 - 1) * draw.light.y);
+        surface = vec2(0);
         normal = vec3(0, 1, 0);
-        position = draw.centerRadius.xyz + vec3(cos(angle), 0, sin(angle)) * radius;
+        position = draw.centerRadius.xyz + orbit;
     }
     gl_Position = draw.viewProjection * vec4(position, 1);
 }

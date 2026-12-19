@@ -18,13 +18,15 @@ dotnet test UniverseEngine.slnx -c Release --no-build --no-restore
 
 Use a graphical session, a Vulkan 1.2 driver and an adapter with a queue family
 that supports graphics, presentation and timestamps on the window surface.
-The default view opens the canonical automatic system for seed 42. Pass
-`--seed <integer>` to choose another system. The authored startup settings are in
-[desktop.v1.json](assets/config/desktop.v1.json).
+The default view opens the procedural system for seed 42. Use `--seed`,
+`--mass`, `--metallicity`, `--disk-percent`, `--lifetime`, `--population`, and
+`--view` to choose generation inputs and presentation scale. See the
+[overview guide](docs/SYSTEM-OVERVIEW.md) for argument ranges and controls.
 
 ```sh
 dotnet run --project src/Universe.Desktop -c Release --no-build
 dotnet run --project src/Universe.Desktop -c Release --no-build -- --seed 14
+dotnet run --project src/Universe.Desktop -c Release --no-build -- --seed 42 --mass 1 --metallicity 0 --disk-percent 3 --lifetime 3 --population procedural --view overview
 ```
 
 Install the Vulkan SDK validation layers for the automated smoke check.

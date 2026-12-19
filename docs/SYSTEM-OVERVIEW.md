@@ -1,57 +1,83 @@
 # N2.V native system overview
 
-The default window shows canonical automatic seed 31, with the evolved host,
-ten surviving planets and one ring. To choose an automatic system, pass a
-signed exact-integer seed from −9,007,199,254,740,991 through 9,007,199,254,740,991.
+The desktop generates one deterministic `SecondarySystem` at startup. Its
+physical state comes from N1 generation and N2 orbital evaluation. The render
+snapshot includes generated stars, companions, planets, moons and rings when
+present. No bodies are added to fill gaps, and minor-body populations remain
+bounded metadata rather than per-frame allocations.
+
+## Startup settings
+
+The default seed is 42, with 1 solar mass, [Fe/H] 0, 3% disk fraction, 3 Myr
+lifetime and procedural population. The title displays the effective settings
+and generated stellar multiplicity.
 
 ```sh
-dotnet run --project src/Universe.Desktop -c Release --no-build -- --seed 14
-dotnet run --project src/Universe.Desktop -c Release --no-build -- --smoke
+dotnet run --project src/Universe.Desktop -c Release --no-build -- --seed 42 --mass 1 --metallicity 0 --disk-percent 3 --lifetime 3 --population procedural --view overview
+dotnet run --project src/Universe.Desktop -c Release --no-build -- --seed 14 --view physical
 ```
+
+| Option | Accepted values |
+| --- | --- |
+| `--seed` | Signed exact integer, ±9,007,199,254,740,991 |
+| `--mass` | 0.08–60 solar masses |
+| `--metallicity` | −2.5–0.7 dex |
+| `--disk-percent` | 0.1–10 percent |
+| `--lifetime` | 0.5–10 Myr |
+| `--population` | `procedural` or `manual` |
+| `--view` | `overview` (compressed) or `physical` |
+
+The seed 42 generation discrepancy reported against the original HTML remains
+deferred. The view reports actual generated multiplicity and input values; it
+does not claim parity for that discrepancy.
+
+## Controls
 
 | Control | Action |
 | --- | --- |
-| Left drag | Orbit the camera target |
+| Left drag | Orbit the camera |
 | Right drag | Pan parallel to the image plane |
-| Mouse wheel | Zoom toward or away from the target |
-| Tab / Shift+Tab | Select the next / previous body |
-| F | Focus on the selected body |
-| Home | Restore the overview camera |
-| Esc | Close the window |
+| Mouse wheel | Zoom |
+| Tab / Shift+Tab | Select next / previous generated body |
+| F | Focus selected body |
+| T | Track selected body while time advances |
+| Space | Pause / resume simulation time |
+| `=` / `-` | Multiply / divide time scale by ten |
+| Left / Right arrow | Seek by one simulation day |
+| R | Seek to epoch zero |
+| M | Toggle physical / compressed presentation |
+| Home | Reset time and camera |
+| Esc | Close |
 
-The window title shows the selected body's classification, physical mass,
-temperature and, for planets, semimajor axis. Planet IDs come from generation,
-and the host marker has a stable seed-derived ID. Multiple systems use one
-central marker for the applicable host. Empty systems show the host alone.
-Warm orange marks rock-dominated giants or rocky planets, and cyan and blue
-distinguish sub-Neptunes and volatile-rich composition. Lighting uses an
-illustrative host direction and ambient fill.
+Selection follows stable generated IDs across time and view changes. The title
+shows the selected body's mass and temperature, and orbital distance when
+applicable. Rotations use N2 spin models. Satellite positions use the same
+hierarchical orbit evaluator as planets and stellar companions.
 
-Display distances are in illustrative units. For semimajor axis
-`a` in AU, a guide starts at `6 + 4 log2(1 + 3a)` and is moved out as needed
-to clear the previous displayed body and rings. The displayed planet radius is
-`clamp(0.83 + 0.47 log2(1 + R/R⊕), 0.9, 2.6)`. The host has a separate
-compressed radius. Ring edges retain their ratio to the displayed planet
-radius. Angles are equally stepped by the golden angle in semimajor-axis order.
-The orbital and ring planes are drawn flat, and layout stays static during
-camera motion. Physical mass, radius, semimajor axis and temperature stay on
-the snapshot. Moons, minor-body visualization, orbital propagation, terrain and
-physical lighting are outside this view.
+## Scale and rendering
 
-Desktop runs the existing planetary generator once. The secondary projection
-provides rings and holds only bounded region metadata for minor bodies. The
-backend-neutral overview contains no native handles. The Vulkan renderer
-builds the sphere and annulus geometry in the vertex shader. It uses the
-existing GLFW and Silk.NET Vulkan bindings with Vulkan 1.2, D32 depth attachment
-support and FIFO presentation. Shader source is embedded and compiled at startup
-with the pinned [Silk.NET Shaderc package](https://www.nuget.org/packages/Silk.NET.Shaderc/2.23.0).
-Headless restore, build and tests need no loader, GPU or shader compiler process.
-Install the [Khronos validation layer](https://github.com/KhronosGroup/Vulkan-ValidationLayers)
-or set `VK_LAYER_PATH` to its manifest directory for `--smoke`.
+Physical view presents SI metre coordinates without modifying the simulation
+state. The camera subtracts its double-precision position from each double
+precision body and guide center before conversion to renderer floats. Orbit
+curves are generated from the supported bound Keplerian elements and are
+transformed from the parent's frame. Projection near/far planes adapt to camera
+distance. Compressed view applies a logarithmic presentation transform to each
+parent-relative displacement and adjusts radii for legibility; it does not
+change the physical snapshot.
 
-The Windows native smoke exercised seeds 31 and 32 on a GeForce GTX 1050
-with Khronos core and synchronization validation. Each run presented
-36 frames across 1280×720 and 960×540 with zero validation warnings or errors.
-The native window also showed the orbit guides, the ring and the focused
-planet. The selection updated the title and Escape closed the window.
-The [benchmark](../benchmarks/README.md) records timings and memory for seed 31.
+The renderer remains backend-neutral at the `Universe.Rendering` boundary.
+Desktop evaluates the simulation snapshot and submits it to the existing Vulkan
+pass. The Vulkan backend retains explicit depth target, resize, synchronization
+and resource lifetime handling. Headless restore, build and tests do not need a
+GPU. On a supported desktop, run:
+
+```sh
+dotnet restore UniverseEngine.slnx --locked-mode
+dotnet build UniverseEngine.slnx -c Release --no-restore
+dotnet test UniverseEngine.slnx -c Release --no-build --no-restore
+dotnet run --project src/Universe.Desktop -c Release --no-build -- --smoke --validate
+```
+
+The smoke run reports its Vulkan device and fails on validation warnings/errors,
+resize or shutdown failures. Manual visible motion, focus and controls still
+require an interactive graphical session.
