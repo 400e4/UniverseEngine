@@ -8,3 +8,4 @@
 | [0004](0004-coordinates.md) | SI frames and camera-relative rendering |
 | [0005](0005-dependencies.md) | Module graph and cross-thread contracts |
 | [0006](0006-formation-checkpoints.md) | Planetary formation and disk checkpoint continuity |
+| [0007](0007-intrinsic-planetary-snapshots.md) | Birth and current intrinsic planet snapshots |

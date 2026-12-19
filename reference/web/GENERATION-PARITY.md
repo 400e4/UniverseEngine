@@ -72,3 +72,9 @@ The [N1.2b formation probes](../../docs/PLANETARY-FORMATION.md) instrument
 `generateBirth` between the end of disk allocation and the planet projection.
 They pin the intermediate growth state, ordering, loss bookkeeping and
 RNG continuation against the same archive.
+
+The [N1.2c intrinsic system probes](../../docs/PLANETARY-SYSTEMS.md) capture birth
+planets before stellar evolution and additional evolved systems. The probe
+labels synthetic configuration overrides and injects synthetic precursors only
+for the classification boundaries. The archive evaluates the projection and
+evolution formulas in every probe.
