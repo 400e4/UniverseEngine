@@ -3,6 +3,7 @@
   <ItemGroup>
     <ProjectReference Include="..\Universe.Rendering.Vulkan\Universe.Rendering.Vulkan.csproj" />
     <ProjectReference Include="..\Universe.Rendering\Universe.Rendering.csproj" />
+    <ProjectReference Include="..\Universe.Generation\Universe.Generation.csproj" />
   </ItemGroup>
 
   <ItemGroup>
@@ -11,6 +12,8 @@
 
   <ItemGroup>
     <Content Include="../../assets/config/desktop.v1.json" Link="assets/config/desktop.v1.json" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="../../assets/config/stellar.v1.json;../../assets/config/disk.v1.json;../../assets/config/formation.v1.json;../../assets/config/planet.v1.json;../../assets/config/secondary-bodies.v1.json"
+             Link="assets/config/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
   </ItemGroup>
 
   <PropertyGroup>

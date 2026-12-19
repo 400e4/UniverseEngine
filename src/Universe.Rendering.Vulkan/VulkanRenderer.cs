@@ -12,6 +12,7 @@ public sealed unsafe partial class VulkanRenderer : IDisposable
     private const string ValidationLayer = "VK_LAYER_KHRONOS_validation";
     private readonly Vk _vk = Vk.GetApi();
     private readonly int _ownerThread = Environment.CurrentManagedThreadId;
+    private readonly bool _drawOverview;
     private Instance _instance;
     private ExtDebugUtils? _debugUtils;
     private DebugUtilsMessengerEXT _messenger;
@@ -33,8 +34,9 @@ public sealed unsafe partial class VulkanRenderer : IDisposable
     public bool ShutdownSucceeded { get; private set; }
     public int ValidationMessages => Volatile.Read(ref _validationMessages);
 
-    public VulkanRenderer(IVkSurface windowSurface, bool validation)
+    public VulkanRenderer(IVkSurface windowSurface, bool validation, bool drawOverview = false)
     {
+        _drawOverview = drawOverview;
         try
         {
             CreateInstance(windowSurface, validation);
@@ -45,6 +47,8 @@ public sealed unsafe partial class VulkanRenderer : IDisposable
             SelectDevice();
             CreateDevice();
             CreateFrameResources();
+            if (_drawOverview)
+                CreateOverviewShaders();
         }
         catch
         {
@@ -186,9 +190,15 @@ public sealed unsafe partial class VulkanRenderer : IDisposable
 
                 Check(_surfaceApi.GetPhysicalDeviceSurfaceCapabilities(candidate, _surface, out var capabilities),
                     "query surface capabilities");
-                if (!capabilities.SupportedUsageFlags.HasFlag(ImageUsageFlags.TransferDstBit) ||
+                if (!capabilities.SupportedUsageFlags.HasFlag(SwapchainUsage) ||
                     ChooseSurfaceFormat(candidate) is null)
                     break;
+                if (_drawOverview)
+                {
+                    _vk.GetPhysicalDeviceFormatProperties(candidate, Format.D32Sfloat, out var depth);
+                    if (!depth.OptimalTilingFeatures.HasFlag(FormatFeatureFlags.DepthStencilAttachmentBit))
+                        break;
+                }
 
                 bestRank = rank;
                 _physicalDevice = candidate;
@@ -202,7 +212,7 @@ public sealed unsafe partial class VulkanRenderer : IDisposable
         }
 
         if (bestRank < 0)
-            throw new InvalidOperationException("No Vulkan 1.2 device supports timestamped graphics, FIFO presentation and transfer clears on this surface.");
+            throw new InvalidOperationException("No Vulkan 1.2 device supports the required graphics and FIFO surface attachments.");
     }
 
     private (bool Swapchain, bool MemoryBudget) QueryDeviceExtensions(PhysicalDevice candidate)
@@ -299,8 +309,9 @@ public sealed unsafe partial class VulkanRenderer : IDisposable
             if (drainResult != Result.Success)
                 Console.Error.WriteLine($"Vulkan device drain during shutdown: {drainResult}");
 
-            DestroySwapchain(_swapchain, _presentReady);
+            DestroySwapchain(_swapchain, _presentReady, _overviewTargets);
             DestroyFrameResources();
+            DestroyOverviewShaders();
             _swapchainApi?.Dispose();
             _vk.DestroyDevice(_device, null);
         }

@@ -8,6 +8,12 @@
     <PackageReference Include="Silk.NET.Vulkan" Version="2.23.0" />
     <PackageReference Include="Silk.NET.Vulkan.Extensions.EXT" Version="2.23.0" />
     <PackageReference Include="Silk.NET.Vulkan.Extensions.KHR" Version="2.23.0" />
+    <PackageReference Include="Silk.NET.Shaderc" Version="2.23.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="../../shaders/overview.vert" LogicalName="overview.vert" />
+    <EmbeddedResource Include="../../shaders/overview.frag" LogicalName="overview.frag" />
   </ItemGroup>
 
   <PropertyGroup>
