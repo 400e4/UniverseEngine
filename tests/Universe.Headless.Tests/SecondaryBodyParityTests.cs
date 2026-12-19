@@ -1,4 +1,5 @@
 using System.Globalization;
+using System.Collections.Immutable;
 using System.Text.Json;
 using Universe.Generation;
 using Xunit.Abstractions;
@@ -51,6 +52,154 @@ public sealed class SecondaryBodyParityTests(ITestOutputHelper output)
         ComparePopulation(actual.MinorBodies, expected.GetProperty("minorBodies"),
             probes.RootElement.GetProperty("canonicalBins")[index]);
         Report($"canonical case {index}");
+    }
+
+    [Fact]
+    public void OrbitalStabilityDiagnosticsMatchArchivedCanonicalAndSparseSystems()
+    {
+        var (planetary, catalog) = LoadGenerators();
+        using var probes = Read("stability-probes.v1.json");
+        using var fixtures = Read("generation-fixtures.v1.json");
+        var fixtureCases=fixtures.RootElement.GetProperty("cases");
+        int caseIndex=0;
+        foreach (var item in probes.RootElement.GetProperty("cases").EnumerateArray())
+        {
+            var intrinsic = planetary.Generate(ParseInput(item.GetProperty("input")));
+            var secondaries = new SecondarySystemGenerator(planetary, catalog).Complete(intrinsic);
+            CompareOrbitalNodes(OrbitalStability.BuildNodes(secondaries),fixtureCases[caseIndex++].GetProperty("orbits"));
+            var report = OrbitalStability.Audit(secondaries);
+            CompareStability(report, item.GetProperty("report"));
+
+            var emptyIntrinsic = intrinsic with { Planets = [] };
+            var empty = new SecondarySystemGenerator(planetary, catalog).Complete(emptyIntrinsic);
+            CompareStability(OrbitalStability.Audit(empty), item.GetProperty("empty"));
+
+            if (!intrinsic.Planets.IsEmpty)
+            {
+                var only = intrinsic with { Planets = [intrinsic.Planets[0]] };
+                var single = new SecondarySystemGenerator(planetary, catalog).Complete(only);
+                CompareStability(OrbitalStability.Audit(single), item.GetProperty("single"));
+            }
+        }
+        Assert.True(OrbitalStability.ValidateBoundaries());
+        Report("five canonical orbital architectures and stability reports");
+    }
+
+    [Fact]
+    public void StabilityFindingsCoverSourceRejectAndWarningBranchesWithoutMutatingSystems()
+    {
+        var (planetary,catalog)=LoadGenerators();
+        var secondaries=new SecondarySystemGenerator(planetary,catalog).Generate(new(42,Automatic:false));
+        Assert.True(secondaries.Planets.Length>1);
+        var planets=secondaries.Intrinsic.Planets.ToArray();
+        planets[1]=planets[1] with { OrbitM=planets[0].OrbitM*1.000001 };
+        var overlap=ReplacePlanets(secondaries,planets);
+        var before=secondaries.Intrinsic.Formation;
+        var overlapCodes=OrbitalStability.Audit(overlap).Issues.Select(x=>x.Code).ToHashSet();
+        Assert.Contains("mutual-hill",overlapCodes);
+        planets[1]=planets[1] with { OrbitM=planets[0].OrbitM };
+        Assert.Contains(OrbitalStability.Audit(ReplacePlanets(secondaries,planets)).Issues,x=>x.Code=="radial-overlap");
+        Assert.Same(before,secondaries.Intrinsic.Formation);
+
+        var invalidPlanets=secondaries.Intrinsic.Planets.ToArray();
+        invalidPlanets[0]=invalidPlanets[0] with { OrbitM=0 };
+        Assert.Contains(OrbitalStability.Audit(ReplacePlanets(secondaries,invalidPlanets)).Issues,x=>x.Code=="invalid-orbit");
+
+        int moonIndex=Array.FindIndex(secondaries.Planets.ToArray(),x=>!x.Satellites.Moons.IsEmpty);
+        Assert.True(moonIndex>=0);
+        var target=secondaries.Planets[moonIndex];
+        var planet=target.Planet;
+        var ring=new PlanetRing(default,.9*planet.RadiusM,1e9*planet.RadiusM,.2,.5,0,0);
+        var moons=target.Satellites.Moons.ToArray();
+        moons[0]=moons[0] with { OrbitM=1.01*planet.RadiusM };
+        var satellites=target.Satellites with { Ring=ring,Moons=moons.ToImmutableArray() };
+        var current=secondaries.Planets.ToArray();
+        current[moonIndex]=target with { Satellites=satellites };
+        var moonCodes=OrbitalStability.Audit(secondaries with { Planets=current.ToImmutableArray() }).Issues.Select(x=>x.Code).ToHashSet();
+        Assert.Contains("moon-roche",moonCodes);
+        Assert.Contains("moon-ring-overlap",moonCodes);
+        Assert.Contains("ring-geometry",moonCodes);
+        Assert.Contains("ring-roche-proxy",moonCodes);
+        Assert.Contains("ring-hill",moonCodes);
+
+        moons[0]=moons[0] with { OrbitM=1e16 };
+        current[moonIndex]=target with { Satellites=target.Satellites with { Ring=null,Moons=moons.ToImmutableArray() } };
+        Assert.Contains(OrbitalStability.Audit(secondaries with { Planets=current.ToImmutableArray() }).Issues,x=>x.Code=="moon-hill");
+
+        var secondaryGenerator=new SecondarySystemGenerator(planetary,catalog);
+        var multipleCase=Enumerable.Range(0,100).Select(seed=>secondaryGenerator.Generate(new(seed)))
+            .First(x=>x.Intrinsic.Stellar.Multiple is not null&&!x.Intrinsic.Planets.IsEmpty);
+        Assert.NotNull(multipleCase.Intrinsic.Stellar.Multiple);
+        var multiple=multipleCase.Intrinsic.Stellar.Multiple! with { InnerBoundM=1e20,OuterBoundM=double.PositiveInfinity };
+        var stellar=multipleCase.Intrinsic.Stellar with { Multiple=multiple };
+        var bounded=multipleCase with { Intrinsic=multipleCase.Intrinsic with { Stellar=stellar } };
+        Assert.Contains(OrbitalStability.Audit(bounded).Issues,x=>x.Code=="binary-bound");
+    }
+
+    private static SecondarySystem ReplacePlanets(SecondarySystem system,PlanetState[] planets)
+    {
+        var immutable=planets.ToImmutableArray();
+        var byOrdinal=immutable.ToDictionary(x=>x.Ordinal);
+        var current=system.Planets.Select(x=>x with { Planet=byOrdinal[x.Planet.Ordinal] }).ToImmutableArray();
+        return system with { Intrinsic=system.Intrinsic with { Planets=immutable },Planets=current };
+    }
+
+    private void CompareOrbitalNodes(ImmutableArray<OrbitalNode> actual, JsonElement expected)
+    {
+        Assert.Equal(expected.GetArrayLength(),actual.Length);
+        for(int i=0;i<actual.Length;i++)
+        {
+            var a=actual[i];var e=expected[i];
+            Assert.Equal(Text(e,"id"),a.Id);
+            Assert.Equal(e.GetProperty("parent").ValueKind==JsonValueKind.Null?null:Text(e,"parent"),a.ParentId);
+            Near(a.MassSolar,N(e,"m"),$"{a.Id} mass");
+            var o=e.GetProperty("o");
+            if(o.ValueKind==JsonValueKind.Null){Assert.Null(a.Orbit);continue;}
+            Assert.NotNull(a.Orbit); Near(a.Orbit.SemiMajorAxisM,N(o,"a"),$"{a.Id} semimajor axis");
+            Near(a.Orbit.Eccentricity,N(o,"e"),$"{a.Id} eccentricity");
+            Near(a.Orbit.GravitationalParameter,N(o,"mu"),$"{a.Id} gravitational parameter");
+            Near(a.Orbit.InclinationRadians,N(o,"i"),$"{a.Id} inclination");
+            Near(a.Orbit.AscendingNodeRadians,N(o,"Omega"),$"{a.Id} ascending node");
+            Near(a.Orbit.PeriapsisRadians,N(o,"omega"),$"{a.Id} periapsis");
+            Near(a.Orbit.MeanAnomalyRadians,N(o,"M0"),$"{a.Id} anomaly");
+            Near(a.Factor,N(e,"factor"),$"{a.Id} factor");
+        }
+    }
+
+    private void CompareStability(StabilityReport actual, JsonElement expected)
+    {
+        Assert.Equal(N(expected, "seed"), actual.Seed);
+        Assert.Equal(expected.GetProperty("planets").GetInt32(), actual.Planets);
+        Assert.Equal(expected.GetProperty("moons").GetInt32(), actual.Moons);
+        NearNullable(actual.MinPlanet, expected.GetProperty("minPlanet"), "minimum planet Hill spacing");
+        NearNullable(actual.MinMoon, expected.GetProperty("minMoon"), "minimum moon Hill spacing");
+        Assert.Equal(expected.GetProperty("pass").GetBoolean(), actual.Pass);
+        var issues = expected.GetProperty("issues");
+        Assert.Equal(issues.GetArrayLength(), actual.Issues.Length);
+        for (int i=0;i<actual.Issues.Length;i++)
+        {
+            var a=actual.Issues[i]; var e=issues[i];
+            Assert.Equal(Text(e,"code"),a.Code);
+            Assert.Equal(e.GetProperty("ids").EnumerateArray().Select(x=>x.GetString()),a.Ids);
+            Assert.Equal(Text(e,"severity"),a.Severity==StabilitySeverity.Reject?"reject":"warning");
+            NearNullable(a.Value,e.GetProperty("value"),a.Code+" value");
+            NearNullable(a.Limit,e.GetProperty("limit"),a.Code+" limit");
+        }
+        var resonances=expected.GetProperty("resonances");
+        Assert.Equal(resonances.GetArrayLength(),actual.Resonances.Length);
+        for(int i=0;i<actual.Resonances.Length;i++)
+        {
+            var a=actual.Resonances[i];var e=resonances[i];
+            Assert.Equal(Text(e,"target"),a.Target);
+            Assert.Equal(e.GetProperty("ids").EnumerateArray().Select(x=>x.GetString()),a.Ids);
+            Near(a.Ratio,N(e,"ratio"),"resonance ratio");
+        }
+    }
+
+    private void NearNullable(double? actual, JsonElement expected, string field)
+    {
+        if(expected.ValueKind==JsonValueKind.Null) Assert.Null(actual);
+        else Near(Assert.IsType<double>(actual),expected.GetDouble(),field);
     }
 
     [Fact]

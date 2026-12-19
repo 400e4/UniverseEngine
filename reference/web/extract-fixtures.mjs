@@ -45,6 +45,7 @@ const generation = [
     section('const Orbital=(()=>{', 'const orbitalPanel='),
     section('const MinorBodies=(()=>{', 'const minorPanel='),
 ].join('\n');
+const stabilitySource = section('const Stability=(()=>{', 'const stabilityPanel=');
 
 function canonicalize(value) {
     if (typeof value === 'number' && !Number.isFinite(value)) {
@@ -83,7 +84,13 @@ function compare(actual, expected, path, scale = 0) {
 }
 
 // Optional probe appended to a temporary copy of the unmodified browser script.
-if (process.argv[2] === '--browser-probe') {
+if (process.argv[2] === '--stability-probes') {
+    const code = `${generation}\n${stabilitySource}\n` + `
+        const stabilityInputs = ${JSON.stringify(inputs)};
+        stabilityInputs.map(input => { const s=generate(input); return {input, report:Stability.audit(s),
+            empty:Stability.audit({...s,planets:[]}), single:Stability.audit({...s,planets:s.planets.slice(0,1)})}; });`;
+    writeFileSync(process.argv[3], JSON.stringify({version:'G3.19.2', config:{planetHill:3.464101615,moonHill:4,preferredHill:8,moonFraction:.35,resonanceTolerance:.015}, cases:runInNewContext(code,{}, {filename:'G4.5.2 stability',timeout:10000})},null,2)+'\n');
+} else if (process.argv[2] === '--browser-probe') {
     const probe = `<script>
 const inputsForFixtures = ${JSON.stringify(inputs)};
 ${canonicalize.toString()}
