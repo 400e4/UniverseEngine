@@ -1,0 +1,3355 @@
+{
+  "schema": "universeengine.surface-source-fixture.v1",
+  "provenance": {
+    "archive": "G4.5.2.html",
+    "htmlSha256": "ae8f837ee89c06eb5f09980070871caf6ab182e2c63431caa0eedfb66c8e11ba",
+    "extractedSlices": [
+      "configuration + resolve",
+      "FixedKernel + FieldCPU"
+    ],
+    "sourceSha256": [
+      "8e3d3c6af1a34d00e229b08e5c7b80922f91708c0a2ac3ff0b1829c82ade131f",
+      "d57c633e24003d144e95c398400c8f1c2ac06874ee318effe0bce4c1a1aa52d0"
+    ],
+    "authority": "CPU FieldCPU.query source reference; not a GPU observation",
+    "sourceFloat32": true,
+    "coordinateConvention": "q is a normalized body-centered direction; +Y north, longitude 0 points +Z, longitude increases toward +X; radians are used internally",
+    "outputUnits": {
+      "height": "body-radius fraction",
+      "temperature": "kelvin",
+      "ocean": "unitless mask",
+      "traceNoise": "unitless source intermediates"
+    },
+    "tolerances": {
+      "deterministicBytes": "exact UTF-8 JSON",
+      "float32SourceReplay": "exact for same JavaScript runtime and source bytes",
+      "cpuGpuParity": "not measured by this fixture"
+    }
+  },
+  "seedBoundaries": {
+    "testedSeeds": [
+      42,
+      14,
+      31,
+      0,
+      99999,
+      -1,
+      100000
+    ],
+    "normalization": "FieldCPU and resolve apply Math.fround(seed % 100000); 100000 maps to 0; -1 remains -1"
+  },
+  "directionCount": 11,
+  "cases": [
+    {
+      "body": {
+        "id": "surface.rocky-earth",
+        "kind": "rocky",
+        "seed": 42,
+        "massEarth": 1,
+        "gasFraction": 0,
+        "iceFraction": 0.02,
+        "radiusKm": 6000,
+        "temperatureK": 288,
+        "rotationHours": 24,
+        "tiltDegrees": 23.4
+      },
+      "visual": {
+        "liquidAbsorption": [
+          0.6721958427029533,
+          0.2864688202721499,
+          0.45192378288747753
+        ],
+        "liquidScatter": [
+          0.12167983163107676,
+          0.09731902849421224,
+          0.12736375389264823
+        ],
+        "liquidColor": [
+          0.06897292108102247,
+          0.11410877901206205,
+          0.09893823984244576
+        ],
+        "liquidRoughness": 0.17834941968584353,
+        "liquidIron": 0.36993071171588865,
+        "liquidSediment": 0.0872010608740155,
+        "liquidMineral": 0.021005420455998118,
+        "continentRelief": 0.034,
+        "coastRoughness": 0.19,
+        "mountainRelief": 0.012,
+        "valleyDepth": 0.004,
+        "shelfWidth": 0.0025,
+        "latitudeCooling": 65,
+        "seasonAmplitude": 42,
+        "lapseRate": 6.5,
+        "heatTransport": 0.7,
+        "tidalContrast": 100,
+        "rainShadow": 0.65,
+        "snowTemperature": 273,
+        "climateTilt": 0.39714789063478056,
+        "climateLocked": 0,
+        "radiusKm": 6000,
+        "opticalDepth": 0.0425059337620285,
+        "aerosolDepth": 0.012625563881844552,
+        "opticalColor": [
+          0.5595539219763757,
+          0.6684316500723515,
+          0.802546799421188
+        ],
+        "atHeight": 0.03022716494077576,
+        "atOptical": 0.3308992150262834,
+        "atHaze": 0.22912295880578415,
+        "rayStrength": 0.65,
+        "mieStrength": 0.55,
+        "scaleKm": 7.55679123519394,
+        "composition": [
+          0,
+          0.6899731761766758,
+          0.2712180674497741,
+          0.03880875637355011
+        ],
+        "scatterColor": [
+          0.4465837411971273,
+          0.4738893241521402,
+          0.7467923606607296
+        ],
+        "jets": 6.905813611159101,
+        "contrast": 0.2731173314794432,
+        "swirl": 0.7580092932460829,
+        "stretch": 2.4,
+        "drift": 0.018,
+        "thermal": 0.48,
+        "gasCover": 0,
+        "air": 0.23783381080014118,
+        "iceCover": 0,
+        "water": 0.1521472420141869,
+        "pressure": 1.812461411152035,
+        "surfaceTemp": 321.08992150262833,
+        "inventory": 0.014202207503840329,
+        "erosion": 0.5924959451998221,
+        "volcanic": 0.07956827737265662,
+        "dust": 0.20164805242917574,
+        "cloudCover": 0.1469242549126223,
+        "rockColor": [
+          0.52,
+          0.19,
+          0.075
+        ],
+        "accent": [
+          0.65,
+          0.53,
+          0.3
+        ],
+        "gasColor": [
+          0.5484167473583925,
+          0.6417326355267337,
+          0.6515832526416074
+        ],
+        "atColor": [
+          0.5381852917617236,
+          0.5157820156994743,
+          0.6284904561657214
+        ],
+        "geo": 0.2841552644968033,
+        "age": 0.6697340414393693,
+        "morph": 0.6247446539346129,
+        "iceTint": [
+          0.7221540987724439,
+          0.7323329015262425,
+          0.6505832253815607
+        ]
+      },
+      "samples": [
+        {
+          "point": {
+            "id": "equator-origin",
+            "latitudeDegrees": 0,
+            "longitudeDegrees": 0,
+            "q": [
+              0,
+              0,
+              1
+            ]
+          },
+          "output": {
+            "warpX": 0.020140115171670914,
+            "warpY": 0.011657976545393467,
+            "warpZ": 0.9997292160987854,
+            "edge": 0.31686535477638245,
+            "land": 0.0933503574514686,
+            "continental": 0.6422093510627747,
+            "upland": 0.02605278044939041,
+            "mountain": 6.787281025682096e-7,
+            "drainage": 2.6066504639859326e-7,
+            "ridge": 0.000004336157573006809,
+            "base": 0.005643476732075214,
+            "craters": 0,
+            "fine": 0.5813369750976562,
+            "province": 0.49272918701171875,
+            "coastNoise": 0.7492752075195312,
+            "height": 0.005643476732075214,
+            "temperature": 307.9103234626472,
+            "ocean": 0
+          }
+        },
+        {
+          "point": {
+            "id": "north-pole",
+            "latitudeDegrees": 90,
+            "longitudeDegrees": 0,
+            "q": [
+              0,
+              1,
+              6.123234262925839e-17
+            ]
+          },
+          "output": {
+            "warpX": 0.0007751486264169216,
+            "warpY": 0.9999727010726929,
+            "warpZ": 0.007345928344875574,
+            "edge": 0.1598093956708908,
+            "land": 0.38666058755513044,
+            "continental": 1,
+            "upland": 0.8416461944580078,
+            "mountain": 0.0016752328188925172,
+            "drainage": 0.001082425198158377,
+            "ridge": 0.001057800649675011,
+            "base": 0.017526987940073013,
+            "craters": 0,
+            "fine": 0.39166259765625,
+            "province": 0.4856414794921875,
+            "coastNoise": 0.2961273193359375,
+            "height": 0.017526987940073013,
+            "temperature": 206.89015349917594,
+            "ocean": 0
+          }
+        },
+        {
+          "point": {
+            "id": "south-pole",
+            "latitudeDegrees": -90,
+            "longitudeDegrees": 0,
+            "q": [
+              0,
+              -1,
+              6.123234262925839e-17
+            ]
+          },
+          "output": {
+            "warpX": -0.009114258922636509,
+            "warpY": -0.9999385476112366,
+            "warpZ": -0.00629954319447279,
+            "edge": 0.09679234772920609,
+            "land": 0.28079386846972865,
+            "continental": 0.9602500796318054,
+            "upland": 0.5193086862564087,
+            "mountain": 0.006052464505215972,
+            "drainage": 0.0651623217227226,
+            "ridge": 0.009600244546894409,
+            "base": 0.016246123239398003,
+            "craters": 0,
+            "fine": 0.4525909423828125,
+            "province": 0.2813262939453125,
+            "coastNoise": 0.6650619506835938,
+            "height": 0.016246123239398003,
+            "temperature": 206.89015349917594,
+            "ocean": 0
+          }
+        },
+        {
+          "point": {
+            "id": "antimeridian-west",
+            "latitudeDegrees": 0,
+            "longitudeDegrees": -180,
+            "q": [
+              -1.2246468525851679e-16,
+              0,
+              -1
+            ]
+          },
+          "output": {
+            "warpX": -0.020010288804769516,
+            "warpY": -0.001953511033207178,
+            "warpZ": -0.9997979402542114,
+            "edge": 0.06285935640335083,
+            "land": -0.13184946551531004,
+            "continental": 0.16165417432785034,
+            "upland": 0,
+            "mountain": 0,
+            "drainage": 0.4224232245857124,
+            "ridge": 0.03148285991916652,
+            "base": -0.0110000129789114,
+            "craters": 0,
+            "fine": 0.3883056640625,
+            "province": 0.48265838623046875,
+            "coastNoise": 0.465911865234375,
+            "height": -0.0110000129789114,
+            "temperature": 340.3972905194124,
+            "ocean": 1
+          }
+        },
+        {
+          "point": {
+            "id": "antimeridian-east",
+            "latitudeDegrees": 0,
+            "longitudeDegrees": 180,
+            "q": [
+              1.2246468525851679e-16,
+              0,
+              -1
+            ]
+          },
+          "output": {
+            "warpX": -0.020010288804769516,
+            "warpY": -0.001953511033207178,
+            "warpZ": -0.9997979402542114,
+            "edge": 0.06285935640335083,
+            "land": -0.13184946551531004,
+            "continental": 0.16165417432785034,
+            "upland": 0,
+            "mountain": 0,
+            "drainage": 0.4224232245857124,
+            "ridge": 0.03148285991916652,
+            "base": -0.0110000129789114,
+            "craters": 0,
+            "fine": 0.3883056640625,
+            "province": 0.48265838623046875,
+            "coastNoise": 0.465911865234375,
+            "height": -0.0110000129789114,
+            "temperature": 340.3972905194124,
+            "ocean": 1
+          }
+        },
+        {
+          "point": {
+            "id": "seam-west",
+            "latitudeDegrees": 12.5,
+            "longitudeDegrees": -179.999,
+            "q": [
+              -0.000017039579688571393,
+              0.2164396196603775,
+              -0.9762960076332092
+            ]
+          },
+          "output": {
+            "warpX": -0.00848660059273243,
+            "warpY": 0.19824814796447754,
+            "warpZ": -0.9801151156425476,
+            "edge": 0.21823474764823914,
+            "land": -0.13918505876746534,
+            "continental": 0.14917722344398499,
+            "upland": 0,
+            "mountain": 0,
+            "drainage": 0.554201701457089,
+            "ridge": 0.00013687387120055265,
+            "base": -0.011331383138895035,
+            "craters": 0,
+            "fine": 0.4471435546875,
+            "province": 0.35198211669921875,
+            "coastNoise": 0.6327590942382812,
+            "height": -0.011331383138895035,
+            "temperature": 337.65645880369914,
+            "ocean": 1
+          }
+        },
+        {
+          "point": {
+            "id": "seam-east",
+            "latitudeDegrees": 12.5,
+            "longitudeDegrees": 180.001,
+            "q": [
+              -0.000017039579688571393,
+              0.2164396196603775,
+              -0.9762960076332092
+            ]
+          },
+          "output": {
+            "warpX": -0.00848660059273243,
+            "warpY": 0.19824814796447754,
+            "warpZ": -0.9801151156425476,
+            "edge": 0.21823474764823914,
+            "land": -0.13918505876746534,
+            "continental": 0.14917722344398499,
+            "upland": 0,
+            "mountain": 0,
+            "drainage": 0.554201701457089,
+            "ridge": 0.00013687387120055265,
+            "base": -0.011331383138895035,
+            "craters": 0,
+            "fine": 0.4471435546875,
+            "province": 0.35198211669921875,
+            "coastNoise": 0.6327590942382812,
+            "height": -0.011331383138895035,
+            "temperature": 337.65645880369914,
+            "ocean": 1
+          }
+        },
+        {
+          "point": {
+            "id": "fibonacci-0",
+            "latitudeDegrees": 48.590377890729144,
+            "longitudeDegrees": 0,
+            "q": [
+              0,
+              0.75,
+              0.6614378094673157
+            ]
+          },
+          "output": {
+            "warpX": 0.009679493494331837,
+            "warpY": 0.7755119204521179,
+            "warpZ": 0.6312587261199951,
+            "edge": 0.5786200165748596,
+            "land": 0.9137405607143426,
+            "continental": 1,
+            "upland": 1,
+            "mountain": 1.7512500299255e-8,
+            "drainage": 0.0017880185669680178,
+            "ridge": 4.553589454927526e-10,
+            "base": 0.017548268660902977,
+            "craters": 0,
+            "fine": 0.4192047119140625,
+            "province": 0.53692626953125,
+            "coastNoise": 0.5155868530273438,
+            "height": 0.017548268660902977,
+            "temperature": 232.4870259455294,
+            "ocean": 0
+          }
+        },
+        {
+          "point": {
+            "id": "fibonacci-1",
+            "latitudeDegrees": 14.477512185929923,
+            "longitudeDegrees": 137.50776406558487,
+            "q": [
+              0.6540406942367554,
+              0.25,
+              -0.7139543294906616
+            ]
+          },
+          "output": {
+            "warpX": 0.63382887840271,
+            "warpY": 0.2789898216724396,
+            "warpZ": -0.7214053273200989,
+            "edge": 0.6653001308441162,
+            "land": 0.4236624666699921,
+            "continental": 1,
+            "upland": 0.9234313368797302,
+            "mountain": 1.3159507903353514e-9,
+            "drainage": 0.022574796690292942,
+            "ridge": 2.1917425376039586e-11,
+            "base": 0.017447417601943016,
+            "craters": 0,
+            "fine": 0.38391876220703125,
+            "province": 0.5762100219726562,
+            "coastNoise": 0.4315643310546875,
+            "height": 0.017447417601943016,
+            "temperature": 261.7405944556476,
+            "ocean": 0
+          }
+        },
+        {
+          "point": {
+            "id": "fibonacci-2",
+            "latitudeDegrees": -14.477512185929923,
+            "longitudeDegrees": 275.01552813116973,
+            "q": [
+              -0.9645384550094604,
+              -0.25,
+              0.08464959263801575
+            ]
+          },
+          "output": {
+            "warpX": -0.9581887125968933,
+            "warpY": -0.26183581352233887,
+            "warpZ": 0.11539676040410995,
+            "edge": 0.37069472670555115,
+            "land": 0.25877063284803314,
+            "continental": 0.936642050743103,
+            "upland": 0.4459960162639618,
+            "mountain": 0.000002737637541756422,
+            "drainage": 0.07291336565055209,
+            "ridge": 6.58994946197057e-7,
+            "base": 0.015492447651922703,
+            "craters": 0,
+            "fine": 0.5276641845703125,
+            "province": 0.4871978759765625,
+            "coastNoise": 0.4936065673828125,
+            "height": 0.015492447651922703,
+            "temperature": 261.7405944556476,
+            "ocean": 0
+          }
+        },
+        {
+          "point": {
+            "id": "fibonacci-3",
+            "latitudeDegrees": -48.590377890729144,
+            "longitudeDegrees": 412.52329219675465,
+            "q": [
+              0.5249175429344177,
+              -0.75,
+              0.4024444818496704
+            ]
+          },
+          "output": {
+            "warpX": 0.531388521194458,
+            "warpY": -0.7454596757888794,
+            "warpZ": 0.4023878872394562,
+            "edge": 0.4539756774902344,
+            "land": -0.4724973100277875,
+            "continental": 0,
+            "upland": 0,
+            "mountain": 0,
+            "drainage": 0.08583125564521464,
+            "ridge": 3.572613837013012e-8,
+            "base": -0.01619884930551052,
+            "craters": 0,
+            "fine": 0.5767745971679688,
+            "province": 0.53619384765625,
+            "coastNoise": 0.4832611083984375,
+            "height": -0.01619884930551052,
+            "temperature": 307.4870259455294,
+            "ocean": 1
+          }
+        }
+      ]
+    },
+    {
+      "body": {
+        "id": "surface.icy-world",
+        "kind": "icy",
+        "seed": 14,
+        "massEarth": 0.35,
+        "gasFraction": 0,
+        "iceFraction": 0.82,
+        "radiusKm": 4200,
+        "temperatureK": 125,
+        "rotationHours": 30,
+        "tiltDegrees": 5
+      },
+      "visual": {
+        "liquidAbsorption": [
+          0.6505502783630042,
+          0.12412708772253092,
+          0.055088436655075596
+        ],
+        "liquidScatter": [
+          0.07615342246790431,
+          0.10309884491832821,
+          0.1346052784513209
+        ],
+        "liquidColor": [
+          0.047156826188409294,
+          0.2041777523984301,
+          0.3193167220596646
+        ],
+        "liquidRoughness": 0.16203781066708828,
+        "liquidIron": 0.009171306050068728,
+        "liquidSediment": 0.2576409364343031,
+        "liquidMineral": 0.06737234089995259,
+        "continentRelief": 0.034,
+        "coastRoughness": 0.19,
+        "mountainRelief": 0.012,
+        "valleyDepth": 0.004,
+        "shelfWidth": 0.0025,
+        "latitudeCooling": 65,
+        "seasonAmplitude": 42,
+        "lapseRate": 6.5,
+        "heatTransport": 0.7,
+        "tidalContrast": 100,
+        "rainShadow": 0.65,
+        "snowTemperature": 273,
+        "climateTilt": 0.08715574274765817,
+        "climateLocked": 0,
+        "radiusKm": 4200,
+        "opticalDepth": 0.014223521311372082,
+        "aerosolDepth": 0,
+        "opticalColor": [
+          0.5846703888026532,
+          0.6717489192758221,
+          0.776008645793423
+        ],
+        "atHeight": 0.033216424125383226,
+        "atOptical": 0.296038334537495,
+        "atHaze": 0,
+        "rayStrength": 0.65,
+        "mieStrength": 0.55,
+        "scaleKm": 5.812874221942065,
+        "composition": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "scatterColor": [
+          0.19,
+          0.43,
+          1
+        ],
+        "jets": 6.645556775945806,
+        "contrast": 0.14617603643446742,
+        "swirl": 0.8637976912393451,
+        "stretch": 2.252198067399882,
+        "drift": 0.016099689437998485,
+        "thermal": 0.20833333333333334,
+        "gasCover": 0,
+        "air": 0.21277755294882456,
+        "iceCover": 1,
+        "water": 0,
+        "pressure": 1.5221703867462926,
+        "surfaceTemp": 154.6038334537495,
+        "inventory": 0.533783926750999,
+        "erosion": 0.14894428706417717,
+        "volcanic": 0.03849873276390024,
+        "dust": 0,
+        "cloudCover": 0.06383326588464737,
+        "rockColor": [
+          0.52,
+          0.19,
+          0.075
+        ],
+        "accent": [
+          0.19,
+          0.21,
+          0.24
+        ],
+        "gasColor": [
+          0.46703457785734803,
+          0.6451235592559439,
+          0.7329654221426519
+        ],
+        "atColor": [
+          0.248023824019392,
+          0.5490792333092501,
+          0.9900031045004296
+        ],
+        "geo": 0.05958166704513132,
+        "age": 0.35384935210458934,
+        "morph": 0.010706712491810322,
+        "iceTint": [
+          0.7521319694607519,
+          0.7518533754628152,
+          0.6554633438657038
+        ]
+      },
+      "samples": [
+        {
+          "point": {
+            "id": "equator-origin",
+            "latitudeDegrees": 0,
+            "longitudeDegrees": 0,
+            "q": [
+              0,
+              0,
+              1
+            ]
+          },
+          "output": {
+            "warpX": -0.003139409702271223,
+            "warpY": -0.012490715831518173,
+            "warpZ": 0.9999170303344727,
+            "edge": 0.40526971220970154,
+            "land": 0.7554963677893058,
+            "continental": 1,
+            "upland": 1,
+            "mountain": 4.231914297529404e-7,
+            "drainage": 0.25175394385393735,
+            "ridge": 4.119918851024454e-8,
+            "base": -0.0016094043385237455,
+            "craters": 0,
+            "fine": 0.4665374755859375,
+            "province": 0.44029998779296875,
+            "coastNoise": 0.399322509765625,
+            "height": -0.0016094043385237455,
+            "temperature": 136.82133171232428,
+            "ocean": 0
+          }
+        },
+        {
+          "point": {
+            "id": "north-pole",
+            "latitudeDegrees": 90,
+            "longitudeDegrees": 0,
+            "q": [
+              0,
+              1,
+              6.123234262925839e-17
+            ]
+          },
+          "output": {
+            "warpX": -0.040341611951589584,
+            "warpY": 0.9990543127059937,
+            "warpZ": -0.016214387491345406,
+            "edge": 0.09900851547718048,
+            "land": 0.47276580270046453,
+            "continental": 1,
+            "upland": 0.9894551634788513,
+            "mountain": 0.002357632141547074,
+            "drainage": 0.16551143067528243,
+            "ridge": 0.001862742543483451,
+            "base": 0.0014455767814069986,
+            "craters": 0,
+            "fine": 0.32381439208984375,
+            "province": 0.5819473266601562,
+            "coastNoise": 0.529144287109375,
+            "height": 0.0014455767814069986,
+            "temperature": 67.62204071570335,
+            "ocean": 0
+          }
+        },
+        {
+          "point": {
+            "id": "south-pole",
+            "latitudeDegrees": -90,
+            "longitudeDegrees": 0,
+            "q": [
+              0,
+              -1,
+              6.123234262925839e-17
+            ]
+          },
+          "output": {
+            "warpX": 0.023371513932943344,
+            "warpY": -0.9997047781944275,
+            "warpZ": -0.006650967989116907,
+            "edge": 0.0289147961884737,
+            "land": -0.9128046571683132,
+            "continental": 0,
+            "upland": 0,
+            "mountain": 0,
+            "drainage": 0.010018800540068672,
+            "ridge": 0.02165702890695524,
+            "base": -0.0035803925711661577,
+            "craters": 0,
+            "fine": 0.26397705078125,
+            "province": 0.38341522216796875,
+            "coastNoise": 0.3491973876953125,
+            "height": -0.0035803925711661577,
+            "temperature": 84.08711631473301,
+            "ocean": 0
+          }
+        },
+        {
+          "point": {
+            "id": "antimeridian-west",
+            "latitudeDegrees": 0,
+            "longitudeDegrees": -180,
+            "q": [
+              -1.2246468525851679e-16,
+              0,
+              -1
+            ]
+          },
+          "output": {
+            "warpX": -0.0071482048369944096,
+            "warpY": -0.0034278947860002518,
+            "warpZ": -0.9999685287475586,
+            "edge": 0.6547066569328308,
+            "land": -0.9348075264528234,
+            "continental": 0,
+            "upland": 0,
+            "mountain": 0,
+            "drainage": 0.285890501558015,
+            "ridge": 6.658410374002233e-12,
+            "base": 0.0023393018636852503,
+            "craters": 0,
+            "fine": 0.5749969482421875,
+            "province": 0.5830917358398438,
+            "coastNoise": 0.6215591430664062,
+            "height": 0.0023393018636852503,
+            "temperature": 123.88537019388761,
+            "ocean": 0
+          }
+        },
+        {
+          "point": {
+            "id": "antimeridian-east",
+            "latitudeDegrees": 0,
+            "longitudeDegrees": 180,
+            "q": [
+              1.2246468525851679e-16,
+              0,
+              -1
+            ]
+          },
+          "output": {
+            "warpX": -0.0071482048369944096,
+            "warpY": -0.0034278947860002518,
+            "warpZ": -0.9999685287475586,
+            "edge": 0.6547066569328308,
+            "land": -0.9348075264528234,
+            "continental": 0,
+            "upland": 0,
+            "mountain": 0,
+            "drainage": 0.285890501558015,
+            "ridge": 6.658410374002233e-12,
+            "base": 0.0023393018636852503,
+            "craters": 0,
+            "fine": 0.5749969482421875,
+            "province": 0.5830917358398438,
+            "coastNoise": 0.6215591430664062,
+            "height": 0.0023393018636852503,
+            "temperature": 123.88537019388761,
+            "ocean": 0
+          }
+        },
+        {
+          "point": {
+            "id": "seam-west",
+            "latitudeDegrees": 12.5,
+            "longitudeDegrees": -179.999,
+            "q": [
+              -0.000017039579688571393,
+              0.2164396196603775,
+              -0.9762960076332092
+            ]
+          },
+          "output": {
+            "warpX": -0.016568230465054512,
+            "warpY": 0.22180920839309692,
+            "warpZ": -0.974949300289154,
+            "edge": 0.5105246305465698,
+            "land": -0.9646457829143401,
+            "continental": 0,
+            "upland": 0,
+            "mountain": 0,
+            "drainage": 0.32408117316627005,
+            "ridge": 1.035098320665742e-9,
+            "base": 0.003604182042181492,
+            "craters": 0,
+            "fine": 0.5192337036132812,
+            "province": 0.6414794921875,
+            "coastNoise": 0.5430374145507812,
+            "height": 0.003604182042181492,
+            "temperature": 116.96874659651431,
+            "ocean": 0
+          }
+        },
+        {
+          "point": {
+            "id": "seam-east",
+            "latitudeDegrees": 12.5,
+            "longitudeDegrees": 180.001,
+            "q": [
+              -0.000017039579688571393,
+              0.2164396196603775,
+              -0.9762960076332092
+            ]
+          },
+          "output": {
+            "warpX": -0.016568230465054512,
+            "warpY": 0.22180920839309692,
+            "warpZ": -0.974949300289154,
+            "edge": 0.5105246305465698,
+            "land": -0.9646457829143401,
+            "continental": 0,
+            "upland": 0,
+            "mountain": 0,
+            "drainage": 0.32408117316627005,
+            "ridge": 1.035098320665742e-9,
+            "base": 0.003604182042181492,
+            "craters": 0,
+            "fine": 0.5192337036132812,
+            "province": 0.6414794921875,
+            "coastNoise": 0.5430374145507812,
+            "height": 0.003604182042181492,
+            "temperature": 116.96874659651431,
+            "ocean": 0
+          }
+        },
+        {
+          "point": {
+            "id": "fibonacci-0",
+            "latitudeDegrees": 48.590377890729144,
+            "longitudeDegrees": 0,
+            "q": [
+              0,
+              0.75,
+              0.6614378094673157
+            ]
+          },
+          "output": {
+            "warpX": -0.014555845409631729,
+            "warpY": 0.7463760375976562,
+            "warpZ": 0.6653653383255005,
+            "edge": 0.5955820083618164,
+            "land": 0.41331991175397564,
+            "continental": 1,
+            "upland": 0.9029837250709534,
+            "mountain": 2.089111939756282e-9,
+            "drainage": 0.0050104255284203454,
+            "ridge": 5.273310693911957e-11,
+            "base": 0.004057878628373146,
+            "craters": 0.0011460133828222752,
+            "fine": 0.7115020751953125,
+            "province": 0.6327590942382812,
+            "coastNoise": 0.5140838623046875,
+            "height": 0.005203892011195421,
+            "temperature": 81.2059381437974,
+            "ocean": 0
+          }
+        },
+        {
+          "point": {
+            "id": "fibonacci-1",
+            "latitudeDegrees": 14.477512185929923,
+            "longitudeDegrees": 137.50776406558487,
+            "q": [
+              0.6540406942367554,
+              0.25,
+              -0.7139543294906616
+            ]
+          },
+          "output": {
+            "warpX": 0.6480721831321716,
+            "warpY": 0.2503330111503601,
+            "warpZ": -0.719260573387146,
+            "edge": 0.20560221374034882,
+            "land": -0.9499179998960244,
+            "continental": 0,
+            "upland": 0,
+            "mountain": 0,
+            "drainage": 0.011420702276748929,
+            "ridge": 0.00004465765455596844,
+            "base": -0.000612570031080395,
+            "craters": 0,
+            "fine": 0.49369049072265625,
+            "province": 0.4763641357421875,
+            "coastNoise": 0.5817947387695312,
+            "height": -0.000612570031080395,
+            "temperature": 129.8562542181569,
+            "ocean": 0
+          }
+        },
+        {
+          "point": {
+            "id": "fibonacci-2",
+            "latitudeDegrees": -14.477512185929923,
+            "longitudeDegrees": 275.01552813116973,
+            "q": [
+              -0.9645384550094604,
+              -0.25,
+              0.08464959263801575
+            ]
+          },
+          "output": {
+            "warpX": -0.9608862400054932,
+            "warpY": -0.26096203923225403,
+            "warpZ": 0.09271739423274994,
+            "edge": 0.4904541075229645,
+            "land": -0.11272465569001287,
+            "continental": 0.19585110247135162,
+            "upland": 0,
+            "mountain": 0,
+            "drainage": 0.002804434308479424,
+            "ridge": 2.08958341646535e-9,
+            "base": -0.0002366400440223515,
+            "craters": 0,
+            "fine": 0.39453887939453125,
+            "province": 0.5052719116210938,
+            "coastNoise": 0.390045166015625,
+            "height": -0.0002366400440223515,
+            "temperature": 128.62470758055474,
+            "ocean": 0
+          }
+        },
+        {
+          "point": {
+            "id": "fibonacci-3",
+            "latitudeDegrees": -48.590377890729144,
+            "longitudeDegrees": 412.52329219675465,
+            "q": [
+              0.5249175429344177,
+              -0.75,
+              0.4024444818496704
+            ]
+          },
+          "output": {
+            "warpX": 0.512166440486908,
+            "warpY": -0.7463212609291077,
+            "warpZ": 0.42507684230804443,
+            "edge": 0.21796871721744537,
+            "land": -0.2522828058899128,
+            "continental": 0.014925522729754448,
+            "upland": 0,
+            "mountain": 0,
+            "drainage": 0.08338531226259581,
+            "ridge": 0.000028968183457581457,
+            "base": -0.002217370318248868,
+            "craters": 0,
+            "fine": 0.6608657836914062,
+            "province": 0.38881683349609375,
+            "coastNoise": 0.6001205444335938,
+            "height": -0.002217370318248868,
+            "temperature": 105.51799353505689,
+            "ocean": 0
+          }
+        }
+      ]
+    },
+    {
+      "body": {
+        "id": "surface.ocean-world",
+        "kind": "ocean-bearing",
+        "seed": 31,
+        "massEarth": 1.2,
+        "gasFraction": 0,
+        "iceFraction": 0.35,
+        "radiusKm": 6500,
+        "temperatureK": 285,
+        "rotationHours": 19,
+        "tiltDegrees": 18
+      },
+      "visual": {
+        "liquidAbsorption": [
+          0.6540483553567432,
+          0.15036266517557403,
+          0.11921984820695876
+        ],
+        "liquidScatter": [
+          0.10046857760056704,
+          0.11614065367547821,
+          0.1394888509696234
+        ],
+        "liquidColor": [
+          0.05992027209124696,
+          0.19610747955891294,
+          0.24262803352231596
+        ],
+        "liquidRoughness": 0.18702660406989027,
+        "liquidIron": 0.06747258927905342,
+        "liquidSediment": 0.3023547553342936,
+        "liquidMineral": 0.06833906116766744,
+        "continentRelief": 0.034,
+        "coastRoughness": 0.19,
+        "mountainRelief": 0.012,
+        "valleyDepth": 0.004,
+        "shelfWidth": 0.0025,
+        "latitudeCooling": 65,
+        "seasonAmplitude": 42,
+        "lapseRate": 6.5,
+        "heatTransport": 0.7,
+        "tidalContrast": 100,
+        "rainShadow": 0.65,
+        "snowTemperature": 273,
+        "climateTilt": 0.3090169943749474,
+        "climateLocked": 0,
+        "radiusKm": 6499.999999999999,
+        "opticalDepth": 0.03295485176323795,
+        "aerosolDepth": 0.018931854654517574,
+        "opticalColor": [
+          0.6707520463611403,
+          0.6831181948024148,
+          0.685054441580682
+        ],
+        "atHeight": 0.029390396007486875,
+        "atOptical": 0.449045061786075,
+        "atHaze": 0.07667509051196965,
+        "rayStrength": 0.65,
+        "mieStrength": 0.55,
+        "scaleKm": 7.95989891869436,
+        "composition": [
+          0,
+          0.4506447646688789,
+          0.3067003620478786,
+          0.2426548732832425
+        ],
+        "scatterColor": [
+          0.341509978851652,
+          0.45591618059304573,
+          0.8504835735016592
+        ],
+        "jets": 8.099487529243806,
+        "contrast": 0.08502858297569749,
+        "swirl": 1.110648297126226,
+        "stretch": 2.5734641634572455,
+        "drift": 0.020230253530164586,
+        "thermal": 0.475,
+        "gasCover": 0,
+        "air": 0.3227511381587414,
+        "iceCover": 0,
+        "water": 1,
+        "pressure": 3.0684651612862948,
+        "surfaceTemp": 329.9045061786075,
+        "inventory": 0.2288445122321136,
+        "erosion": 1,
+        "volcanic": 0,
+        "dust": 0,
+        "cloudCover": 0.9682534144762243,
+        "rockColor": [
+          0.19,
+          0.21,
+          0.24
+        ],
+        "accent": [
+          0.19,
+          0.21,
+          0.24
+        ],
+        "gasColor": [
+          0.5230143121404617,
+          0.6427910703274807,
+          0.6769856878595383
+        ],
+        "atColor": [
+          0.5535478536255731,
+          0.5140190987642785,
+          0.6093502151550236
+        ],
+        "geo": 0.29986418122425673,
+        "age": 0.04891713825054467,
+        "morph": 0.9315404777880758,
+        "iceTint": [
+          0.6993629422876984,
+          0.7174921484664083,
+          0.646873037116602
+        ]
+      },
+      "samples": [
+        {
+          "point": {
+            "id": "equator-origin",
+            "latitudeDegrees": 0,
+            "longitudeDegrees": 0,
+            "q": [
+              0,
+              0,
+              1
+            ]
+          },
+          "output": {
+            "warpX": -0.00016255899390671402,
+            "warpY": -0.006610732991248369,
+            "warpZ": 0.9999780654907227,
+            "edge": 0.3322705924510956,
+            "land": 0.5005768876139212,
+            "continental": 1,
+            "upland": 1,
+            "mountain": 0.000017017400882991526,
+            "drainage": 0.7862430418983039,
+            "ridge": 0.0000026687605694668958,
+            "base": 0.0146148931235075,
+            "craters": 0,
+            "fine": 0.6327667236328125,
+            "province": 0.1756134033203125,
+            "coastNoise": 0.58905029296875,
+            "height": 0.0146148931235075,
+            "temperature": 348.44684557564625,
+            "ocean": 1
+          }
+        },
+        {
+          "point": {
+            "id": "north-pole",
+            "latitudeDegrees": 90,
+            "longitudeDegrees": 0,
+            "q": [
+              0,
+              1,
+              6.123234262925839e-17
+            ]
+          },
+          "output": {
+            "warpX": -0.01706075482070446,
+            "warpY": 0.9998524188995361,
+            "warpZ": 0.002016731770709157,
+            "edge": 0.5771591663360596,
+            "land": -0.6500729740251957,
+            "continental": 0,
+            "upland": 0,
+            "mountain": 0,
+            "drainage": 0.12885939222373086,
+            "ridge": 5.057409746610561e-10,
+            "base": -0.01623508147895336,
+            "craters": 0,
+            "fine": 0.6415328979492188,
+            "province": 0.5806732177734375,
+            "coastNoise": 0.4821014404296875,
+            "height": -0.01623508147895336,
+            "temperature": 292.2579514011027,
+            "ocean": 1
+          }
+        },
+        {
+          "point": {
+            "id": "south-pole",
+            "latitudeDegrees": -90,
+            "longitudeDegrees": 0,
+            "q": [
+              0,
+              -1,
+              6.123234262925839e-17
+            ]
+          },
+          "output": {
+            "warpX": -0.022863149642944336,
+            "warpY": -0.9996744394302368,
+            "warpZ": 0.011325720697641373,
+            "edge": 0.12151512503623962,
+            "land": -0.05589824667901264,
+            "continental": 0.30918583273887634,
+            "upland": 0,
+            "mountain": 0,
+            "drainage": 0.1036377557511519,
+            "ridge": 0.0042643946604908455,
+            "base": -0.005689844489097595,
+            "craters": 0,
+            "fine": 0.6963958740234375,
+            "province": 0.5605010986328125,
+            "coastNoise": 0.5624771118164062,
+            "height": -0.005689844489097595,
+            "temperature": 292.2579514011027,
+            "ocean": 1
+          }
+        },
+        {
+          "point": {
+            "id": "antimeridian-west",
+            "latitudeDegrees": 0,
+            "longitudeDegrees": -180,
+            "q": [
+              -1.2246468525851679e-16,
+              0,
+              -1
+            ]
+          },
+          "output": {
+            "warpX": -0.008568777702748775,
+            "warpY": -0.00706719234585762,
+            "warpZ": -0.9999382495880127,
+            "edge": 0.07480674982070923,
+            "land": 0.6683901930405303,
+            "continental": 1,
+            "upland": 1,
+            "mountain": 0.020780839235541165,
+            "drainage": 0.11026359055098647,
+            "ridge": 0.021869508736113215,
+            "base": 0.017516858875751495,
+            "craters": 0,
+            "fine": 0.5475692749023438,
+            "province": 0.4624786376953125,
+            "coastNoise": 0.5258026123046875,
+            "height": 0.017516858875751495,
+            "temperature": 345.82637107558617,
+            "ocean": 0
+          }
+        },
+        {
+          "point": {
+            "id": "antimeridian-east",
+            "latitudeDegrees": 0,
+            "longitudeDegrees": 180,
+            "q": [
+              1.2246468525851679e-16,
+              0,
+              -1
+            ]
+          },
+          "output": {
+            "warpX": -0.008568777702748775,
+            "warpY": -0.00706719234585762,
+            "warpZ": -0.9999382495880127,
+            "edge": 0.07480674982070923,
+            "land": 0.6683901930405303,
+            "continental": 1,
+            "upland": 1,
+            "mountain": 0.020780839235541165,
+            "drainage": 0.11026359055098647,
+            "ridge": 0.021869508736113215,
+            "base": 0.017516858875751495,
+            "craters": 0,
+            "fine": 0.5475692749023438,
+            "province": 0.4624786376953125,
+            "coastNoise": 0.5258026123046875,
+            "height": 0.017516858875751495,
+            "temperature": 345.82637107558617,
+            "ocean": 0
+          }
+        },
+        {
+          "point": {
+            "id": "seam-west",
+            "latitudeDegrees": 12.5,
+            "longitudeDegrees": -179.999,
+            "q": [
+              -0.000017039579688571393,
+              0.2164396196603775,
+              -0.9762960076332092
+            ]
+          },
+          "output": {
+            "warpX": -0.01703575812280178,
+            "warpY": 0.21606400609016418,
+            "warpZ": -0.9762305021286011,
+            "edge": 0.09794081002473831,
+            "land": 0.8791231830535262,
+            "continental": 1,
+            "upland": 1,
+            "mountain": 0.014224746119511895,
+            "drainage": 0.15515242569364898,
+            "ridge": 0.009731823263249258,
+            "base": 0.017234697937965393,
+            "craters": 0,
+            "fine": 0.5076828002929688,
+            "province": 0.41654205322265625,
+            "coastNoise": 0.27747344970703125,
+            "height": 0.017234697937965393,
+            "temperature": 344.62469597139057,
+            "ocean": 0.17380893230438232
+          }
+        },
+        {
+          "point": {
+            "id": "seam-east",
+            "latitudeDegrees": 12.5,
+            "longitudeDegrees": 180.001,
+            "q": [
+              -0.000017039579688571393,
+              0.2164396196603775,
+              -0.9762960076332092
+            ]
+          },
+          "output": {
+            "warpX": -0.01703575812280178,
+            "warpY": 0.21606400609016418,
+            "warpZ": -0.9762305021286011,
+            "edge": 0.09794081002473831,
+            "land": 0.8791231830535262,
+            "continental": 1,
+            "upland": 1,
+            "mountain": 0.014224746119511895,
+            "drainage": 0.15515242569364898,
+            "ridge": 0.009731823263249258,
+            "base": 0.017234697937965393,
+            "craters": 0,
+            "fine": 0.5076828002929688,
+            "province": 0.41654205322265625,
+            "coastNoise": 0.27747344970703125,
+            "height": 0.017234697937965393,
+            "temperature": 344.62469597139057,
+            "ocean": 0.17380893230438232
+          }
+        },
+        {
+          "point": {
+            "id": "fibonacci-0",
+            "latitudeDegrees": 48.590377890729144,
+            "longitudeDegrees": 0,
+            "q": [
+              0,
+              0.75,
+              0.6614378094673157
+            ]
+          },
+          "output": {
+            "warpX": -0.023663131520152092,
+            "warpY": 0.7425269484519958,
+            "warpZ": 0.6693981885910034,
+            "edge": 0.05891597270965576,
+            "land": -0.1812168449161947,
+            "continental": 0.0855134055018425,
+            "upland": 0,
+            "mountain": 0,
+            "drainage": 0.2690232571465444,
+            "ridge": 0.03814026584583885,
+            "base": -0.013399846851825714,
+            "craters": 0,
+            "fine": 0.5211639404296875,
+            "province": 0.5027008056640625,
+            "coastNoise": 0.31108856201171875,
+            "height": -0.013399846851825714,
+            "temperature": 316.8405926024655,
+            "ocean": 1
+          }
+        },
+        {
+          "point": {
+            "id": "fibonacci-1",
+            "latitudeDegrees": 14.477512185929923,
+            "longitudeDegrees": 137.50776406558487,
+            "q": [
+              0.6540406942367554,
+              0.25,
+              -0.7139543294906616
+            ]
+          },
+          "output": {
+            "warpX": 0.6480430960655212,
+            "warpY": 0.2649720311164856,
+            "warpZ": -0.7140238285064697,
+            "edge": 0.12770172953605652,
+            "land": 0.08776393942890717,
+            "continental": 0.6299408674240112,
+            "upland": 0.019945617765188217,
+            "mountain": 0.00011914261343309957,
+            "drainage": 0.00005308202358610821,
+            "ridge": 0.0034341487607088598,
+            "base": 0.005086826626211405,
+            "craters": 0,
+            "fine": 0.4790191650390625,
+            "province": 0.4503631591796875,
+            "coastNoise": 0.6068038940429688,
+            "height": 0.005086826626211405,
+            "temperature": 344.93503968973727,
+            "ocean": 1
+          }
+        },
+        {
+          "point": {
+            "id": "fibonacci-2",
+            "latitudeDegrees": -14.477512185929923,
+            "longitudeDegrees": 275.01552813116973,
+            "q": [
+              -0.9645384550094604,
+              -0.25,
+              0.08464959263801575
+            ]
+          },
+          "output": {
+            "warpX": -0.9667708873748779,
+            "warpY": -0.2444944530725479,
+            "warpZ": 0.07467486709356308,
+            "edge": 0.08283169567584991,
+            "land": 0.10789503894030773,
+            "continental": 0.6737462282180786,
+            "upland": 0.04539773613214493,
+            "mountain": 0.0008254337782023209,
+            "drainage": 0.00951637187449591,
+            "ridge": 0.01651419421567656,
+            "base": 0.006599783431738615,
+            "craters": 0,
+            "fine": 0.5070571899414062,
+            "province": 0.5375747680664062,
+            "coastNoise": 0.5183486938476562,
+            "height": 0.006599783431738615,
+            "temperature": 344.93503968973727,
+            "ocean": 1
+          }
+        },
+        {
+          "point": {
+            "id": "fibonacci-3",
+            "latitudeDegrees": -48.590377890729144,
+            "longitudeDegrees": 412.52329219675465,
+            "q": [
+              0.5249175429344177,
+              -0.75,
+              0.4024444818496704
+            ]
+          },
+          "output": {
+            "warpX": 0.5202250480651855,
+            "warpY": -0.7570115327835083,
+            "warpZ": 0.3953472077846527,
+            "edge": 0.5704670548439026,
+            "land": 0.17807356470007465,
+            "continental": 0.8139453530311584,
+            "upland": 0.19689761102199554,
+            "mountain": 4.39655384141441e-9,
+            "drainage": 0.07960050729428865,
+            "ridge": 6.392199038517331e-10,
+            "base": 0.011339263059198856,
+            "craters": 0,
+            "fine": 0.5796890258789062,
+            "province": 0.47801971435546875,
+            "coastNoise": 0.42385101318359375,
+            "height": 0.011339263059198856,
+            "temperature": 316.8405926024655,
+            "ocean": 1
+          }
+        }
+      ]
+    },
+    {
+      "body": {
+        "id": "surface.dry-world",
+        "kind": "dry",
+        "seed": 0,
+        "massEarth": 0.8,
+        "gasFraction": 0,
+        "iceFraction": 0,
+        "radiusKm": 5900,
+        "temperatureK": 500,
+        "rotationHours": 100,
+        "tiltDegrees": 1
+      },
+      "visual": {
+        "liquidAbsorption": [
+          0.6541253056823608,
+          0.15093979261770574,
+          0.12063060417661405
+        ],
+        "liquidScatter": [
+          0.10353288030408486,
+          0.10716241712860021,
+          0.13637339942543183
+        ],
+        "liquidColor": [
+          0.061491840250072434,
+          0.18683717491326238,
+          0.23878238813924765
+        ],
+        "liquidRoughness": 0.1329180838769883,
+        "liquidIron": 0.06875509470601276,
+        "liquidSediment": 0.3256977849674999,
+        "liquidMineral": 0.0030291758029203455,
+        "continentRelief": 0.034,
+        "coastRoughness": 0.19,
+        "mountainRelief": 0.012,
+        "valleyDepth": 0.004,
+        "shelfWidth": 0.0025,
+        "latitudeCooling": 65,
+        "seasonAmplitude": 42,
+        "lapseRate": 6.5,
+        "heatTransport": 0.7,
+        "tidalContrast": 100,
+        "rainShadow": 0.65,
+        "snowTemperature": 273,
+        "climateTilt": 0.01745240643728351,
+        "climateLocked": 0,
+        "radiusKm": 5900,
+        "opticalDepth": 0.09132874682935983,
+        "aerosolDepth": 0.07712179854149163,
+        "opticalColor": [
+          0.8426313796894467,
+          0.705819238826908,
+          0.5034460893847355
+        ],
+        "atHeight": 0.04954814485655008,
+        "atOptical": 0.09864638783631101,
+        "atHaze": 0.21367662503130902,
+        "rayStrength": 0.65,
+        "mieStrength": 0.55,
+        "scaleKm": 12.180585610568563,
+        "composition": [
+          0,
+          0.37218019189827933,
+          0.6278198081017207,
+          0
+        ],
+        "scatterColor": [
+          0.5432514566867179,
+          0.49042459127535964,
+          0.651396588796002
+        ],
+        "jets": 4.466121102514445,
+        "contrast": 0.06601605847408384,
+        "swirl": 0.637245569040475,
+        "stretch": 1.6858571279792898,
+        "drift": 0.00881816307401944,
+        "thermal": 0.8333333333333334,
+        "gasCover": 0,
+        "air": 0.07090209125734855,
+        "iceCover": 0,
+        "water": 0,
+        "pressure": 0.3610683760698885,
+        "surfaceTemp": 509.8646387836311,
+        "inventory": 0.0005328584173694254,
+        "erosion": 0.04963146388014398,
+        "volcanic": 0.05083444732277517,
+        "dust": 0.07090209125734855,
+        "cloudCover": 0.004021685235732305,
+        "rockColor": [
+          0.19,
+          0.21,
+          0.24
+        ],
+        "accent": [
+          0.65,
+          0.53,
+          0.3
+        ],
+        "gasColor": [
+          0.7653622325863689,
+          0.6326932403089013,
+          0.4346377674136311
+        ],
+        "atColor": [
+          0.85,
+          0.48,
+          0.24
+        ],
+        "geo": 0.059539207319418586,
+        "age": 0.1462021479383111,
+        "morph": 0.6489853798411787,
+        "iceTint": [
+          0.5460831014323049,
+          0.6176820195373147,
+          0.6219205048843287
+        ]
+      },
+      "samples": [
+        {
+          "point": {
+            "id": "equator-origin",
+            "latitudeDegrees": 0,
+            "longitudeDegrees": 0,
+            "q": [
+              0,
+              0,
+              1
+            ]
+          },
+          "output": {
+            "warpX": 0.014756828546524048,
+            "warpY": 0.007746559102088213,
+            "warpZ": 0.9998611211776733,
+            "edge": 0.2420518696308136,
+            "land": -0.4382824206513064,
+            "continental": 0,
+            "upland": 0,
+            "mountain": 0,
+            "drainage": 0.16640180684836955,
+            "ridge": 0.000012460639886595577,
+            "base": -0.003469907445833087,
+            "craters": 0,
+            "fine": 0.4824371337890625,
+            "province": 0.3638916015625,
+            "coastNoise": 0.4849853515625,
+            "height": -0.003469907445833087,
+            "temperature": 486.8183811329865,
+            "ocean": 0
+          }
+        },
+        {
+          "point": {
+            "id": "north-pole",
+            "latitudeDegrees": 90,
+            "longitudeDegrees": 0,
+            "q": [
+              0,
+              1,
+              6.123234262925839e-17
+            ]
+          },
+          "output": {
+            "warpX": -0.0010061808861792088,
+            "warpY": 0.9996915459632874,
+            "warpZ": -0.024815870448946953,
+            "edge": 0.17431309819221497,
+            "land": -0.41919662305629923,
+            "continental": 0,
+            "upland": 0,
+            "mountain": 0,
+            "drainage": 0.00001791276559187649,
+            "ridge": 0.00013341063696294965,
+            "base": 0.0006328553427010775,
+            "craters": 0,
+            "fine": 0.36684417724609375,
+            "province": 0.5456695556640625,
+            "coastNoise": 0.44684600830078125,
+            "height": 0.0006328553427010775,
+            "temperature": 404.87309392007603,
+            "ocean": 0
+          }
+        },
+        {
+          "point": {
+            "id": "south-pole",
+            "latitudeDegrees": -90,
+            "longitudeDegrees": 0,
+            "q": [
+              0,
+              -1,
+              6.123234262925839e-17
+            ]
+          },
+          "output": {
+            "warpX": 0.01368590909987688,
+            "warpY": -0.9996253252029419,
+            "warpZ": -0.023709189146757126,
+            "edge": 0.36497020721435547,
+            "land": -0.3998182877122237,
+            "continental": 0,
+            "upland": 0,
+            "mountain": 0,
+            "drainage": 0.09792390901817336,
+            "ridge": 1.687111921504821e-7,
+            "base": -0.0024177490267902613,
+            "craters": 0,
+            "fine": 0.5026397705078125,
+            "province": 0.40288543701171875,
+            "coastNoise": 0.51519775390625,
+            "height": -0.0024177490267902613,
+            "temperature": 418.91197522847517,
+            "ocean": 0
+          }
+        },
+        {
+          "point": {
+            "id": "antimeridian-west",
+            "latitudeDegrees": 0,
+            "longitudeDegrees": -180,
+            "q": [
+              -1.2246468525851679e-16,
+              0,
+              -1
+            ]
+          },
+          "output": {
+            "warpX": -0.023117542266845703,
+            "warpY": 0.020853135734796524,
+            "warpZ": -0.9995152354240417,
+            "edge": 0.15795598924160004,
+            "land": 0.48723686701895674,
+            "continental": 1,
+            "upland": 0.9976323246955872,
+            "mountain": 0.0004557945469806964,
+            "drainage": 0.1048154450751132,
+            "ridge": 0.00023649585489979698,
+            "base": 0.0018982512410730124,
+            "craters": 0,
+            "fine": 0.60699462890625,
+            "province": 0.5594558715820312,
+            "coastNoise": 0.508453369140625,
+            "height": 0.0018982512410730124,
+            "temperature": 462.1141148558446,
+            "ocean": 0
+          }
+        },
+        {
+          "point": {
+            "id": "antimeridian-east",
+            "latitudeDegrees": 0,
+            "longitudeDegrees": 180,
+            "q": [
+              1.2246468525851679e-16,
+              0,
+              -1
+            ]
+          },
+          "output": {
+            "warpX": -0.023117542266845703,
+            "warpY": 0.020853135734796524,
+            "warpZ": -0.9995152354240417,
+            "edge": 0.15795598924160004,
+            "land": 0.48723686701895674,
+            "continental": 1,
+            "upland": 0.9976323246955872,
+            "mountain": 0.0004557945469806964,
+            "drainage": 0.10422512183608698,
+            "ridge": 0.00023649585489979698,
+            "base": 0.0018982512410730124,
+            "craters": 0,
+            "fine": 0.60699462890625,
+            "province": 0.5594558715820312,
+            "coastNoise": 0.508453369140625,
+            "height": 0.0018982512410730124,
+            "temperature": 462.1141148558446,
+            "ocean": 0
+          }
+        },
+        {
+          "point": {
+            "id": "seam-west",
+            "latitudeDegrees": 12.5,
+            "longitudeDegrees": -179.999,
+            "q": [
+              -0.000017039579688571393,
+              0.2164396196603775,
+              -0.9762960076332092
+            ]
+          },
+          "output": {
+            "warpX": 0.002703431062400341,
+            "warpY": 0.2016996294260025,
+            "warpZ": -0.9794437289237976,
+            "edge": 0.055225860327482224,
+            "land": 0.6288005720300222,
+            "continental": 1,
+            "upland": 1,
+            "mountain": 0.010679455641905046,
+            "drainage": 0.0014676938642583237,
+            "ridge": 0.008616938971881857,
+            "base": -0.003673143917694688,
+            "craters": 0,
+            "fine": 0.4440155029296875,
+            "province": 0.358642578125,
+            "coastNoise": 0.49971771240234375,
+            "height": -0.003673143917694688,
+            "temperature": 484.7993548940766,
+            "ocean": 0
+          }
+        },
+        {
+          "point": {
+            "id": "seam-east",
+            "latitudeDegrees": 12.5,
+            "longitudeDegrees": 180.001,
+            "q": [
+              -0.000017039579688571393,
+              0.2164396196603775,
+              -0.9762960076332092
+            ]
+          },
+          "output": {
+            "warpX": 0.002703431062400341,
+            "warpY": 0.2016996294260025,
+            "warpZ": -0.9794437289237976,
+            "edge": 0.055225860327482224,
+            "land": 0.6288005720300222,
+            "continental": 1,
+            "upland": 1,
+            "mountain": 0.010679455641905046,
+            "drainage": 0.0014676938642583237,
+            "ridge": 0.008616938971881857,
+            "base": -0.003673143917694688,
+            "craters": 0,
+            "fine": 0.4440155029296875,
+            "province": 0.358642578125,
+            "coastNoise": 0.49971771240234375,
+            "height": -0.003673143917694688,
+            "temperature": 484.7993548940766,
+            "ocean": 0
+          }
+        },
+        {
+          "point": {
+            "id": "fibonacci-0",
+            "latitudeDegrees": 48.590377890729144,
+            "longitudeDegrees": 0,
+            "q": [
+              0,
+              0.75,
+              0.6614378094673157
+            ]
+          },
+          "output": {
+            "warpX": 0.009143446572124958,
+            "warpY": 0.734342634677887,
+            "warpZ": 0.6787174344062805,
+            "edge": 0.12686119973659515,
+            "land": -0.9833251344865858,
+            "continental": 0,
+            "upland": 0,
+            "mountain": 0,
+            "drainage": 0.469551583424486,
+            "ridge": 0.000702221101334689,
+            "base": 0.00286790169775486,
+            "craters": 0,
+            "fine": 0.5411529541015625,
+            "province": 0.6081771850585938,
+            "coastNoise": 0.4938812255859375,
+            "height": 0.00286790169775486,
+            "temperature": 422.1780737204019,
+            "ocean": 0
+          }
+        },
+        {
+          "point": {
+            "id": "fibonacci-1",
+            "latitudeDegrees": 14.477512185929923,
+            "longitudeDegrees": 137.50776406558487,
+            "q": [
+              0.6540406942367554,
+              0.25,
+              -0.7139543294906616
+            ]
+          },
+          "output": {
+            "warpX": 0.6573488712310791,
+            "warpY": 0.24004454910755157,
+            "warpZ": -0.714332640171051,
+            "edge": 0.12211377173662186,
+            "land": -0.015833350381050253,
+            "continental": 0.3965030610561371,
+            "upland": 0,
+            "mountain": 0,
+            "drainage": 0.22828552679580272,
+            "ridge": 0.0008291559814613904,
+            "base": 0.002148589352145791,
+            "craters": 0,
+            "fine": 0.46927642822265625,
+            "province": 0.59039306640625,
+            "coastNoise": 0.41625213623046875,
+            "height": 0.002148589352145791,
+            "temperature": 457.02053556493297,
+            "ocean": 0
+          }
+        },
+        {
+          "point": {
+            "id": "fibonacci-2",
+            "latitudeDegrees": -14.477512185929923,
+            "longitudeDegrees": 275.01552813116973,
+            "q": [
+              -0.9645384550094604,
+              -0.25,
+              0.08464959263801575
+            ]
+          },
+          "output": {
+            "warpX": -0.9666872024536133,
+            "warpY": -0.23074765503406525,
+            "warpZ": 0.11077603697776794,
+            "edge": 0.07220610976219177,
+            "land": 0.41646104555300123,
+            "continental": 1,
+            "upland": 0.9094065427780151,
+            "mountain": 0.0036172191699872,
+            "drainage": 0.01959156037871771,
+            "ridge": 0.00475606755896642,
+            "base": 0.004892993252724409,
+            "craters": 0,
+            "fine": 0.401092529296875,
+            "province": 0.70916748046875,
+            "coastNoise": 0.20406341552734375,
+            "height": 0.004892993252724409,
+            "temperature": 451.7343437635079,
+            "ocean": 0
+          }
+        },
+        {
+          "point": {
+            "id": "fibonacci-3",
+            "latitudeDegrees": -48.590377890729144,
+            "longitudeDegrees": 412.52329219675465,
+            "q": [
+              0.5249175429344177,
+              -0.75,
+              0.4024444818496704
+            ]
+          },
+          "output": {
+            "warpX": 0.5048739910125732,
+            "warpY": -0.754159152507782,
+            "warpZ": 0.4199359714984894,
+            "edge": 0.3203115165233612,
+            "land": 0.23552888062796132,
+            "continental": 0.9067139029502869,
+            "upland": 0.3697793185710907,
+            "mountain": 0.000001854567954629323,
+            "drainage": 0.15939645910997885,
+            "ridge": 8.053222477237241e-7,
+            "base": 0.004246250726282597,
+            "craters": 0,
+            "fine": 0.3916473388671875,
+            "province": 0.6864547729492188,
+            "coastNoise": 0.43824005126953125,
+            "height": 0.004246250726282597,
+            "temperature": 420.20215733346976,
+            "ocean": 0
+          }
+        }
+      ]
+    },
+    {
+      "body": {
+        "id": "surface.cratered-world",
+        "kind": "cratered",
+        "seed": 99999,
+        "massEarth": 0.12,
+        "gasFraction": 0,
+        "iceFraction": 0,
+        "radiusKm": 1800,
+        "temperatureK": 210,
+        "rotationHours": 700,
+        "tiltDegrees": 2
+      },
+      "visual": {
+        "liquidAbsorption": [
+          0.6502155167621039,
+          0.12161637571577869,
+          0.04895114063857013
+        ],
+        "liquidScatter": [
+          0.060925660586057785,
+          0.2247166974140361,
+          0.1780617209166863
+        ],
+        "liquidColor": [
+          0.038552889548545105,
+          0.2919805288085001,
+          0.35296579173336934
+        ],
+        "liquidRoughness": 0.1343374000574099,
+        "liquidIron": 0.0035919460350637565,
+        "liquidSediment": 0.062167903487073524,
+        "liquidMineral": 0.8441243933903892,
+        "continentRelief": 0.034,
+        "coastRoughness": 0.19,
+        "mountainRelief": 0.012,
+        "valleyDepth": 0.004,
+        "shelfWidth": 0.0025,
+        "latitudeCooling": 65,
+        "seasonAmplitude": 42,
+        "lapseRate": 6.5,
+        "heatTransport": 0.7,
+        "tidalContrast": 100,
+        "rainShadow": 0.65,
+        "snowTemperature": 273,
+        "climateTilt": 0.03489949670250097,
+        "climateLocked": 0,
+        "radiusKm": 1800.0000000000002,
+        "opticalDepth": 0.009227276041095961,
+        "aerosolDepth": 0.0066179021024238135,
+        "opticalColor": [
+          0.5041853039885833,
+          0.6611188137343412,
+          0.8610494901252704
+        ],
+        "atHeight": 0.057684014869881325,
+        "atOptical": 0.15394823313525405,
+        "atHaze": 0.10989802185437625,
+        "rayStrength": 0.65,
+        "mieStrength": 0.55,
+        "scaleKm": 4.3263011152411,
+        "composition": [
+          0,
+          0.913592161446815,
+          0.08640783855318501,
+          0
+        ],
+        "scatterColor": [
+          0.2997904795294942,
+          0.4487799504458345,
+          0.8916541320432623
+        ],
+        "jets": 2.7984095936516162,
+        "contrast": 0.08772161821650648,
+        "swirl": 0.6966278543750555,
+        "stretch": 1.2592296279363144,
+        "drift": 0.003332952359181185,
+        "thermal": 0.35,
+        "gasCover": 0,
+        "air": 0.11065029256596384,
+        "iceCover": 0.0025324361044665976,
+        "water": 0,
+        "pressure": 0.6178340177508073,
+        "surfaceTemp": 225.3948233135254,
+        "inventory": 0.0005879798417910933,
+        "erosion": 0.07745520479617468,
+        "volcanic": 0.007706578885338317,
+        "dust": 0.1103700777701,
+        "cloudCover": 0.009854049555390949,
+        "rockColor": [
+          0.48,
+          0.43,
+          0.36
+        ],
+        "accent": [
+          0.48,
+          0.43,
+          0.36
+        ],
+        "gasColor": [
+          0.5807250865886908,
+          0.6403864547254712,
+          0.6192749134113091
+        ],
+        "atColor": [
+          0.37140240634642996,
+          0.534921035337295,
+          0.836285526519202
+        ],
+        "geo": 0.024209241466596722,
+        "age": 0.681667891331017,
+        "morph": 0.9837417895905674,
+        "iceTint": [
+          0.4207857614918612,
+          0.5360930539947003,
+          0.601523263498675
+        ]
+      },
+      "samples": [
+        {
+          "point": {
+            "id": "equator-origin",
+            "latitudeDegrees": 0,
+            "longitudeDegrees": 0,
+            "q": [
+              0,
+              0,
+              1
+            ]
+          },
+          "output": {
+            "warpX": -0.004032619763165712,
+            "warpY": 0.01510773878544569,
+            "warpZ": 0.9998778104782104,
+            "edge": 0.7855049967765808,
+            "land": -0.3056427985538114,
+            "continental": 0,
+            "upland": 0,
+            "mountain": 0,
+            "drainage": 0.381408911823483,
+            "ridge": 2.7801242190397148e-14,
+            "base": 0.0013163661351427436,
+            "craters": 0,
+            "fine": 0.37282562255859375,
+            "province": 0.5716629028320312,
+            "coastNoise": 0.30641937255859375,
+            "height": 0.0013163661351427436,
+            "temperature": 225.74779463582493,
+            "ocean": 0
+          }
+        },
+        {
+          "point": {
+            "id": "north-pole",
+            "latitudeDegrees": 90,
+            "longitudeDegrees": 0,
+            "q": [
+              0,
+              1,
+              6.123234262925839e-17
+            ]
+          },
+          "output": {
+            "warpX": -0.015303839929401875,
+            "warpY": 0.9998736381530762,
+            "warpZ": -0.004303081426769495,
+            "edge": 0.42729124426841736,
+            "land": -0.5311329861316533,
+            "continental": 0,
+            "upland": 0,
+            "mountain": 0,
+            "drainage": 0.12124548082606935,
+            "ridge": 7.745031047898804e-9,
+            "base": 0.001279506366699934,
+            "craters": 0,
+            "fine": 0.5600433349609375,
+            "province": 0.542205810546875,
+            "coastNoise": 0.33995819091796875,
+            "height": 0.001279506366699934,
+            "temperature": 163.82029871261813,
+            "ocean": 0
+          }
+        },
+        {
+          "point": {
+            "id": "south-pole",
+            "latitudeDegrees": -90,
+            "longitudeDegrees": 0,
+            "q": [
+              0,
+              -1,
+              6.123234262925839e-17
+            ]
+          },
+          "output": {
+            "warpX": 0.0021891591604799032,
+            "warpY": -0.9997724294662476,
+            "warpZ": 0.02122064307332039,
+            "edge": 0.5093138217926025,
+            "land": -1.0050436816066852,
+            "continental": 0,
+            "upland": 0,
+            "mountain": 0,
+            "drainage": 0.00036157603785625216,
+            "ridge": 4.387880735176024e-10,
+            "base": -0.002120980294421315,
+            "craters": 0,
+            "fine": 0.38417816162109375,
+            "province": 0.43247222900390625,
+            "coastNoise": 0.38872528076171875,
+            "height": -0.002120980294421315,
+            "temperature": 168.59458198483236,
+            "ocean": 0
+          }
+        },
+        {
+          "point": {
+            "id": "antimeridian-west",
+            "latitudeDegrees": 0,
+            "longitudeDegrees": -180,
+            "q": [
+              -1.2246468525851679e-16,
+              0,
+              -1
+            ]
+          },
+          "output": {
+            "warpX": -0.015982182696461678,
+            "warpY": -0.04407181963324547,
+            "warpZ": -0.9989004731178284,
+            "edge": 0.24756836891174316,
+            "land": 0.8432332272503694,
+            "continental": 1,
+            "upland": 1,
+            "mountain": 0.000014326901790381972,
+            "drainage": 0.00222623167318218,
+            "ridge": 0.000004177014851826125,
+            "base": -0.0006199118797667325,
+            "craters": 0,
+            "fine": 0.452667236328125,
+            "province": 0.48227691650390625,
+            "coastNoise": 0.28224945068359375,
+            "height": -0.0006199118797667325,
+            "temperature": 228.46632896875784,
+            "ocean": 0
+          }
+        },
+        {
+          "point": {
+            "id": "antimeridian-east",
+            "latitudeDegrees": 0,
+            "longitudeDegrees": 180,
+            "q": [
+              1.2246468525851679e-16,
+              0,
+              -1
+            ]
+          },
+          "output": {
+            "warpX": -0.015982182696461678,
+            "warpY": -0.04407181963324547,
+            "warpZ": -0.9989004731178284,
+            "edge": 0.24756836891174316,
+            "land": 0.8432332272503694,
+            "continental": 1,
+            "upland": 1,
+            "mountain": 0.000014326901790381972,
+            "drainage": 0.00222623167318218,
+            "ridge": 0.000004177014851826125,
+            "base": -0.0006199118797667325,
+            "craters": 0,
+            "fine": 0.452667236328125,
+            "province": 0.48227691650390625,
+            "coastNoise": 0.28224945068359375,
+            "height": -0.0006199118797667325,
+            "temperature": 228.46632896875784,
+            "ocean": 0
+          }
+        },
+        {
+          "point": {
+            "id": "seam-west",
+            "latitudeDegrees": 12.5,
+            "longitudeDegrees": -179.999,
+            "q": [
+              -0.000017039579688571393,
+              0.2164396196603775,
+              -0.9762960076332092
+            ]
+          },
+          "output": {
+            "warpX": 0.0035339235328137875,
+            "warpY": 0.22095730900764465,
+            "warpZ": -0.9752770662307739,
+            "edge": 0.19157440960407257,
+            "land": 0.712459646385627,
+            "continental": 1,
+            "upland": 1,
+            "mountain": 0.000050117634275889306,
+            "drainage": 0.3192708203243724,
+            "ridge": 0.000029647725678835778,
+            "base": -0.00010697746620280668,
+            "craters": 0,
+            "fine": 0.58917236328125,
+            "province": 0.48238372802734375,
+            "coastNoise": 0.5293731689453125,
+            "height": -0.00010697746620280668,
+            "temperature": 224.84268249218727,
+            "ocean": 0
+          }
+        },
+        {
+          "point": {
+            "id": "seam-east",
+            "latitudeDegrees": 12.5,
+            "longitudeDegrees": 180.001,
+            "q": [
+              -0.000017039579688571393,
+              0.2164396196603775,
+              -0.9762960076332092
+            ]
+          },
+          "output": {
+            "warpX": 0.0035339235328137875,
+            "warpY": 0.22095730900764465,
+            "warpZ": -0.9752770662307739,
+            "edge": 0.19157440960407257,
+            "land": 0.712459646385627,
+            "continental": 1,
+            "upland": 1,
+            "mountain": 0.000050117634275889306,
+            "drainage": 0.3192708203243724,
+            "ridge": 0.000029647725678835778,
+            "base": -0.00010697746620280668,
+            "craters": 0,
+            "fine": 0.58917236328125,
+            "province": 0.48238372802734375,
+            "coastNoise": 0.5293731689453125,
+            "height": -0.00010697746620280668,
+            "temperature": 224.84268249218727,
+            "ocean": 0
+          }
+        },
+        {
+          "point": {
+            "id": "fibonacci-0",
+            "latitudeDegrees": 48.590377890729144,
+            "longitudeDegrees": 0,
+            "q": [
+              0,
+              0.75,
+              0.6614378094673157
+            ]
+          },
+          "output": {
+            "warpX": 0.017776789143681526,
+            "warpY": 0.747539222240448,
+            "warpZ": 0.6639798283576965,
+            "edge": 0.43506622314453125,
+            "land": -0.3750307410114452,
+            "continental": 0,
+            "upland": 0,
+            "mountain": 0,
+            "drainage": 0.2156063102370983,
+            "ridge": 5.899851741069185e-9,
+            "base": 0.0013527012197300792,
+            "craters": 0,
+            "fine": 0.49857330322265625,
+            "province": 0.5543212890625,
+            "coastNoise": 0.41259002685546875,
+            "height": 0.0013527012197300792,
+            "temperature": 190.83345371813277,
+            "ocean": 0
+          }
+        },
+        {
+          "point": {
+            "id": "fibonacci-1",
+            "latitudeDegrees": 14.477512185929923,
+            "longitudeDegrees": 137.50776406558487,
+            "q": [
+              0.6540406942367554,
+              0.25,
+              -0.7139543294906616
+            ]
+          },
+          "output": {
+            "warpX": 0.6596531271934509,
+            "warpY": 0.2633116543292999,
+            "warpZ": -0.7039352655410767,
+            "edge": 0.02065928652882576,
+            "land": 0.545600277855705,
+            "continental": 1,
+            "upland": 1,
+            "mountain": 0.008972046589572649,
+            "drainage": 0.40833630779485736,
+            "ridge": 0.011747723128896811,
+            "base": -0.002019578590989113,
+            "craters": 0,
+            "fine": 0.3618316650390625,
+            "province": 0.43598175048828125,
+            "coastNoise": 0.6698760986328125,
+            "height": -0.002019578590989113,
+            "temperature": 226.5577580914328,
+            "ocean": 0
+          }
+        },
+        {
+          "point": {
+            "id": "fibonacci-2",
+            "latitudeDegrees": -14.477512185929923,
+            "longitudeDegrees": 275.01552813116973,
+            "q": [
+              -0.9645384550094604,
+              -0.25,
+              0.08464959263801575
+            ]
+          },
+          "output": {
+            "warpX": -0.9670376181602478,
+            "warpY": -0.2423466295003891,
+            "warpZ": 0.07814306765794754,
+            "edge": 0.2149767130613327,
+            "land": -0.028028022558958515,
+            "continental": 0.36947745084762573,
+            "upland": 0,
+            "mountain": 0,
+            "drainage": 0.5490222837118168,
+            "ridge": 0.000013069807457540953,
+            "base": -0.004914010409265757,
+            "craters": 0.0015033185482025146,
+            "fine": 0.44879913330078125,
+            "province": 0.31108856201171875,
+            "coastNoise": 0.5063858032226562,
+            "height": -0.003410691861063242,
+            "temperature": 228.51088112261687,
+            "ocean": 0
+          }
+        },
+        {
+          "point": {
+            "id": "fibonacci-3",
+            "latitudeDegrees": -48.590377890729144,
+            "longitudeDegrees": 412.52329219675465,
+            "q": [
+              0.5249175429344177,
+              -0.75,
+              0.4024444818496704
+            ]
+          },
+          "output": {
+            "warpX": 0.53760826587677,
+            "warpY": -0.7422612905502319,
+            "warpZ": 0.40003201365470886,
+            "edge": 0.2981169521808624,
+            "land": -0.969258362202163,
+            "continental": 0,
+            "upland": 0,
+            "mountain": 0,
+            "drainage": 0.6734960787046225,
+            "ridge": 7.120525434660652e-7,
+            "base": -0.0006977275479584932,
+            "craters": 0,
+            "fine": 0.5262298583984375,
+            "province": 0.468170166015625,
+            "coastNoise": 0.5308990478515625,
+            "height": -0.0006977275479584932,
+            "temperature": 193.71225570796753,
+            "ocean": 0
+          }
+        }
+      ]
+    },
+    {
+      "body": {
+        "id": "surface.gas-world",
+        "kind": "gas",
+        "seed": -1,
+        "massEarth": 95,
+        "gasFraction": 0.91,
+        "iceFraction": 0,
+        "radiusKm": 70000,
+        "temperatureK": 150,
+        "rotationHours": 10,
+        "tiltDegrees": 27
+      },
+      "visual": {
+        "liquidAbsorption": [
+          0.6528202674787499,
+          0.1411520060906236,
+          0.09670490377707988
+        ],
+        "liquidScatter": [
+          0.02812206144686812,
+          0.06494743476478716,
+          0.11716643693383227
+        ],
+        "liquidColor": [
+          0.018584433825779983,
+          0.14180701084316863,
+          0.24652623603034435
+        ],
+        "liquidRoughness": 0.36578821666610073,
+        "liquidIron": 0.04700445797916353,
+        "liquidSediment": 0.008661147053757062,
+        "liquidMineral": 0.07122319273761878,
+        "continentRelief": 0.034,
+        "coastRoughness": 0.19,
+        "mountainRelief": 0.012,
+        "valleyDepth": 0.004,
+        "shelfWidth": 0.0025,
+        "latitudeCooling": 65,
+        "seasonAmplitude": 42,
+        "lapseRate": 6.5,
+        "heatTransport": 0.7,
+        "tidalContrast": 100,
+        "rainShadow": 0.65,
+        "snowTemperature": 273,
+        "climateTilt": 0.45399049973954675,
+        "climateLocked": 0,
+        "radiusKm": 70000,
+        "opticalDepth": 12,
+        "aerosolDepth": 63.608840039892286,
+        "opticalColor": [
+          0.915013511990211,
+          0.7153791430930467,
+          0.42696685525562605
+        ],
+        "atHeight": 0.050891095014984504,
+        "atOptical": 1,
+        "atHaze": 0.8151886803284288,
+        "rayStrength": 0.65,
+        "mieStrength": 0.55,
+        "scaleKm": 148.43236046037148,
+        "composition": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "scatterColor": [
+          0.809543397049606,
+          0.5359745284426958,
+          0.38860848975367834
+        ],
+        "jets": 10.250537294294674,
+        "contrast": 0.22502179162789285,
+        "swirl": 1.1150973334549463,
+        "stretch": 3.168870673876153,
+        "drift": 0.092951600308978,
+        "thermal": 0.25,
+        "gasCover": 1,
+        "air": 1,
+        "iceCover": 0,
+        "water": 0,
+        "pressure": 182.97390955183656,
+        "surfaceTemp": 316.873406452514,
+        "inventory": 0.0017928452282212676,
+        "erosion": 0.7,
+        "volcanic": 0.04003367571078045,
+        "dust": 1,
+        "cloudCover": 0,
+        "rockColor": [
+          0.28,
+          0.43,
+          0.39
+        ],
+        "accent": [
+          0.65,
+          0.53,
+          0.3
+        ],
+        "gasColor": [
+          0.6130793424359967,
+          0.6390383607318335,
+          0.5869206575640032
+        ],
+        "atColor": [
+          0.5308365083886672,
+          0.5166253187094972,
+          0.6376463174173981
+        ],
+        "geo": 0.7156526781618595,
+        "age": 0.9440599093213677,
+        "morph": 0.4755720964167267,
+        "iceTint": [
+          0.4084188278787769,
+          0.5280401669908314,
+          0.5995100417477078
+        ]
+      },
+      "samples": [
+        {
+          "point": {
+            "id": "equator-origin",
+            "latitudeDegrees": 0,
+            "longitudeDegrees": 0,
+            "q": [
+              0,
+              0,
+              1
+            ]
+          },
+          "output": {
+            "warpX": 0.010749726556241512,
+            "warpY": 0.018241489306092262,
+            "warpZ": 0.9997758269309998,
+            "edge": 0.04619883373379707,
+            "land": 0.9041158629876577,
+            "continental": 1,
+            "upland": 1,
+            "mountain": 0.1307557368539476,
+            "drainage": 0.03387648293372565,
+            "ridge": 0.14205805593465,
+            "base": 0.0005169553332962096,
+            "craters": 0,
+            "fine": 0.5583267211914062,
+            "province": 0.47672271728515625,
+            "coastNoise": 0.4189910888671875,
+            "height": 0.0005169553332962096,
+            "temperature": 254.31441323935985,
+            "ocean": 0
+          }
+        },
+        {
+          "point": {
+            "id": "north-pole",
+            "latitudeDegrees": 90,
+            "longitudeDegrees": 0,
+            "q": [
+              0,
+              1,
+              6.123234262925839e-17
+            ]
+          },
+          "output": {
+            "warpX": -0.02435225062072277,
+            "warpY": 0.9995357394218445,
+            "warpZ": -0.01831011474132538,
+            "edge": 0.32743462920188904,
+            "land": 0.037938673433364566,
+            "continental": 0.5180390477180481,
+            "upland": 0,
+            "mountain": 0,
+            "drainage": 0.1559931050832765,
+            "ridge": 0.000007543892203988727,
+            "base": 0.0016961448127403855,
+            "craters": 0,
+            "fine": 0.5777435302734375,
+            "province": 0.56280517578125,
+            "coastNoise": 0.5432510375976562,
+            "height": 0.0016961448127403855,
+            "temperature": 216.61441277444362,
+            "ocean": 0
+          }
+        },
+        {
+          "point": {
+            "id": "south-pole",
+            "latitudeDegrees": -90,
+            "longitudeDegrees": 0,
+            "q": [
+              0,
+              -1,
+              6.123234262925839e-17
+            ]
+          },
+          "output": {
+            "warpX": 0.0057439981028437614,
+            "warpY": -0.9999411106109619,
+            "warpZ": 0.009198447689414024,
+            "edge": 0.1465342938899994,
+            "land": -0.31991196723699444,
+            "continental": 0,
+            "upland": 0,
+            "mountain": 0,
+            "drainage": 0.09960791012372909,
+            "ridge": 0.00423970933229611,
+            "base": -0.0003838104894384742,
+            "craters": 0,
+            "fine": 0.44002532958984375,
+            "province": 0.48717498779296875,
+            "coastNoise": 0.516510009765625,
+            "height": -0.0003838104894384742,
+            "temperature": 216.61441277444362,
+            "ocean": 0
+          }
+        },
+        {
+          "point": {
+            "id": "antimeridian-west",
+            "latitudeDegrees": 0,
+            "longitudeDegrees": -180,
+            "q": [
+              -1.2246468525851679e-16,
+              0,
+              -1
+            ]
+          },
+          "output": {
+            "warpX": -0.0230809785425663,
+            "warpY": -0.05475959926843643,
+            "warpZ": -0.9982327222824097,
+            "edge": 0.011277355253696442,
+            "land": -0.15700672677213187,
+            "continental": 0.12048038840293884,
+            "upland": 0,
+            "mountain": 0,
+            "drainage": 0.23547714119780186,
+            "ridge": 0.4822620147694202,
+            "base": 0.0030657958704978228,
+            "craters": 0,
+            "fine": 0.37155914306640625,
+            "province": 0.4460296630859375,
+            "coastNoise": 0.487396240234375,
+            "height": 0.0030657958704978228,
+            "temperature": 254.31441323935985,
+            "ocean": 0
+          }
+        },
+        {
+          "point": {
+            "id": "antimeridian-east",
+            "latitudeDegrees": 0,
+            "longitudeDegrees": 180,
+            "q": [
+              1.2246468525851679e-16,
+              0,
+              -1
+            ]
+          },
+          "output": {
+            "warpX": -0.0230809785425663,
+            "warpY": -0.05475959926843643,
+            "warpZ": -0.9982327222824097,
+            "edge": 0.011277355253696442,
+            "land": -0.15700672677213187,
+            "continental": 0.12048038840293884,
+            "upland": 0,
+            "mountain": 0,
+            "drainage": 0.23547714119780186,
+            "ridge": 0.4822620147694202,
+            "base": 0.0030657958704978228,
+            "craters": 0,
+            "fine": 0.37155914306640625,
+            "province": 0.4460296630859375,
+            "coastNoise": 0.487396240234375,
+            "height": 0.0030657958704978228,
+            "temperature": 254.31441323935985,
+            "ocean": 0
+          }
+        },
+        {
+          "point": {
+            "id": "seam-west",
+            "latitudeDegrees": 12.5,
+            "longitudeDegrees": -179.999,
+            "q": [
+              -0.000017039579688571393,
+              0.2164396196603775,
+              -0.9762960076332092
+            ]
+          },
+          "output": {
+            "warpX": 0.003960457164794207,
+            "warpY": 0.23428687453269958,
+            "warpZ": -0.9721594452857971,
+            "edge": 0.4386342763900757,
+            "land": -0.4860847637267204,
+            "continental": 0,
+            "upland": 0,
+            "mountain": 0,
+            "drainage": 0.06673032513957339,
+            "ridge": 1.5393122067433127e-7,
+            "base": -0.00028463880880735815,
+            "craters": 0,
+            "fine": 0.328887939453125,
+            "province": 0.49970245361328125,
+            "coastNoise": 0.417999267578125,
+            "height": -0.00028463880880735815,
+            "temperature": 252.54831490983628,
+            "ocean": 0
+          }
+        },
+        {
+          "point": {
+            "id": "seam-east",
+            "latitudeDegrees": 12.5,
+            "longitudeDegrees": 180.001,
+            "q": [
+              -0.000017039579688571393,
+              0.2164396196603775,
+              -0.9762960076332092
+            ]
+          },
+          "output": {
+            "warpX": 0.003960457164794207,
+            "warpY": 0.23428687453269958,
+            "warpZ": -0.9721594452857971,
+            "edge": 0.4386342763900757,
+            "land": -0.4860847637267204,
+            "continental": 0,
+            "upland": 0,
+            "mountain": 0,
+            "drainage": 0.06673032513957339,
+            "ridge": 1.5393122067433127e-7,
+            "base": -0.00028463880880735815,
+            "craters": 0,
+            "fine": 0.328887939453125,
+            "province": 0.49970245361328125,
+            "coastNoise": 0.417999267578125,
+            "height": -0.00028463880880735815,
+            "temperature": 252.54831490983628,
+            "ocean": 0
+          }
+        },
+        {
+          "point": {
+            "id": "fibonacci-0",
+            "latitudeDegrees": 48.590377890729144,
+            "longitudeDegrees": 0,
+            "q": [
+              0,
+              0.75,
+              0.6614378094673157
+            ]
+          },
+          "output": {
+            "warpX": 0.02316431701183319,
+            "warpY": 0.7419828176498413,
+            "warpZ": 0.6700185537338257,
+            "edge": 0.1442694365978241,
+            "land": -0.04313711110071182,
+            "continental": 0.3365008533000946,
+            "upland": 0,
+            "mountain": 0,
+            "drainage": 0.039450704801897926,
+            "ridge": 0.004589470777550202,
+            "base": 0.0003277464711572975,
+            "craters": 0,
+            "fine": 0.36865234375,
+            "province": 0.5202407836914062,
+            "coastNoise": 0.6160049438476562,
+            "height": 0.0003277464711572975,
+            "temperature": 233.10816297784447,
+            "ocean": 0
+          }
+        },
+        {
+          "point": {
+            "id": "fibonacci-1",
+            "latitudeDegrees": 14.477512185929923,
+            "longitudeDegrees": 137.50776406558487,
+            "q": [
+              0.6540406942367554,
+              0.25,
+              -0.7139543294906616
+            ]
+          },
+          "output": {
+            "warpX": 0.6631010174751282,
+            "warpY": 0.2483752816915512,
+            "warpZ": -0.706121027469635,
+            "edge": 0.20167402923107147,
+            "land": -0.30555016066467544,
+            "continental": 0,
+            "upland": 0,
+            "mountain": 0,
+            "drainage": 0.0924918155857678,
+            "ridge": 0.0006154534143282133,
+            "base": -0.000014670947166450787,
+            "craters": 0,
+            "fine": 0.46529388427734375,
+            "province": 0.5014495849609375,
+            "coastNoise": 0.47167205810546875,
+            "height": -0.000014670947166450787,
+            "temperature": 251.9581632103026,
+            "ocean": 0
+          }
+        },
+        {
+          "point": {
+            "id": "fibonacci-2",
+            "latitudeDegrees": -14.477512185929923,
+            "longitudeDegrees": 275.01552813116973,
+            "q": [
+              -0.9645384550094604,
+              -0.25,
+              0.08464959263801575
+            ]
+          },
+          "output": {
+            "warpX": -0.9721306562423706,
+            "warpY": -0.22749099135398865,
+            "warpZ": 0.05665603652596474,
+            "edge": 0.45227140188217163,
+            "land": -0.9652182567374273,
+            "continental": 0,
+            "upland": 0,
+            "mountain": 0,
+            "drainage": 0.29615801760069055,
+            "ridge": 9.550766360391357e-8,
+            "base": -0.003680756315588951,
+            "craters": 0,
+            "fine": 0.35626983642578125,
+            "province": 0.36208343505859375,
+            "coastNoise": 0.47193145751953125,
+            "height": -0.003680756315588951,
+            "temperature": 251.9581632103026,
+            "ocean": 0
+          }
+        },
+        {
+          "point": {
+            "id": "fibonacci-3",
+            "latitudeDegrees": -48.590377890729144,
+            "longitudeDegrees": 412.52329219675465,
+            "q": [
+              0.5249175429344177,
+              -0.75,
+              0.4024444818496704
+            ]
+          },
+          "output": {
+            "warpX": 0.5262487530708313,
+            "warpY": -0.7424520254135132,
+            "warpZ": 0.41452059149742126,
+            "edge": 0.36738595366477966,
+            "land": -0.6152680289651574,
+            "continental": 0,
+            "upland": 0,
+            "mountain": 0,
+            "drainage": 0.5438859377749595,
+            "ridge": 0.0000018634729051266065,
+            "base": -0.0015517319552600384,
+            "craters": 0,
+            "fine": 0.37700653076171875,
+            "province": 0.44589996337890625,
+            "coastNoise": 0.5269546508789062,
+            "height": -0.0015517319552600384,
+            "temperature": 233.10816297784447,
+            "ocean": 0
+          }
+        }
+      ]
+    },
+    {
+      "body": {
+        "id": "surface.seed-wrap-world",
+        "kind": "rocky-boundary",
+        "seed": 100000,
+        "massEarth": 1,
+        "gasFraction": 0,
+        "iceFraction": 0.02,
+        "radiusKm": 6000,
+        "temperatureK": 288,
+        "rotationHours": 24,
+        "tiltDegrees": 23.4
+      },
+      "visual": {
+        "liquidAbsorption": [
+          0.651871378062552,
+          0.1340353354691401,
+          0.07930859781345359
+        ],
+        "liquidScatter": [
+          0.053821227045786554,
+          0.21049056278072867,
+          0.17188931156930445
+        ],
+        "liquidColor": [
+          0.034320257850634195,
+          0.27493071996181634,
+          0.30792529442721644
+        ],
+        "liquidRoughness": 0.17828012140902472,
+        "liquidIron": 0.031189634375866894,
+        "liquidSediment": 0.009178651317338634,
+        "liquidMineral": 0.8056156248147653,
+        "continentRelief": 0.034,
+        "coastRoughness": 0.19,
+        "mountainRelief": 0.012,
+        "valleyDepth": 0.004,
+        "shelfWidth": 0.0025,
+        "latitudeCooling": 65,
+        "seasonAmplitude": 42,
+        "lapseRate": 6.5,
+        "heatTransport": 0.7,
+        "tidalContrast": 100,
+        "rainShadow": 0.65,
+        "snowTemperature": 273,
+        "climateTilt": 0.39714789063478056,
+        "climateLocked": 0,
+        "radiusKm": 6000,
+        "opticalDepth": 0.0710019393006574,
+        "aerosolDepth": 0.05410159660685085,
+        "opticalColor": [
+          0.6981164292525712,
+          0.6867323585805283,
+          0.6561411313557739
+        ],
+        "atHeight": 0.030782309969720856,
+        "atOptical": 0.42495747402804085,
+        "atHaze": 0.28059423103581216,
+        "rayStrength": 0.65,
+        "mieStrength": 0.55,
+        "scaleKm": 7.695577492430215,
+        "composition": [
+          0,
+          0.6711531035981919,
+          0.2916433809944018,
+          0.037203515407406275
+        ],
+        "scatterColor": [
+          0.4919112034095154,
+          0.4816427058463645,
+          0.7020613124248203
+        ],
+        "jets": 6.628573158790823,
+        "contrast": 0.15038641530554742,
+        "swirl": 1.1702521576564757,
+        "stretch": 2.4,
+        "drift": 0.018,
+        "thermal": 0.48,
+        "gasCover": 0,
+        "air": 0.30543818445765436,
+        "iceCover": 0,
+        "water": 0.150059666917625,
+        "pressure": 2.7734590713121,
+        "surfaceTemp": 330.4957474028041,
+        "inventory": 0.01391908356640488,
+        "erosion": 0.6339737964897081,
+        "volcanic": 0.03306083571866325,
+        "dust": 0.25960423223401463,
+        "cloudCover": 0.20093629296778373,
+        "rockColor": [
+          0.48,
+          0.43,
+          0.36
+        ],
+        "accent": [
+          0.19,
+          0.21,
+          0.24
+        ],
+        "gasColor": [
+          0.5495466657000072,
+          0.6416855555958331,
+          0.6504533342999927
+        ],
+        "atColor": [
+          0.5545783026163157,
+          0.5139008505194392,
+          0.6080663770681968
+        ],
+        "geo": 0.07366854270609716,
+        "age": 0.47198858694173396,
+        "morph": 0.7099637731444091,
+        "iceTint": [
+          0.6574876942532137,
+          0.6902245450951159,
+          0.640056136273779
+        ]
+      },
+      "samples": [
+        {
+          "point": {
+            "id": "equator-origin",
+            "latitudeDegrees": 0,
+            "longitudeDegrees": 0,
+            "q": [
+              0,
+              0,
+              1
+            ]
+          },
+          "output": {
+            "warpX": 0.014756828546524048,
+            "warpY": 0.007746559102088213,
+            "warpZ": 0.9998611211776733,
+            "edge": 0.2420518696308136,
+            "land": -0.4382824206513064,
+            "continental": 0,
+            "upland": 0,
+            "mountain": 0,
+            "drainage": 0.16640180684836955,
+            "ridge": 0.000015417691948305208,
+            "base": -0.01634596660733223,
+            "craters": 0,
+            "fine": 0.4824371337890625,
+            "province": 0.3638916015625,
+            "coastNoise": 0.4849853515625,
+            "height": -0.01634596660733223,
+            "temperature": 349.1940654434978,
+            "ocean": 1
+          }
+        },
+        {
+          "point": {
+            "id": "north-pole",
+            "latitudeDegrees": 90,
+            "longitudeDegrees": 0,
+            "q": [
+              0,
+              1,
+              6.123234262925839e-17
+            ]
+          },
+          "output": {
+            "warpX": -0.0010061808861792088,
+            "warpY": 0.9996915459632874,
+            "warpZ": -0.024815870448946953,
+            "edge": 0.17431309819221497,
+            "land": -0.41919662305629923,
+            "continental": 0,
+            "upland": 0,
+            "mountain": 0,
+            "drainage": 0.00001791276559187649,
+            "ridge": 0.00016507050376559016,
+            "base": -0.01651686616241932,
+            "craters": 0,
+            "fine": 0.36684417724609375,
+            "province": 0.5456695556640625,
+            "coastNoise": 0.44684600830078125,
+            "height": -0.01651686616241932,
+            "temperature": 292.53252790756704,
+            "ocean": 1
+          }
+        },
+        {
+          "point": {
+            "id": "south-pole",
+            "latitudeDegrees": -90,
+            "longitudeDegrees": 0,
+            "q": [
+              0,
+              -1,
+              6.123234262925839e-17
+            ]
+          },
+          "output": {
+            "warpX": 0.01368590909987688,
+            "warpY": -0.9996253252029419,
+            "warpZ": -0.023709189146757126,
+            "edge": 0.36497020721435547,
+            "land": -0.3998182877122237,
+            "continental": 0,
+            "upland": 0,
+            "mountain": 0,
+            "drainage": 0.09792390901817336,
+            "ridge": 2.0874828359381534e-7,
+            "base": -0.016316097229719162,
+            "craters": 0,
+            "fine": 0.5026397705078125,
+            "province": 0.40288543701171875,
+            "coastNoise": 0.51519775390625,
+            "height": -0.016316097229719162,
+            "temperature": 292.53252790756704,
+            "ocean": 1
+          }
+        },
+        {
+          "point": {
+            "id": "antimeridian-west",
+            "latitudeDegrees": 0,
+            "longitudeDegrees": -180,
+            "q": [
+              -1.2246468525851679e-16,
+              0,
+              -1
+            ]
+          },
+          "output": {
+            "warpX": -0.023117542266845703,
+            "warpY": 0.020853135734796524,
+            "warpZ": -0.9995152354240417,
+            "edge": 0.15795598924160004,
+            "land": 0.48723686701895674,
+            "continental": 1,
+            "upland": 0.9976323246955872,
+            "mountain": 0.000563959795084461,
+            "drainage": 0.1048154450751132,
+            "ridge": 0.0002926190204580542,
+            "base": 0.017579784616827965,
+            "craters": 0,
+            "fine": 0.60699462890625,
+            "province": 0.5594558715820312,
+            "coastNoise": 0.508453369140625,
+            "height": 0.017579784616827965,
+            "temperature": 274.1940654434978,
+            "ocean": 0
+          }
+        },
+        {
+          "point": {
+            "id": "antimeridian-east",
+            "latitudeDegrees": 0,
+            "longitudeDegrees": 180,
+            "q": [
+              1.2246468525851679e-16,
+              0,
+              -1
+            ]
+          },
+          "output": {
+            "warpX": -0.023117542266845703,
+            "warpY": 0.020853135734796524,
+            "warpZ": -0.9995152354240417,
+            "edge": 0.15795598924160004,
+            "land": 0.48723686701895674,
+            "continental": 1,
+            "upland": 0.9976323246955872,
+            "mountain": 0.000563959795084461,
+            "drainage": 0.10422512183608698,
+            "ridge": 0.0002926190204580542,
+            "base": 0.017581278458237648,
+            "craters": 0,
+            "fine": 0.60699462890625,
+            "province": 0.5594558715820312,
+            "coastNoise": 0.508453369140625,
+            "height": 0.017581278458237648,
+            "temperature": 274.1940654434978,
+            "ocean": 0
+          }
+        },
+        {
+          "point": {
+            "id": "seam-west",
+            "latitudeDegrees": 12.5,
+            "longitudeDegrees": -179.999,
+            "q": [
+              -0.000017039579688571393,
+              0.2164396196603775,
+              -0.9762960076332092
+            ]
+          },
+          "output": {
+            "warpX": 0.002703431062400341,
+            "warpY": 0.2016996294260025,
+            "warpZ": -0.9794437289237976,
+            "edge": 0.055225860327482224,
+            "land": 0.6288005720300222,
+            "continental": 1,
+            "upland": 1,
+            "mountain": 0.013213812353216755,
+            "drainage": 0.0014676938642583237,
+            "ridge": 0.01066183693734188,
+            "base": 0.01775207370519638,
+            "craters": 0,
+            "fine": 0.4440155029296875,
+            "province": 0.358642578125,
+            "coastNoise": 0.49971771240234375,
+            "height": 0.01775207370519638,
+            "temperature": 271.5396928823204,
+            "ocean": 0
+          }
+        },
+        {
+          "point": {
+            "id": "seam-east",
+            "latitudeDegrees": 12.5,
+            "longitudeDegrees": 180.001,
+            "q": [
+              -0.000017039579688571393,
+              0.2164396196603775,
+              -0.9762960076332092
+            ]
+          },
+          "output": {
+            "warpX": 0.002703431062400341,
+            "warpY": 0.2016996294260025,
+            "warpZ": -0.9794437289237976,
+            "edge": 0.055225860327482224,
+            "land": 0.6288005720300222,
+            "continental": 1,
+            "upland": 1,
+            "mountain": 0.013213812353216755,
+            "drainage": 0.0014676938642583237,
+            "ridge": 0.01066183693734188,
+            "base": 0.01775207370519638,
+            "craters": 0,
+            "fine": 0.4440155029296875,
+            "province": 0.358642578125,
+            "coastNoise": 0.49971771240234375,
+            "height": 0.01775207370519638,
+            "temperature": 271.5396928823204,
+            "ocean": 0
+          }
+        },
+        {
+          "point": {
+            "id": "fibonacci-0",
+            "latitudeDegrees": 48.590377890729144,
+            "longitudeDegrees": 0,
+            "q": [
+              0,
+              0.75,
+              0.6614378094673157
+            ]
+          },
+          "output": {
+            "warpX": 0.009143446572124958,
+            "warpY": 0.734342634677887,
+            "warpZ": 0.6787174344062805,
+            "edge": 0.12686119973659515,
+            "land": -0.9833251344865858,
+            "continental": 0,
+            "upland": 0,
+            "mountain": 0,
+            "drainage": 0.469551583424486,
+            "ridge": 0.0008688661833189241,
+            "base": -0.01625915803015232,
+            "craters": 0,
+            "fine": 0.5411529541015625,
+            "province": 0.6081771850585938,
+            "coastNoise": 0.4938812255859375,
+            "height": -0.01625915803015232,
+            "temperature": 317.32195057953675,
+            "ocean": 1
+          }
+        },
+        {
+          "point": {
+            "id": "fibonacci-1",
+            "latitudeDegrees": 14.477512185929923,
+            "longitudeDegrees": 137.50776406558487,
+            "q": [
+              0.6540406942367554,
+              0.25,
+              -0.7139543294906616
+            ]
+          },
+          "output": {
+            "warpX": 0.6573488712310791,
+            "warpY": 0.24004454910755157,
+            "warpZ": -0.714332640171051,
+            "edge": 0.12211377173662186,
+            "land": -0.015833350381050253,
+            "continental": 0.3965030610561371,
+            "upland": 0,
+            "mountain": 0,
+            "drainage": 0.22828552679580272,
+            "ridge": 0.001025924159241477,
+            "base": -0.0028843197505921125,
+            "craters": 0,
+            "fine": 0.46927642822265625,
+            "province": 0.59039306640625,
+            "coastNoise": 0.41625213623046875,
+            "height": -0.0028843197505921125,
+            "temperature": 345.6527193475021,
+            "ocean": 1
+          }
+        },
+        {
+          "point": {
+            "id": "fibonacci-2",
+            "latitudeDegrees": -14.477512185929923,
+            "longitudeDegrees": 275.01552813116973,
+            "q": [
+              -0.9645384550094604,
+              -0.25,
+              0.08464959263801575
+            ]
+          },
+          "output": {
+            "warpX": -0.9666872024536133,
+            "warpY": -0.23074765503406525,
+            "warpZ": 0.11077603697776794,
+            "edge": 0.07220610976219177,
+            "land": 0.41646104555300123,
+            "continental": 1,
+            "upland": 0.9094065427780151,
+            "mountain": 0.004475626563316391,
+            "drainage": 0.01959156037871771,
+            "ridge": 0.005884736672982074,
+            "base": 0.017542297020554543,
+            "craters": 0,
+            "fine": 0.401092529296875,
+            "province": 0.70916748046875,
+            "coastNoise": 0.20406341552734375,
+            "height": 0.017542297020554543,
+            "temperature": 270.6527193475021,
+            "ocean": 0
+          }
+        },
+        {
+          "point": {
+            "id": "fibonacci-3",
+            "latitudeDegrees": -48.590377890729144,
+            "longitudeDegrees": 412.52329219675465,
+            "q": [
+              0.5249175429344177,
+              -0.75,
+              0.4024444818496704
+            ]
+          },
+          "output": {
+            "warpX": 0.5048739910125732,
+            "warpY": -0.754159152507782,
+            "warpZ": 0.4199359714984894,
+            "edge": 0.3203115165233612,
+            "land": 0.23552888062796132,
+            "continental": 0.9067139029502869,
+            "upland": 0.3697793185710907,
+            "mountain": 0.000002294678096943658,
+            "drainage": 0.15939645910997885,
+            "ridge": 9.964344084670758e-7,
+            "base": 0.014198635704815388,
+            "craters": 0,
+            "fine": 0.3916473388671875,
+            "province": 0.6864547729492188,
+            "coastNoise": 0.43824005126953125,
+            "height": 0.014198635704815388,
+            "temperature": 244.41983614727957,
+            "ocean": 0
+          }
+        }
+      ]
+    }
+  ]
+}
