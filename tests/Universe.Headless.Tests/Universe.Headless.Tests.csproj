@@ -5,12 +5,14 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <IsPackable>false</IsPackable>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
   </PropertyGroup>
 
   <ItemGroup>
     <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
     <PackageReference Include="xunit" Version="2.9.3" />
     <PackageReference Include="xunit.runner.visualstudio" Version="3.1.4" />
+    <PackageReference Include="Silk.NET.Shaderc" Version="2.23.0" />
   </ItemGroup>
 
   <ItemGroup>
@@ -46,5 +48,6 @@
   <ItemGroup>
     <None Include="../../reference/web/surface-fixtures.v1.json" Link="surface-fixtures.v1.json" CopyToOutputDirectory="PreserveNewest" />
     <None Include="../../reference/web/surface-season-probes.v1.json" Link="surface-season-probes.v1.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../../shaders/surface_query.comp" Link="surface_query.comp" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 </Project>
