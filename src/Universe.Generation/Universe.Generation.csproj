@@ -2,6 +2,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\Universe.Core\Universe.Core.csproj" />
+    <InternalsVisibleTo Include="Universe.Headless.Tests" />
   </ItemGroup>
 
   <PropertyGroup>

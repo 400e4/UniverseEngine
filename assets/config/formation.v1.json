@@ -1,0 +1,27 @@
+{
+  "formation": {
+    "coolingExponent": 2.5,
+    "coolingTime": 2.5,
+    "coreThreshold": 7,
+    "envelopeRate": 0.045,
+    "escapeExponent": 1.5,
+    "escapeStrength": 0.12,
+    "feedingZones": 2,
+    "gasDecay": 2.5,
+    "growthTime": 0.65,
+    "hillSpacing": 9,
+    "iceCoreFraction": 0.45,
+    "isolationScale": 2.8,
+    "isolationScatter": 1.2,
+    "mergeChance": 0.65,
+    "migrationChance": 0.22,
+    "migrationMin": 0.18,
+    "minCore": 0.03,
+    "nucleationMass": 2.5,
+    "nucleationRate": 0.32,
+    "orbitalGrowthExponent": 0.45,
+    "seedCoreFraction": 0.025,
+    "steps": 64
+  },
+  "version": 1
+}
