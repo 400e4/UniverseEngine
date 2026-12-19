@@ -1,0 +1,14 @@
+{
+  "classification": {
+    "giantGasFraction": 0.5,
+    "giantMinMass": 50,
+    "iceFraction": 0.25,
+    "subNeptuneGasFraction": 0.02
+  },
+  "materials": {
+    "gasDensity": 0.35,
+    "iceDensity": 1.8,
+    "rockDensity": 5.5
+  },
+  "version": 1
+}
