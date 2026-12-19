@@ -90,6 +90,30 @@ ${canonicalize.toString()}
 document.body.dataset.parity = btoa(unescape(encodeURIComponent(JSON.stringify(canonicalize(${capture})))));
 </script>`;
     writeFileSync(process.argv[3], html + probe);
+} else if (process.argv[2] === '--stellar-probes') {
+    const probes = runInNewContext(generation + `
+        const input = seed => ({ seed, mass: 1, metal: 0, disk: 3, life: 3, population: 'auto' });
+        const triple = { seed: 34, system: generate(input(34)) };
+        if (triple.system.multiple?.stars.length !== 3) throw new Error('Expected a triple system');
+        ({
+            catalog: { version: 1, stellar: cfg.stellar, population: cfg.population,
+                evolution: cfg.evolution, multiple: cfg.multiple,
+                manualLuminosityExponent: cfg.thermal.luminosityExponent, manualAgeGyr: cfg.rotation.ageGyr },
+            rng: [0, -1, 42, 4294967338].map(seed => {
+                const next = rng(seed);
+                return { seed, values: Array.from({length: 5}, () => next() * 4294967296) };
+            }),
+            triple: { seed: triple.seed, multiple: triple.system.multiple, stellar: triple.system.stellar, L: triple.system.L },
+            syntheticEvolution: [[1, 1.06], [8, 2], [25, 2]].map(([mass, age]) => {
+                const birth = {...companion(populationStar(input(42)), mass), age, lifetime: 1};
+                return { birth, evolved: evolveStar(birth) };
+            }),
+        })
+    `, {}, { timeout: 5000 });
+    const {catalog, ...fixtures} = probes;
+    const write = (path, value) => writeFileSync(path, JSON.stringify(canonicalize(value), null, 2) + '\n');
+    write(process.argv[3], catalog);
+    write(process.argv[4], { schemaVersion: 1, sourceSha256: sha256, ...fixtures });
 } else if (process.argv[2] === '--compare-browser') {
     const match = readFileSync(process.argv[3], 'utf8').match(/\bdata-parity="([A-Za-z0-9+/=]+)"/);
     assert(match, 'Browser did not emit the parity probe');

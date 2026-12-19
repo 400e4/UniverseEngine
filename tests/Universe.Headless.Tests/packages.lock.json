@@ -96,6 +96,12 @@
       "universe.core": {
         "type": "Project"
       },
+      "universe.generation": {
+        "type": "Project",
+        "dependencies": {
+          "Universe.Core": "[1.0.0, )"
+        }
+      },
       "universe.rendering": {
         "type": "Project",
         "dependencies": {

@@ -18,10 +18,17 @@
   </ItemGroup>
 
   <ItemGroup>
+    <None Include="../../assets/config/stellar.v1.json" Link="stellar.v1.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../../reference/web/generation-fixtures.v1.json" Link="generation-fixtures.v1.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../../reference/web/stellar-probes.v1.json" Link="stellar-probes.v1.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <ItemGroup>
     <ProjectReference Include="..\..\src\Universe.Core\Universe.Core.csproj" />
     <ProjectReference Include="..\..\src\Universe.Rendering\Universe.Rendering.csproj" />
     <ProjectReference Include="..\..\src\Universe.Simulation\Universe.Simulation.csproj" />
     <ProjectReference Include="..\..\src\Universe.Streaming\Universe.Streaming.csproj" />
+    <ProjectReference Include="..\..\src\Universe.Generation\Universe.Generation.csproj" />
   </ItemGroup>
 
 </Project>

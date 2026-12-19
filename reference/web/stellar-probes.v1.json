@@ -1,0 +1,315 @@
+{
+  "rng": [
+    {
+      "seed": 0,
+      "values": [
+        1144304738,
+        1416247,
+        958946056,
+        627933444,
+        2007157716
+      ]
+    },
+    {
+      "seed": -1,
+      "values": [
+        3850105811,
+        813802916,
+        3073704848,
+        4054706436,
+        3630262831
+      ]
+    },
+    {
+      "seed": 42,
+      "values": [
+        2581720956,
+        1925393290,
+        3661312704,
+        2876485805,
+        750819978
+      ]
+    },
+    {
+      "seed": 4294967338,
+      "values": [
+        2581720956,
+        1925393290,
+        3661312704,
+        2876485805,
+        750819978
+      ]
+    }
+  ],
+  "schemaVersion": 1,
+  "sourceSha256": "ae8f837ee89c06eb5f09980070871caf6ab182e2c63431caa0eedfb66c8e11ba",
+  "syntheticEvolution": [
+    {
+      "birth": {
+        "activity": 0.2828746426561274,
+        "age": 1.06,
+        "disk": 2.669146236235995,
+        "diskLife": 3.8794379026448818,
+        "initialMass": 1,
+        "lifetime": 1,
+        "luminosity": 1,
+        "luminosityClass": "V",
+        "mass": 1,
+        "metal": -0.19681215557181125,
+        "radiusSolar": 1,
+        "rgb": [
+          1,
+          1,
+          1
+        ],
+        "spectralClass": "G",
+        "subtype": 2,
+        "temperature": 5772
+      },
+      "evolved": {
+        "activity": 0.2828746426561274,
+        "age": 1.06,
+        "disk": 2.669146236235995,
+        "diskLife": 3.8794379026448818,
+        "formationLuminosity": 1,
+        "formationRadius": 1,
+        "initialMass": 1,
+        "lifetime": 1,
+        "luminosity": 50.50000000000004,
+        "luminosityClass": "III",
+        "mass": 0.9249999999999999,
+        "metal": -0.19681215557181125,
+        "peakL": 50.50000000000004,
+        "peakR": 23.00000000000002,
+        "radiusSolar": 23.00000000000002,
+        "rgb": [
+          1.5585459934091122,
+          0.8861776247346386,
+          0.4828100358865555
+        ],
+        "spectralClass": "M",
+        "stage": "giant",
+        "subtype": 1,
+        "temperature": 3208.375925882562
+      }
+    },
+    {
+      "birth": {
+        "activity": 0.2828746426561274,
+        "age": 2,
+        "disk": 2.669146236235995,
+        "diskLife": 3.8794379026448818,
+        "initialMass": 8,
+        "lifetime": 1,
+        "luminosity": 2172.232031805074,
+        "luminosityClass": "V",
+        "mass": 8,
+        "metal": -0.19681215557181125,
+        "radiusSolar": 3.8637453156993824,
+        "rgb": [
+          0.6538935007156846,
+          1.0326218002599572,
+          1.6959990332676464
+        ],
+        "spectralClass": "B",
+        "subtype": 4,
+        "temperature": 20046.96490254974
+      },
+      "evolved": {
+        "activity": 0.2828746426561274,
+        "age": 2,
+        "disk": 2.669146236235995,
+        "diskLife": 3.8794379026448818,
+        "formationLuminosity": 2172.232031805074,
+        "formationRadius": 3.8637453156993824,
+        "initialMass": 8,
+        "lifetime": 1,
+        "luminosity": 0.00001,
+        "luminosityClass": "",
+        "mass": 1.4,
+        "metal": -0.19681215557181125,
+        "peakL": 217223.20318050738,
+        "peakR": 173.8685392064722,
+        "radiusSolar": 0.000017,
+        "rgb": [
+          0.5892749675269127,
+          1.0318730121353492,
+          1.8936920169608964
+        ],
+        "spectralClass": "O",
+        "stage": "neutron star",
+        "subtype": 0,
+        "temperature": 78723.04092409599
+      }
+    },
+    {
+      "birth": {
+        "activity": 0.2828746426561274,
+        "age": 2,
+        "disk": 2.669146236235995,
+        "diskLife": 3.8794379026448818,
+        "initialMass": 25,
+        "lifetime": 1,
+        "luminosity": 117187.5,
+        "luminosityClass": "V",
+        "mass": 25,
+        "metal": -0.19681215557181125,
+        "radiusSolar": 8.103282983463814,
+        "rgb": [
+          0.6112230005740608,
+          1.032435110040503,
+          1.8234958362463571
+        ],
+        "spectralClass": "O",
+        "subtype": 6,
+        "temperature": 37515.96672217791
+      },
+      "evolved": {
+        "activity": 0.2828746426561274,
+        "age": 2,
+        "disk": 2.669146236235995,
+        "diskLife": 3.8794379026448818,
+        "formationLuminosity": 117187.5,
+        "formationRadius": 8.103282983463814,
+        "initialMass": 25,
+        "lifetime": 1,
+        "luminosity": 0,
+        "luminosityClass": "",
+        "mass": 6.25,
+        "metal": -0.19681215557181125,
+        "peakL": 11718750,
+        "peakR": 364.6477342558716,
+        "radiusSolar": 0.0000265625,
+        "rgb": [
+          0,
+          0,
+          0
+        ],
+        "spectralClass": "M",
+        "stage": "black hole",
+        "subtype": 9,
+        "temperature": 0
+      }
+    }
+  ],
+  "triple": {
+    "L": 0.0035512883728817043,
+    "multiple": {
+      "a": 87.94081430428395,
+      "bounds": [
+        0,
+        18.343622832353052
+      ],
+      "e": 0.2985347801586613,
+      "mode": "S",
+      "outer": 1319.1122145642591,
+      "stars": [
+        {
+          "activity": 0.6209695756499242,
+          "age": 7.0242418348789215,
+          "disk": 1.906497613458591,
+          "diskLife": 8.1333269353055,
+          "formationLuminosity": 0.0035512883728817043,
+          "formationRadius": 0.2344056286711878,
+          "initialMass": 0.16310228484697864,
+          "lifetime": 459.2763744348611,
+          "luminosity": 0.0035512883728817043,
+          "luminosityClass": "V",
+          "mass": 0.16310228484697864,
+          "metal": -0.04769064948847874,
+          "peakL": 0.0035512883728817043,
+          "peakR": 0.2344056286711878,
+          "radiusSolar": 0.2344056286711878,
+          "rgb": [
+            1.702543642014346,
+            0.8513681435339039,
+            0.40361115584906004
+          ],
+          "spectralClass": "M",
+          "stage": "main sequence",
+          "subtype": 2,
+          "temperature": 2910.3069021976203
+        },
+        {
+          "activity": 0.6209695756499242,
+          "age": 7.0242418348789215,
+          "disk": 1.906497613458591,
+          "diskLife": 8.1333269353055,
+          "formationLuminosity": 0.000955248586255897,
+          "formationRadius": 0.14846135322109708,
+          "initialMass": 0.09215454697908795,
+          "lifetime": 964.7179624760116,
+          "luminosity": 0.000955248586255897,
+          "luminosityClass": "V",
+          "mass": 0.09215454697908795,
+          "metal": -0.04769064948847874,
+          "peakL": 0.000955248586255897,
+          "peakR": 0.14846135322109708,
+          "radiusSolar": 0.14846135322109708,
+          "rgb": [
+            1.8692368489735824,
+            0.8094390237483933,
+            0.32810881057292857
+          ],
+          "spectralClass": "M",
+          "stage": "main sequence",
+          "subtype": 2,
+          "temperature": 2633.5933439734736
+        },
+        {
+          "activity": 0.6209695756499242,
+          "age": 7.0242418348789215,
+          "disk": 1.906497613458591,
+          "diskLife": 8.1333269353055,
+          "formationLuminosity": 0.0006899773051727145,
+          "formationRadius": 0.13257816069359946,
+          "initialMass": 0.08,
+          "lifetime": 1159.4584256648047,
+          "luminosity": 0.0006899773051727145,
+          "luminosityClass": "V",
+          "mass": 0.08,
+          "metal": -0.04769064948847874,
+          "peakL": 0.0006899773051727145,
+          "peakR": 0.13257816069359946,
+          "radiusSolar": 0.13257816069359946,
+          "rgb": [
+            1.913648752326579,
+            0.7980210198782726,
+            0.31043825260981667
+          ],
+          "spectralClass": "M",
+          "stage": "main sequence",
+          "subtype": 3,
+          "temperature": 2569.206600903598
+        }
+      ]
+    },
+    "seed": 34,
+    "stellar": {
+      "activity": 0.6209695756499242,
+      "age": 7.0242418348789215,
+      "disk": 1.906497613458591,
+      "diskLife": 8.1333269353055,
+      "formationLuminosity": 0.0035512883728817043,
+      "formationRadius": 0.2344056286711878,
+      "initialMass": 0.16310228484697864,
+      "lifetime": 459.2763744348611,
+      "luminosity": 0.0035512883728817043,
+      "luminosityClass": "V",
+      "mass": 0.16310228484697864,
+      "metal": -0.04769064948847874,
+      "peakL": 0.0035512883728817043,
+      "peakR": 0.2344056286711878,
+      "radiusSolar": 0.2344056286711878,
+      "rgb": [
+        1.702543642014346,
+        0.8513681435339039,
+        0.40361115584906004
+      ],
+      "spectralClass": "M",
+      "stage": "main sequence",
+      "subtype": 2,
+      "temperature": 2910.3069021976203
+    }
+  }
+}
