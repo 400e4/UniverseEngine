@@ -22,4 +22,7 @@ public sealed record PlanetEvolutionHistory(string Stage, ImmutableArray<PlanetL
 
 public sealed record PlanetarySystem(StellarSystem Stellar, FormationSimulationResult Formation,
     ImmutableArray<PlanetState> BirthPlanets, ImmutableArray<PlanetState> Planets,
-    double HostLuminosityW, double SnowLineM, double? FormationSnowLineM, PlanetEvolutionHistory? History);
+    double HostLuminosityW, double SnowLineM, double? FormationSnowLineM, PlanetEvolutionHistory? History)
+{
+    public DiskBounds? SourceBounds { get; init; }
+}

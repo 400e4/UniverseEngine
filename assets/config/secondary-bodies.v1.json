@@ -1,0 +1,57 @@
+{
+  "minorBodies": {
+    "dwarfFraction": 0.12,
+    "maxRadius": 100000,
+    "minRadius": 100,
+    "retainedFraction": 0.025,
+    "slopes": {
+      "belt": [
+        2.5,
+        3.5,
+        4
+      ],
+      "comet": [
+        2.7,
+        3.4,
+        4.2
+      ],
+      "outer": [
+        2.3,
+        3,
+        4
+      ]
+    }
+  },
+  "rotation": {
+    "ageGyr": 4.5,
+    "breakupSafetyFactor": 0.8,
+    "extremeTiltChance": 0.05,
+    "gasHours": 12,
+    "gasK2Q": 0.00001,
+    "gasResponse": 0.85,
+    "gasSigma": 0.3,
+    "lockingEfficiency": 1,
+    "maxFlattening": 0.25,
+    "previewHoursPerSecond": 1,
+    "retrogradeGas": 0.02,
+    "retrogradeRock": 0.08,
+    "rockHours": 24,
+    "rockK2Q": 0.003,
+    "rockResponse": 0.45,
+    "rockSigma": 0.65,
+    "tiltDegrees": 20
+  },
+  "satellites": {
+    "hillFraction": 0.35,
+    "maxMoons": 7,
+    "moonBudgetGas": 0.003,
+    "moonBudgetRock": 0.025,
+    "moonChanceGas": 0.95,
+    "moonChanceRock": 0.28,
+    "ringChanceGas": 0.65,
+    "ringChanceRock": 0.035,
+    "ringMassFraction": 0.00001,
+    "spacing": 1.65
+  },
+  "version": 1
+}

@@ -6,6 +6,9 @@ public struct DeterministicRandom(ulong seed)
     public const int AlgorithmVersion = 1;
     private ulong _state = seed;
 
+    /// <summary>Starts an indexed stream by mixing an unsigned seed before applying the full index.</summary>
+    public static DeterministicRandom ForIndex(uint seed, ulong index) => new(Mix(seed) ^ index);
+
     public ulong NextUInt64()
     {
         _state = unchecked(_state + 0x9E3779B97F4A7C15UL);
