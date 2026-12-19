@@ -1,0 +1,9 @@
+# Architecture decisions
+
+| ADR | Decision |
+| --- | --- |
+| [0001](0001-dotnet.md) | .NET 10 and headless validation |
+| [0002](0002-vulkan-bindings.md) | Silk.NET Vulkan and explicit resource lifetime |
+| [0003](0003-windowing.md) | Silk.NET Windowing with GLFW |
+| [0004](0004-coordinates.md) | SI frames and camera-relative rendering |
+| [0005](0005-dependencies.md) | Module graph and cross-thread contracts |

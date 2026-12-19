@@ -1,0 +1,23 @@
+name: Headless CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
+        with:
+          global-json-file: global.json
+      - run: dotnet restore UniverseEngine.slnx --locked-mode
+      - run: dotnet build UniverseEngine.slnx -c Release --no-restore
+      - run: dotnet test UniverseEngine.slnx -c Release --no-build --no-restore
