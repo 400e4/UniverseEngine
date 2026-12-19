@@ -121,10 +121,17 @@
           "Silk.NET.Vulkan": "[2.23.0, )",
           "Silk.NET.Vulkan.Extensions.EXT": "[2.23.0, )",
           "Silk.NET.Vulkan.Extensions.KHR": "[2.23.0, )",
-          "Universe.Rendering": "[1.0.0, )"
+          "Universe.Rendering": "[1.0.0, )",
+          "Universe.Terrain": "[1.0.0, )"
         }
       },
       "universe.simulation": {
+        "type": "Project",
+        "dependencies": {
+          "Universe.Core": "[1.0.0, )"
+        }
+      },
+      "universe.terrain": {
         "type": "Project",
         "dependencies": {
           "Universe.Core": "[1.0.0, )"

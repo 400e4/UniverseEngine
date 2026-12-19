@@ -5,9 +5,11 @@
     <ProjectReference Include="..\Universe.Rendering\Universe.Rendering.csproj" />
     <ProjectReference Include="..\Universe.Generation\Universe.Generation.csproj" />
     <ProjectReference Include="..\Universe.Simulation\Universe.Simulation.csproj" />
+    <ProjectReference Include="..\Universe.Terrain\Universe.Terrain.csproj" />
   </ItemGroup>
 
   <ItemGroup>
+    <Content Include="../../reference/web/surface-fixtures.v1.json" Link="surface-fixtures.v1.json" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
     <PackageReference Include="Silk.NET.Windowing.Glfw" Version="2.23.0" />
   </ItemGroup>
 

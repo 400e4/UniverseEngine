@@ -13,6 +13,7 @@ public sealed unsafe partial class VulkanRenderer : IDisposable
     private readonly Vk _vk = Vk.GetApi();
     private readonly int _ownerThread = Environment.CurrentManagedThreadId;
     private readonly bool _drawOverview;
+    private readonly bool _surfaceComputeEnabled;
     private Instance _instance;
     private ExtDebugUtils? _debugUtils;
     private DebugUtilsMessengerEXT _messenger;
@@ -31,12 +32,14 @@ public sealed unsafe partial class VulkanRenderer : IDisposable
     private int _validationMessages;
 
     public string DeviceName { get; private set; } = "";
+    public uint DriverVersion { get; private set; }
     public bool ShutdownSucceeded { get; private set; }
     public int ValidationMessages => Volatile.Read(ref _validationMessages);
 
-    public VulkanRenderer(IVkSurface windowSurface, bool validation, bool drawOverview = false)
+    public VulkanRenderer(IVkSurface windowSurface, bool validation, bool drawOverview = false, bool surfaceCompute = false)
     {
         _drawOverview = drawOverview;
+        _surfaceComputeEnabled = surfaceCompute;
         try
         {
             CreateInstance(windowSurface, validation);
@@ -47,6 +50,8 @@ public sealed unsafe partial class VulkanRenderer : IDisposable
             SelectDevice();
             CreateDevice();
             CreateFrameResources();
+            if (_surfaceComputeEnabled)
+                CreateSurfaceComputeShader();
             if (_drawOverview)
                 CreateOverviewShaders();
         }
@@ -179,7 +184,8 @@ public sealed unsafe partial class VulkanRenderer : IDisposable
             for (uint i = 0; i < familyCount; i++)
             {
                 QueueFamilyProperties family = families[i];
-                if (family.QueueCount == 0 || !family.QueueFlags.HasFlag(QueueFlags.GraphicsBit) ||
+                QueueFlags requiredQueues = QueueFlags.GraphicsBit | (_surfaceComputeEnabled ? QueueFlags.ComputeBit : 0);
+                if (family.QueueCount == 0 || !family.QueueFlags.HasFlag(requiredQueues) ||
                     family.TimestampValidBits == 0)
                     continue;
 
@@ -207,6 +213,7 @@ public sealed unsafe partial class VulkanRenderer : IDisposable
                 _timestampBits = family.TimestampValidBits;
                 _timestampPeriod = properties.Limits.TimestampPeriod;
                 DeviceName = Marshal.PtrToStringUTF8((nint)properties.DeviceName) ?? "Unknown GPU";
+                DriverVersion = properties.DriverVersion;
                 break;
             }
         }
@@ -312,6 +319,7 @@ public sealed unsafe partial class VulkanRenderer : IDisposable
             DestroySwapchain(_swapchain, _presentReady, _overviewTargets);
             DestroyFrameResources();
             DestroyOverviewShaders();
+            DestroySurfaceCompute();
             _swapchainApi?.Dispose();
             _vk.DestroyDevice(_device, null);
         }

@@ -53,3 +53,4 @@ for timing and memory collection at 1920×1080.
 - [N2 orbital propagation and reference frames](docs/N2-ORBITAL-PROPAGATION.md)
 - [N3.0 surface generation audit and source fixtures](docs/N3-SURFACE-AUDIT.md)
 - [N3.1 CPU surface query](docs/N3.1-SURFACE-QUERY.md)
+- [N3.2 Vulkan GPU surface query and parity results](docs/N3.2-GPU-SURFACE.md)
