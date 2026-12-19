@@ -38,7 +38,7 @@ internal sealed class OverviewSceneModel
             var state = stars[i];
             string classification = $"{state.Properties.Classification.SpectralClass}{state.Properties.Classification.Subtype} {state.Properties.Classification.LuminosityClass}".TrimEnd();
             string label = stars.Length == 1 ? $"Star · {classification}" : $"Star {key} · {classification}";
-            templates.Add(new(byKey[key], label, .55 + .08 * Math.Clamp(Math.Log2(state.Properties.RadiusM / SolarRadiusM), -3, 3),
+            templates.Add(new(byKey[key], label, StarOverviewRadius(state.Properties.RadiusM),
                 state.Properties.MassKg, state.Properties.RadiusM, state.Properties.TemperatureK,
                 StarColor(state.Properties.Rgb), null, default));
         }
@@ -170,11 +170,14 @@ internal sealed class OverviewSceneModel
     private static double OverviewLength(double metres) =>
         CompressionScaleAu * Math.Log(1 + metres / AuMetres / CompressionScaleAu);
 
+    private static double StarOverviewRadius(double radiusM) =>
+        Math.Clamp(.12 + .025 * Math.Log2(radiusM / SolarRadiusM), .055, .22);
+
     private static double PlanetOverviewRadius(double radiusM) =>
-        Math.Clamp(.83 + .47 * Math.Log2(1 + radiusM / EarthRadiusM), .9, 2.6);
+        Math.Clamp(.026 + .014 * Math.Log2(1 + radiusM / EarthRadiusM), .026, .11);
 
     private static double MoonOverviewRadius(double radiusM) =>
-        Math.Clamp(.12 + .18 * Math.Log2(1 + radiusM / EarthRadiusM), .15, .48);
+        Math.Clamp(.009 + .006 * Math.Log2(1 + radiusM / EarthRadiusM), .009, .035);
 
     private static Vector3 StarColor(StellarRgb color) => Vector3.Clamp(
         new Vector3((float)color.Red, (float)color.Green, (float)color.Blue) * .70f, new(.04f), Vector3.One);

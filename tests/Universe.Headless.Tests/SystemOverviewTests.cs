@@ -23,6 +23,17 @@ public sealed class SystemOverviewTests
         var expected = OrbitEvaluator.Evaluate(hierarchy, 86400);
 
         Assert.Equal(first.Bodies.Select(x => x.Id), later.Bodies.Select(x => x.Id));
+        foreach (var (before, after) in first.Bodies.Zip(later.Bodies))
+        {
+            if (!before.Key.StartsWith("P", StringComparison.Ordinal) || before.Key.Contains('.', StringComparison.Ordinal)) continue;
+            Vector3d delta = after.PhysicalPosition - before.PhysicalPosition;
+            Assert.True(Math.Sqrt(delta.X * delta.X + delta.Y * delta.Y + delta.Z * delta.Z) > 1,
+                $"Generated planet {before.Key} did not move over one simulation day.");
+            Vector3d overviewDelta = after.OverviewPosition - before.OverviewPosition;
+            Assert.True(Math.Sqrt(overviewDelta.X * overviewDelta.X + overviewDelta.Y * overviewDelta.Y
+                + overviewDelta.Z * overviewDelta.Z) > 1e-8,
+                $"Compressed planet {before.Key} did not move over one simulation day.");
+        }
         Assert.Equal(scene.GeneratedSystem.Intrinsic.Stellar.Multiple is { } m ? $"{m.Stars.Length}-star {m.Mode}-type multiple" : "single star", later.Multiplicity);
         foreach (var body in later.Bodies)
         {
@@ -56,6 +67,11 @@ public sealed class SystemOverviewTests
         Assert.Equal(physical.Bodies.Select(x => x.Id), compressed.Bodies.Select(x => x.Id));
         Assert.Equal(physical.Bodies.Select(x => x.PhysicalPosition), compressed.Bodies.Select(x => x.PhysicalPosition));
         Assert.Contains(physical.Bodies, x => x.OverviewPosition != x.PhysicalPosition);
+        Assert.All(compressed.Bodies.Where(x => x.IsStar), x => Assert.InRange(x.OverviewRadius, .055, .22));
+        Assert.All(compressed.Bodies.Where(x => x.Key.StartsWith("P", StringComparison.Ordinal) && !x.Key.Contains('.', StringComparison.Ordinal)),
+            x => Assert.InRange(x.OverviewRadius, .026, .11));
+        Assert.All(compressed.Bodies.Where(x => x.Key.Contains(".L", StringComparison.Ordinal)),
+            x => Assert.InRange(x.OverviewRadius, .009, .035));
 
         StableId selected = compressed.Bodies[^1].Id;
         Assert.Contains(selected, physical.Bodies.Select(x => x.Id));

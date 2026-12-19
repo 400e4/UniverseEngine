@@ -51,7 +51,8 @@ does not claim parity for that discrepancy.
 
 Selection follows stable generated IDs across time and view changes. The title
 shows the selected body's mass and temperature, and orbital distance when
-applicable. Rotations use N2 spin models. Satellite positions use the same
+applicable. The clock starts at 3 simulated days per real second; `=` and `-`
+multiply or divide that rate by ten. Rotations use N2 spin models. Satellite positions use the same
 hierarchical orbit evaluator as planets and stellar companions.
 
 ## Scale and rendering

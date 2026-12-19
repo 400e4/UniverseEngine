@@ -32,7 +32,7 @@ internal sealed unsafe class OverviewControls : IDisposable
         _window = window;
         _scene = scene;
         _scaleMode = scaleMode;
-        _clock.TimeScale = DaySeconds;
+        _clock.TimeScale = DaySeconds * 3;
         var initial = CurrentSystem;
         _selectedId = initial.Bodies[0].Id;
         _camera = OverviewCamera.Home(initial);
@@ -117,7 +117,7 @@ internal sealed unsafe class OverviewControls : IDisposable
     {
         var configuration = system.Configuration;
         var selected = system.Bodies.SingleOrDefault(x => x.Id == _selectedId);
-        string time = FormattableString.Invariant($"t={system.TimeSeconds / DaySeconds:F2} d, {( _clock.IsPaused ? "paused" : $"{_clock.TimeScale:G3}x" )}");
+        string time = FormattableString.Invariant($"t={system.TimeSeconds / DaySeconds:F2} d, {( _clock.IsPaused ? "paused" : $"{_clock.TimeScale / DaySeconds:G3} sim d/s" )}");
         _window.Title = FormattableString.Invariant(
             $"UniverseEngine | seed {configuration.Seed} · {configuration.StellarMassSolar:G4} M☉ · [Fe/H] {configuration.MetallicityDex:G3} · disk {configuration.DiskPercent:G3}% · {configuration.DiskLifetimeMyr:G3} Myr · {configuration.Population} · {_scene.Multiplicity} | {system.ScaleMode} · {time} | {Describe(selected, system.ScaleMode)}");
     }
