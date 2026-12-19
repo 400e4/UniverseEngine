@@ -1,0 +1,67 @@
+# G4.5.2 generation parity
+
+## Source map
+
+The archive SHA-256 pins the model and its embedded default catalog. G4.5.2 is
+the artifact version. G3.17 and G3.18.2 are the embedded orbital and minor-body
+export versions. The generator itself has no independent version field.
+
+| Stage | Source and dependencies | Inputs and outputs |
+| --- | --- | --- |
+| N1.1 Stars and multiples | `inputs`, `generate`, `populationStar`, `companion`, `stellarState`, `stellarClassification`, `stellarRGB`, `evolveStar` (lines 2–4, 47–60). Catalog sections `population`, `stellar`, `multiple`, `evolution`. | Seed, mode and manual mass/metallicity/disk/lifetime. Auto samples the population and derives disk inputs. Emits birth and evolved stellar properties and ordered companions, S/P mode, separation, eccentricity and disk bounds. |
+| N1.2 Planets | `generateBirth`, `evolveSystem` (lines 5–39, 58). Catalog `disk`, `formation`, `thermal`, `materials`, `classification`. | Default 32 radial zones and 64 growth steps. Embryos accrete core and envelope, migrate, sort by semimajor axis, then merge/eject and lose gas. Output includes zone ordinals, mass, gas and ice fractions, temperature, formation orbit and loss history. Evolution filters engulfed or destroyed planets. `resolve` (line 72) is a downstream appearance and atmosphere projection. |
+| N1.3 Moons, rings and minors | `rotationState`, `satelliteState` (61–62), `MinorBodies.build/materialize` (319–332). Catalog `rotation`, `satellites`, and private minor-body config. | Planet and host properties yield spin, Hill/Roche limits, moons in accepted order and an optional ring. Minor bodies use leftover solids, ordered belt/outer/comet regions, mass bins and indexed identities. Each fixture records region summaries and the first and last identity. |
+| N1.4 Orbits | Binary bounds in `generate`, mutual Hill spacing in `generateBirth` and `satelliteState`, `Orbital.build/elements/state/evaluate` (304–311). | S/P bounds clip formation. Orbital nodes carry parent IDs, masses and seeded elements in SI and radians. Fixtures capture elements and hierarchy. Time propagation and long-term dynamical stability need their own validation. |
+| N1.5 Mass checks | `generateBirth` reserves solid/gas budgets and records ejection and escape. `MinorBodies.build/validate` (321, 331) accounts for allocated and residual mass. | Compare planet core/envelope and loss counters in Earth masses. Region budgets, dwarf masses and residuals are in kg. The web bookkeeping is partial, so these snapshots do not establish global mass conservation. |
+
+## Parity contract
+
+Compare IDs and parents, seed and zone ordinals, ordered membership, counts,
+classes, S/P modes and loss reasons exactly. The JSON preserves source array
+order and sorts object keys. A missing source property is omitted and the
+unbounded upper orbital limit is encoded as the string `Infinity`. The schema
+records the legacy units. Convert explicitly at the native boundary.
+
+For floating values, the browser probe uses
+`abs(actual - expected) <= max(1e-12, 1e-12 * abs(expected))` in source units.
+This is a numerical extraction check. Native comparisons should set tolerances
+per field and unit before accepting results. Population distributions require a
+separate defined seed corpus and statistical criteria.
+
+The primary generator uses a Mulberry32-style closure with signed 32-bit seed
+coercion, wrapping addition, logical shifts and `Math.imul`. Samples use the
+full unsigned 32-bit result divided by 2^32. Population, multiples and orbital
+elements XOR the seed with their own constants. Formation starts from the
+original seed. Rotation and satellites derive streams from seed and zone
+ordinal, and minor region generation uses `seed ^ 0x183ba`. Minor identity
+materialization uses a SplitMix64-style stream initialized from the mixed
+unsigned region seed XOR the full index. Native SplitMix64 v1 starts directly
+from a 64-bit seed and emits doubles from 53 high bits. Preserve web behavior
+with an explicit versioned legacy mode retaining JS seed coercion, stream
+derivation and draw order. Compare native IDs through explicit ordinal mappings.
+
+## Reproduction and coverage
+
+Run from the repository root with Node.js 20.
+
+```sh
+node reference/web/extract-fixtures.mjs first.json
+node reference/web/extract-fixtures.mjs second.json
+git diff --no-index first.json second.json
+git diff --no-index first.json reference/web/generation-fixtures.v1.json
+```
+
+The harness checks the archive digest and evaluates three unchanged source
+slices with Node's VM. The slices contain the embedded catalog and generation
+functions, `Orbital`, and `MinorBodies`. Browser UI initialization is outside
+these slices. The browser probe appends only capture code to a temporary copy,
+then runs the entire original script in Edge. Use `--browser-probe probe.html`
+to write the temporary copy, capture it with Edge
+`--headless --enable-unsafe-swiftshader --use-angle=swiftshader --dump-dom`,
+and pass the dumped UTF-8 HTML to `--compare-browser browser.html`.
+
+The five cases cover manual seed 42 and auto seeds 1, 14, 31 and 42. They include
+main-sequence stars, a white dwarf, S/P multiples, rocky and envelope-bearing
+worlds, moons, a ring and minor-body populations. The small set does not
+exercise every remnant, triple systems, custom catalog edits, atmosphere
+resolution, or population statistics.
