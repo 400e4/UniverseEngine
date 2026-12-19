@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "dependencies": {
+    "net10.0": {
+      "universe.core": {
+        "type": "Project"
+      },
+      "universe.generation": {
+        "type": "Project",
+        "dependencies": {
+          "Universe.Core": "[1.0.0, )"
+        }
+      }
+    }
+  }
+}

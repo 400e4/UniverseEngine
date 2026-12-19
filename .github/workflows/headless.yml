@@ -18,6 +18,11 @@ jobs:
       - uses: actions/setup-dotnet@v6
         with:
           global-json-file: global.json
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 20
       - run: dotnet restore UniverseEngine.slnx --locked-mode
       - run: dotnet build UniverseEngine.slnx -c Release --no-restore
       - run: dotnet test UniverseEngine.slnx -c Release --no-build --no-restore
+      - run: dotnet tools/Universe.Validation/bin/Release/net10.0/Universe.Validation.dll --count 25
+      - run: node tools/Universe.Validation/end-to-end-parity.mjs --count 20

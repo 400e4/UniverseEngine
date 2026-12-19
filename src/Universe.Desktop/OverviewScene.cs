@@ -13,7 +13,7 @@ namespace Universe.Desktop;
 internal static class OverviewScene
 {
     public const int LayoutVersion = 1;
-    public const double DefaultSeed = 31;
+    public const double DefaultSeed = 42;
 
     public static SystemOverview Create(double seed)
     {
@@ -25,7 +25,8 @@ internal static class OverviewScene
         using var secondary = Open("secondary-bodies.v1.json");
         var generator = new PlanetarySystemGenerator(StellarCatalog.Load(stars), DiskCatalog.Load(disks),
             FormationCatalog.Load(formation), PlanetCatalog.Load(planets));
-        var intrinsic = generator.Generate(new(seed));
+        var intrinsic = generator.Generate(new(seed, Automatic: true, MassKg: SolarMassKg,
+            MetallicityDex: 0, DiskPercent: 3, DiskLifetimeSeconds: 3 * MyrSeconds));
         var rings = new SecondarySystemGenerator(generator, SecondaryBodyCatalog.Load(secondary))
             .Complete(intrinsic).Planets;
         return Map(intrinsic, rings);
