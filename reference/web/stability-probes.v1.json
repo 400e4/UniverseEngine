@@ -1,0 +1,316 @@
+{
+  "version": "G3.19.2",
+  "config": {
+    "planetHill": 3.464101615,
+    "moonHill": 4,
+    "preferredHill": 8,
+    "moonFraction": 0.35,
+    "resonanceTolerance": 0.015
+  },
+  "cases": [
+    {
+      "input": {
+        "seed": 42,
+        "mass": 1,
+        "metal": 0,
+        "disk": 3,
+        "life": 3,
+        "population": "manual"
+      },
+      "report": {
+        "seed": 42,
+        "planets": 12,
+        "moons": 2,
+        "minPlanet": 9.031657917607738,
+        "minMoon": null,
+        "issues": [],
+        "resonances": [
+          {
+            "ids": [
+              "P1",
+              "P2"
+            ],
+            "ratio": 1.3298259160371444,
+            "target": "4:3"
+          },
+          {
+            "ids": [
+              "P11",
+              "P12"
+            ],
+            "ratio": 1.3298251576738631,
+            "target": "4:3"
+          }
+        ],
+        "pass": true
+      },
+      "empty": {
+        "seed": 42,
+        "planets": 0,
+        "moons": 0,
+        "minPlanet": null,
+        "minMoon": null,
+        "issues": [],
+        "resonances": [],
+        "pass": true
+      },
+      "single": {
+        "seed": 42,
+        "planets": 1,
+        "moons": 1,
+        "minPlanet": null,
+        "minMoon": null,
+        "issues": [],
+        "resonances": [],
+        "pass": true
+      }
+    },
+    {
+      "input": {
+        "seed": 1,
+        "mass": 1,
+        "metal": 0,
+        "disk": 3,
+        "life": 3,
+        "population": "auto"
+      },
+      "report": {
+        "seed": 1,
+        "planets": 2,
+        "moons": 0,
+        "minPlanet": 102.08246572066255,
+        "minMoon": null,
+        "issues": [],
+        "resonances": [],
+        "pass": true
+      },
+      "empty": {
+        "seed": 1,
+        "planets": 0,
+        "moons": 0,
+        "minPlanet": null,
+        "minMoon": null,
+        "issues": [],
+        "resonances": [],
+        "pass": true
+      },
+      "single": {
+        "seed": 1,
+        "planets": 1,
+        "moons": 0,
+        "minPlanet": null,
+        "minMoon": null,
+        "issues": [],
+        "resonances": [],
+        "pass": true
+      }
+    },
+    {
+      "input": {
+        "seed": 14,
+        "mass": 1,
+        "metal": 0,
+        "disk": 3,
+        "life": 3,
+        "population": "auto"
+      },
+      "report": {
+        "seed": 14,
+        "planets": 3,
+        "moons": 1,
+        "minPlanet": 27.83740913993268,
+        "minMoon": null,
+        "issues": [],
+        "resonances": [
+          {
+            "ids": [
+              "P2",
+              "P3"
+            ],
+            "ratio": 1.6816710877760532,
+            "target": "5:3"
+          }
+        ],
+        "pass": true
+      },
+      "empty": {
+        "seed": 14,
+        "planets": 0,
+        "moons": 0,
+        "minPlanet": null,
+        "minMoon": null,
+        "issues": [],
+        "resonances": [],
+        "pass": true
+      },
+      "single": {
+        "seed": 14,
+        "planets": 1,
+        "moons": 0,
+        "minPlanet": null,
+        "minMoon": null,
+        "issues": [],
+        "resonances": [],
+        "pass": true
+      }
+    },
+    {
+      "input": {
+        "seed": 31,
+        "mass": 1,
+        "metal": 0,
+        "disk": 3,
+        "life": 3,
+        "population": "auto"
+      },
+      "report": {
+        "seed": 31,
+        "planets": 10,
+        "moons": 7,
+        "minPlanet": 5.530907893379534,
+        "minMoon": 7.655421382154298,
+        "issues": [
+          {
+            "code": "compact-pair",
+            "ids": [
+              "P2",
+              "P3"
+            ],
+            "value": 5.530907893379534,
+            "limit": 8,
+            "severity": "warning"
+          },
+          {
+            "code": "compact-pair",
+            "ids": [
+              "P4",
+              "P5"
+            ],
+            "value": 6.9556991896982625,
+            "limit": 8,
+            "severity": "warning"
+          },
+          {
+            "code": "compact-pair",
+            "ids": [
+              "P6",
+              "P7"
+            ],
+            "value": 7.926137959192734,
+            "limit": 8,
+            "severity": "warning"
+          },
+          {
+            "code": "compact-pair",
+            "ids": [
+              "P7",
+              "P8"
+            ],
+            "value": 6.422994673195984,
+            "limit": 8,
+            "severity": "warning"
+          },
+          {
+            "code": "compact-pair",
+            "ids": [
+              "P8",
+              "P9"
+            ],
+            "value": 6.608652846296282,
+            "limit": 8,
+            "severity": "warning"
+          },
+          {
+            "code": "compact-pair",
+            "ids": [
+              "P4.L1",
+              "P4.L2"
+            ],
+            "value": 7.655421382154298,
+            "limit": 8,
+            "severity": "warning"
+          }
+        ],
+        "resonances": [
+          {
+            "ids": [
+              "P6",
+              "P7"
+            ],
+            "ratio": 1.6764890502645464,
+            "target": "5:3"
+          },
+          {
+            "ids": [
+              "P4.L2",
+              "P4.L3"
+            ],
+            "ratio": 3.009887079790225,
+            "target": "3:1"
+          }
+        ],
+        "pass": true
+      },
+      "empty": {
+        "seed": 31,
+        "planets": 0,
+        "moons": 0,
+        "minPlanet": null,
+        "minMoon": null,
+        "issues": [],
+        "resonances": [],
+        "pass": true
+      },
+      "single": {
+        "seed": 31,
+        "planets": 1,
+        "moons": 0,
+        "minPlanet": null,
+        "minMoon": null,
+        "issues": [],
+        "resonances": [],
+        "pass": true
+      }
+    },
+    {
+      "input": {
+        "seed": 42,
+        "mass": 1,
+        "metal": 0,
+        "disk": 3,
+        "life": 3,
+        "population": "auto"
+      },
+      "report": {
+        "seed": 42,
+        "planets": 4,
+        "moons": 1,
+        "minPlanet": 13.630048985257972,
+        "minMoon": null,
+        "issues": [],
+        "resonances": [],
+        "pass": true
+      },
+      "empty": {
+        "seed": 42,
+        "planets": 0,
+        "moons": 0,
+        "minPlanet": null,
+        "minMoon": null,
+        "issues": [],
+        "resonances": [],
+        "pass": true
+      },
+      "single": {
+        "seed": 42,
+        "planets": 1,
+        "moons": 1,
+        "minPlanet": null,
+        "minMoon": null,
+        "issues": [],
+        "resonances": [],
+        "pass": true
+      }
+    }
+  ]
+}

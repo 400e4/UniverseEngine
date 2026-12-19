@@ -11,3 +11,4 @@
 | [0007](0007-intrinsic-planetary-snapshots.md) | Birth and current intrinsic planet snapshots |
 | [0008](0008-indexed-secondary-bodies.md) | Independent secondary draws and indexed minor-body regions |
 | [0009](0009-vulkan-system-overview.md) | Native overview projection and Vulkan graphics pass |
+| [0010](0010-orbital-stability.md) | Source-matched orbital architecture and diagnostic stability audit |
