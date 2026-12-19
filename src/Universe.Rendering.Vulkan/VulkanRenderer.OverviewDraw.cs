@@ -44,6 +44,7 @@ public sealed unsafe partial class VulkanRenderer
             Projection = camera.ViewProjection((double)_extent.Width / _extent.Height, frame.System),
         };
         float gamma = targets.ManualGamma ? 1 : 0;
+        float guideHalfWidth = (float)(camera.WorldUnitsPerPixel(_extent.Height) * .65);
         foreach (var guide in frame.System.OrbitGuides)
         {
             draw.CenterRadius = new(camera.Relative(frame.System.IsPhysicalScale
@@ -52,9 +53,7 @@ public sealed unsafe partial class VulkanRenderer
             draw.Color = new(.18f, .24f, .34f, 1);
             draw.Shape = new(frame.System.IsPhysicalScale ? 3 : 4, (float)guide.Elements.Eccentricity,
                 (float)guide.Elements.AscendingNodeRadians, (float)guide.Elements.InclinationRadians);
-            draw.Light = new((float)guide.Elements.ArgumentOfPeriapsisRadians,
-                frame.System.IsPhysicalScale ? (float)(guide.Elements.SemiMajorAxisMetres * .001) : .065f,
-                0, gamma);
+            draw.Light = new((float)guide.Elements.ArgumentOfPeriapsisRadians, guideHalfWidth, 0, gamma);
             DrawOverviewPrimitive(&draw, 128 * 6);
         }
 

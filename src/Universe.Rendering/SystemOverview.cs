@@ -53,6 +53,10 @@ public readonly record struct OverviewCamera(Vector3d Target, double Distance, d
     private Vector3d Right => new(Math.Cos(Yaw), 0, -Math.Sin(Yaw));
     public Vector3d Position => Target + Distance * Back;
 
+    /// <summary>World-space distance represented by one vertical framebuffer pixel at the target plane.</summary>
+    public double WorldUnitsPerPixel(double viewportHeight) =>
+        2 * Distance * Math.Tan(VerticalFov / 2) / Math.Max(1, viewportHeight);
+
     public OverviewCamera Rotate(double x, double y) =>
         this with { Yaw = Math.IEEERemainder(Yaw - x * .007, Math.Tau), Pitch = Math.Clamp(Pitch + y * .007, -1.5, 1.5) };
 

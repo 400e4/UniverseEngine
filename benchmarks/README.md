@@ -66,14 +66,14 @@ frames and 600 samples, with one submission in flight.
 
 | Measurement | p50 | p95 | p99 |
 | --- | ---: | ---: | ---: |
-| Frame interval | 16.666 ms | 16.694 ms | 16.760 ms |
-| CPU record/submit/present | 16.578 ms | 16.598 ms | 16.655 ms |
-| GPU overview | 0.074 ms | 0.082 ms | 0.088 ms |
+| Frame interval | 16.666 ms | 16.710 ms | 16.824 ms |
+| CPU record/submit/present | 16.556 ms | 16.598 ms | 16.640 ms |
+| GPU overview | 0.070 ms | 0.076 ms | 0.084 ms |
 
 Throughput averaged 60.002 FPS. Managed render-thread allocation was 53,000
 bytes per frame (31,800,000 bytes across the 600 sampled frames). The managed
-heap was 2,971,744 bytes, working set 197,885,952 bytes, private memory
-242,188,288 bytes, estimated device-local heap usage 124,784,640 bytes, swapchain
+heap was 2,765,320 bytes, working set 175,980,544 bytes, private memory
+229,941,248 bytes, estimated device-local heap usage 126,136,320 bytes, swapchain
 payload 24,883,200 bytes and depth allocation 8,847,360 bytes. The validation
 layer was unavailable on the machine, so this timing run does not establish a
 clean validation smoke result.

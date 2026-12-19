@@ -64,7 +64,10 @@ curves are generated from the supported bound Keplerian elements and are
 transformed from the parent's frame. Projection near/far planes adapt to camera
 distance. Compressed view applies a logarithmic presentation transform to each
 parent-relative displacement and adjusts radii for legibility; it does not
-change the physical snapshot.
+change the physical snapshot. Compressed display radii are derived from the
+generated physical radii, then magnified for visibility; use physical view when
+comparing actual body sizes. Orbit guides retain their generated parent frame
+and orbital elements, and use a thin viewport-scaled width.
 
 The renderer remains backend-neutral at the `Universe.Rendering` boundary.
 Desktop evaluates the simulation snapshot and submits it to the existing Vulkan

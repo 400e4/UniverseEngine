@@ -40,6 +40,29 @@ public sealed class SystemOverviewTests
             Assert.Equal(expected.Bodies[body.Id].BarycentricPositionMetres, body.PhysicalPosition);
             Assert.True(double.IsFinite(body.PhysicalPosition.X));
         }
+        foreach (var guide in later.OrbitGuides)
+        {
+            var parents = later.Bodies.Where(x => x.Id == guide.ParentId).ToArray();
+            var definition = hierarchy.Bodies.Single(x => x.Id == guide.BodyId);
+            if (parents.Length == 1)
+            {
+                Assert.Equal(parents[0].PhysicalPosition, guide.PhysicalParentPosition);
+                Assert.Equal(parents[0].OverviewPosition, guide.OverviewParentPosition);
+            }
+            else
+            {
+                Assert.Equal(default, guide.PhysicalParentPosition);
+                Assert.Equal(default, guide.OverviewParentPosition);
+            }
+            Assert.Contains(later.Bodies, x => x.Id == guide.BodyId);
+            Assert.Equal(definition.Orbit!.SemiMajorAxisMetres * Math.Abs(definition.PositionScale),
+                guide.Elements.SemiMajorAxisMetres);
+            Assert.Equal(definition.Orbit.Eccentricity, guide.Elements.Eccentricity);
+            Assert.Equal(definition.Orbit.InclinationRadians, guide.Elements.InclinationRadians);
+            Assert.Equal(definition.Orbit.AscendingNodeRadians, guide.Elements.AscendingNodeRadians);
+            Assert.Equal(definition.Orbit.ArgumentOfPeriapsisRadians + (definition.PositionScale < 0 ? Math.PI : 0),
+                guide.Elements.ArgumentOfPeriapsisRadians);
+        }
         Assert.Equal(1, scene.GeneratedSystemCount);
         Assert.Contains(later.Bodies, x => x.IsStar && x.Key == "A");
     }
