@@ -10,6 +10,12 @@ The source `Orbital.state` checkpoints in [orbital-probes.v1.json](orbital-probe
 are regenerated from the archived module by [extract-orbit-probes.mjs](extract-orbit-probes.mjs).
 CI verifies that the fixture is current with the archived HTML.
 
+The N3.0 surface audit is documented in [N3-SURFACE-AUDIT.md](../../docs/N3-SURFACE-AUDIT.md).
+Its bounded CPU source fixture is [surface-fixtures.v1.json](surface-fixtures.v1.json),
+extracted with [extract-surface-fixtures.mjs](extract-surface-fixtures.mjs). It
+does not contain GPU observations; the archive's interactive browser comparison
+is described in the audit.
+
 SHA-256 (original and archive)
 
 ```text

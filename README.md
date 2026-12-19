@@ -51,3 +51,4 @@ for timing and memory collection at 1920×1080.
 - [G4.5.2 web reference status](reference/web/README.md)
 - [N1.5 end-to-end validation and reproduction](docs/N1.5-VALIDATION.md)
 - [N2 orbital propagation and reference frames](docs/N2-ORBITAL-PROPAGATION.md)
+- [N3.0 surface generation audit and source fixtures](docs/N3-SURFACE-AUDIT.md)
