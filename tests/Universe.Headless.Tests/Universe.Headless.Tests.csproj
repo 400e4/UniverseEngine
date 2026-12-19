@@ -21,8 +21,10 @@
     <None Include="../../assets/config/stellar.v1.json" Link="stellar.v1.json" CopyToOutputDirectory="PreserveNewest" />
     <None Include="../../assets/config/disk.v1.json" Link="disk.v1.json" CopyToOutputDirectory="PreserveNewest" />
     <None Include="../../assets/config/formation.v1.json" Link="formation.v1.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../../assets/config/planet.v1.json" Link="planet.v1.json" CopyToOutputDirectory="PreserveNewest" />
     <None Include="../../reference/web/disk-probes.v1.json" Link="disk-probes.v1.json" CopyToOutputDirectory="PreserveNewest" />
     <None Include="../../reference/web/formation-probes.v1.json" Link="formation-probes.v1.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../../reference/web/planet-probes.v1.json" Link="planet-probes.v1.json" CopyToOutputDirectory="PreserveNewest" />
     <None Include="../../reference/web/generation-fixtures.v1.json" Link="generation-fixtures.v1.json" CopyToOutputDirectory="PreserveNewest" />
     <None Include="../../reference/web/stellar-probes.v1.json" Link="stellar-probes.v1.json" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>

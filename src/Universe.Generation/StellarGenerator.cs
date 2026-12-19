@@ -22,7 +22,7 @@ public sealed class StellarGenerator(StellarCatalog catalog)
         }
 
         uint seed = LegacyMulberry32V1.CoerceSeed(input.Seed);
-        var primary = Population(seed);
+        var primary = SamplePopulationBirth(seed);
         var random = new LegacyMulberry32V1(seed ^ 0x371928);
         var multiple = catalog.Multiple;
         double massSolar = primary.Properties.MassKg / SolarMassKg;
@@ -75,7 +75,7 @@ public sealed class StellarGenerator(StellarCatalog catalog)
     private static StellarSystem Single(StellarGenerationInput input, StellarBirth birth, StellarState state) =>
         new(birth, Formation(input, birth), state, state.Properties, state.Properties.LuminosityW, null);
 
-    private StellarBirth Population(uint seed)
+    internal StellarBirth SamplePopulationBirth(uint seed)
     {
         var k = catalog.Population;
         var random = new LegacyMulberry32V1(seed ^ 0x713a93);

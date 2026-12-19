@@ -203,6 +203,72 @@ document.body.dataset.parity = btoa(unescape(encodeURIComponent(JSON.stringify(c
     };
     write(process.argv[3], result.catalog);
     write(process.argv[4], {schemaVersion:1, sourceSha256:sha256, cases:result.cases});
+} else if (process.argv[2] === '--planet-probes') {
+    // Inject only the synthetic precursors. The archive still computes the projection.
+    const projection = ' let planets=stable.map';
+    const afterProjection = ' for(const planet of planets)planet.rotation=';
+    assert(generation.includes(projection) && generation.includes(afterProjection));
+    const probeCode = generation
+        .replace(projection, ' if(p.probePrecursors)stable=p.probePrecursors;\n' + projection)
+        .replace(afterProjection, ' if(p.probePrecursors)return {planets};\n' + afterProjection);
+    const result = runInNewContext(probeCode + `
+    const intrinsic = ({rotation, satellites, ...planet}) => planet;
+    const archiveBirth = generateBirth;
+    let birth;
+    generateBirth = input => {
+        const system = archiveBirth(input);
+        birth = system.planets.map(intrinsic);
+        return system;
+    };
+    const canonicalBirth = inputsForFixtures.map(input => {
+        const system = generate(input);
+        return {input, birth, L:system.L, formationSnow:system.formationSnow};
+    });
+    const auto = seed => ({...inputsForFixtures[0], seed, population:'auto'});
+    const options = [
+        {name:'evolved multiple', input:auto(32)},
+        {name:'giant orbital expansion', input:auto(38)},
+        {name:'neutron star destruction', input:auto(111)},
+        {name:'black hole destruction', input:auto(5061)},
+        {name:'clipped multiple', input:auto(152)},
+        {name:'synthetic clipped manual', input:{...inputsForFixtures[0], bounds:[36,40]}},
+        {name:'synthetic zero-mass disk', input:{...inputsForFixtures[0], disk:0}},
+        {name:'synthetic remnant survival', input:auto(5061), evolution:{supernovaSurvival:true}},
+        {name:'synthetic engulfment before blast', input:auto(111), evolution:{engulfFactor:10}},
+        {name:'synthetic thermal override', input:auto(1), thermal:{earthTemperature:400}},
+        {name:'synthetic manual luminosity override', input:{...inputsForFixtures[0], mass:1.2},
+            thermal:{luminosityExponent:2}},
+    ];
+    const originalEvolution = cfg.evolution, originalThermal = cfg.thermal;
+    const additional = options.map(option => {
+        cfg.evolution = {...originalEvolution, ...option.evolution};
+        cfg.thermal = {...originalThermal, ...option.thermal};
+        const system = generate(option.input);
+        return {...option, birth, planets:system.planets.map(intrinsic), stellar:system.stellar,
+            history:system.history ?? null, snow:system.snow, formationSnow:system.formationSnow,
+            L:system.L, zones:system.zones.length};
+    });
+    cfg.evolution = originalEvolution;
+    const projectionInputs = [
+        {name:'below sub-Neptune and ice thresholds', core:49.000001, env:.999999, iceMass:12.499999, kelvin:169.999999},
+        {name:'inclusive sub-Neptune and ice thresholds', core:49, env:1, iceMass:12.5, kelvin:170},
+        {name:'below giant mass threshold', core:24, env:25, iceMass:0, kelvin:400},
+        {name:'below giant gas threshold', core:25.000001, env:24.999999, iceMass:0, kelvin:400},
+        {name:'inclusive giant thresholds', core:25, env:25, iceMass:0, kelvin:400.000001},
+    ];
+    const projectionBoundaries = projectionInputs.map(({name,kelvin,core,env,iceMass}) => {
+        cfg.thermal = {...originalThermal, earthTemperature:kelvin};
+        const embryo = {i:3,a:1,formationAU:1.5,core,env,iceMass,birth:.25,isolation:core,target:0};
+        return {name, kelvin, embryo, planet:generateBirth({...inputsForFixtures[0], disk:0,
+            probePrecursors:[embryo]}).planets[0]};
+    });
+    ({catalog:{version:1, materials:cfg.materials, classification:cfg.classification},
+        canonicalBirth, additional, projectionBoundaries})
+    `, { inputsForFixtures: inputs }, { filename: 'G4.5.2 intrinsic planets', timeout: 5000 });
+    const {catalog, ...probes} = result;
+    const write = (path, value) => writeFileSync(path, JSON.stringify(canonicalize(value), null, 2) + '\n');
+    write(process.argv[3], catalog);
+    write(process.argv[4], {schemaVersion:1, sourceSha256:sha256, ...probes});
 } else if (process.argv[2] === '--disk-probes') {
     const original = section('function generateBirth(p){', ' let embryos=[];');
     const emptyReturn = 'return {stellar:star,p,solid:0,gas:0,snow,L,planets:[],zones:[]};';
