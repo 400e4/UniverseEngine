@@ -1,0 +1,26 @@
+{
+  "disk": {
+    "efficiency": 0.55,
+    "innerAU": 0.08,
+    "lifeScatter": 0.55,
+    "massScatter": 0.85,
+    "metallicityExponent": 0.55,
+    "outerAU": 35,
+    "radialExponent": 0.15,
+    "solarToEarth": 332946,
+    "solidFraction": 0.014
+  },
+  "formation": {
+    "gasEfficiency": 0.18,
+    "iceBoost": 1.7,
+    "regionalScatter": 1.1,
+    "snowTemperature": 170,
+    "systemScatter": 0.8,
+    "zones": 32
+  },
+  "thermal": {
+    "earthTemperature": 278,
+    "luminosityExponent": 3.5
+  },
+  "version": 1
+}

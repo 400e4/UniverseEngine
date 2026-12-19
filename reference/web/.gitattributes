@@ -1,3 +1,4 @@
 G4.5.2.html -text
 generation-fixtures.v1.json text eol=lf
 stellar-probes.v1.json text eol=lf
+disk-probes.v1.json text eol=lf
