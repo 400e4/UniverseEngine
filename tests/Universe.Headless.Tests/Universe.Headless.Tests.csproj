@@ -30,6 +30,7 @@
     <None Include="../../reference/web/secondary-probes.v1.json" Link="secondary-probes.v1.json" CopyToOutputDirectory="PreserveNewest" />
     <None Include="../../reference/web/stability-probes.v1.json" Link="stability-probes.v1.json" CopyToOutputDirectory="PreserveNewest" />
     <None Include="../../reference/web/generation-fixtures.v1.json" Link="generation-fixtures.v1.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../../reference/web/orbital-probes.v1.json" Link="orbital-probes.v1.json" CopyToOutputDirectory="PreserveNewest" />
     <None Include="../../reference/web/stellar-probes.v1.json" Link="stellar-probes.v1.json" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 

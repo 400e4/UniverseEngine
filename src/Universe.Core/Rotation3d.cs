@@ -28,7 +28,8 @@ public readonly struct Rotation3d
         return new((sin / length) * scaled, cos);
     }
 
-    internal Rotation3d Compose(Rotation3d local) => new(
+    /// <summary>Composes this parent-basis rotation with a local-basis rotation.</summary>
+    public Rotation3d Compose(Rotation3d local) => new(
         Real * local._imaginary + local.Real * _imaginary + Vector3d.Cross(_imaginary, local._imaginary),
         Real * local.Real - (_imaginary.X * local._imaginary.X + _imaginary.Y * local._imaginary.Y +
             _imaginary.Z * local._imaginary.Z));

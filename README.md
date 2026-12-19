@@ -18,7 +18,7 @@ dotnet test UniverseEngine.slnx -c Release --no-build --no-restore
 
 Use a graphical session, a Vulkan 1.2 driver and an adapter with a queue family
 that supports graphics, presentation and timestamps on the window surface.
-The default view opens the canonical automatic system for seed 31. Pass
+The default view opens the canonical automatic system for seed 42. Pass
 `--seed <integer>` to choose another system. The authored startup settings are in
 [desktop.v1.json](assets/config/desktop.v1.json).
 
@@ -48,3 +48,4 @@ for timing and memory collection at 1920×1080.
 - [Agent guidance by module and milestone](AGENTS.md)
 - [G4.5.2 web reference status](reference/web/README.md)
 - [N1.5 end-to-end validation and reproduction](docs/N1.5-VALIDATION.md)
+- [N2 orbital propagation and reference frames](docs/N2-ORBITAL-PROPAGATION.md)

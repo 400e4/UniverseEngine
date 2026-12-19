@@ -6,6 +6,10 @@ prototype, version **G4.5.2**. It was supplied as `universe_g452.html` for
 byte from the workspace original. The archive is the behavioral reference for
 parity fixtures.
 
+The source `Orbital.state` checkpoints in [orbital-probes.v1.json](orbital-probes.v1.json)
+are regenerated from the archived module by [extract-orbit-probes.mjs](extract-orbit-probes.mjs).
+CI verifies that the fixture is current with the archived HTML.
+
 SHA-256 (original and archive)
 
 ```text
