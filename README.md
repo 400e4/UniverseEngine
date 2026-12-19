@@ -47,3 +47,4 @@ for timing and memory collection at 1920×1080.
 - [Architecture decisions](docs/adr/README.md)
 - [Agent guidance by module and milestone](AGENTS.md)
 - [G4.5.2 web reference status](reference/web/README.md)
+- [N1.5 end-to-end validation and reproduction](docs/N1.5-VALIDATION.md)

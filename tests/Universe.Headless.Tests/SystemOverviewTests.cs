@@ -85,6 +85,19 @@ public sealed class SystemOverviewTests
         Assert.Equal(new Vector3(.25f, .5f, -1), far.Relative(new(1e13 + .25, 1e13 + .5, 1e13)));
     }
 
+    [Fact]
+    public void ProceduralSeed42GeneratesBinaryButOverviewPresentsItsHostAsOneBody()
+    {
+        var (intrinsic, satellites) = Generate(42);
+        var multiple = Assert.IsType<MultipleStarSystem>(intrinsic.Stellar.Multiple);
+        Assert.Equal(2, multiple.Stars.Length);
+        Assert.Equal("S", multiple.Mode);
+        var overview = OverviewScene.Map(intrinsic, satellites);
+        var host = Assert.Single(overview.Bodies.Where(x => x.DisplayOrbit == 0));
+        Assert.Contains("S-type host", host.Label);
+        Assert.Equal(intrinsic.Planets.Length + 1, overview.Bodies.Length);
+    }
+
     private static (PlanetarySystem, ImmutableArray<PlanetSecondaries>) Generate(double seed)
     {
         Stream Open(string name) => File.OpenRead(Path.Combine(AppContext.BaseDirectory, name));
