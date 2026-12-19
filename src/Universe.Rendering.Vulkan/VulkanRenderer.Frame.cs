@@ -62,10 +62,12 @@ public sealed unsafe partial class VulkanRenderer
     }
 
     /// <summary>Returns a timing for a presented frame, or null while its surface is unavailable.</summary>
-    public FrameTiming? Render(uint framebufferWidth, uint framebufferHeight)
+    public FrameTiming? Render(uint framebufferWidth, uint framebufferHeight, OverviewFrame? overview = null)
     {
         AssertOwnerThread();
         ObjectDisposedException.ThrowIf(_disposed, this);
+        if (_drawOverview != overview.HasValue)
+            throw new ArgumentException("A scene frame is required for the overview pipeline only.", nameof(overview));
         if (framebufferWidth == 0 || framebufferHeight == 0 || !EnsureSwapchain(framebufferWidth, framebufferHeight))
             return null;
 
@@ -82,24 +84,28 @@ public sealed unsafe partial class VulkanRenderer
             Check(acquired, "acquire swapchain image");
 
         long cpuStart = Stopwatch.GetTimestamp();
-        RecordClear(_images[imageIndex]);
+        if (overview is { } scene)
+            RecordOverview(imageIndex, scene);
+        else
+            RecordClear(_images[imageIndex]);
         CommandBuffer command = _command;
         Semaphore available = _imageAvailable;
         // Reacquiring this swapchain image guarantees the previous present consumed its wait semaphore.
         Semaphore ready = _presentReady[imageIndex];
-        PipelineStageFlags transfer = PipelineStageFlags.TransferBit;
+        PipelineStageFlags acquiredStage = _drawOverview ? PipelineStageFlags.ColorAttachmentOutputBit
+            : PipelineStageFlags.TransferBit;
         var submit = new SubmitInfo
         {
             SType = StructureType.SubmitInfo,
             WaitSemaphoreCount = 1,
             PWaitSemaphores = &available,
-            PWaitDstStageMask = &transfer,
+            PWaitDstStageMask = &acquiredStage,
             CommandBufferCount = 1,
             PCommandBuffers = &command,
             SignalSemaphoreCount = 1,
             PSignalSemaphores = &ready,
         };
-        Check(_vk.QueueSubmit(_queue, 1, &submit, _submitted), "submit smoke commands");
+        Check(_vk.QueueSubmit(_queue, 1, &submit, _submitted), "submit frame commands");
 
         SwapchainKHR swapchain = _swapchain;
         var present = new PresentInfoKHR
@@ -115,7 +121,7 @@ public sealed unsafe partial class VulkanRenderer
         double cpuMilliseconds = Stopwatch.GetElapsedTime(cpuStart).TotalMilliseconds;
 
         Fence fence = _submitted;
-        Check(_vk.WaitForFences(_device, 1, &fence, true, WaitNanoseconds), "wait for smoke submission");
+        Check(_vk.WaitForFences(_device, 1, &fence, true, WaitNanoseconds), "wait for frame submission");
         Check(_vk.ResetFences(_device, 1, &fence), "reset submission fence");
 
         _recreate = acquired == Result.SuboptimalKhr || presented is Result.SuboptimalKhr or Result.ErrorOutOfDateKhr;
@@ -133,7 +139,7 @@ public sealed unsafe partial class VulkanRenderer
         return new FrameTiming(cpuMilliseconds, elapsed * (double)_timestampPeriod / 1_000_000, imageBytes);
     }
 
-    private void RecordClear(Image image)
+    private void BeginFrameCommands()
     {
         Check(_vk.ResetCommandPool(_device, _commandPool, 0), "reset command pool");
         var begin = new CommandBufferBeginInfo
@@ -141,9 +147,13 @@ public sealed unsafe partial class VulkanRenderer
             SType = StructureType.CommandBufferBeginInfo,
             Flags = CommandBufferUsageFlags.OneTimeSubmitBit,
         };
-        Check(_vk.BeginCommandBuffer(_command, &begin), "begin smoke commands");
+        Check(_vk.BeginCommandBuffer(_command, &begin), "begin frame commands");
         _vk.CmdResetQueryPool(_command, _timestamps, 0, 2);
+    }
 
+    private void RecordClear(Image image)
+    {
+        BeginFrameCommands();
         var range = new ImageSubresourceRange(ImageAspectFlags.ColorBit, 0, 1, 0, 1);
         var barrier = new ImageMemoryBarrier
         {

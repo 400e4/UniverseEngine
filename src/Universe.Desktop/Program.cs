@@ -1,4 +1,5 @@
 using System.Diagnostics;
+using System.Globalization;
 using Silk.NET.Maths;
 using Silk.NET.Windowing;
 using Universe.Rendering;
@@ -8,25 +9,46 @@ namespace Universe.Desktop;
 
 internal static class Program
 {
+    private const string Usage = "Usage: Universe.Desktop [--seed <integer>] [--validate] [--smoke | --benchmark | --benchmark-scene]";
+
     private static int Main(string[] args)
     {
         if (args.Contains("--help"))
         {
-            Console.WriteLine("Usage: Universe.Desktop [--validate] [--smoke | --benchmark]");
+            Console.WriteLine(Usage);
             return 0;
         }
 
-        bool smoke = args.Contains("--smoke");
-        bool benchmark = args.Contains("--benchmark");
-        if ((smoke && benchmark) || args.Any(arg => arg is not ("--smoke" or "--benchmark" or "--validate")))
+        bool smoke = false, benchmark = false, benchmarkScene = false, validation = false;
+        double seed = OverviewScene.DefaultSeed;
+        for (int i = 0; i < args.Length; i++)
         {
-            Console.Error.WriteLine("Usage: Universe.Desktop [--validate] [--smoke | --benchmark]");
+            switch (args[i])
+            {
+                case "--smoke": smoke = true; break;
+                case "--benchmark": benchmark = true; break;
+                case "--benchmark-scene": benchmarkScene = true; break;
+                case "--validate": validation = true; break;
+                case "--seed" when i + 1 < args.Length && long.TryParse(args[i + 1], NumberStyles.Integer,
+                        CultureInfo.InvariantCulture, out long parsed) && Math.Abs((double)parsed) <= 9007199254740991:
+                    seed = parsed;
+                    i++;
+                    break;
+                default:
+                    Console.Error.WriteLine(Usage);
+                    return 2;
+            }
+        }
+        if ((smoke && (benchmark || benchmarkScene)) || (benchmark && benchmarkScene))
+        {
+            Console.Error.WriteLine(Usage);
             return 2;
         }
 
         try
         {
-            return Run(smoke, benchmark, smoke || args.Contains("--validate"));
+            var overview = benchmark ? null : OverviewScene.Create(seed);
+            return Run(smoke, benchmark || benchmarkScene, smoke || validation, overview);
         }
         catch (Exception error)
         {
@@ -35,11 +57,11 @@ internal static class Program
         }
     }
 
-    private static int Run(bool smoke, bool benchmark, bool validation)
+    private static int Run(bool smoke, bool benchmark, bool validation, SystemOverview? overview)
     {
         DesktopSettings settings = DesktopSettings.Load();
         var options = WindowOptions.DefaultVulkan;
-        options.Title = "UniverseEngine N0";
+        options.Title = "UniverseEngine";
         options.Size = benchmark ? new(FrameBenchmark.Width, FrameBenchmark.Height) : new(settings.Width, settings.Height);
         options.UpdatesPerSecond = 0;
         options.FramesPerSecond = 0;
@@ -48,6 +70,7 @@ internal static class Program
 
         using IWindow window = Window.Create(options);
         VulkanRenderer? renderer = null;
+        OverviewControls? controls = null;
         FrameBenchmark? measurements = benchmark ? new() : null;
         bool completed = false;
         int presentedFrames = 0;
@@ -57,8 +80,16 @@ internal static class Program
 
         window.Load += () =>
         {
-            renderer = new VulkanRenderer(window.VkSurface ?? throw new InvalidOperationException("GLFW did not create a Vulkan surface."), validation);
+            renderer = new VulkanRenderer(window.VkSurface ?? throw new InvalidOperationException("GLFW did not create a Vulkan surface."),
+                validation, overview is not null);
             Console.WriteLine($"Vulkan device: {renderer.DeviceName}. Validation enabled: {validation}.");
+            if (overview is not null)
+            {
+                controls = new OverviewControls(window, overview);
+                Console.WriteLine(FormattableString.Invariant(
+                    $"Overview seed {overview.Seed:R}: {overview.Bodies.Length - 1} planets, {overview.Bodies.Count(p => p.Ring.HasValue)} rings."));
+                Console.WriteLine("Drag left to orbit, right to pan, wheel to zoom. Tab selects, F focuses, Home resets, Esc closes.");
+            }
         };
 
         window.Render += _ =>
@@ -68,7 +99,7 @@ internal static class Program
 
             VulkanRenderer backend = renderer!;
             Vector2D<int> size = window.FramebufferSize;
-            FrameTiming? timing = backend.Render((uint)Math.Max(0, size.X), (uint)Math.Max(0, size.Y));
+            FrameTiming? timing = backend.Render((uint)Math.Max(0, size.X), (uint)Math.Max(0, size.Y), controls?.Frame);
             if (timing is not { } frame)
                 return;
 
@@ -95,7 +126,8 @@ internal static class Program
 
             if (measurements?.Add(frame, backend.SwapchainGeneration, backend.Width, backend.Height) == true)
             {
-                measurements.Print(backend.DeviceName, validation, backend.ReadDeviceLocalHeapUsageBytes());
+                measurements.Print(backend.DeviceName, validation, backend.ReadDeviceLocalHeapUsageBytes(),
+                    overview?.Seed, backend.OverviewDepthAllocationBytes);
                 completed = true;
                 window.Close();
             }
@@ -108,6 +140,8 @@ internal static class Program
             window.Run(() =>
             {
                 window.DoEvents();
+                if (!benchmark && !smoke && !window.IsClosing)
+                    controls?.Poll();
                 if (window.IsClosing)
                     return;
                 window.DoRender();
@@ -115,7 +149,8 @@ internal static class Program
         }
         finally
         {
-            renderer?.Dispose();
+            try { controls?.Dispose(); }
+            finally { renderer?.Dispose(); }
         }
 
         if (renderer is null || !renderer.ShutdownSucceeded || ((smoke || benchmark) && !completed) || renderer.ValidationMessages != 0)

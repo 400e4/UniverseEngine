@@ -54,7 +54,7 @@ internal sealed class FrameBenchmark
         return true;
     }
 
-    public void Print(string device, bool validation, ulong? deviceLocalHeapUsageBytes)
+    public void Print(string device, bool validation, ulong? deviceLocalHeapUsageBytes, double? seed, ulong depthAllocationBytes)
     {
         using Process process = Process.GetCurrentProcess();
         var report = new
@@ -66,11 +66,13 @@ internal sealed class FrameBenchmark
             height = Height,
             presentMode = "FIFO",
             validation,
+            workload = seed.HasValue ? "system overview" : "transfer clear",
+            seed,
             warmupFrames = WarmupFrames,
             frames = MeasuredFrames,
             frameMilliseconds = Percentiles(_frameIntervals),
             cpuRecordSubmitPresentMilliseconds = Percentiles(_cpu),
-            gpuClearMilliseconds = Percentiles(_gpu),
+            gpuMilliseconds = Percentiles(_gpu),
             averageFramesPerSecond = 1000 / _frameIntervals.Average(),
             managedRenderThreadBytes = _measuredManagedBytes,
             managedBytesPerFrame = (double)_measuredManagedBytes / MeasuredFrames,
@@ -79,6 +81,7 @@ internal sealed class FrameBenchmark
             privateBytes = process.PrivateMemorySize64,
             deviceLocalHeapUsageBytes,
             presentationImagePayloadBytes = _presentationImagePayloadBytes,
+            depthAllocationBytes,
         };
         Console.WriteLine(JsonSerializer.Serialize(report));
     }

@@ -45,6 +45,20 @@
         "resolved": "2.23.0",
         "contentHash": "r8PdIVzME8EH0qAgbmRPO87I4GfgR2j8TofT7EMuRJDf1QluoQwnVypDoFJjQ2ZBSRsGYk5unYxxogI05Ogsmw=="
       },
+      "Silk.NET.Shaderc": {
+        "type": "Transitive",
+        "resolved": "2.23.0",
+        "contentHash": "+pXfOhmSCeeMECOo9HMi3C63LVbQ7FBxPFgxPKOT6mXD8Gg/90Wt4fLX4LqUuVbGid5LW6BXAUu1g17XQoawdA==",
+        "dependencies": {
+          "Silk.NET.Core": "2.23.0",
+          "Silk.NET.Shaderc.Native": "2.23.0"
+        }
+      },
+      "Silk.NET.Shaderc.Native": {
+        "type": "Transitive",
+        "resolved": "2.23.0",
+        "contentHash": "H6OMLIWdh2HITvkmj+ALs8LTIdQvQ2/JTtkDXinVbJ3xxrQIBXhVmc9jnuTQ67YDybGlENSMrgthzhLwK0rjnQ=="
+      },
       "Silk.NET.Vulkan": {
         "type": "Transitive",
         "resolved": "2.23.0",
@@ -88,6 +102,12 @@
       "universe.core": {
         "type": "Project"
       },
+      "universe.generation": {
+        "type": "Project",
+        "dependencies": {
+          "Universe.Core": "[1.0.0, )"
+        }
+      },
       "universe.rendering": {
         "type": "Project",
         "dependencies": {
@@ -97,6 +117,7 @@
       "universe.rendering.vulkan": {
         "type": "Project",
         "dependencies": {
+          "Silk.NET.Shaderc": "[2.23.0, )",
           "Silk.NET.Vulkan": "[2.23.0, )",
           "Silk.NET.Vulkan.Extensions.EXT": "[2.23.0, )",
           "Silk.NET.Vulkan.Extensions.KHR": "[2.23.0, )",

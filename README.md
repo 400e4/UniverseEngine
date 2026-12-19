@@ -1,7 +1,7 @@
 # UniverseEngine
 
 Desktop-first C# engine for deterministic universe simulation and Vulkan rendering.
-N0 provides the solution, headless foundations and a native presentation smoke test.
+The native desktop shows the deterministic N1 planetary system in a Vulkan overview.
 
 ## Build and test
 
@@ -18,12 +18,13 @@ dotnet test UniverseEngine.slnx -c Release --no-build --no-restore
 
 Use a graphical session, a Vulkan 1.2 driver and an adapter with a queue family
 that supports graphics, presentation and timestamps on the window surface.
-N0 desktop acceptance was verified on Windows. The default app clears and
-presents a window until it closes. The authored startup settings are in
+The default view opens the canonical automatic system for seed 31. Pass
+`--seed <integer>` to choose another system. The authored startup settings are in
 [desktop.v1.json](assets/config/desktop.v1.json).
 
 ```sh
 dotnet run --project src/Universe.Desktop -c Release --no-build
+dotnet run --project src/Universe.Desktop -c Release --no-build -- --seed 14
 ```
 
 Install the Vulkan SDK validation layers for the automated smoke check.
@@ -36,8 +37,9 @@ validation warnings or errors, timeout, or shutdown failure.
 dotnet run --project src/Universe.Desktop -c Release --no-build -- --smoke
 ```
 
-For manual validation use `--validate`. For timing and memory collection at
-1920×1080, see the [benchmark protocol and baseline](benchmarks/README.md).
+For manual validation use `--validate`. See the [overview guide](docs/SYSTEM-OVERVIEW.md)
+for controls and display scale, and the [benchmark protocol](benchmarks/README.md)
+for timing and memory collection at 1920×1080.
 
 ## Project references
 

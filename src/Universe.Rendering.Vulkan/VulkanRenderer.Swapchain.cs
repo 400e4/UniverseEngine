@@ -11,6 +11,10 @@ public sealed unsafe partial class VulkanRenderer
     private Extent2D _extent;
     private bool _recreate = true;
     private (uint Width, uint Height) _requestedSize;
+    private OverviewTargets? _overviewTargets;
+
+    private ImageUsageFlags SwapchainUsage => _drawOverview
+        ? ImageUsageFlags.ColorAttachmentBit : ImageUsageFlags.TransferDstBit;
 
     public uint Width => _extent.Width;
     public uint Height => _extent.Height;
@@ -24,15 +28,18 @@ public sealed unsafe partial class VulkanRenderer
         fixed (SurfaceFormatKHR* entries = formats)
             Check(_surfaceApi.GetPhysicalDeviceSurfaceFormats(device, _surface, &count, entries), "enumerate surface formats");
 
+        SurfaceFormatKHR? fallback = null;
         foreach (SurfaceFormatKHR format in formats.AsSpan(0, (int)count))
         {
             if (format.Format == Format.Undefined)
                 return new SurfaceFormatKHR(Format.B8G8R8A8Unorm, format.ColorSpace);
-            if (format.Format is Format.B8G8R8A8Unorm or Format.R8G8B8A8Unorm or Format.B8G8R8A8Srgb or Format.R8G8B8A8Srgb)
+            if (format.Format is Format.B8G8R8A8Srgb or Format.R8G8B8A8Srgb && _drawOverview)
                 return format;
+            if (format.Format is Format.B8G8R8A8Unorm or Format.R8G8B8A8Unorm or Format.B8G8R8A8Srgb or Format.R8G8B8A8Srgb)
+                fallback ??= format;
         }
 
-        return null;
+        return fallback;
     }
 
     private bool EnsureSwapchain(uint width, uint height)
@@ -64,7 +71,7 @@ public sealed unsafe partial class VulkanRenderer
             ImageColorSpace = format.ColorSpace,
             ImageExtent = extent,
             ImageArrayLayers = 1,
-            ImageUsage = ImageUsageFlags.TransferDstBit,
+            ImageUsage = SwapchainUsage,
             ImageSharingMode = SharingMode.Exclusive,
             PreTransform = caps.CurrentTransform,
             CompositeAlpha = ChooseCompositeAlpha(caps.SupportedCompositeAlpha),
@@ -80,6 +87,7 @@ public sealed unsafe partial class VulkanRenderer
 
         SwapchainKHR replacement = default;
         Semaphore[] semaphores = [];
+        OverviewTargets? targets = null;
         try
         {
             Check(_swapchainApi.CreateSwapchain(_device, &createInfo, null, out replacement), "create swapchain");
@@ -93,10 +101,14 @@ public sealed unsafe partial class VulkanRenderer
             for (int i = 0; i < semaphores.Length; i++)
                 semaphores[i] = CreateSemaphore();
 
-            DestroySwapchain(_swapchain, _presentReady);
+            if (_drawOverview)
+                targets = CreateOverviewTargets(images, format.Format, extent);
+
+            DestroySwapchain(_swapchain, _presentReady, _overviewTargets);
             _swapchain = replacement;
             _images = images;
             _presentReady = semaphores;
+            _overviewTargets = targets;
             _extent = extent;
             _requestedSize = (width, height);
             _recreate = false;
@@ -105,7 +117,7 @@ public sealed unsafe partial class VulkanRenderer
         }
         catch
         {
-            DestroySwapchain(replacement, semaphores);
+            DestroySwapchain(replacement, semaphores, targets);
             throw;
         }
     }
@@ -121,8 +133,10 @@ public sealed unsafe partial class VulkanRenderer
         return CompositeAlphaFlagsKHR.InheritBitKhr;
     }
 
-    private void DestroySwapchain(SwapchainKHR swapchain, Semaphore[] semaphores)
+    private void DestroySwapchain(SwapchainKHR swapchain, Semaphore[] semaphores, OverviewTargets? targets)
     {
+        if (targets is not null)
+            DestroyOverviewTargets(targets);
         foreach (Semaphore semaphore in semaphores)
             if (semaphore.Handle != 0)
                 _vk.DestroySemaphore(_device, semaphore, null);
