@@ -27,7 +27,11 @@ public sealed class PlanetarySystemGenerator(StellarCatalog stellarCatalog, Disk
         var disk = formation.Disk;
         var birth = formation.Precursors.Select(p => ProjectBirthPlanet(p, disk.LuminosityW)).ToImmutableArray();
         var result = new PlanetarySystem(stellar, formation, birth, birth,
-            stellar.TotalHostLuminosityW, disk.SnowLineM, null, null);
+            stellar.TotalHostLuminosityW, disk.SnowLineM, null, null)
+        {
+            SourceBounds = stellar.Multiple is { } companionBounds
+                ? new(companionBounds.InnerBoundM, companionBounds.OuterBoundM) : bounds,
+        };
 
         if (stellar.Multiple is { } multiple)
         {

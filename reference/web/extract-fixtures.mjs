@@ -203,6 +203,59 @@ document.body.dataset.parity = btoa(unescape(encodeURIComponent(JSON.stringify(c
     };
     write(process.argv[3], result.catalog);
     write(process.argv[4], {schemaVersion:1, sourceSha256:sha256, cases:result.cases});
+} else if (process.argv[2] === '--secondary-probes') {
+    const result = runInNewContext(generation + `
+    const canonicalBins = inputsForFixtures.map(input => {
+        const pop = MinorBodies.build(generate(input));
+        return pop.regions.map(({id,bins}) => ({id,bins}));
+    });
+    const inputFor = seed => ({...inputsForFixtures[0], seed, population:'auto'});
+    const planetProbes = [
+        {name:'tidal lock', input:inputFor(0), ordinal:14},
+        {name:'retrograde', input:inputFor(4), ordinal:18},
+        {name:'white dwarf ring and moons', input:inputFor(31), ordinal:27},
+        {name:'moved moon', input:inputFor(36), ordinal:19},
+        {name:'rejected moon', input:inputFor(406), ordinal:2},
+        {name:'wide fractional seed', input:{...inputsForFixtures[0],seed:4294967338.75}},
+    ].map(({name,input,ordinal}) => {
+        const original = generateBirth;
+        let born;
+        generateBirth = p => {
+            const s = original(p);
+            born = s.planets.map(({i,rotation,satellites}) => ({i,rotation,satellites}));
+            return s;
+        };
+        const system = generate(input);
+        generateBirth = original;
+        const {i,rotation,satellites} = ordinal === undefined ? system.planets[0] : system.planets.find(p => p.i === ordinal);
+        return {name,input,current:{i,rotation,satellites},birth:born.find(p => p.i === i)};
+    });
+    const emptyPopulations = [
+        {name:'multiple evolution', input:inputFor(32)},
+        {name:'neutron star', input:inputFor(111)},
+        {name:'black hole', input:inputFor(5061)},
+        {name:'clipped multiple', input:inputFor(152)},
+        {name:'synthetic zero disk', input:{...inputsForFixtures[0],disk:0}},
+        {name:'synthetic clipped manual', input:{...inputsForFixtures[0],bounds:[36,40]}},
+    ].map(({name,input}) => ({name,input,population:MinorBodies.build(generate(input))}));
+    const pop = MinorBodies.build(generate(inputsForFixtures[0]));
+    const selected = pop.regions.flatMap(g => [7, 2**32+7, 2**37+7, g.count-1, g.count+g.dwarf-1]
+        .filter((i,k,all) => all.indexOf(i) === k).map(index => ({index,region:g.id,body:MinorBodies.materialize(pop,g.id,index)})));
+    // A single synthetic bin isolates indexed RNG and the inclusive last safe index.
+    const synthetic = {seed:4294967338.75,host:'AB',m:2,regions:[{
+        id:'outer',kind:'outer',a:2,b:10,count:Number.MAX_SAFE_INTEGER,dwarf:1,
+        dm:1e20,density:1200,seed:-123456789,
+        bins:[{start:0,count:Number.MAX_SAFE_INTEGER,unit:1e10,radius:Math.cbrt(3e10/(4*Math.PI*1200))}]
+    }]};
+    const highIndices = [0,2**32,2**52,Number.MAX_SAFE_INTEGER-1,Number.MAX_SAFE_INTEGER]
+        .map(index => ({index,body:MinorBodies.materialize(synthetic,'outer',index)}));
+    const catalog = {version:1,rotation:cfg.rotation,satellites:cfg.satellites,minorBodies:MinorBodies.config};
+    ({catalog,canonicalBins,planetProbes,emptyPopulations,selected,highIndices,synthetic})
+    `, {inputsForFixtures:inputs}, {filename:'G4.5.2 secondaries',timeout:5000});
+    const {catalog, ...probes} = result;
+    const write = (path, value) => writeFileSync(path, JSON.stringify(canonicalize(value), null, 2) + '\n');
+    write(process.argv[3], catalog);
+    write(process.argv[4], {schemaVersion:1, sourceSha256:sha256, ...probes});
 } else if (process.argv[2] === '--planet-probes') {
     // Inject only the synthetic precursors. The archive still computes the projection.
     const projection = ' let planets=stable.map';

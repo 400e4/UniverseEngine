@@ -37,10 +37,10 @@ recomputes temperature, thermal regime and the snow line. Multiple systems
 retain the birth orbits and snow line while updating the host light. Any evolved
 component causes removal of every birth planet in order.
 
-The next intrinsic checkpoint consumers are rotation and satellites. Ring,
-minor-body, orbital propagation, atmosphere, appearance, and terrain fields
-are deferred as well. In the archive the rotation and satellite calls use
-their own streams and neither changes the intrinsic fields compared here.
+[Secondary generation](SECONDARY-BODIES.md) consumes these intrinsic
+checkpoints for rotation, satellites, rings and minor bodies. The projection
+preserves the intrinsic fields and the formation RNG continuation. Orbital
+propagation, atmosphere, appearance and terrain remain downstream.
 
 ## Verification
 
