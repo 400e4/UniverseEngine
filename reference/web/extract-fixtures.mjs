@@ -90,6 +90,41 @@ ${canonicalize.toString()}
 document.body.dataset.parity = btoa(unescape(encodeURIComponent(JSON.stringify(canonicalize(${capture})))));
 </script>`;
     writeFileSync(process.argv[3], html + probe);
+} else if (process.argv[2] === '--disk-probes') {
+    const original = section('function generateBirth(p){', ' let embryos=[];');
+    const emptyReturn = 'return {stellar:star,p,solid:0,gas:0,snow,L,planets:[],zones:[]};';
+    assert(original.includes(emptyReturn), 'Missing empty-disk return');
+    // Throw a private sentinel to stop the outer generate() before stellar postprocessing.
+    const instrumented = original.replace(emptyReturn,
+        'throw { diskProbe, p, d, total, rawSolid:solid, rawGas:gas, solid:0, gas:0, snow, L, zones:[], next:r() };')
+        + 'throw { diskProbe, p, d, total, rawSolid:solid, rawGas:gas, solid, gas, snow, L, scatter, zones, next:r() }; }\n';
+    const probeCode = generation.replace(section('function generateBirth(p){', 'cfg.visual='), instrumented);
+    const result = runInNewContext(probeCode + `
+        const diskProbe = {};
+        const cases = [...inputsForFixtures, {...inputsForFixtures[0], bounds:[36,40]}];
+        ({
+            catalog: { version:1, disk:cfg.disk, thermal:cfg.thermal,
+                formation: Object.fromEntries(['zones','regionalScatter','systemScatter','iceBoost',
+                    'snowTemperature','gasEfficiency'].map(key => [key,cfg.formation[key]])) },
+            cases: cases.map(input => {
+                try {
+                    if (input.bounds) generateBirth(input);
+                    else generate(input);
+                    throw new Error('Missing disk capture');
+                } catch (capture) {
+                    if (capture.diskProbe !== diskProbe) throw capture;
+                    const {p,d,total,rawSolid,rawGas,solid,gas,snow,L,scatter,zones,next} = capture;
+                    return { input, synthetic: Boolean(input.bounds),
+                        scattered: {mass:p.mass, metal:p.metal, disk:p.disk, life:p.life},
+                        bounds: [d.innerAU,d.outerAU], total,rawSolid,rawGas,solid,gas,snow,L,
+                        scatter:scatter ?? null, zones:zones.map((z,i)=>({...z,i})), next };
+                }
+            }),
+        })
+    `, { inputsForFixtures: inputs }, { timeout: 5000 });
+    const write = (path, value) => writeFileSync(path, JSON.stringify(canonicalize(value), null, 2) + '\n');
+    write(process.argv[3], result.catalog);
+    write(process.argv[4], {schemaVersion: 1, sourceSha256: sha256, cases: result.cases});
 } else if (process.argv[2] === '--stellar-probes') {
     const probes = runInNewContext(generation + `
         const input = seed => ({ seed, mass: 1, metal: 0, disk: 3, life: 3, population: 'auto' });
