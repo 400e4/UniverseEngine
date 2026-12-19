@@ -15,3 +15,4 @@
 | [0011](0011-end-to-end-validation.md) | Reproducible source/native parity and bounded batch validation |
 | [0012](0012-orbital-propagation-and-reference-frames.md) | Deterministic orbital propagation and kinematic frames |
 | [0013](0013-n2-vulkan-orbital-overview.md) | N2 orbital state in the Vulkan overview |
+| [0014](0014-cpu-surface-query.md) | N3.1 CPU planetary surface query contract |

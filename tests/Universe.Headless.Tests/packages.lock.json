@@ -119,6 +119,12 @@
         "dependencies": {
           "Universe.Core": "[1.0.0, )"
         }
+      },
+      "universe.terrain": {
+        "type": "Project",
+        "dependencies": {
+          "Universe.Core": "[1.0.0, )"
+        }
       }
     }
   }

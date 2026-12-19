@@ -16,6 +16,11 @@ extracted with [extract-surface-fixtures.mjs](extract-surface-fixtures.mjs). It
 does not contain GPU observations; the archive's interactive browser comparison
 is described in the audit.
 
+The targeted nonzero-season and climate-lock CPU probes are stored in
+[surface-season-probes.v1.json](surface-season-probes.v1.json) and regenerated
+with [extract-surface-season-probes.mjs](extract-surface-season-probes.mjs).
+They use the same archived source slices and do not alter the N3.0 fixture.
+
 SHA-256 (original and archive)
 
 ```text

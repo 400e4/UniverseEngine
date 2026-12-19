@@ -40,6 +40,11 @@
     <ProjectReference Include="..\..\src\Universe.Simulation\Universe.Simulation.csproj" />
     <ProjectReference Include="..\..\src\Universe.Streaming\Universe.Streaming.csproj" />
     <ProjectReference Include="..\..\src\Universe.Generation\Universe.Generation.csproj" />
+    <ProjectReference Include="..\..\src\Universe.Terrain\Universe.Terrain.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <None Include="../../reference/web/surface-fixtures.v1.json" Link="surface-fixtures.v1.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../../reference/web/surface-season-probes.v1.json" Link="surface-season-probes.v1.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
 </Project>
