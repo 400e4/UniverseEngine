@@ -1,0 +1,43 @@
+{
+  "evolution": {
+    "engulfFactor": 1.5,
+    "giantFraction": 0.12,
+    "giantLuminosityFactor": 100,
+    "giantRadiusFactor": 45,
+    "supernovaSurvival": false,
+    "whiteDwarfCooling": 0.025
+  },
+  "manualAgeGyr": 4.5,
+  "manualLuminosityExponent": 3.5,
+  "multiple": {
+    "binaryChance": 0.32,
+    "maxSeparation": 200,
+    "minSeparation": 0.08,
+    "outerRatio": 15,
+    "tripleChance": 0.08
+  },
+  "population": {
+    "activityCeiling": 8,
+    "activityFloor": 0.25,
+    "breakMass": 0.5,
+    "diskLifeExponent": -0.55,
+    "diskMassExponent": 0.25,
+    "highSlope": 2.3,
+    "lowSlope": 1.3,
+    "maxAge": 10,
+    "maxMass": 60,
+    "metalMean": -0.1,
+    "metalScatter": 0.35,
+    "minMass": 0.08
+  },
+  "stellar": {
+    "exposure": 1,
+    "maxKelvin": 14000,
+    "metalTemperatureExponent": -0.035,
+    "minKelvin": 2400,
+    "radiusExponent": 0.8,
+    "solarKelvin": 5772,
+    "spectralStrength": 1
+  },
+  "version": 1
+}
