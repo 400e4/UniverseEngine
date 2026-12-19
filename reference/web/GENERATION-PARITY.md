@@ -78,3 +78,8 @@ planets before stellar evolution and additional evolved systems. The probe
 labels synthetic configuration overrides and injects synthetic precursors only
 for the classification boundaries. The archive evaluates the projection and
 evolution formulas in every probe.
+
+The [N1.3 secondary probes](../../docs/SECONDARY-BODIES.md) capture archived
+satellite branches and mass bins alongside the canonical fixtures. They also
+materialize indices above 32 bits and include a labeled synthetic region
+that reaches the archive's exact integer limit.
