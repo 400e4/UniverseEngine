@@ -123,6 +123,12 @@
           "Silk.NET.Vulkan.Extensions.KHR": "[2.23.0, )",
           "Universe.Rendering": "[1.0.0, )"
         }
+      },
+      "universe.simulation": {
+        "type": "Project",
+        "dependencies": {
+          "Universe.Core": "[1.0.0, )"
+        }
       }
     }
   }

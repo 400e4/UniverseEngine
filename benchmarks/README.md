@@ -57,6 +57,27 @@ own baseline in the [architecture](../docs/ARCHITECTURE.md).
 
 ## N2.V system overview
 
+The integrated N2 overview was measured on 2026-12-19 using seed 42, 1 solar
+mass, [Fe/H] 0, 3% disk fraction, 3 Myr lifetime and procedural population. The
+system contained a 2-star S-type multiple, four planets and one moon. Hardware
+was Windows 10 x64 build 19045 with an NVIDIA GeForce GTX 1050, at 1920×1080,
+FIFO and validation disabled. The run used .NET runtime 10.0.12, 120 warmup
+frames and 600 samples, with one submission in flight.
+
+| Measurement | p50 | p95 | p99 |
+| --- | ---: | ---: | ---: |
+| Frame interval | 16.666 ms | 16.713 ms | 16.934 ms |
+| CPU record/submit/present | 16.574 ms | 16.606 ms | 16.702 ms |
+| GPU overview | 0.071 ms | 0.073 ms | 0.085 ms |
+
+Throughput averaged 60.002 FPS. Managed render-thread allocation was 53,056
+bytes per frame (31,833,600 bytes across the 600 sampled frames). The managed
+heap was 2,662,664 bytes, working set 178,503,680 bytes, private memory
+232,062,976 bytes, estimated device-local heap usage 126,136,320 bytes, swapchain
+payload 24,883,200 bytes and depth allocation 8,847,360 bytes. The validation
+layer was unavailable on the machine, so this timing run does not establish a
+clean validation smoke result.
+
 ```sh
 dotnet run --project src/Universe.Desktop -c Release --no-build -- --benchmark-scene --seed 31
 ```

@@ -23,6 +23,8 @@ void main() {
         } else {
             float diffuse = max(dot(n, draw.light.xyz), 0);
             color *= .25 + .75 * diffuse;
+            float longitude = fract(surface.x + draw.color.a / 6.28318530718);
+            color *= .87 + .13 * cos(longitude * 2 * 3.14159265 * 6);
         }
         color += draw.shape.w * pow(1 - facing, 3) * vec3(.15, .39, .61);
     } else if (draw.shape.x == 2) {

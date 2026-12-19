@@ -41,38 +41,51 @@ public sealed unsafe partial class VulkanRenderer
         var camera = frame.Camera;
         var draw = new OverviewDraw
         {
-            Projection = camera.ViewProjection((double)_extent.Width / _extent.Height, frame.System.Extent),
+            Projection = camera.ViewProjection((double)_extent.Width / _extent.Height, frame.System),
         };
         float gamma = targets.ManualGamma ? 1 : 0;
-        float guideHalfWidth = (float)Math.Clamp(camera.Distance * .0018, .025, .24);
+        float guideHalfWidth = (float)(camera.WorldUnitsPerPixel(_extent.Height) * .65);
+        foreach (var guide in frame.System.OrbitGuides)
+        {
+            draw.CenterRadius = new(camera.Relative(frame.System.IsPhysicalScale
+                ? guide.PhysicalParentPosition : guide.OverviewParentPosition),
+                (float)guide.Elements.SemiMajorAxisMetres);
+            draw.Color = new(.18f, .24f, .34f, 1);
+            draw.Shape = new(frame.System.IsPhysicalScale ? 3 : 4, (float)guide.Elements.Eccentricity,
+                (float)guide.Elements.AscendingNodeRadians, (float)guide.Elements.InclinationRadians);
+            draw.Light = new((float)guide.Elements.ArgumentOfPeriapsisRadians, guideHalfWidth, 0, gamma);
+            DrawOverviewPrimitive(&draw, 128 * 6);
+        }
+
         foreach (var body in frame.System.Bodies.AsSpan())
         {
-            bool star = body.DisplayOrbit == 0;
+            bool star = body.IsStar;
             bool selected = body.Id == frame.SelectedId;
-            if (!star)
-            {
-                float orbit = (float)body.DisplayOrbit;
-                float phase = (float)Math.Atan2(body.Position.Z, body.Position.X);
-                float gap = (float)(1.25 * (body.Ring?.OuterRadius ?? body.DisplayRadius) / orbit);
-                draw.CenterRadius = new(camera.Relative(default), orbit + guideHalfWidth);
-                draw.Shape = new(1, orbit - guideHalfWidth, phase, gap);
-                draw.Color = selected ? new(.19f, .42f, .69f, 1) : new(.026f, .050f, .087f, 1);
-                draw.Light = new(0, 0, 0, gamma);
-                DrawOverviewPrimitive(&draw, 128 * 6);
-            }
-
-            var center = camera.Relative(body.Position);
+            var center = camera.Relative(body.Position(frame.System.ScaleMode));
             if (body.Ring is { } ring)
             {
-                draw.CenterRadius = new(center, (float)ring.OuterRadius);
+                draw.CenterRadius = new(center, (float)(frame.System.IsPhysicalScale ? ring.OuterRadiusM : ring.OverviewOuterRadius));
                 draw.Color = new(ring.Color * .65f, 1);
-                draw.Shape = new(2, (float)ring.InnerRadius, 0, 0);
+                draw.Shape = new(2, (float)(frame.System.IsPhysicalScale ? ring.InnerRadiusM : ring.OverviewInnerRadius), 0, 0);
+                draw.Light = new((float)ring.Normal.X, (float)ring.Normal.Y, (float)ring.Normal.Z, gamma);
                 DrawOverviewPrimitive(&draw, 128 * 6);
             }
-            var light = star ? Vector3.Zero : Vector3.Normalize(new Vector3(
-                -(float)body.Position.X, 0, -(float)body.Position.Z));
-            draw.CenterRadius = new(center, (float)body.DisplayRadius);
-            draw.Color = new(body.Color, 1);
+            Vector3 light = Vector3.Zero;
+            if (!star)
+            {
+                Vector3 lightPosition = camera.Relative(frame.System.IsPhysicalScale
+                    ? body.PhysicalLightPosition : body.OverviewLightPosition);
+                Vector3 delta = lightPosition - center;
+                if (delta.LengthSquared() > 0) light = Vector3.Normalize(delta);
+            }
+            double radius = body.DrawRadius(frame.System.ScaleMode);
+            if (!frame.System.IsPhysicalScale)
+            {
+                double markerPixels = body.IsStar ? 6 : body.Key.Contains(".L", StringComparison.Ordinal) ? 2.5 : 4;
+                radius = Math.Max(radius, camera.WorldUnitsPerPixel(_extent.Height) * markerPixels);
+            }
+            draw.CenterRadius = new(center, (float)radius);
+            draw.Color = new(body.Color, (float)body.RotationPhaseRadians);
             draw.Shape = new(0, 0, star ? 1 : 0, selected ? 1 : 0);
             draw.Light = new(light, gamma);
             DrawOverviewPrimitive(&draw, 28 * 18 * 6);

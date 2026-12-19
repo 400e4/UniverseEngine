@@ -2,6 +2,7 @@ using System.Diagnostics;
 using System.Globalization;
 using Silk.NET.Maths;
 using Silk.NET.Windowing;
+using Universe.Generation;
 using Universe.Rendering;
 using Universe.Rendering.Vulkan;
 
@@ -9,7 +10,7 @@ namespace Universe.Desktop;
 
 internal static class Program
 {
-    private const string Usage = "Usage: Universe.Desktop [--seed <integer>] [--validate] [--smoke | --benchmark | --benchmark-scene]";
+    private const string Usage = "Usage: Universe.Desktop [--seed <integer>] [--mass <solar>] [--metallicity <dex>] [--disk-percent <percent>] [--lifetime <Myr>] [--population <procedural|manual>] [--view <overview|physical>] [--validate] [--smoke | --benchmark | --benchmark-scene]";
 
     private static int Main(string[] args)
     {
@@ -20,7 +21,10 @@ internal static class Program
         }
 
         bool smoke = false, benchmark = false, benchmarkScene = false, validation = false;
-        double seed = OverviewScene.DefaultSeed;
+        long seed = (long)OverviewScene.DefaultSeed;
+        double massSolar = 1, metallicity = 0, diskPercent = 3, lifetimeMyr = 3;
+        bool automatic = true;
+        OverviewScaleMode scaleMode = OverviewScaleMode.Compressed;
         for (int i = 0; i < args.Length; i++)
         {
             switch (args[i])
@@ -34,10 +38,26 @@ internal static class Program
                     seed = parsed;
                     i++;
                     break;
+                case "--mass" when ReadDouble(args, ref i, out double mass): massSolar = mass; break;
+                case "--metallicity" when ReadDouble(args, ref i, out double iron): metallicity = iron; break;
+                case "--disk-percent" when ReadDouble(args, ref i, out double disk): diskPercent = disk; break;
+                case "--lifetime" when ReadDouble(args, ref i, out double life): lifetimeMyr = life; break;
+                case "--population" when i + 1 < args.Length && args[i + 1] is "procedural" or "manual":
+                    automatic = args[++i] == "procedural";
+                    break;
+                case "--view" when i + 1 < args.Length && args[i + 1] is "overview" or "physical":
+                    scaleMode = args[++i] == "physical" ? OverviewScaleMode.Physical : OverviewScaleMode.Compressed;
+                    break;
                 default:
                     Console.Error.WriteLine(Usage);
                     return 2;
             }
+        }
+        if (massSolar is < .08 or > 60 || metallicity is < -2.5 or > .7
+            || diskPercent is < .1 or > 10 || lifetimeMyr is < .5 or > 10)
+        {
+            Console.Error.WriteLine("Invalid generation settings. Mass must be 0.08–60 solar, metallicity −2.5–0.7 dex, disk 0.1–10%, and lifetime 0.5–10 Myr.");
+            return 2;
         }
         if ((smoke && (benchmark || benchmarkScene)) || (benchmark && benchmarkScene))
         {
@@ -47,8 +67,10 @@ internal static class Program
 
         try
         {
-            var overview = benchmark ? null : OverviewScene.Create(seed);
-            return Run(smoke, benchmark || benchmarkScene, smoke || validation, overview);
+            var input = new StellarGenerationInput(seed, automatic, massSolar * StellarUnits.SolarMassKg,
+                metallicity, diskPercent, lifetimeMyr * StellarUnits.MyrSeconds);
+            var overview = benchmark ? null : OverviewScene.Create(input);
+            return Run(smoke, benchmark || benchmarkScene, smoke || validation, overview, scaleMode);
         }
         catch (Exception error)
         {
@@ -57,7 +79,17 @@ internal static class Program
         }
     }
 
-    private static int Run(bool smoke, bool benchmark, bool validation, SystemOverview? overview)
+    private static bool ReadDouble(string[] args, ref int index, out double value)
+    {
+        value = 0;
+        if (index + 1 >= args.Length || !double.TryParse(args[index + 1], NumberStyles.Float,
+                CultureInfo.InvariantCulture, out value) || !double.IsFinite(value)) return false;
+        index++;
+        return true;
+    }
+
+    private static int Run(bool smoke, bool benchmark, bool validation, OverviewSceneModel? overview,
+        OverviewScaleMode scaleMode)
     {
         DesktopSettings settings = DesktopSettings.Load();
         var options = WindowOptions.DefaultVulkan;
@@ -85,10 +117,11 @@ internal static class Program
             Console.WriteLine($"Vulkan device: {renderer.DeviceName}. Validation enabled: {validation}.");
             if (overview is not null)
             {
-                controls = new OverviewControls(window, overview);
+                controls = new OverviewControls(window, overview, scaleMode);
+                var c = overview.Configuration;
                 Console.WriteLine(FormattableString.Invariant(
-                    $"Overview seed {overview.Seed:R}: {overview.Bodies.Length - 1} planets, {overview.Bodies.Count(p => p.Ring.HasValue)} rings."));
-                Console.WriteLine("Drag left to orbit, right to pan, wheel to zoom. Tab selects, F focuses, Home resets, Esc closes.");
+                    $"Generated seed {c.Seed}: {overview.GeneratedSystem.Intrinsic.Planets.Length} planets, {overview.GeneratedSystem.Planets.Sum(p => p.Satellites.Moons.Length)} moons, {overview.Multiplicity}. Effective input: {c.StellarMassSolar:G4} solar masses, [Fe/H] {c.MetallicityDex:G3}, disk {c.DiskPercent:G3}%, lifetime {c.DiskLifetimeMyr:G3} Myr, {c.Population}."));
+                Console.WriteLine("Drag left/right-click to orbit or pan; wheel zooms. Tab selects; F focuses; T tracks; Space pauses; -/= changes time scale; Left/Right seeks one day; R resets time; M toggles physical/compressed view; Home resets time and camera; Esc closes.");
             }
         };
 
@@ -127,7 +160,7 @@ internal static class Program
             if (measurements?.Add(frame, backend.SwapchainGeneration, backend.Width, backend.Height) == true)
             {
                 measurements.Print(backend.DeviceName, validation, backend.ReadDeviceLocalHeapUsageBytes(),
-                    overview?.Seed, backend.OverviewDepthAllocationBytes);
+                    overview?.Configuration.Seed, backend.OverviewDepthAllocationBytes);
                 completed = true;
                 window.Close();
             }

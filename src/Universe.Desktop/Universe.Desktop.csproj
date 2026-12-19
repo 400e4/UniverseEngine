@@ -4,6 +4,7 @@
     <ProjectReference Include="..\Universe.Rendering.Vulkan\Universe.Rendering.Vulkan.csproj" />
     <ProjectReference Include="..\Universe.Rendering\Universe.Rendering.csproj" />
     <ProjectReference Include="..\Universe.Generation\Universe.Generation.csproj" />
+    <ProjectReference Include="..\Universe.Simulation\Universe.Simulation.csproj" />
   </ItemGroup>
 
   <ItemGroup>
