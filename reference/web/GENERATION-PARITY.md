@@ -67,3 +67,8 @@ main-sequence stars, a white dwarf, S/P multiples, rocky and envelope-bearing
 worlds, moons, a ring and minor-body populations. The small set does not
 exercise every remnant, triple systems, custom catalog edits, atmosphere
 resolution, or population statistics.
+
+The [N1.2b formation probes](../../docs/PLANETARY-FORMATION.md) instrument
+`generateBirth` between the end of disk allocation and the planet projection.
+They pin the intermediate growth state, ordering, loss bookkeeping and
+RNG continuation against the same archive.

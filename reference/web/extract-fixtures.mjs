@@ -90,6 +90,119 @@ ${canonicalize.toString()}
 document.body.dataset.parity = btoa(unescape(encodeURIComponent(JSON.stringify(canonicalize(${capture})))));
 </script>`;
     writeFileSync(process.argv[3], html + probe);
+} else if (process.argv[2] === '--formation-probes') {
+    const original = section('function generateBirth(p){', ' let planets=stable.map');
+    let instrumented = original;
+    const replace = (anchor, replacement) => {
+        assert(instrumented.includes(anchor), `Missing formation boundary: ${anchor}`);
+        assert.equal(instrumented.indexOf(anchor), instrumented.lastIndexOf(anchor), anchor);
+        instrumented = instrumented.replace(anchor, replacement);
+    };
+    const before = (anchor, probe) => replace(anchor, probe + anchor);
+    replace('const r=rng(p.seed)', 'const r=formationProbe.trace(rng(p.seed))');
+    replace('return {stellar:star,p,solid:0,gas:0,snow,L,planets:[],zones:[]};',
+        'formationProbe.finish([],[],0,[],0,0,0,0);');
+    before(' let embryos=[];', 'formationProbe.pools(zones);\n');
+    before(' const initial=embryos.length;', "formationProbe.capture('Nucleation',0,embryos,zones,[]);\n");
+    before(' const dt=p.life/f.steps;', "formationProbe.capture('Isolation',0,embryos,zones,[]);\n");
+    const decay = 'z.g*=Math.exp(-f.gasDecay*dt/p.life);';
+    replace(decay, 'formationProbe.decay(z,()=>{' + decay + '});');
+    before('\n }\n embryos=embryos.filter', `
+        if ([1,32,f.steps].includes(step+1))
+            formationProbe.capture('Growth',step+1,embryos,zones,criticalEvents);`);
+    before(' embryos=embryos.filter', 'formationProbe.belowMinimum(embryos,f.minCore);\n');
+    before(' embryos.sort', "formationProbe.capture('Migration',0,embryos,zones,criticalEvents);\n");
+    before('merged++;', "formationProbe.encounter('Merge',e,y,e);");
+    before('e=loser===e?y:e;', "formationProbe.encounter('Ejection',e,y,loser===e?y:e,loser);");
+    replace('e.env-=loss;lostGas+=loss;', 'e.env-=loss;lostGas+=loss;formationProbe.escape(e,loss);');
+    instrumented += 'formationProbe.finish(stable,zones,initial,criticalEvents,merged,ejected,lostSolid,lostGas);}\n';
+    const probeCode = generation.replace(section('function generateBirth(p){', 'cfg.visual='), instrumented);
+    const result = runInNewContext(probeCode + `
+        const zoneRows = zones => zones.map((z,i) => [i,z.a,z.w,z.ice,z.s,z.g]);
+        const precursorRows = embryos => embryos.map(e => [
+            e.i,e.a,e.formationAU,e.core,e.iceMass,e.env,e.birth,e.isolation ?? 0,e.criticalTime ?? null,e.target ?? 0,
+        ]);
+        let formationProbe;
+        const cases = [
+            ...inputsForFixtures,
+            {...inputsForFixtures[0], bounds:[36,40]},
+            {...inputsForFixtures[0], metal:.65, disk:12, life:5},
+            {...inputsForFixtures[0], disk:0},
+            {...inputsForFixtures[0], seed:4, disk:.1},
+            {...inputsForFixtures[0], metal:.65, disk:12, life:5, bounds:[.9,1.01]},
+        ];
+        const keys = [
+            'nucleationRate','nucleationMass','seedCoreFraction','iceCoreFraction','isolationScale','isolationScatter',
+            'feedingZones','steps','growthTime','orbitalGrowthExponent','coreThreshold','coolingTime',
+            'coolingExponent','envelopeRate','gasDecay','minCore','migrationChance','migrationMin','hillSpacing',
+            'mergeChance','escapeStrength','escapeExponent',
+        ];
+        ({
+            catalog: { version:1, formation:Object.fromEntries(keys.map(key => [key,cfg.formation[key]])) },
+            cases: cases.map((input,index) => {
+                let peek, initialSolid = 0, initialGas = 0, decayedGas = 0, filteredSolid = 0, filteredGas = 0;
+                const checkpoints = [], encounters = [], escapes = [], done = {};
+                const state = (embryos,zones,criticalEvents) => ({
+                    precursors:precursorRows(embryos), zones:zoneRows(zones),
+                    criticalEvents:criticalEvents.slice(), next:peek(),
+                });
+                formationProbe = {
+                    // Return the peeked sample on the next real draw. No sample is skipped or replayed.
+                    trace(next) {
+                        let buffered;
+                        peek = () => buffered ??= next();
+                        return () => {
+                            const value = peek();
+                            buffered = undefined;
+                            return value;
+                        };
+                    },
+                    pools(zones) {
+                        for (const z of zones) { initialSolid += z.s; initialGas += z.g; }
+                    },
+                    capture(phase,steps,embryos,zones,events) {
+                        checkpoints.push({phase,steps,...state(embryos,zones,events)});
+                    },
+                    decay(zone,decay) {
+                        const before = zone.g;
+                        decay();
+                        decayedGas += before - zone.g;
+                    },
+                    belowMinimum(embryos,minCore) {
+                        for (const e of embryos) if (!(e.core >= minCore)) {
+                            filteredSolid += e.core;
+                            filteredGas += e.env;
+                        }
+                    },
+                    encounter(kind,incoming,neighbor,survivor,loser) {
+                        encounters.push([kind,incoming.i,neighbor.i,survivor.i,loser?.core ?? 0,loser?.env ?? 0]);
+                    },
+                    escape(e,loss) { escapes.push([e.i,loss]); },
+                    finish(embryos,zones,initial,events,merged,ejected,lostSolid,lostGas) {
+                        throw {done, ...state(embryos,zones,events), initial, merged, ejected, lostSolid,lostGas,
+                            decayedGas, filteredSolid, filteredGas, initialSolid, initialGas, encounters, escapes};
+                    },
+                };
+                try {
+                    if (input.bounds) generateBirth(input);
+                    else generate(input);
+                    throw new Error('Missing end-of-formation capture');
+                } catch (capture) {
+                    if (capture.done !== done) throw capture;
+                    const {done: sentinel, ...final} = capture;
+                    return {input, synthetic:index >= inputsForFixtures.length, checkpoints, final};
+                }
+            }),
+        })
+    `, { inputsForFixtures: inputs }, { timeout: 5000 });
+    const write = (path, value) => {
+        const json = JSON.stringify(canonicalize(value), null, 2)
+            .replace(/\[\n(?:[ \t]+(?:[-\d.e+]+|null|true|false),?\n)+[ \t]*\]/g,
+                row => '[' + JSON.parse(row).map(value => JSON.stringify(value)).join(', ') + ']');
+        writeFileSync(path, json + '\n');
+    };
+    write(process.argv[3], result.catalog);
+    write(process.argv[4], {schemaVersion:1, sourceSha256:sha256, cases:result.cases});
 } else if (process.argv[2] === '--disk-probes') {
     const original = section('function generateBirth(p){', ' let embryos=[];');
     const emptyReturn = 'return {stellar:star,p,solid:0,gas:0,snow,L,planets:[],zones:[]};';
