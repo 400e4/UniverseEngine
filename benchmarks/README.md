@@ -1,4 +1,6 @@
-# N0 benchmark
+# Native Vulkan benchmarks
+
+## N0 transfer clear
 
 The target for native engine workloads is **60 FPS at 1920×1080**, with a
 16.67 ms frame budget. This baseline covers one Vulkan transfer clear plus FIFO
@@ -52,3 +54,28 @@ during the 600 measured frames. The managed heap was 1,593,240 bytes, working se
 usage 117,309,440 bytes and nominal swapchain payload 24,883,200 bytes.
 These figures cover the native N0 smoke workload. The G4.5.2 web workload has its
 own baseline in the [architecture](../docs/ARCHITECTURE.md).
+
+## N2.V system overview
+
+```sh
+dotnet run --project src/Universe.Desktop -c Release --no-build -- --benchmark-scene --seed 31
+```
+
+The N2.V run uses the same CPU, GPU, driver, OS, runtime, 1920×1080 framebuffer
+and nominal 60 Hz FIFO display as the N0 baseline above. The static seed 31
+overview draws one star, ten planets, ten orbit guides and one ring. It warms up
+for 120 frames and samples 600 with validation off. GPU times span the graphics
+frame, including its clears. Queue depth is one GPU submission in flight.
+
+| Elapsed time | p50 | p95 | p99 |
+| --- | ---: | ---: | ---: |
+| Frame interval | 16.666 ms | 16.704 ms | 16.801 ms |
+| CPU record/submit/present | 16.633 ms | 16.653 ms | 16.705 ms |
+| GPU overview | 0.105 ms | 0.115 ms | 0.119 ms |
+
+Average throughput was **60.00 FPS**. The frame median was within the 16.67 ms
+budget for this workload, with p95 and p99 slightly above it. The render
+thread allocated **0 managed bytes** during sampling. The managed heap was
+1,135,968 bytes, working set 164,106,240 bytes, private memory 220,434,432 bytes
+and estimated device-local heap usage 124,784,640 bytes. The swapchain color
+payload was 24,883,200 bytes and the depth allocation was 8,847,360 bytes.
