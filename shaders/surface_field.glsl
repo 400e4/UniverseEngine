@@ -1,4 +1,4 @@
-struct Query { vec4 directionSeason; vec4 seedRadiusTempWater; vec4 airGeoAgeMorph; vec4 erosionVolcanicLatitudeSeason; vec4 lapseHeatTidalTilt; vec4 reliefCoastMountainValley; ivec4 flags; vec4 sites[87]; };
+struct Query { vec4 directionSeason; vec4 seedRadiusTempWater; vec4 airGeoAgeMorph; vec4 erosionVolcanicLatitudeSeason; vec4 lapseHeatTidalTilt; vec4 reliefCoastMountainValley; vec4 sourceRockColor; vec4 sourceAccentColor; vec4 sourceGasColor; vec4 sourceIceTint; vec4 sourceLiquidAbsorption; vec4 sourceLiquidScatter; ivec4 flags; vec4 sites[87]; };
 struct Result { vec4 warpEdge; vec4 masks; vec4 relief; vec4 climate; vec4 elevation; vec4 morphology; vec4 material; vec4 materialWeights0; vec4 materialWeights1; };
 layout(std430, set=0, binding=0) readonly buffer SurfaceBodies { Query items[]; } inputData;
 

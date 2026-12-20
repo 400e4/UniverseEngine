@@ -70,7 +70,7 @@ public sealed unsafe partial class VulkanRenderer
             throw new InvalidOperationException("Overview surface descriptor table exceeds maxStorageBufferRange.");
         var bindings = stackalloc DescriptorSetLayoutBinding[3]
         {
-            new() { Binding = 0, DescriptorType = DescriptorType.StorageBuffer, DescriptorCount = 1, StageFlags = ShaderStageFlags.VertexBit },
+            new() { Binding = 0, DescriptorType = DescriptorType.StorageBuffer, DescriptorCount = 1, StageFlags = ShaderStageFlags.VertexBit | ShaderStageFlags.FragmentBit },
             new() { Binding = 1, DescriptorType = DescriptorType.StorageBuffer, DescriptorCount = 1, StageFlags = ShaderStageFlags.VertexBit },
             new() { Binding = 2, DescriptorType = DescriptorType.StorageBuffer, DescriptorCount = 1, StageFlags = ShaderStageFlags.VertexBit },
         };
@@ -130,6 +130,9 @@ public sealed unsafe partial class VulkanRenderer
                 ErosionVolcanicLatitudeSeason = d.ErosionVolcanicLatitudeSeason,
                 LapseHeatTidalTilt = d.LapseHeatTidalTilt,
                 ReliefCoastMountainValley = d.ReliefCoastMountainValley,
+                SourceRockColor = d.SourceRockColor, SourceAccentColor = d.SourceAccentColor,
+                SourceGasColor = d.SourceGasColor, SourceIceTint = new(d.SourceIceTint.X,d.SourceIceTint.Y,d.SourceIceTint.Z,d.SourceIceCover),
+                SourceLiquidAbsorption = d.SourceLiquidAbsorption, SourceLiquidScatter = d.SourceLiquidScatter,
                 Locked = d.Locked, Flag1 = TerrainMorphologyVersion, Flag2 = d.IsGasBody ? 1 : 0, Flag3=BitConverter.SingleToInt32Bits(d.IceFraction),
             };
             float[] sites = CreateSiteTable(d.Seed % 100000);

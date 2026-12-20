@@ -15,7 +15,7 @@ namespace Universe.Desktop;
 
 internal static class Program
 {
-    private const string Usage = "Usage: Universe.Desktop [--morphology-version <1|2>] [--terrain-preview <orbit|regional|close>] [--terrain-material-contrast <ice|iron|volcanic|sediment>] [--terrain-diagnostics] [--terrain-neutral-material] [--seed <integer>] [--mass <solar>] [--metallicity <dex>] [--disk-percent <percent>] [--lifetime <Myr>] [--population <procedural|manual>] [--view <overview|physical>] [--validate] [--smoke [--no-validation] | --benchmark | --benchmark-scene | --terrain-benchmark | --surface-gpu [--surface-gpu-count <count>]]";
+    private const string Usage = "Usage: Universe.Desktop [--morphology-version <1|2>] [--terrain-preview <orbit|regional|close>] [--terrain-source-appearance] [--terrain-source-preset <rocky|icy|ocean>] [--terrain-material-contrast <ice|iron|volcanic|sediment>] [--terrain-diagnostics] [--terrain-neutral-material] [--seed <integer>] [--mass <solar>] [--metallicity <dex>] [--disk-percent <percent>] [--lifetime <Myr>] [--population <procedural|manual>] [--view <overview|physical>] [--validate] [--smoke [--no-validation] | --benchmark | --benchmark-scene | --terrain-benchmark | --surface-gpu [--surface-gpu-count <count>]]";
 
     private static int Main(string[] args)
     {
@@ -29,6 +29,8 @@ internal static class Program
         int surfaceGpuCount = 4096, morphologyVersion = 2;
         int? terrainPreview = null;
         int? materialContrastMode=null;
+        bool sourceAppearance=false;
+        string sourcePreset="rocky";
         bool materialDebugLayer=false;
         long seed = (long)OverviewScene.DefaultSeed;
         double massSolar = 1, metallicity = 0, diskPercent = 3, lifetimeMyr = 3;
@@ -47,6 +49,9 @@ internal static class Program
                 case "--terrain-material-contrast" when i+1<args.Length && args[i+1] is "ice" or "iron" or "volcanic" or "sediment":
                     materialContrastMode=args[++i] switch {"ice"=>17,"iron"=>18,"volcanic"=>19,_=>20};break;
                 case "--terrain-material-debug-layer":materialDebugLayer=true;break;
+                case "--terrain-source-appearance":sourceAppearance=true;break;
+                case "--terrain-source-preset" when i+1<args.Length && args[i+1] is "rocky" or "icy" or "ocean":
+                    sourcePreset=args[++i];sourceAppearance=true;break;
                 case "--terrain-preview" when i + 1 < args.Length && args[i + 1] is "orbit" or "regional" or "close":
                     terrainPreview = args[++i] switch { "orbit" => 0, "regional" => 2, _ => 4 };
                     break;
@@ -95,7 +100,8 @@ internal static class Program
             var input = new StellarGenerationInput(seed, automatic, massSolar * StellarUnits.SolarMassKg,
                 metallicity, diskPercent, lifetimeMyr * StellarUnits.MyrSeconds);
             var overview = (benchmark && !terrainBenchmark) || surfaceGpu ? null : OverviewScene.Create(input);
-            return Run(smoke, benchmark || benchmarkScene || terrainBenchmark, validation || (smoke && !noValidation), overview, scaleMode, surfaceGpu, surfaceGpu || diagnosticsUi, surfaceGpuCount, terrainBenchmark, diagnosticsUi, morphologyVersion, terrainPreview, terrainDiagnostics, terrainNeutralMaterial,materialContrastMode,materialDebugLayer);
+            if(sourceAppearance) overview?.SetSourceAppearancePreset(sourcePreset);
+            return Run(smoke, benchmark || benchmarkScene || terrainBenchmark, validation || (smoke && !noValidation), overview, scaleMode, surfaceGpu, surfaceGpu || diagnosticsUi, surfaceGpuCount, terrainBenchmark, diagnosticsUi, morphologyVersion, terrainPreview, terrainDiagnostics, terrainNeutralMaterial,materialContrastMode,materialDebugLayer,sourceAppearance);
         }
         catch (Exception error)
         {
@@ -114,7 +120,7 @@ internal static class Program
     }
 
     private static int Run(bool smoke, bool benchmark, bool validation, OverviewSceneModel? overview,
-        OverviewScaleMode scaleMode, bool surfaceGpu, bool surfaceCompute, int surfaceGpuCount, bool terrainBenchmark, bool diagnosticsEnabled, int morphologyVersion, int? terrainPreview, bool terrainDiagnostics, bool terrainNeutralMaterial,int? materialContrastMode,bool materialDebugLayer)
+        OverviewScaleMode scaleMode, bool surfaceGpu, bool surfaceCompute, int surfaceGpuCount, bool terrainBenchmark, bool diagnosticsEnabled, int morphologyVersion, int? terrainPreview, bool terrainDiagnostics, bool terrainNeutralMaterial,int? materialContrastMode,bool materialDebugLayer,bool sourceAppearance)
     {
         DesktopSettings settings = DesktopSettings.Load();
         var options = WindowOptions.DefaultVulkan;
@@ -149,7 +155,7 @@ internal static class Program
         {
             renderer = new VulkanRenderer(window.VkSurface ?? throw new InvalidOperationException("GLFW did not create a Vulkan surface."),
                 validation, overview is not null, surfaceCompute);
-            renderer.TerrainMorphologyVersion=morphologyVersion;
+            renderer.TerrainMorphologyVersion=sourceAppearance?1:morphologyVersion;
             Console.WriteLine($"Vulkan device: {renderer.DeviceName}. Validation enabled: {validation}.");
             if (surfaceGpu)
             {
@@ -162,14 +168,15 @@ internal static class Program
             {
                 controls = diagnosticsUi is null ? new OverviewControls(window, overview, scaleMode)
                     : new OverviewControls(window, overview, scaleMode, diagnosticsUi);
-                if (terrainBenchmark || terrainPreview.HasValue || materialContrastMode.HasValue) controls.BeginTerrainBenchmark(terrainDiagnostics||terrainPreview.HasValue||materialContrastMode.HasValue);
-                if (terrainPreview is { } pose || materialContrastMode.HasValue)
+                if (terrainBenchmark || terrainPreview.HasValue || materialContrastMode.HasValue || sourceAppearance) controls.BeginTerrainBenchmark(terrainDiagnostics||terrainPreview.HasValue||materialContrastMode.HasValue||sourceAppearance);
+                if (terrainPreview is { } pose || materialContrastMode.HasValue || sourceAppearance)
                 {
-                    controls.SetTerrainBenchmarkPose(terrainPreview??2, morphologyVersion);
+                    controls.SetTerrainBenchmarkPose(terrainPreview??2, sourceAppearance?1:morphologyVersion);
                     if (terrainDiagnostics) controls.SetTerrainDebugMode(5, true);
                     if (terrainNeutralMaterial) controls.SetTerrainDebugMode(16, true);
                     if(materialContrastMode is { } contrast) controls.SetTerrainDebugMode(contrast+(materialDebugLayer?4:0),true);
-                    Console.WriteLine(JsonSerializer.Serialize(controls.BenchmarkEvidence(controls.Frame, morphologyVersion)));
+                    if(sourceAppearance) controls.SetTerrainDebugMode(25,true);
+                    Console.WriteLine(JsonSerializer.Serialize(controls.BenchmarkEvidence(controls.Frame, sourceAppearance?1:morphologyVersion)));
                 }
                 var c = overview.Configuration;
                 Console.WriteLine(FormattableString.Invariant(
@@ -712,7 +719,16 @@ internal static class Program
         d.ErosionVolcanicLatitudeSeason.Z, d.ErosionVolcanicLatitudeSeason.W,
         d.LapseHeatTidalTilt.X, d.LapseHeatTidalTilt.Y, d.LapseHeatTidalTilt.Z,
         d.LapseHeatTidalTilt.W, d.Locked != 0, d.ReliefCoastMountainValley.X,
-        d.ReliefCoastMountainValley.Y, d.ReliefCoastMountainValley.Z, d.ReliefCoastMountainValley.W) with { IceFraction=d.IceFraction };
+        d.ReliefCoastMountainValley.Y, d.ReliefCoastMountainValley.Z, d.ReliefCoastMountainValley.W) with
+        {
+            IceFraction=d.IceFraction,
+            SourceRockColor=new(d.SourceRockColor.X,d.SourceRockColor.Y,d.SourceRockColor.Z),
+            SourceAccentColor=new(d.SourceAccentColor.X,d.SourceAccentColor.Y,d.SourceAccentColor.Z),
+            SourceGasColor=new(d.SourceGasColor.X,d.SourceGasColor.Y,d.SourceGasColor.Z),
+            SourceIceTint=new(d.SourceIceTint.X,d.SourceIceTint.Y,d.SourceIceTint.Z), SourceIceCover=d.SourceIceTint.W,
+            SourceLiquidAbsorption=new(d.SourceLiquidAbsorption.X,d.SourceLiquidAbsorption.Y,d.SourceLiquidAbsorption.Z),
+            SourceLiquidScatter=new(d.SourceLiquidScatter.X,d.SourceLiquidScatter.Y,d.SourceLiquidScatter.Z)
+        };
 
     private static string DescribeSelectedBody(OverviewBody body, OverviewConfiguration configuration, string device)
     {
@@ -727,5 +743,7 @@ internal static class Program
         d.BodyId.Value, d.FieldVersion, d.Seed, d.IsGasBody, d.RadiusM, d.SurfaceTemperatureK, d.Water, d.Air,
         d.Geo, d.Age, d.Morph, d.Erosion, d.Volcanic, d.LatitudeCoolingK, d.SeasonAmplitudeK,
         d.LapseRateKPerKm, d.HeatTransport, d.TidalContrastK, d.ClimateTilt, d.ClimateLocked,
-        d.ContinentRelief, d.CoastRoughness, d.MountainRelief, d.ValleyDepth, d.IceFraction);
+        d.ContinentRelief, d.CoastRoughness, d.MountainRelief, d.ValleyDepth, d.IceFraction,
+        d.SourceRockColor, d.SourceAccentColor, d.SourceGasColor, d.SourceIceTint,
+        d.SourceLiquidAbsorption, d.SourceLiquidScatter, d.SourceIceCover);
 }

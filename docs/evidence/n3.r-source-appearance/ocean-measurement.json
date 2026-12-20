@@ -1,0 +1,30 @@
+﻿{
+    "schema":  "universeengine.n3r-source-appearance-measurement.v1",
+    "device":  "NVIDIA GeForce GTX 1050",
+    "resolution":  "1280x720",
+    "preset":  "ocean",
+    "bodySeed":  31,
+    "systemSeed":  42,
+    "view":  "regional",
+    "patches":  44,
+    "triangles":  1492,
+    "sourceFieldVersion":  1,
+    "loggedFrames":  27,
+    "warmupFramesExcluded":  4,
+    "measuredFrames":  23,
+    "gpuMilliseconds":  {
+                            "p50":  24.516,
+                            "p95":  24.761,
+                            "p99":  24.785
+                        },
+    "cpuMilliseconds":  {
+                            "p50":  0.734,
+                            "p95":  1.06,
+                            "p99":  1.232
+                        },
+    "limitations":  [
+                        "Short interactive sample, not a controlled benchmark",
+                        "No source/native screenshot because Windows Direct3D capture device was suspended",
+                        "Source normal uses Vulkan triangle derivatives while the HTML samples two scalar-field offsets"
+                    ]
+}

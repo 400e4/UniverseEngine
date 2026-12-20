@@ -1,4 +1,5 @@
 #version 450
+#include "surface_field.glsl"
 
 layout(push_constant) uniform Draw {
     mat4 viewProjection;
@@ -17,6 +18,10 @@ layout(location = 5) in vec4 terrainDebug;
 layout(location = 6) in vec4 terrainMaterial;
 layout(location = 7) in vec4 terrainMaterialWeights0;
 layout(location = 8) in vec2 terrainMaterialWeights1;
+layout(location = 9) flat in int terrainBodyIndex;
+layout(location = 10) in vec3 bodyFixedDirection;
+layout(location = 11) in float terrainTemperature;
+layout(location = 12) in float terrainUpwindHeight;
 layout(location = 0) out vec4 outColor;
 
 void main() {
@@ -27,6 +32,44 @@ void main() {
         bool showLod=(packedMode & 256)!=0;
         bool showPatch=(packedMode & 512)!=0;
         color=terrainMaterial.rgb;
+        if(debugMode==25){
+            Query source=inputData.items[terrainBodyIndex];
+            vec3 q=normalize(bodyFixedDirection);
+            float sea=-0.013+sqrt(max(source.seedRadiusTempWater.w,0.0))*0.030;
+            float h=terrainHeight;
+            vec3 sourceNormal=normalize(cross(dFdx(position),dFdy(position)));
+            if(dot(sourceNormal,normal)<0.0)sourceNormal=-sourceNormal;
+            float seed=source.seedRadiusTempWater.x;
+            vec3 s=q+vec3(randv(int(seed),101,0),randv(int(seed),102,0),randv(int(seed),103,0))*2.0;
+            float detail=fb(s*45.0);
+            float mineral=smoothstep(0.24,0.76,terrainDebug.x+0.18*(fb(s*12.0)-0.5));
+            vec3 rock=mix(source.sourceRockColor.rgb,source.sourceAccentColor.rgb,mineral*0.75)*(0.65+0.65*detail+terrainDebug.z);
+            float dust=clamp((1.0-source.seedRadiusTempWater.w)*source.airGeoAgeMorph.x*(1.0-source.sourceIceTint.w),0.0,1.0);
+            rock=mix(rock,vec3(0.55,0.29,0.10),dust*0.65);
+            float volcano=source.erosionVolcanicLatitudeSeason.y;
+            rock=mix(rock,vec3(0.19,0.12,0.055),volcano*smoothstep(0.38,0.65,fb(s*9.0))*1.4);
+            float depth=max(0.0,sea-h);
+            vec3 extinction=source.sourceLiquidAbsorption.rgb+source.sourceLiquidScatter.rgb;
+            vec3 deep=0.45*source.sourceLiquidScatter.rgb/max(extinction,vec3(0.001));
+            vec3 seaColor=mix(deep,rock*0.65,exp(-extinction*depth/max(0.0001,0.0025)*12.0));
+            float ocean=(1.0-smoothstep(sea-0.0005,sea+0.0005,h))*step(0.015,source.seedRadiusTempWater.w);
+            float coast=exp(-abs(h-sea)/max(0.0001,0.0025*0.3))*step(0.015,source.seedRadiusTempWater.w);
+            rock=mix(rock,vec3(0.53,0.43,0.28),coast*0.55);
+            float latitude=abs(q.y);
+            float shadow=clamp((terrainUpwindHeight-h)*180.0,0.0,1.0);
+            float humid=clamp(source.seedRadiusTempWater.w*2.5+source.sourceIceTint.w*0.12,0.0,1.0)
+                *clamp(1.0-abs(latitude-0.52)*1.5,0.0,1.0)
+                *exp(-max(0.0,h-sea)*45.0)*(1.0-shadow*0.65)*(0.45+0.7*fb(s*5.0));
+            rock=mix(rock,vec3(0.65,0.39,0.17)*(0.8+0.4*detail),(1.0-humid)*dust*0.55);
+            rock=mix(rock,vec3(0.26,0.29,0.25)*(0.7+0.5*detail),humid*0.65);
+            vec3 surface=mix(rock,seaColor,ocean);
+            float frost=source.sourceIceTint.w;
+            float iceMask=(1.0-smoothstep(261.0,281.0,terrainTemperature))*frost;
+            vec3 sourceAlbedo=mix(surface,source.sourceIceTint.rgb*(0.85+0.25*detail),iceMask);
+            float facing=max(dot(sourceNormal,normalize(-position)),0.0);
+            float diffuse=max(dot(sourceNormal,normalize(draw.light.xyz)),0.0);
+            color=sourceAlbedo*(0.22+0.68*facing+0.28*diffuse);
+        }
         vec3 lodColor=terrainLod<1.0?vec3(.12,.34,.82):terrainLod<2.0?vec3(.10,.62,.72):terrainLod<3.0?vec3(.30,.72,.32):vec3(.92,.55,.13);
         float cell=min(min(fract(surface.x*4.0),1.0-fract(surface.x*4.0)),min(fract(surface.y*4.0),1.0-fract(surface.y*4.0)));
         float line=1.0-smoothstep(0.0,max(fwidth(surface.x*4.0),fwidth(surface.y*4.0))*1.25,cell);
@@ -49,7 +92,7 @@ void main() {
         else if(debugMode==24)color=mix(vec3(.18,.13,.09),vec3(.74,.54,.30),terrainMaterialWeights0.w);
         if(showLod && debugMode!=5)color=mix(color,lodColor,.34);
         if(showPatch)color=mix(color,debugMode==6?vec3(.92,.92,.98):vec3(.97,.94,.86),line*.78);
-        if(debugMode!=16 && (debugMode<21 || debugMode>24)){
+        if(debugMode!=16 && (debugMode<21 || debugMode>25)){
             vec3 terrainNormal=normalize(cross(dFdx(position),dFdy(position)));
             if(dot(terrainNormal,normal)<0.0)terrainNormal=-terrainNormal;
             float facing=max(dot(terrainNormal,normalize(-position)),0.0);

@@ -18,6 +18,10 @@ layout(location = 5) out vec4 terrainDebug;
 layout(location = 6) out vec4 terrainMaterial;
 layout(location = 7) out vec4 terrainMaterialWeights0;
 layout(location = 8) out vec2 terrainMaterialWeights1;
+layout(location = 9) flat out int terrainBodyIndex;
+layout(location = 10) out vec3 bodyFixedDirection;
+layout(location = 11) out float terrainTemperature;
+layout(location = 12) out float terrainUpwindHeight;
 struct TerrainPatchData { vec4 centerBodyIndex; vec4 centerDirection; vec4 bodyRotation; vec4 tintRadius; vec4 tile; vec4 edgeFlags; };
 layout(std430,set=0,binding=1) readonly buffer TerrainPatches { TerrainPatchData items[]; } patchData;
 struct TerrainVertexDiagnostic { vec4 clipPosition; vec4 relativePosition; vec4 material; vec4 weights0; vec4 weights1; vec4 identity; };
@@ -93,6 +97,11 @@ void main() {
         terrainMaterial=field.material;
         terrainMaterialWeights0=field.materialWeights0;
         terrainMaterialWeights1=field.materialWeights1.xy;
+        terrainBodyIndex=bodyIndex;
+        bodyFixedDirection=q;
+        terrainTemperature=field.climate.w;
+        d.directionSeason.xyz=normalize(q+vec3(0.08,0.0,0.04));
+        terrainUpwindHeight=evaluate(d).elevation.x;
         if(mode>=7 && mode<=9) terrainDebug.x=field.morphology[mode-7];
         gl_Position=draw.viewProjection*vec4(position,1.0);
         if((int(draw.shape.w+0.5)&1024)!=0)
