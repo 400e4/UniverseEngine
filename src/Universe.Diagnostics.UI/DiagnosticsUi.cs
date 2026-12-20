@@ -78,8 +78,10 @@ public sealed unsafe class DiagnosticsUi : IDisposable
     private byte[]? _fontPixels;
     private int _fontWidth, _fontHeight;
 
-    public DiagnosticsUi()
+    public DiagnosticsUi(int morphologyVersion = 2)
     {
+        if (morphologyVersion is not (1 or 2)) throw new ArgumentOutOfRangeException(nameof(morphologyVersion));
+        _morphologyVersion = morphologyVersion - 1;
         _context = ImGui.CreateContext();
         ImGui.SetCurrentContext(_context);
         var io = ImGui.GetIO();

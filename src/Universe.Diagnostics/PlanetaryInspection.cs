@@ -147,6 +147,7 @@ public static class PlanetaryInspector
         var errors = new DiagnosticField[names.Length];
         for (int i = 0; i < names.Length; i++)
         {
+            if (!double.IsFinite(c[i]) || !double.IsFinite(g[i])) throw new InvalidOperationException($"Non-finite CPU/GPU field {names[i]}.");
             double absolute = Math.Abs(c[i] - g[i]);
             double tolerance = names[i] switch { "warpX" or "warpY" or "warpZ" => 2e-6,
                 "temperatureK" => 2e-3, "elevationM" => auditedToleranceM, _ => 2e-5 };
@@ -166,7 +167,9 @@ public sealed record DiagnosticExport(int SchemaVersion, string? Commit, Overvie
     double? LongitudeDegrees, SurfaceSample? CpuSample, SurfaceSample? GpuSample,
     double? GpuAbsoluteElevationErrorM, OverviewCamera Camera, int? MinimumLod, int? MaximumLod,
     int? PatchCount, int? TriangleCount, double? FrameMilliseconds, string Device, string? DeviceInfo,
-    IReadOnlyList<DiagnosticField>? GpuAbsoluteErrors = null, SurfaceDescriptor? SurfaceDescriptor = null, IReadOnlyList<DiagnosticField>? InspectionFields = null);
+    IReadOnlyList<DiagnosticField>? GpuAbsoluteErrors = null, SurfaceDescriptor? SurfaceDescriptor = null, IReadOnlyList<DiagnosticField>? InspectionFields = null,
+    int? MorphologyVersion = null, double? SimulationSeconds = null, bool? DrawSelectedTerrain = null,
+    int? TerrainDebugMode = null);
 
 public static class DiagnosticJson
 {

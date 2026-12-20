@@ -140,7 +140,7 @@ public sealed unsafe partial class VulkanRenderer
         if(count>OverviewPatchCapacity) throw new InvalidOperationException($"Terrain patch upload budget exceeded: {count}/{OverviewPatchCapacity}.");
         GpuPatch[] patches=_overviewPatchScratch;
         Array.Clear(patches,0,count);
-        if(frame.TerrainDiagnostic && count>0)
+        if(frame.DrawSelectedTerrain && count>0)
         {
             int bodyIndex=-1;
             for(int i=0;i<frame.System.Bodies.Length;i++) if(frame.System.Bodies[i].Id==frame.SelectedId){bodyIndex=i;break;}

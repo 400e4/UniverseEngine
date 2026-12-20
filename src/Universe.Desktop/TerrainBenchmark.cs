@@ -16,7 +16,7 @@ internal sealed class TerrainBenchmark
     public int Phase { get; private set; }
     public bool Complete=>Phase>=6;
 
-    public bool Add(FrameTiming timing,int patches,int triangles,ulong gpuMemory,ulong uploads)
+    public bool Add(FrameTiming timing,int patches,int triangles,ulong gpuMemory,ulong uploads, OverviewControls controls, OverviewFrame scene, int morphologyVersion)
     {
         if(Complete)return true;
         long now=Stopwatch.GetTimestamp();
@@ -34,7 +34,7 @@ internal sealed class TerrainBenchmark
         using Process process=Process.GetCurrentProcess();
         var output=new
         {
-            phase=Phase, altitude=new[]{"orbital","intermediate","near-surface"}[Phase/2], camera=(Phase%2==0?"stationary":"moving"),
+            scene=controls.BenchmarkEvidence(scene, morphologyVersion), phase=Phase, altitude=new[]{"orbital","regional-20km","closer-diagnostic-200m"}[Phase/2], camera=(Phase%2==0?"stationary":"moving"),
             resolution="1920x1080",warmupFrames=WarmupFrames,frames=MeasuredFrames,
             frameMilliseconds=Percentiles(_frame),cpuRecordSubmitPresentMilliseconds=Percentiles(_cpu),gpuMilliseconds=Percentiles(_gpu),
             patches=_patches,triangles=_triangles,deviceMemoryBytes=_deviceMemory,persistentUploadBytesTotal=_uploads,

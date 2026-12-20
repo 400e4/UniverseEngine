@@ -15,7 +15,7 @@ namespace Universe.Desktop;
 
 internal static class Program
 {
-    private const string Usage = "Usage: Universe.Desktop [--morphology-version <1|2>] [--seed <integer>] [--mass <solar>] [--metallicity <dex>] [--disk-percent <percent>] [--lifetime <Myr>] [--population <procedural|manual>] [--view <overview|physical>] [--validate] [--smoke [--no-validation] | --benchmark | --benchmark-scene | --terrain-benchmark | --surface-gpu [--surface-gpu-count <count>]]";
+    private const string Usage = "Usage: Universe.Desktop [--morphology-version <1|2>] [--terrain-preview <orbit|regional|close>] [--seed <integer>] [--mass <solar>] [--metallicity <dex>] [--disk-percent <percent>] [--lifetime <Myr>] [--population <procedural|manual>] [--view <overview|physical>] [--validate] [--smoke [--no-validation] | --benchmark | --benchmark-scene | --terrain-benchmark | --surface-gpu [--surface-gpu-count <count>]]";
 
     private static int Main(string[] args)
     {
@@ -27,6 +27,7 @@ internal static class Program
 
         bool smoke = false, benchmark = false, benchmarkScene = false, terrainBenchmark = false, validation = false, noValidation = false, surfaceGpu = false, diagnosticsUi = false;
         int surfaceGpuCount = 4096, morphologyVersion = 2;
+        int? terrainPreview = null;
         long seed = (long)OverviewScene.DefaultSeed;
         double massSolar = 1, metallicity = 0, diskPercent = 3, lifetimeMyr = 3;
         bool automatic = true;
@@ -39,6 +40,9 @@ internal static class Program
                 case "--benchmark": benchmark = true; break;
                 case "--benchmark-scene": benchmarkScene = true; break;
                 case "--terrain-benchmark": terrainBenchmark = true; break;
+                case "--terrain-preview" when i + 1 < args.Length && args[i + 1] is "orbit" or "regional" or "close":
+                    terrainPreview = args[++i] switch { "orbit" => 0, "regional" => 2, _ => 4 };
+                    break;
                 case "--surface-gpu": surfaceGpu = true; break;
                 case "--morphology-version" when i+1<args.Length && args[i+1] is "1" or "2": morphologyVersion=int.Parse(args[++i],CultureInfo.InvariantCulture); break;
                 case "--diagnostics-ui": diagnosticsUi = true; break;
@@ -84,7 +88,7 @@ internal static class Program
             var input = new StellarGenerationInput(seed, automatic, massSolar * StellarUnits.SolarMassKg,
                 metallicity, diskPercent, lifetimeMyr * StellarUnits.MyrSeconds);
             var overview = (benchmark && !terrainBenchmark) || surfaceGpu ? null : OverviewScene.Create(input);
-            return Run(smoke, benchmark || benchmarkScene || terrainBenchmark, validation || (smoke && !noValidation), overview, scaleMode, surfaceGpu, surfaceGpu || diagnosticsUi, surfaceGpuCount, terrainBenchmark, diagnosticsUi, morphologyVersion);
+            return Run(smoke, benchmark || benchmarkScene || terrainBenchmark, validation || (smoke && !noValidation), overview, scaleMode, surfaceGpu, surfaceGpu || diagnosticsUi, surfaceGpuCount, terrainBenchmark, diagnosticsUi, morphologyVersion, terrainPreview);
         }
         catch (Exception error)
         {
@@ -103,7 +107,7 @@ internal static class Program
     }
 
     private static int Run(bool smoke, bool benchmark, bool validation, OverviewSceneModel? overview,
-        OverviewScaleMode scaleMode, bool surfaceGpu, bool surfaceCompute, int surfaceGpuCount, bool terrainBenchmark, bool diagnosticsEnabled, int morphologyVersion)
+        OverviewScaleMode scaleMode, bool surfaceGpu, bool surfaceCompute, int surfaceGpuCount, bool terrainBenchmark, bool diagnosticsEnabled, int morphologyVersion, int? terrainPreview)
     {
         DesktopSettings settings = DesktopSettings.Load();
         var options = WindowOptions.DefaultVulkan;
@@ -117,17 +121,14 @@ internal static class Program
         using IWindow window = Window.Create(options);
         VulkanRenderer? renderer = null;
         OverviewControls? controls = null;
-        DiagnosticsUi? diagnosticsUi = diagnosticsEnabled ? new DiagnosticsUi() : null;
+        DiagnosticsUi? diagnosticsUi = diagnosticsEnabled ? new DiagnosticsUi(morphologyVersion) : null;
         var uiFrameHistory = new BoundedDiagnosticHistory<double>(180);
         var uiClock = Stopwatch.StartNew();
         TimeSpan uiPrevious = TimeSpan.Zero;
         FrameTiming? latestUiTiming = null;
         ulong? latestUiHeapBytes = null;
         int uiMetricsFrame = 0;
-        IReadOnlyList<DiagnosticField> inspectedFields = [];
-        SurfaceInspection? inspectedSurface = null;
-        SurfaceDescriptor? inspectedDescriptor = null;
-        StableId? inspectedBodyId = null;
+        var inspection = new SurfaceInspectionState();
         FrameBenchmark? measurements = benchmark && !terrainBenchmark ? new() : null;
         TerrainBenchmark? terrainMeasurements=terrainBenchmark?new():null;
         bool completed = false;
@@ -153,7 +154,12 @@ internal static class Program
             {
                 controls = diagnosticsUi is null ? new OverviewControls(window, overview, scaleMode)
                     : new OverviewControls(window, overview, scaleMode, diagnosticsUi);
-                if(terrainBenchmark) controls.BeginTerrainBenchmark();
+                if (terrainBenchmark || terrainPreview.HasValue) controls.BeginTerrainBenchmark();
+                if (terrainPreview is { } pose)
+                {
+                    controls.SetTerrainBenchmarkPose(pose, morphologyVersion);
+                    Console.WriteLine(JsonSerializer.Serialize(controls.BenchmarkEvidence(controls.Frame, morphologyVersion)));
+                }
                 var c = overview.Configuration;
                 Console.WriteLine(FormattableString.Invariant(
                     $"Generated seed {c.Seed}: {overview.GeneratedSystem.Intrinsic.Planets.Length} planets, {overview.GeneratedSystem.Planets.Sum(p => p.Satellites.Moons.Length)} moons, {overview.Multiplicity}. Effective input: {c.StellarMassSolar:G4} solar masses, [Fe/H] {c.MetallicityDex:G3}, disk {c.DiskPercent:G3}%, lifetime {c.DiskLifetimeMyr:G3} Myr, {c.Population}."));
@@ -168,25 +174,13 @@ internal static class Program
 
             VulkanRenderer backend = renderer!;
             if(terrainMeasurements is { Complete:false })
-                controls!.SetTerrainBenchmarkPose(terrainMeasurements.Phase,0);
+                controls!.SetTerrainBenchmarkPose(terrainMeasurements.Phase,backend.TerrainMorphologyVersion);
             Vector2D<int> size = window.FramebufferSize;
             OverviewFrame? renderFrame = controls?.Frame;
             DiagnosticsUiFrame? uiPacket = null;
             if (diagnosticsUi is not null && controls is not null && renderFrame is { } current)
             {
                 OverviewBody selectedBody = current.System.Bodies.Single(b => b.Id == current.SelectedId);
-                if (inspectedBodyId != selectedBody.Id)
-                {
-                    inspectedBodyId = selectedBody.Id;
-                    inspectedSurface = null;
-                    inspectedDescriptor = null;
-                    inspectedFields = selectedBody.Surface is null
-                        ? [new("surface", DiagnosticAvailability.Unavailable, null, "Selected stellar body has no planetary surface descriptor.")]
-                        : selectedBody.Surface.Value.IsGasBody
-                            ? [new("solidTerrain", DiagnosticAvailability.Unavailable, null, "Gas bodies have no solid surface geography."),
-                               new("atmosphere", DiagnosticAvailability.Unavailable, null, "Atmosphere work belongs to N4.")]
-                            : [];
-                }
                 var logical = window.Size;
                 TimeSpan now = uiClock.Elapsed;
                 float delta = (float)Math.Max(.001, (now - uiPrevious).TotalSeconds);
@@ -196,7 +190,7 @@ internal static class Program
                     delta, controls.UiInput(), current.IsPaused, current.System.Bodies.Select(b => $"{b.Key} · {b.Label}").ToArray(),
                     selectedBody.Key,
                     DescribeSelectedBody(selectedBody, current.System.Configuration, backend.DeviceName),
-                    inspectedFields, uiFrameHistory.Snapshot().ToArray(), diagnosticsUi.DiagnosticsEnabled,
+                    inspection.Fields, uiFrameHistory.Snapshot().ToArray(), diagnosticsUi.DiagnosticsEnabled,
                     current.System.Configuration,
                     FormattableString.Invariant($"CPU record/submit/present {(latestUiTiming?.CpuRecordSubmitPresentMilliseconds.ToString("F2") ?? "unavailable")} ms · GPU {(latestUiTiming?.GpuMilliseconds.ToString("F2") ?? "unavailable")} ms\npatches {controls.TerrainPatchCount} · triangles {controls.TerrainTriangleCount} · selector queue depth unavailable · residency unavailable\nGPU heap {(latestUiHeapBytes is { } heap ? $"{heap / 1048576.0:F1} MiB" : "unavailable")} · upload bytes {backend.OverviewSurfaceUploadBytes + backend.OverviewPatchUploadBytes}"));
                 if (diagnosticsUi.ConsumeSelectedBody() is { } selectedKey) controls.SelectBody(selectedKey);
@@ -207,19 +201,27 @@ internal static class Program
                         ? $"Generated reproducible seed {requestedConfig.Seed}." : "Override rejected: input is outside the supported generation ranges.");
                 controls.SetTerrainDebugMode(diagnosticsUi.TerrainDebugMode, diagnosticsUi.TerrainDebugEnabled);
                 backend.TerrainMorphologyVersion=diagnosticsUi.MorphologyVersion;
+                // Consume body/configuration changes before constructing the exact rendering context.
+                current = controls.Frame;
+                renderFrame = current;
+                selectedBody = current.System.Bodies.Single(b => b.Id == current.SelectedId);
+                SurfaceDescriptor? effectiveDescriptor = selectedBody.Surface is { } effectiveSurface
+                    ? CreateSurfaceDescriptor(effectiveSurface) with { FieldVersion = backend.TerrainMorphologyVersion } : null;
+                if (inspection.UpdateContext(current.System.Configuration, selectedBody.Id, effectiveDescriptor))
+                    diagnosticsUi.SetStatus("Rendering context changed. Query again to include surface samples in the export.");
+
                 if (diagnosticsUi.ConsumeCoordinateRequest() is { } coordinate)
                 {
-                    if (selectedBody.Surface is { } selectedSurface)
+                    if (inspection.Descriptor is { } activeDescriptor)
                     {
-                        inspectedDescriptor = CreateSurfaceDescriptor(selectedSurface) with { FieldVersion=diagnosticsUi.MorphologyVersion };
                         if (GeographicCoordinate.TryParse(coordinate.Latitude, coordinate.Longitude, out var geographic))
                         {
-                            inspectedSurface = PlanetaryInspector.Inspect(inspectedDescriptor, geographic.Direction,
+                            inspection.Sample = PlanetaryInspector.Inspect(activeDescriptor, geographic.Direction,
                                 PlanetaryInspector.ResolveVisiblePatch(geographic.Direction, current.TerrainPatches.IsDefault ? [] : current.TerrainPatches));
-                            inspectedSurface=PlanetaryInspector.WithElevationDistribution(inspectedSurface,inspectedDescriptor);
-                            inspectedFields = inspectedSurface.Fields;
+                            inspection.Sample=PlanetaryInspector.WithElevationDistribution(inspection.Sample,activeDescriptor);
+                            inspection.Fields = inspection.Sample.Fields;
                         }
-                        else { inspectedSurface = null; inspectedFields = []; }
+                        else { inspection.Sample = null; inspection.Fields = []; }
                     }
                     else diagnosticsUi.SetStatus(selectedBody.IsStar
                         ? "Stellar body selected; planetary surface sampling is unavailable."
@@ -227,17 +229,17 @@ internal static class Program
                 }
                 if (diagnosticsUi.ConsumeGpuCompareRequest())
                 {
-                    if (inspectedSurface?.CpuSample is not null && inspectedDescriptor is { } descriptor)
+                    if (inspection.Sample?.CpuSample is not null && inspection.Descriptor is { } descriptor)
                     {
-                        var gpuQuery = new VulkanRenderer.SurfaceGpuQuery(PackSurfaceDescriptor(descriptor), inspectedSurface.BodyFixedDirection);
+                        var gpuQuery = new VulkanRenderer.SurfaceGpuQuery(PackSurfaceDescriptor(descriptor), inspection.Sample.BodyFixedDirection);
                         var gpu = backend.QuerySurfaceGpu([gpuQuery])[0].Sample;
-                        inspectedSurface = PlanetaryInspector.WithGpuComparison(inspectedSurface, new SurfaceSample(
+                        inspection.Sample = PlanetaryInspector.WithGpuComparison(inspection.Sample, new SurfaceSample(
                             gpu.WarpX,gpu.WarpY,gpu.WarpZ,gpu.Edge,gpu.Land,gpu.Continental,gpu.Upland,gpu.Mountain,
                             gpu.Drainage,gpu.Ridge,gpu.Fine,gpu.Province,gpu.CoastNoise,gpu.BaseHeight,gpu.Craters,
                             gpu.HeightFraction,gpu.ElevationM,gpu.TemperatureK,gpu.OceanMask,gpu.MacroRelief,gpu.BasinRelief,gpu.ChainRelief), descriptor.RadiusM * 2e-5);
-                        inspectedFields = inspectedSurface.Fields.Concat([new DiagnosticField("gpuElevationErrorM",
-                            DiagnosticAvailability.Available, inspectedSurface.GpuAbsoluteElevationErrorM)]).Concat(
-                            inspectedSurface.GpuAbsoluteErrors ?? []).ToArray();
+                        inspection.Fields = inspection.Sample.Fields.Concat([new DiagnosticField("gpuElevationErrorM",
+                            DiagnosticAvailability.Available, inspection.Sample.GpuAbsoluteElevationErrorM)]).Concat(
+                            inspection.Sample.GpuAbsoluteErrors ?? []).ToArray();
                     }
                     else diagnosticsUi.SetStatus("Run a valid solid-body CPU surface query before GPU comparison.");
                 }
@@ -255,8 +257,8 @@ internal static class Program
                     OverviewBody body = exportFrame.System.Bodies.Single(b => b.Id == exportFrame.SelectedId);
                     string path = Path.Combine(Environment.CurrentDirectory,
                         $"diagnostic-case-{exportFrame.System.Configuration.Seed}-{body.Key}.json");
-                    var sample = inspectedSurface;
-                    var export = new DiagnosticExport(1, Environment.GetEnvironmentVariable("GIT_COMMIT"),
+                    var sample = inspection.Sample;
+                    var export = new DiagnosticExport(2, Environment.GetEnvironmentVariable("GIT_COMMIT"),
                         exportFrame.System.Configuration, body.Id, body.Key, body.Surface?.IsGasBody ?? false,
                         body.RadiusM, sample?.Coordinate.LatitudeRadians * (180 / Math.PI),
                         sample?.Coordinate.LongitudeRadians * (180 / Math.PI), sample?.CpuSample, sample?.GpuSample,
@@ -265,7 +267,9 @@ internal static class Program
                         exportFrame.TerrainPatches.IsDefaultOrEmpty ? null : exportFrame.TerrainPatches.Max(p => p.Level),
                         controls.TerrainPatchCount, controls.TerrainTriangleCount, frame.CpuRecordSubmitPresentMilliseconds,
                         backend.DeviceName, $"driverVersion={backend.DriverVersion}; framebuffer={size.X}x{size.Y}; scale={exportFrame.System.ScaleMode}",
-                        sample?.GpuAbsoluteErrors, inspectedDescriptor ?? (body.Surface is { } surface ? CreateSurfaceDescriptor(surface) with { FieldVersion=diagnosticsUi.MorphologyVersion } : null), sample?.Fields);
+                        sample?.GpuAbsoluteErrors, inspection.Descriptor, sample?.Fields,
+                        backend.TerrainMorphologyVersion, exportFrame.System.TimeSeconds, exportFrame.DrawSelectedTerrain,
+                        exportFrame.TerrainDiagnostic ? exportFrame.TerrainDebugMode : null);
                     File.WriteAllText(path, DiagnosticJson.Serialize(export));
                     diagnosticsUi.SetStatus($"Exported {path}");
                 }
@@ -310,7 +314,7 @@ internal static class Program
             {
                 ulong heap=backend.ReadDeviceLocalHeapUsageBytes()??0;
                 if(terrainRun.Add(frame,controls!.TerrainPatchCount,controls.TerrainTriangleCount,heap,
-                    backend.OverviewSurfaceUploadBytes+backend.OverviewPatchUploadBytes))
+                    backend.OverviewSurfaceUploadBytes+backend.OverviewPatchUploadBytes, controls, renderFrame!.Value, backend.TerrainMorphologyVersion))
                 {completed=true;window.Close();}
             }
         };
@@ -370,6 +374,48 @@ internal static class Program
         int sampleTotal = 0, toleranceFailures = 0, sourceToleranceFailures = 0, discreteMismatches = 0;
         bool repeatedDeterministic = true, reversedBatchStable = true;
         bool bufferBoundariesStable = true;
+        var versionStatistics = new SurfaceParityStatistics();
+        var versionCounts = new Dictionary<int, int>();
+        var versionDeterminism = new Dictionary<int, bool>();
+        void Compare(SurfaceDescriptor descriptor, VulkanRenderer.SurfaceGpuQuery query,
+            SurfaceSample cpu, VulkanRenderer.SurfaceGpuSample gpu, string body, string label)
+        {
+            int version = descriptor.FieldVersion;
+            versionCounts[version] = versionCounts.GetValueOrDefault(version) + 1;
+            double[] c = Values(cpu), g = GpuValues(gpu); string[] names = GetFieldNames();
+            string bodyKey = $"v{version}/{body}";
+            if (!bodyElevationErrors.TryGetValue(bodyKey, out var elevations)) bodyElevationErrors[bodyKey] = elevations = [];
+            elevations.Add(Math.Abs(cpu.ElevationM - gpu.ElevationM));
+            for (int f = 0; f < names.Length; f++)
+            {
+                string field = names[f];
+                double tolerance = field == "elevationM" ? descriptor.RadiusM * tolerances["height"] : tolerances[field];
+                var reproduction = new { version, body, inputSeed = descriptor.Seed, normalizedSeed = descriptor.Seed % 100000,
+                    descriptor, point = label, direction = query.Direction, season = query.Season, field, cpu = c[f], gpu = g[f], tolerance };
+                versionStatistics.Add(version, field, c[f], g[f], tolerance, reproduction);
+                double error = Math.Abs(c[f] - g[f]);
+                if (!fieldStats.TryGetValue(field, out var errors)) fieldStats[field] = errors = [];
+                errors.Add(error);
+                if (!worstCases.TryGetValue(field, out var worst) || error > worst.Error) worstCases[field] = (error, reproduction);
+                if (error > tolerance) { toleranceFailures++; if (failures.Count < 25) failures.Add(reproduction); }
+            }
+            if ((cpu.OceanMask > 0) != (gpu.OceanMask > 0)) discreteMismatches++;
+        }
+        void CheckDeterminism(int version, VulkanRenderer.SurfaceGpuQuery[] batch, VulkanRenderer.SurfaceGpuResult[] output)
+        {
+            var reversed = renderer.QuerySurfaceGpu(batch.Reverse().ToArray());
+            var repeated = renderer.QuerySurfaceGpu(batch.AsSpan(0, Math.Min(16, batch.Length)));
+            bool repeat = repeated.Select((x, i) => x.Sample.Equals(output[i].Sample)).All(x => x);
+            bool reorder = reversed.Select((x, i) => x.Sample.Equals(output[output.Length - i - 1].Sample)).All(x => x);
+            bool boundaries = true;
+            foreach (int count in new[] { 1, 63, 64, 65 })
+            {
+                var edge = renderer.QuerySurfaceGpu(batch.AsSpan(0, Math.Min(count, batch.Length)));
+                boundaries &= edge.Select((x, i) => x.Sample.Equals(output[i].Sample)).All(x => x);
+            }
+            repeatedDeterministic &= repeat; reversedBatchStable &= reorder; bufferBoundariesStable &= boundaries;
+            versionDeterminism[version] = versionDeterminism.GetValueOrDefault(version, true) && repeat && reorder && boundaries;
+        }
         var fixtureRows = fixture.RootElement.GetProperty("cases").EnumerateArray().ToArray();
         foreach (var row in fixtureRows)
         {
@@ -444,38 +490,18 @@ internal static class Program
             var batch = queries.ToArray();
             var gpu = renderer.QuerySurfaceGpu(batch);
             sampleTotal += gpu.Length;
-            var reverseQueries = batch.Reverse().ToArray();
-            var reversed = renderer.QuerySurfaceGpu(reverseQueries);
-            var repeated = renderer.QuerySurfaceGpu(batch.AsSpan(0, Math.Min(batch.Length, 16)));
-            for (int i = 0; i < repeated.Length; i++) repeatedDeterministic &= gpu[i].Sample.Equals(repeated[i].Sample);
-            for (int i = 0; i < reversed.Length; i++) reversedBatchStable &= reversed[i].Sample.Equals(gpu[gpu.Length - i - 1].Sample);
-            foreach (int boundaryCount in new[] { 1, 63, 64, 65 })
-            {
-                var edgeBatch = renderer.QuerySurfaceGpu(batch.AsSpan(0, boundaryCount));
-                for (int i = 0; i < edgeBatch.Length; i++) bufferBoundariesStable &= edgeBatch[i].Sample.Equals(gpu[i].Sample);
-            }
+            CheckDeterminism(descriptor.FieldVersion, batch, gpu);
 
             for (int i = 0; i < batch.Length; i++)
             {
                 var cpu = PlanetarySurface.EvaluateAppearanceField(descriptor, batch[i].Direction, batch[i].Season);
                 var actual = gpu[i].Sample;
                 double[] a = GpuValues(actual), c = Values(cpu);
-                if (!bodyElevationErrors.TryGetValue(bodyId, out var bodyElevations)) bodyElevationErrors[bodyId] = bodyElevations = [];
-                bodyElevations.Add(Math.Abs(actual.ElevationM - cpu.ElevationM));
+                Compare(descriptor, batch[i], cpu, actual, bodyId, labels[i]);
                 string[] names = GetFieldNames();
                 for (int f = 0; f < names.Length; f++)
                 {
-                    double error = Math.Abs(a[f] - c[f]);
-                    if (!fieldStats.TryGetValue(names[f], out var list)) fieldStats[names[f]] = list = [];
-                    list.Add(error);
-                    if (!worstCases.TryGetValue(names[f], out var previousWorst) || error > previousWorst.Error)
-                        worstCases[names[f]] = (error, new { body = bodyId, inputSeed = seed, normalizedSeed = descriptor.Seed, radiusM = descriptor.RadiusM, point = labels[i], direction = batch[i].Direction, season = batch[i].Season, cpu = c[f], gpu = a[f] });
                     double fieldTolerance = names[f] == "elevationM" ? descriptor.RadiusM * tolerances["height"] : tolerances[names[f]];
-                    if (error > fieldTolerance)
-                    {
-                        toleranceFailures++;
-                        if (failures.Count < 25) failures.Add(new { body = bodyId, seed, point = labels[i], field = names[f], error, tolerance = fieldTolerance, cpu = c[f], gpu = a[f], cpuHeight = cpu.HeightFraction, gpuHeight = actual.HeightFraction, cpuBase = cpu.BaseHeight, gpuBase = actual.BaseHeight, cpuCraters = cpu.Craters, gpuCraters = actual.Craters, cpuEdge = cpu.Edge, gpuEdge = actual.Edge, cpuLand = cpu.Land, gpuLand = actual.Land, cpuContinental = cpu.Continental, gpuContinental = actual.Continental, cpuUpland = cpu.Upland, gpuUpland = actual.Upland, cpuMountain = cpu.Mountain, gpuMountain = actual.Mountain, cpuDrainage = cpu.Drainage, gpuDrainage = actual.Drainage, cpuRidge = cpu.Ridge, gpuRidge = actual.Ridge, cpuFine = cpu.Fine, gpuFine = actual.Fine, direction = batch[i].Direction });
-                    }
                     if (sourceExpectations[i] is { } expected && i < row.GetProperty("samples").GetArrayLength())
                     {
                         string sourceName = names[f] switch { "warpX" => "warpX", "warpY" => "warpY", "warpZ" => "warpZ", "edge" => "edge", "land" => "land", "continental" => "continental", "upland" => "upland", "mountain" => "mountain", "drainage" => "drainage", "ridge" => "ridge", "fine" => "fine", "province" => "province", "coastNoise" => "coastNoise", "base" => "base", "craters" => "craters", "height" => "height", "temperatureK" => "temperature", "oceanMask" => "ocean", _ => "" };
@@ -488,7 +514,6 @@ internal static class Program
                         }
                     }
                 }
-                if ((cpu.OceanMask > 0) != (actual.OceanMask > 0)) discreteMismatches++;
             }
             cases.Add(new
             {
@@ -510,14 +535,11 @@ internal static class Program
                 .Select(q => new Vector3d(q[0].GetDouble(),q[1].GetDouble(),q[2].GetDouble())).ToList();
             for (int i=0;i<512;i++) { double y=1-2*(i+.5)/512,r=Math.Sqrt(1-y*y),a=i*Math.PI*(3-Math.Sqrt(5)); probes.Add(new(r*Math.Cos(a),y,r*Math.Sin(a))); }
             var batch=probes.Select(q=>new VulkanRenderer.SurfaceGpuQuery(Pack(d),q)).ToArray();
-            var result=renderer.QuerySurfaceGpu(batch);
-            for(int i=0;i<batch.Length;i++) {
-                var cpu=PlanetarySurface.EvaluateAppearanceField(d,batch[i].Direction); var c=Values(cpu);var g=GpuValues(result[i].Sample);var names=GetFieldNames();
-                for(int f=0;f<names.Length;f++) { double error=Math.Abs(c[f]-g[f]); double tol=names[f]=="elevationM"?d.RadiusM*2e-5:tolerances[names[f]];
-                    if(error>tol) { toleranceFailures++; if(failures.Count<25) failures.Add(new { version=2,seed=d.Seed,body=b.GetProperty("id").GetString(),direction=batch[i].Direction,field=names[f],error,tolerance=tol,cpu=c[f],gpu=g[f] }); }
-                }
-                if((cpu.OceanMask>0)!=(result[i].Sample.OceanMask>0)) discreteMismatches++;
-            }
+            var result = renderer.QuerySurfaceGpu(batch);
+            CheckDeterminism(d.FieldVersion, batch, result);
+            for (int i = 0; i < batch.Length; i++)
+                Compare(d, batch[i], PlanetarySurface.EvaluateAppearanceField(d, batch[i].Direction), result[i].Sample,
+                    b.GetProperty("id").GetString()!, $"v2-probe-{i:D3}");
             sampleTotal+=batch.Length;
             cases.Add(new { version=2,body=b.GetProperty("id").GetString(),seed=d.Seed,directions=batch.Length });
         }
@@ -536,29 +558,11 @@ internal static class Program
                 queries[i] = new(Pack(descriptor), new(Math.Cos(phi) * radial, y, Math.Sin(phi) * radial)); labels[i] = $"seed-boundary-{i:D3}";
             }
             var output = renderer.QuerySurfaceGpu(queries);
-            var reversed = renderer.QuerySurfaceGpu(queries.Reverse().ToArray());
-            var repeated = renderer.QuerySurfaceGpu(queries.AsSpan(0, 16));
-            for (int i = 0; i < repeated.Length; i++) repeatedDeterministic &= output[i].Sample.Equals(repeated[i].Sample);
-            for (int i = 0; i < reversed.Length; i++) reversedBatchStable &= reversed[i].Sample.Equals(output[output.Length - i - 1].Sample);
+            CheckDeterminism(descriptor.FieldVersion, queries, output);
             sampleTotal += output.Length;
             for (int i = 0; i < output.Length; i++)
-            {
-                var cpu = PlanetarySurface.Query(descriptor, queries[i].Direction);
-                double[] expected = Values(cpu), actual = GpuValues(output[i].Sample); string[] names = GetFieldNames();
-                bodyElevationErrors.TryAdd($"seed-boundary-{boundarySeed}", []);
-                bodyElevationErrors[$"seed-boundary-{boundarySeed}"].Add(Math.Abs(cpu.ElevationM - output[i].Sample.ElevationM));
-                for (int f = 0; f < names.Length; f++)
-                {
-                    double error = Math.Abs(expected[f] - actual[f]);
-                    if (!fieldStats.TryGetValue(names[f], out var list)) fieldStats[names[f]] = list = [];
-                    list.Add(error);
-                    if (!worstCases.TryGetValue(names[f], out var previousWorst) || error > previousWorst.Error)
-                        worstCases[names[f]] = (error, new { body = $"seed-boundary-{boundarySeed}", inputSeed = boundarySeed, normalizedSeed = descriptor.Seed % 100000, radiusM = descriptor.RadiusM, point = labels[i], direction = queries[i].Direction, season = 0, cpu = expected[f], gpu = actual[f] });
-                    double tol = names[f] == "elevationM" ? descriptor.RadiusM * tolerances["height"] : tolerances[names[f]];
-                    if (error > tol) toleranceFailures++;
-                }
-                if ((cpu.OceanMask > 0) != (output[i].Sample.OceanMask > 0)) discreteMismatches++;
-            }
+                Compare(descriptor, queries[i], PlanetarySurface.Query(descriptor, queries[i].Direction), output[i].Sample,
+                    $"seed-boundary-{boundarySeed}", labels[i]);
             cases.Add(new { body = $"seed-boundary-{boundarySeed}", inputSeed = boundarySeed, normalizedSeed = descriptor.Seed % 100000, radiusM = descriptor.RadiusM, gasAppearance = false, directions = output.Length });
         }
 
@@ -609,7 +613,8 @@ internal static class Program
         {
             run = "N3.2 Vulkan surface query parity", device = renderer.DeviceName, driver = renderer.DriverVersion,
             validationLayer = "unavailable; compute dispatch executed without validation layer",
-            fieldVersion = SurfaceDescriptor.CurrentFieldVersion, bodyCases = cases, paritySamples = sampleTotal,
+            schemaVersion = 2, fieldVersion = SurfaceDescriptor.CurrentFieldVersion, bodyCases = cases, paritySamples = sampleTotal,
+            sampleCountsByVersion = versionCounts, cpuGpuErrorsByVersion = versionStatistics.Report(), determinismByVersion = versionDeterminism,
             cpuGpuErrors = Summarize(fieldStats), gpuArchivedSourceErrors = Summarize(sourceStats),
             elevationErrorsByBody = bodyElevationErrors.ToDictionary(x => x.Key, x =>
             {
@@ -649,7 +654,7 @@ internal static class Program
         static double Percentile(double[] values, double percentile) => values[Math.Clamp((int)Math.Ceiling(percentile * values.Length) - 1, 0, values.Length - 1)];
     }
 
-    private static SurfaceDescriptor CreateSurfaceDescriptor(SurfaceRenderDescriptor d) => SurfaceDescriptor.Create(
+    internal static SurfaceDescriptor CreateSurfaceDescriptor(SurfaceRenderDescriptor d) => SurfaceDescriptor.Create(
         d.BodyId, d.Seed, d.IsGasBody, d.SeedRadiusTempWater.Y, d.SeedRadiusTempWater.Z, d.SeedRadiusTempWater.W,
         d.AirGeoAgeMorph.X, d.AirGeoAgeMorph.Y, d.AirGeoAgeMorph.Z, d.AirGeoAgeMorph.W,
         d.ErosionVolcanicLatitudeSeason.X, d.ErosionVolcanicLatitudeSeason.Y,

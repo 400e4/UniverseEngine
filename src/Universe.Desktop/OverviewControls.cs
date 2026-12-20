@@ -60,6 +60,8 @@ internal sealed unsafe class OverviewControls : IDisposable
     }
     private OverviewBody? _terrainBenchmarkBody;
     private int _terrainBenchmarkPhase=-1;
+    private double _benchmarkClearanceM;
+    private double _benchmarkElevationM;
 
     public void BeginTerrainBenchmark()
     {
@@ -67,20 +69,45 @@ internal sealed unsafe class OverviewControls : IDisposable
         _terrainBenchmarkBody=system.Bodies.FirstOrDefault(b=>b.Surface is { IsGasBody:false });
         if(_terrainBenchmarkBody is not { } body || body.Surface is null || body.Id.Value==0)
             throw new InvalidOperationException("No solid body is available for the terrain benchmark.");
-        _selectedId=body.Id; _terrainDiagnostic=true; _scaleMode=OverviewScaleMode.Physical;
-        _clock.IsPaused=true; _tracking=true;
+        _selectedId=body.Id; _scaleMode=OverviewScaleMode.Physical;
+        _clock.Seek(0); _clock.IsPaused=true; _tracking=true;
         _camera=_camera.Focus(body,_scaleMode) with { Distance=body.RadiusM*8, Yaw=.18, Pitch=.72 };
     }
 
-    public void SetTerrainBenchmarkPose(int phase, int frame)
+    public void SetTerrainBenchmarkPose(int phase, int morphologyVersion)
     {
-        if(_terrainBenchmarkBody is not { } body) throw new InvalidOperationException("Terrain benchmark was not started.");
-        if(_terrainBenchmarkPhase!=phase){_terrainBenchmarkPhase=phase;_camera=_camera with {Yaw=.18,Pitch=.72};}
-        int altitudeBand=phase/2; bool moving=(phase&1)!=0;
-        double altitudeFactor=altitudeBand switch {0=>7,1=>1,_=>.05};
-        double distance=body.RadiusM*(1+altitudeFactor);
-        _camera=_camera with { Target=body.Position(OverviewScaleMode.Physical), Distance=distance };
-        if(moving) _camera=_camera.Rotate(-.6,.08);
+        if (_terrainBenchmarkBody is null) throw new InvalidOperationException("Terrain benchmark was not started.");
+        var body = CurrentSystem.Bodies.Single(b => b.Id == _selectedId);
+        bool moving = (phase & 1) != 0;
+        if (_terrainBenchmarkPhase == phase && !moving) return;
+        if (_terrainBenchmarkPhase != phase)
+        {
+            _terrainBenchmarkPhase = phase;
+            _camera = _camera with { Yaw = .18, Pitch = .72 };
+        }
+        double clearance = (phase / 2) switch { 0 => body.RadiusM * 7, 1 => 20_000, _ => 200 };
+        _camera = _camera with { Target = body.PhysicalPosition, Distance = body.RadiusM };
+        if (moving) _camera = _camera.Rotate(-.6, .08);
+        Vector3d radial = (1 / body.RadiusM) * (_camera.Position - _camera.Target);
+        var direction = body.BodyFixedToWorld.ApplyInverse(radial);
+        var descriptor = Program.CreateSurfaceDescriptor(body.Surface!.Value);
+        double v1 = PlanetarySurface.Query(descriptor with { FieldVersion = 1 }, direction).ElevationM;
+        double v2 = PlanetarySurface.Query(descriptor with { FieldVersion = 2 }, direction).ElevationM;
+        _benchmarkElevationM = morphologyVersion == 1 ? v1 : v2;
+        double altitude = phase < 2 ? clearance : Math.Max(v1, v2) + clearance;
+        _benchmarkClearanceM = altitude - _benchmarkElevationM;
+        _camera = _camera with { Distance = body.RadiusM + altitude };
+    }
+
+    public object BenchmarkEvidence(OverviewFrame frame, int morphologyVersion)
+    {
+        var body = frame.System.Bodies.Single(b => b.Id == frame.SelectedId);
+        return new { morphologyVersion, seed = frame.System.Configuration.Seed, body = body.Key, bodyId = body.Id.Value,
+            body.RadiusM, simulationSeconds = frame.System.TimeSeconds, camera = frame.Camera,
+            radialAltitudeM = frame.Camera.Distance - body.RadiusM,
+            sampledElevationM = _benchmarkElevationM, canonicalClearanceM = _benchmarkClearanceM,
+            lodDistribution = frame.TerrainPatches.GroupBy(p => p.Level).ToDictionary(g => g.Key, g => g.Count()),
+            terrainOverlayEnabled = frame.TerrainDiagnostic, bodyFixedToWorld = new[] { body.BodyFixedToWorld.Components.X, body.BodyFixedToWorld.Components.Y, body.BodyFixedToWorld.Components.Z, body.BodyFixedToWorld.Components.W } };
     }
 
     public OverviewControls(IWindow window, OverviewSceneModel scene, OverviewScaleMode scaleMode)
@@ -136,16 +163,11 @@ internal sealed unsafe class OverviewControls : IDisposable
 
     public void SetTerrainDebugMode(int mode, bool enabled)
     {
-        _terrainDebugMode = Math.Clamp(mode, 0, 1023);
-        var body = CurrentSystem.Bodies.FirstOrDefault(x => x.Id == _selectedId);
-        _terrainDiagnostic = enabled && body.Surface is { IsGasBody: false };
-        if (_terrainDiagnostic)
-        {
-            _scaleMode = OverviewScaleMode.Physical;
-            _camera = _camera.Focus(body, _scaleMode);
-            _tracking = true;
-        }
-        else _tracking = false;
+        int clampedMode = Math.Clamp(mode, 0, 1023);
+        if (_terrainDebugMode == clampedMode && _terrainDiagnostic == enabled) return;
+        _terrainDebugMode = clampedMode;
+        // Overlay changes must never modify camera, scale, tracking or physical terrain enablement.
+        _terrainDiagnostic = enabled;
         UpdateTitle(CurrentSystem);
     }
 
@@ -200,7 +222,7 @@ internal sealed unsafe class OverviewControls : IDisposable
             if (_tracking && system.Bodies.FirstOrDefault(x => x.Id == _selectedId) is { } selected)
                 _camera = _camera with { Target = selected.Position(_scaleMode) };
             ImmutableArray<SurfacePatch> patches = [];
-            if (_terrainDiagnostic && system.IsPhysicalScale && system.Bodies.FirstOrDefault(x => x.Id == _selectedId) is { } target &&
+            if (system.IsPhysicalScale && system.Bodies.FirstOrDefault(x => x.Id == _selectedId) is { } target &&
                 target.Surface is { IsGasBody: false })
             {
                 var extent = _window.FramebufferSize;
@@ -297,21 +319,13 @@ internal sealed unsafe class OverviewControls : IDisposable
                 break;
             case Keys.G:
                 _terrainDiagnostic = !_terrainDiagnostic;
-                if (_terrainDiagnostic)
-                {
-                    _scaleMode = OverviewScaleMode.Physical;
-                    system = CurrentSystem;
-                    _camera = _camera.Focus(system.Bodies.Single(x => x.Id == _selectedId), _scaleMode);
-                    _tracking = true;
-                }
-                else _tracking = false;
                 break;
             case Keys.T: _tracking = !_tracking; break;
-            case Keys.LeftBracket when _terrainDiagnostic:
-                double surfaceClearance=system.Bodies.Single(x=>x.Id==_selectedId).RadiusM*1.05;
+            case Keys.LeftBracket when _scaleMode == OverviewScaleMode.Physical:
+                double surfaceClearance=system.Bodies.Single(x=>x.Id==_selectedId).RadiusM + 200;
                 _camera = _camera with { Distance = Math.Max(surfaceClearance, _camera.Distance * .5) };
                 break;
-            case Keys.RightBracket when _terrainDiagnostic: _camera = _camera with { Distance = Math.Min(system.Extent * 15, _camera.Distance * 2) }; break;
+            case Keys.RightBracket when _scaleMode == OverviewScaleMode.Physical: _camera = _camera with { Distance = Math.Min(system.Extent * 15, _camera.Distance * 2) }; break;
             case Keys.Space: _clock.IsPaused = !_clock.IsPaused; break;
             case Keys.Equal: _clock.TimeScale = Math.Clamp(_clock.TimeScale * 10, -1e12, 1e12); break;
             case Keys.Minus: _clock.TimeScale = Math.Clamp(_clock.TimeScale / 10, -1e12, 1e12); break;

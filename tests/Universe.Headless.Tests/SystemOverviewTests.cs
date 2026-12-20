@@ -10,6 +10,21 @@ namespace Universe.Headless.Tests;
 
 public sealed class SystemOverviewTests
 {
+    [Fact]
+    public void PhysicalTerrainFrameUsesPatchesIndependentlyOfOverlay()
+    {
+        var scene = Create(42);
+        var system = scene.Evaluate(0, OverviewScaleMode.Physical);
+        var body = system.Bodies.First(b => b.Surface is { IsGasBody: false });
+        var camera = OverviewCamera.Home(system).Focus(body, system.ScaleMode);
+        var frame = new OverviewFrame(system, camera, body.Id, false, true, 1,
+            TerrainPatches: [new SurfacePatch(0, 0, 0, 0, new(1, 0, 0), 0)]);
+        Assert.True(frame.DrawSelectedTerrain);
+        Assert.True((frame with { TerrainDiagnostic = true }).DrawSelectedTerrain);
+        Assert.False((frame with { TerrainPatches = [] }).DrawSelectedTerrain);
+        Assert.False((frame with { System = scene.Evaluate(0, OverviewScaleMode.Compressed) }).DrawSelectedTerrain);
+    }
+
     [Theory]
     [InlineData(42)]
     [InlineData(14)]
