@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 2,
+  "commit": null,
+  "configuration": {
+    "seed": 42,
+    "stellarMassSolar": 1,
+    "metallicityDex": 0,
+    "diskPercent": 3,
+    "diskLifetimeMyr": 3,
+    "population": 0
+  },
+  "bodyId": {
+    "value": 9226752348222770370
+  },
+  "bodyKey": "P1",
+  "isGasBody": false,
+  "radiusM": 11399695.275523197,
+  "latitudeDegrees": null,
+  "longitudeDegrees": null,
+  "cpuSample": null,
+  "gpuSample": null,
+  "gpuAbsoluteElevationErrorM": null,
+  "camera": {
+    "target": {
+      "x": -818647274264.058,
+      "y": 139705264483.86523,
+      "z": -1091631231.4679008
+    },
+    "distance": 11379834.876438458,
+    "yaw": 0.18,
+    "pitch": 0.72,
+    "position": {
+      "x": -818645742589.9596,
+      "y": 139712768172.55234,
+      "z": -1083214030.4866626
+    }
+  },
+  "minimumLod": 0,
+  "maximumLod": 3,
+  "patchCount": 27,
+  "triangleCount": 928,
+  "frameMilliseconds": 8.9905,
+  "device": "NVIDIA GeForce GTX 1050",
+  "deviceInfo": "driverVersion=2350350336; framebuffer=1280x720; scale=Physical",
+  "gpuAbsoluteErrors": null,
+  "surfaceDescriptor": {
+    "bodyId": {
+      "value": 16897840634868584061
+    },
+    "fieldVersion": 2,
+    "seed": -95789,
+    "isGasBody": false,
+    "radiusM": 11399695,
+    "surfaceTemperatureK": 284.40521240234375,
+    "water": 0.034045301377773285,
+    "air": 0.38418886065483093,
+    "geo": 0.7688944339752197,
+    "age": 0.8914062976837158,
+    "morph": 0.7364791035652161,
+    "erosion": 0.3642590641975403,
+    "volcanic": 0.08065442740917206,
+    "latitudeCoolingK": 65,
+    "seasonAmplitudeK": 42,
+    "lapseRateKPerKm": 6.5,
+    "heatTransport": 0.699999988079071,
+    "tidalContrastK": 100,
+    "climateTilt": 0.07790351659059525,
+    "climateLocked": false,
+    "continentRelief": 0.03400000184774399,
+    "coastRoughness": 0.1899999976158142,
+    "mountainRelief": 0.012000000104308128,
+    "valleyDepth": 0.004000000189989805,
+    "iceFraction": 0
+  },
+  "inspectionFields": null,
+  "morphologyVersion": 2,
+  "simulationSeconds": 0,
+  "drawSelectedTerrain": true,
+  "terrainDebugMode": 768
+}

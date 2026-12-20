@@ -23,3 +23,10 @@ noise fields add bounded work. No continuous readback is introduced. Current
 geometry budgets remain unchanged. These fields are not tectonic simulation.
 
 The added relief uses min(radius,250 km) and explicit ice-fraction damping. The 4.75 km conservative addition cap prevents large-body amplitude growth. Geometric fragment normals expose existing triangle slopes without additional surface evaluations.
+
+
+The selected physical solid body uses terrain patches independently of inspector
+overlays. Overlays modify presentation and preserve the camera. Inspection
+samples are scoped to the effective rendering configuration, selected body and
+version. Export schema 2 records that context and omits samples after a context
+change until the next query.
