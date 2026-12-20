@@ -1,4 +1,4 @@
-using Universe.Core;
+﻿using Universe.Core;
 
 namespace Universe.Terrain;
 
@@ -19,6 +19,13 @@ public sealed record SurfaceDescriptor(
     double ValleyDepth)
 {
     public double IceFraction { get; init; }
+    public Vector3d SourceRockColor { get; init; }
+    public Vector3d SourceAccentColor { get; init; }
+    public Vector3d SourceGasColor { get; init; }
+    public Vector3d SourceIceTint { get; init; }
+    public Vector3d SourceLiquidAbsorption { get; init; }
+    public Vector3d SourceLiquidScatter { get; init; }
+    public double SourceIceCover { get; init; }
     public const int CurrentFieldVersion = 2;
     public const int LegacyFieldVersion = 1;
 
@@ -53,15 +60,23 @@ public sealed record SurfaceDescriptor(
         double age = random.NextDouble();
         double erosion = Clamp((water * 2 + air * .5) * erosionScale);
         double volcanic = geo * (1 - age) * (1 - water);
-        _ = random.NextDouble(); // source color selection: rock
-        _ = random.NextDouble(); // source color selection: accent
-        _ = random.NextDouble(); // source gas-color blend
+        ReadOnlySpan<Vector3d> minerals = [new(.48,.43,.36), new(.52,.19,.075), new(.19,.21,.24), new(.65,.53,.30), new(.42,.32,.48), new(.28,.43,.39)];
+        Vector3d rockColor = minerals[Math.Min(minerals.Length - 1, (int)(random.NextDouble() * minerals.Length))];
+        Vector3d accentColor = minerals[Math.Min(minerals.Length - 1, (int)(random.NextDouble() * minerals.Length))];
+        double warm = Clamp((surfaceTemperature - 150) / 350);
+        double gasMix = Clamp(warm * .65 + random.NextDouble() * .35);
+        Vector3d gasColor = Mix(new(.35,.65,.85), new(.83,.63,.37), gasMix);
         double morph = random.NextDouble();
+        double iceMix = random.NextDouble();
+        Vector3d iceTint = Mix(new(.35,.49,.59), new(.78,.77,.66), iceMix);
+        (Vector3d absorption, Vector3d scatter) = ResolveLiquid(body.Seed, geo, air, water, body.RotationPeriodHours);
 
         var resolved = Create(body.Id, body.Seed, body.IsGasBody, body.RadiusM, surfaceTemperature,
             water, air, geo, age, morph, erosion, volcanic, 65, 42, 6.5, .7, 100,
             Math.Sin(body.AxialTiltRadians), body.ClimateLocked);
-        return resolved with { IceFraction = body.IceFraction };
+        return resolved with { IceFraction = body.IceFraction, SourceRockColor = rockColor, SourceAccentColor = accentColor,
+            SourceGasColor = gasColor, SourceIceTint = iceTint, SourceLiquidAbsorption = absorption, SourceLiquidScatter = scatter,
+            SourceIceCover = Math.Clamp(inventory*5,0,1)*Math.Clamp((290-surfaceTemperature)/75,0,1) };
     }
 
     public static SurfaceDescriptor Create(StableId bodyId, int seed, bool isGasBody,
@@ -89,6 +104,21 @@ public sealed record SurfaceDescriptor(
     }
 
     private static int NormalizeSeed(int seed) => seed % 100000;
+    private static Vector3d Mix(Vector3d a, Vector3d b, double t) => new(
+        a.X + (b.X-a.X)*t, a.Y + (b.Y-a.Y)*t, a.Z + (b.Z-a.Z)*t);
+    private static (Vector3d Absorption, Vector3d Scatter) ResolveLiquid(int seed, double geo, double air, double water, double rotationHours)
+    {
+        var r = new SurfaceResolveRandom(unchecked(seed ^ 0x3f58ac));
+        double iron = Math.Clamp(Math.Pow(r.NextDouble(),3)*geo*2,0,1);
+        double sediment = Math.Clamp(Math.Pow(r.NextDouble(),2)*(.3+geo),0,1);
+        double mineral = Math.Clamp(Math.Pow(r.NextDouble(),3),0,1);
+        _ = Math.Clamp(air*(.35+.65*Math.Sqrt(24/rotationHours))*(.5+.5*r.NextDouble()),0,1);
+        Vector3d absorption = new(.65+iron*.06,.12+iron*.45,.045+iron*1.1);
+        Vector3d scatter = new(.012+iron*.24+sediment*.23+mineral*.04,
+            .045+iron*.09+sediment*.17+mineral*.20,.11+iron*.025+sediment*.075+mineral*.075);
+        _ = water;
+        return (absorption,scatter);
+    }
     private static void RequireFinite(double x, string n) { if (!double.IsFinite(x)) throw new ArgumentOutOfRangeException(n); }
     private static void Positive(double x, string n) { Finite(x, n); if (x <= 0) throw new ArgumentOutOfRangeException(n); }
     private static void Range(double x, double lo, double hi, string n) { Finite(x, n); if (x < lo || x > hi) throw new ArgumentOutOfRangeException(n); }

@@ -20,6 +20,7 @@ internal sealed class OverviewSceneModel
     private readonly ImmutableArray<GuideTemplate> _guides;
     private readonly StableId _rootId;
     private readonly StableId _primaryStarId;
+    private SurfaceRenderDescriptor? _sourceAppearancePreset;
 
     internal OverviewSceneModel(SecondarySystem generated, StellarGenerationInput input)
     {
@@ -93,6 +94,32 @@ internal sealed class OverviewSceneModel
     public string Multiplicity { get; }
     public int GeneratedSystemCount => 1;
 
+    public void SetSourceAppearancePreset(string preset)
+    {
+        var body = preset switch
+        {
+            "rocky" => new SurfaceBodyProperties(new StableId(1), 42, false, 1, 0, .02, 6_000_000, 288, 24, 23.4*Math.PI/180, false),
+            "icy" => new SurfaceBodyProperties(new StableId(1), 14, false, .35, 0, .82, 4_200_000, 125, 30, 5*Math.PI/180, false),
+            "ocean" => new SurfaceBodyProperties(new StableId(1), 31, false, 1.2, 0, .35, 6_500_000, 285, 19, 18*Math.PI/180, false),
+            _ => throw new ArgumentOutOfRangeException(nameof(preset)),
+        };
+        var d = SurfaceDescriptor.FromBody(body with { Id = _templates.First(x => x.Definition.Key == "P1").Definition.Id });
+        _sourceAppearancePreset = new(d.BodyId, d.Seed, false,
+            new(d.Seed, (float)d.RadiusM, (float)d.SurfaceTemperatureK, (float)d.Water),
+            new((float)d.Air, (float)d.Geo, (float)d.Age, (float)d.Morph),
+            new((float)d.Erosion, (float)d.Volcanic, (float)d.LatitudeCoolingK, (float)d.SeasonAmplitudeK),
+            new((float)d.LapseRateKPerKm, (float)d.HeatTransport, (float)d.TidalContrastK, (float)d.ClimateTilt),
+            new((float)d.ContinentRelief, (float)d.CoastRoughness, (float)d.MountainRelief, (float)d.ValleyDepth),
+            d.ClimateLocked ? 1 : 0, (float)d.IceFraction,
+            new((float)d.SourceRockColor.X,(float)d.SourceRockColor.Y,(float)d.SourceRockColor.Z,1),
+            new((float)d.SourceAccentColor.X,(float)d.SourceAccentColor.Y,(float)d.SourceAccentColor.Z,1),
+            new((float)d.SourceGasColor.X,(float)d.SourceGasColor.Y,(float)d.SourceGasColor.Z,1),
+            new((float)d.SourceIceTint.X,(float)d.SourceIceTint.Y,(float)d.SourceIceTint.Z,1),
+            new((float)d.SourceLiquidAbsorption.X,(float)d.SourceLiquidAbsorption.Y,(float)d.SourceLiquidAbsorption.Z,0),
+            new((float)d.SourceLiquidScatter.X,(float)d.SourceLiquidScatter.Y,(float)d.SourceLiquidScatter.Z,0),
+            (float)d.SourceIceCover);
+    }
+
     public SystemOverview Evaluate(double timeSeconds, OverviewScaleMode scaleMode)
     {
         var snapshot = OrbitEvaluator.Evaluate(_hierarchy, timeSeconds);
@@ -111,6 +138,9 @@ internal sealed class OverviewSceneModel
         var bodies = ImmutableArray.CreateBuilder<OverviewBody>(_templates.Length);
         foreach (var template in _templates)
         {
+            var surface = template.Definition.Key == "P1" && _sourceAppearancePreset is { } preset
+                ? preset : template.Surface;
+            double renderedRadius = surface?.SeedRadiusTempWater.Y ?? template.RadiusM;
             var state = snapshot.Bodies[template.Definition.Id];
             var ring = template.Ring;
             if (ring is { } source)
@@ -132,12 +162,12 @@ internal sealed class OverviewSceneModel
             Rotation3d bodyOrientation = state.BodyFixedFrameId is { } bodyFixed
                 ? snapshot.Frames.Orientation(bodyFixed) : Rotation3d.Identity;
             bodies.Add(new OverviewBody(template.Definition.Id, template.Definition.Key, template.Label,
-                state.BarycentricPositionMetres, overviewPositions[template.Definition.Id], template.RadiusM,
-                template.OverviewRadius, template.Color, template.MassKg, template.RadiusM,
+                state.BarycentricPositionMetres, overviewPositions[template.Definition.Id], renderedRadius,
+                template.OverviewRadius, template.Color, template.MassKg, renderedRadius,
                 template.Definition.Orbit?.SemiMajorAxisMetres ?? 0, template.TemperatureK, spinPhase,
                 snapshot.Bodies[template.LightSourceId].BarycentricPositionMetres,
                 overviewPositions[template.LightSourceId], ring)
-            { Surface = template.Surface, BodyFixedToWorld = bodyOrientation });
+            { Surface = surface, BodyFixedToWorld = template.Definition.Key == "P1" && _sourceAppearancePreset.HasValue ? Rotation3d.Identity : bodyOrientation });
         }
 
         var guides = ImmutableArray.CreateBuilder<OverviewOrbitGuide>(_guides.Length);
@@ -203,7 +233,13 @@ internal sealed class OverviewSceneModel
             new((float)d.Erosion, (float)d.Volcanic, (float)d.LatitudeCoolingK, (float)d.SeasonAmplitudeK),
             new((float)d.LapseRateKPerKm, (float)d.HeatTransport, (float)d.TidalContrastK, (float)d.ClimateTilt),
             new((float)d.ContinentRelief, (float)d.CoastRoughness, (float)d.MountainRelief, (float)d.ValleyDepth),
-            d.ClimateLocked ? 1 : 0, (float)d.IceFraction);
+            d.ClimateLocked ? 1 : 0, (float)d.IceFraction,
+            new((float)d.SourceRockColor.X, (float)d.SourceRockColor.Y, (float)d.SourceRockColor.Z, 1),
+            new((float)d.SourceAccentColor.X, (float)d.SourceAccentColor.Y, (float)d.SourceAccentColor.Z, 1),
+            new((float)d.SourceGasColor.X, (float)d.SourceGasColor.Y, (float)d.SourceGasColor.Z, 1),
+            new((float)d.SourceIceTint.X, (float)d.SourceIceTint.Y, (float)d.SourceIceTint.Z, (float)d.SourceIceCover),
+            new((float)d.SourceLiquidAbsorption.X, (float)d.SourceLiquidAbsorption.Y, (float)d.SourceLiquidAbsorption.Z, 0),
+            new((float)d.SourceLiquidScatter.X, (float)d.SourceLiquidScatter.Y, (float)d.SourceLiquidScatter.Z, 0), (float)d.SourceIceCover);
     }
 
     private static Vector3 PlanetColor(PlanetState planet) => PlanetColor(planet.Composition, planet.Class);

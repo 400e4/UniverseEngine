@@ -19,6 +19,8 @@ public sealed unsafe partial class VulkanRenderer
     {
         public Vector4 DirectionSeason, SeedRadiusTempWater, AirGeoAgeMorph;
         public Vector4 ErosionVolcanicLatitudeSeason, LapseHeatTidalTilt, ReliefCoastMountainValley;
+        public Vector4 SourceRockColor, SourceAccentColor, SourceGasColor, SourceIceTint;
+        public Vector4 SourceLiquidAbsorption, SourceLiquidScatter;
         public int Locked, Flag1, Flag2, Flag3;
         public fixed float Sites[87 * 4];
     }
@@ -34,7 +36,10 @@ public sealed unsafe partial class VulkanRenderer
         double Water, double Air, double Geo, double Age, double Morph, double Erosion, double Volcanic,
         double LatitudeCoolingK, double SeasonAmplitudeK, double LapseRateKPerKm, double HeatTransport,
         double TidalContrastK, double ClimateTilt, bool ClimateLocked, double ContinentRelief,
-        double CoastRoughness, double MountainRelief, double ValleyDepth, double IceFraction = 0);
+        double CoastRoughness, double MountainRelief, double ValleyDepth, double IceFraction = 0,
+        Vector3d SourceRockColor = default, Vector3d SourceAccentColor = default,
+        Vector3d SourceGasColor = default, Vector3d SourceIceTint = default,
+        Vector3d SourceLiquidAbsorption = default, Vector3d SourceLiquidScatter = default, double SourceIceCover = 0);
     public readonly record struct SurfaceGpuQuery(SurfaceGpuDescriptor Descriptor, Vector3d Direction, double Season = 0);
     public readonly record struct SurfaceGpuSample(
         double WarpX, double WarpY, double WarpZ, double Edge, double Land, double Continental, double Upland,
@@ -101,6 +106,12 @@ public sealed unsafe partial class VulkanRenderer
                 ErosionVolcanicLatitudeSeason = new((float)d.Erosion, (float)d.Volcanic, (float)d.LatitudeCoolingK, (float)d.SeasonAmplitudeK),
                 LapseHeatTidalTilt = new((float)d.LapseRateKPerKm, (float)d.HeatTransport, (float)d.TidalContrastK, (float)d.ClimateTilt),
                 ReliefCoastMountainValley = new((float)d.ContinentRelief, (float)d.CoastRoughness, (float)d.MountainRelief, (float)d.ValleyDepth),
+                SourceRockColor = new((float)d.SourceRockColor.X, (float)d.SourceRockColor.Y, (float)d.SourceRockColor.Z, 1),
+                SourceAccentColor = new((float)d.SourceAccentColor.X, (float)d.SourceAccentColor.Y, (float)d.SourceAccentColor.Z, 1),
+                SourceGasColor = new((float)d.SourceGasColor.X, (float)d.SourceGasColor.Y, (float)d.SourceGasColor.Z, 1),
+                SourceIceTint = new((float)d.SourceIceTint.X, (float)d.SourceIceTint.Y, (float)d.SourceIceTint.Z, (float)d.SourceIceCover),
+                SourceLiquidAbsorption = new((float)d.SourceLiquidAbsorption.X, (float)d.SourceLiquidAbsorption.Y, (float)d.SourceLiquidAbsorption.Z, 0),
+                SourceLiquidScatter = new((float)d.SourceLiquidScatter.X, (float)d.SourceLiquidScatter.Y, (float)d.SourceLiquidScatter.Z, 0),
                 Locked = d.ClimateLocked ? 1 : 0, Flag1 = d.FieldVersion, Flag2 = d.IsGasBody ? 1 : 0, Flag3=BitConverter.SingleToInt32Bits((float)d.IceFraction),
             };
             int normalizedSeed = d.Seed % 100000;

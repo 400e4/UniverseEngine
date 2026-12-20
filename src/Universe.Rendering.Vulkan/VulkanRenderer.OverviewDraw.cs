@@ -108,6 +108,8 @@ public sealed unsafe partial class VulkanRenderer
         }
         if (diagnosticsUi is not null) DrawImGui(diagnosticsUi);
         _vk.CmdEndRenderPass(_command);
+        if (_capturePath is not null)
+            RecordCaptureCopy(_images[imageIndex]);
         if(frame.TerrainShaderDiagnostics)
         {
             var memoryBarrier = new MemoryBarrier { SType=StructureType.MemoryBarrier, SrcAccessMask=AccessFlags.ShaderWriteBit, DstAccessMask=AccessFlags.HostReadBit };

@@ -317,6 +317,7 @@ public sealed unsafe partial class VulkanRenderer : IDisposable
                 Console.Error.WriteLine($"Vulkan device drain during shutdown: {drainResult}");
 
             DestroySwapchain(_swapchain, _presentReady, _overviewTargets);
+            DestroyCaptureBuffer();
             DestroyFrameResources();
             DestroyOverviewShaders();
             DestroyImGuiResources();

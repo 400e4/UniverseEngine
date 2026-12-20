@@ -72,11 +72,13 @@ public sealed unsafe partial class VulkanRenderer
             throw new ArgumentException("A scene frame is required for the overview pipeline only.", nameof(overview));
         _uiFrame = diagnosticsUi;
         _uiEnabled = diagnosticsUi is not null;
+        AdvanceCaptureWarmup();
         if (_uiEnabled) EnsureImGuiResources(diagnosticsUi!);
         if (framebufferWidth == 0 || framebufferHeight == 0 || !EnsureSwapchain(framebufferWidth, framebufferHeight))
             return null;
         if (diagnosticsUi is not null && _overviewTargets!.ImGuiPipeline.Handle == 0)
             _overviewTargets.ImGuiPipeline = CreateImGuiPipeline(_overviewTargets.Pass);
+        if (_captureReady) EnsureCaptureBuffer();
         if (overview is { } overviewFrame)
         {
             EnsureOverviewSurfaceData(overviewFrame.System);
@@ -137,6 +139,7 @@ public sealed unsafe partial class VulkanRenderer
         Fence fence = _submitted;
         long fenceStart = Stopwatch.GetTimestamp();
         Check(_vk.WaitForFences(_device, 1, &fence, true, WaitNanoseconds), "wait for frame submission");
+        if (_captureReady) CompleteCapture();
         double fenceMilliseconds = Stopwatch.GetElapsedTime(fenceStart).TotalMilliseconds;
         if (overview is { TerrainShaderDiagnostics: true } diagnosticFrame)
             LastTerrainShaderEvidence = SummarizeTerrainShaderEvidence(diagnosticFrame);

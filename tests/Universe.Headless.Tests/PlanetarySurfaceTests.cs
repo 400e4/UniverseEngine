@@ -8,6 +8,30 @@ namespace Universe.Headless.Tests;
 public sealed class PlanetarySurfaceTests(ITestOutputHelper output)
 {
     [Fact]
+    public void SourceAppearanceInputsAreDeterministicAndBodyFixed()
+    {
+        var body = new SurfaceBodyProperties(new StableId(3901), 42, false, 1, 0, .02,
+            6_000_000, 288, 24, 23.4*Math.PI/180, false);
+        var first = SurfaceDescriptor.FromBody(body);
+        var second = SurfaceDescriptor.FromBody(body);
+        Assert.Equal(first.SourceRockColor, second.SourceRockColor);
+        Assert.Equal(first.SourceAccentColor, second.SourceAccentColor);
+        Assert.Equal(first.SourceGasColor, second.SourceGasColor);
+        Assert.Equal(first.SourceIceTint, second.SourceIceTint);
+        Assert.Equal(new Vector3d(.52,.19,.075), first.SourceRockColor);
+        Assert.Equal(new Vector3d(.65,.53,.30), first.SourceAccentColor);
+        Assert.InRange(Math.Abs(first.Geo-.2841552644968033),0,1e-12);
+        Assert.InRange(Math.Abs(first.Water-.1521472420141869),0,1e-12);
+        Assert.InRange(Math.Abs(first.SourceGasColor.X-.5484167473583925),0,1e-12);
+        Assert.InRange(Math.Abs(first.SourceIceTint.Z-.6505832253815607),0,1e-12);
+        Assert.InRange(Math.Abs(first.SourceLiquidAbsorption.X-.6721958427029533),0,1e-12);
+        Assert.InRange(Math.Abs(first.SourceLiquidScatter.Y-.09731902849421224),0,1e-12);
+        Assert.InRange(first.SourceIceCover, 0, 1);
+        Assert.InRange(first.SourceLiquidAbsorption.X, .65, 1.71);
+        Assert.InRange(first.SourceLiquidScatter.Z, .11, .21);
+    }
+
+    [Fact]
     public void VersionTwoReliefHasMetricCapAndIceProxy()
     {
         var d=SurfaceDescriptor.FromBody(new SurfaceBodyProperties(new StableId(35),42,false,1,0,.02,6_000_000,288,24,.4,false));

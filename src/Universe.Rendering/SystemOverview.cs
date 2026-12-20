@@ -54,7 +54,10 @@ public readonly record struct SurfacePatch(int Face, int Level, int X, int Y, Ve
 /// <summary>Backend-neutral resolved N3.1 field values for GPU surface geometry.</summary>
 public readonly record struct SurfaceRenderDescriptor(StableId BodyId, int Seed, bool IsGasBody,
     Vector4 SeedRadiusTempWater, Vector4 AirGeoAgeMorph, Vector4 ErosionVolcanicLatitudeSeason,
-    Vector4 LapseHeatTidalTilt, Vector4 ReliefCoastMountainValley, int Locked, float IceFraction = 0);
+    Vector4 LapseHeatTidalTilt, Vector4 ReliefCoastMountainValley, int Locked, float IceFraction = 0,
+    Vector4 SourceRockColor = default, Vector4 SourceAccentColor = default,
+    Vector4 SourceGasColor = default, Vector4 SourceIceTint = default,
+    Vector4 SourceLiquidAbsorption = default, Vector4 SourceLiquidScatter = default, float SourceIceCover = 0);
 
 /// <summary>Camera values use the active view units; camera-relative subtraction remains double precision.</summary>
 public readonly record struct OverviewCamera(Vector3d Target, double Distance, double Yaw, double Pitch)
