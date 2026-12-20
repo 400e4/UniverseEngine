@@ -8,6 +8,26 @@ namespace Universe.Headless.Tests;
 public sealed class PlanetarySurfaceTests(ITestOutputHelper output)
 {
     [Fact]
+    public void VersionTwoSeedAtlasIsDiverseAndRadiusUsesMetres()
+    {
+        var baseDescriptor=SurfaceDescriptor.FromBody(new SurfaceBodyProperties(new StableId(35),42,false,1,0,.02,6_000_000,288,24,.4,false));
+        var signatures=new HashSet<string>();
+        foreach(int seed in new[]{-1,0,14,31,42,99999})
+        {
+            var d=baseDescriptor with { Seed=seed };
+            var samples=Enumerable.Range(0,96).Select(i=>PlanetarySurface.QueryGeographic(d,-89+178d*i/95,i*137.507764)).ToArray();
+            Assert.All(samples,x=>{Assert.True(double.IsFinite(x.ElevationM));Assert.InRange(x.HeightFraction,-.25,.25);Assert.Equal(x.HeightFraction*d.RadiusM,x.ElevationM);});
+            Assert.True(samples.Max(x=>x.ElevationM)-samples.Min(x=>x.ElevationM)>1000);
+            signatures.Add(string.Join(",",samples.Take(8).Select(x=>x.HeightFraction.ToString("R",System.Globalization.CultureInfo.InvariantCulture))));
+            var q=new Vector3d(1,1,1);
+            var a=PlanetarySurface.Query(d,q);var b=PlanetarySurface.Query(d with { RadiusM=1_700_000 },q);
+            Assert.Equal(a.HeightFraction,b.HeightFraction);
+            Assert.InRange(Math.Abs(a.ElevationM/b.ElevationM-6_000_000d/1_700_000),0,1e-10);
+        }
+        Assert.Equal(6,signatures.Count);
+    }
+
+    [Fact]
     public void CommittedVersionTwoCheckpointsRemainStable()
     {
         using var doc=JsonDocument.Parse(File.ReadAllText("morphology.v2.json"));

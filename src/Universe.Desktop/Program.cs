@@ -15,7 +15,7 @@ namespace Universe.Desktop;
 
 internal static class Program
 {
-    private const string Usage = "Usage: Universe.Desktop [--seed <integer>] [--mass <solar>] [--metallicity <dex>] [--disk-percent <percent>] [--lifetime <Myr>] [--population <procedural|manual>] [--view <overview|physical>] [--validate] [--smoke [--no-validation] | --benchmark | --benchmark-scene | --terrain-benchmark | --surface-gpu [--surface-gpu-count <count>]]";
+    private const string Usage = "Usage: Universe.Desktop [--morphology-version <1|2>] [--seed <integer>] [--mass <solar>] [--metallicity <dex>] [--disk-percent <percent>] [--lifetime <Myr>] [--population <procedural|manual>] [--view <overview|physical>] [--validate] [--smoke [--no-validation] | --benchmark | --benchmark-scene | --terrain-benchmark | --surface-gpu [--surface-gpu-count <count>]]";
 
     private static int Main(string[] args)
     {
@@ -26,7 +26,7 @@ internal static class Program
         }
 
         bool smoke = false, benchmark = false, benchmarkScene = false, terrainBenchmark = false, validation = false, noValidation = false, surfaceGpu = false, diagnosticsUi = false;
-        int surfaceGpuCount = 4096;
+        int surfaceGpuCount = 4096, morphologyVersion = 2;
         long seed = (long)OverviewScene.DefaultSeed;
         double massSolar = 1, metallicity = 0, diskPercent = 3, lifetimeMyr = 3;
         bool automatic = true;
@@ -40,6 +40,7 @@ internal static class Program
                 case "--benchmark-scene": benchmarkScene = true; break;
                 case "--terrain-benchmark": terrainBenchmark = true; break;
                 case "--surface-gpu": surfaceGpu = true; break;
+                case "--morphology-version" when i+1<args.Length && args[i+1] is "1" or "2": morphologyVersion=int.Parse(args[++i],CultureInfo.InvariantCulture); break;
                 case "--diagnostics-ui": diagnosticsUi = true; break;
                 case "--surface-gpu-count" when i + 1 < args.Length && int.TryParse(args[i + 1], NumberStyles.None, CultureInfo.InvariantCulture, out int batch) && batch is >= 256 and <= 65536:
                     surfaceGpuCount = batch; i++; break;
@@ -83,7 +84,7 @@ internal static class Program
             var input = new StellarGenerationInput(seed, automatic, massSolar * StellarUnits.SolarMassKg,
                 metallicity, diskPercent, lifetimeMyr * StellarUnits.MyrSeconds);
             var overview = (benchmark && !terrainBenchmark) || surfaceGpu ? null : OverviewScene.Create(input);
-            return Run(smoke, benchmark || benchmarkScene || terrainBenchmark, validation || (smoke && !noValidation), overview, scaleMode, surfaceGpu, surfaceGpu || diagnosticsUi, surfaceGpuCount, terrainBenchmark, diagnosticsUi);
+            return Run(smoke, benchmark || benchmarkScene || terrainBenchmark, validation || (smoke && !noValidation), overview, scaleMode, surfaceGpu, surfaceGpu || diagnosticsUi, surfaceGpuCount, terrainBenchmark, diagnosticsUi, morphologyVersion);
         }
         catch (Exception error)
         {
@@ -102,7 +103,7 @@ internal static class Program
     }
 
     private static int Run(bool smoke, bool benchmark, bool validation, OverviewSceneModel? overview,
-        OverviewScaleMode scaleMode, bool surfaceGpu, bool surfaceCompute, int surfaceGpuCount, bool terrainBenchmark, bool diagnosticsEnabled)
+        OverviewScaleMode scaleMode, bool surfaceGpu, bool surfaceCompute, int surfaceGpuCount, bool terrainBenchmark, bool diagnosticsEnabled, int morphologyVersion)
     {
         DesktopSettings settings = DesktopSettings.Load();
         var options = WindowOptions.DefaultVulkan;
@@ -139,6 +140,7 @@ internal static class Program
         {
             renderer = new VulkanRenderer(window.VkSurface ?? throw new InvalidOperationException("GLFW did not create a Vulkan surface."),
                 validation, overview is not null, surfaceCompute);
+            renderer.TerrainMorphologyVersion=morphologyVersion;
             Console.WriteLine($"Vulkan device: {renderer.DeviceName}. Validation enabled: {validation}.");
             if (surfaceGpu)
             {

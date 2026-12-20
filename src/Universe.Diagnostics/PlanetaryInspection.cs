@@ -111,6 +111,7 @@ public static class PlanetaryInspector
             Field("fine", sample.Fine), Field("province", sample.Province),
             Field("coastNoise", sample.CoastNoise), Field("baseHeight", sample.BaseHeight),
             Field("craters", sample.Craters), Field("temperatureK", sample.TemperatureK),
+            Field("macroBaseScaleM", descriptor.RadiusM/.72), Field("basinBaseScaleM", descriptor.RadiusM/1.35), Field("chainBaseScaleM", descriptor.RadiusM/5.25),
             Field("macroRelief", sample.MacroRelief), Field("basinRelief", sample.BasinRelief), Field("chainRelief", sample.ChainRelief),
             Field("oceanMask", sample.OceanMask),
             new("selectedPatch", DiagnosticAvailability.Proxy, null, "Only currently selected visible patches are matched.", selectedPatch),
