@@ -14,6 +14,7 @@
   <ItemGroup>
     <EmbeddedResource Include="../../shaders/overview.vert" LogicalName="overview.vert" />
     <EmbeddedResource Include="../../shaders/overview.frag" LogicalName="overview.frag" />
+    <EmbeddedResource Include="../../shaders/surface_field.glsl" LogicalName="surface_field.glsl" />
     <EmbeddedResource Include="../../shaders/surface_query.comp" LogicalName="surface_query.comp" />
   </ItemGroup>
 

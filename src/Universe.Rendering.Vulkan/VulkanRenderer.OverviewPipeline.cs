@@ -1,5 +1,8 @@
 using Silk.NET.Shaderc;
 using Silk.NET.Vulkan;
+using System.Numerics;
+using System.Runtime.InteropServices;
+using Universe.Core;
 
 namespace Universe.Rendering.Vulkan;
 
@@ -9,6 +12,20 @@ public sealed unsafe partial class VulkanRenderer
     private ShaderModule _overviewVertex;
     private ShaderModule _overviewFragment;
     private PipelineLayout _overviewLayout;
+    private DescriptorSetLayout _overviewSurfaceSetLayout;
+    private DescriptorPool _overviewSurfacePool;
+    private DescriptorSet _overviewSurfaceSet;
+    private Silk.NET.Vulkan.Buffer _overviewSurfaceBuffer;
+    private DeviceMemory _overviewSurfaceMemory;
+    private void* _overviewSurfaceMapped;
+    private Silk.NET.Vulkan.Buffer _overviewPatchBuffer;
+    private DeviceMemory _overviewPatchMemory;
+    private void* _overviewPatchMapped;
+    private const int OverviewSurfaceCapacity = 1024;
+    private const int OverviewPatchCapacity = 64;
+    private ulong[] _overviewSurfaceIds = [];
+    private SurfaceRenderDescriptor?[] _overviewSurfaceCache = [];
+    private GpuPatch[] _overviewPatchScratch = new GpuPatch[OverviewPatchCapacity];
 
     private void CreateOverviewShaders()
     {
@@ -26,15 +43,153 @@ public sealed unsafe partial class VulkanRenderer
             shaderc.CompilerRelease(compiler);
         }
 
+        CreateOverviewSurfaceResources();
+        var setLayout = _overviewSurfaceSetLayout;
         var range = new PushConstantRange(OverviewStages, 0, (uint)sizeof(OverviewDraw));
         var layoutInfo = new PipelineLayoutCreateInfo
         {
             SType = StructureType.PipelineLayoutCreateInfo,
+            SetLayoutCount = 1,
+            PSetLayouts = &setLayout,
             PushConstantRangeCount = 1,
             PPushConstantRanges = &range,
         };
         Check(_vk.CreatePipelineLayout(_device, &layoutInfo, null, out _overviewLayout), "create overview pipeline layout");
     }
+
+    private void CreateOverviewSurfaceResources()
+    {
+        ulong bytes = (ulong)(OverviewSurfaceCapacity * sizeof(GpuQuery));
+        _vk.GetPhysicalDeviceProperties(_physicalDevice, out PhysicalDeviceProperties properties);
+        if (bytes > properties.Limits.MaxStorageBufferRange)
+            throw new InvalidOperationException("Overview surface descriptor table exceeds maxStorageBufferRange.");
+        var bindings = stackalloc DescriptorSetLayoutBinding[2]
+        {
+            new() { Binding = 0, DescriptorType = DescriptorType.StorageBuffer, DescriptorCount = 1, StageFlags = ShaderStageFlags.VertexBit },
+            new() { Binding = 1, DescriptorType = DescriptorType.StorageBuffer, DescriptorCount = 1, StageFlags = ShaderStageFlags.VertexBit },
+        };
+        var layoutInfo = new DescriptorSetLayoutCreateInfo
+        { SType = StructureType.DescriptorSetLayoutCreateInfo, BindingCount = 2, PBindings = bindings };
+        Check(_vk.CreateDescriptorSetLayout(_device, &layoutInfo, null, out _overviewSurfaceSetLayout), "create overview surface layout");
+        CreateHostStorageBuffer(bytes, out _overviewSurfaceBuffer, out _overviewSurfaceMemory);
+        void* mapped = null;
+        Check(_vk.MapMemory(_device, _overviewSurfaceMemory, 0, bytes, 0, &mapped), "map persistent overview surface table");
+        _overviewSurfaceMapped = mapped;
+        ulong patchBytes=(ulong)(OverviewPatchCapacity*sizeof(GpuPatch));
+        CreateHostStorageBuffer(patchBytes,out _overviewPatchBuffer,out _overviewPatchMemory);
+        mapped=null;
+        Check(_vk.MapMemory(_device,_overviewPatchMemory,0,patchBytes,0,&mapped),"map persistent terrain patch table");
+        _overviewPatchMapped=mapped;
+        var poolSize = new DescriptorPoolSize { Type = DescriptorType.StorageBuffer, DescriptorCount = 2 };
+        var poolInfo = new DescriptorPoolCreateInfo
+        { SType = StructureType.DescriptorPoolCreateInfo, MaxSets = 1, PoolSizeCount = 1, PPoolSizes = &poolSize };
+        Check(_vk.CreateDescriptorPool(_device, &poolInfo, null, out _overviewSurfacePool), "create overview surface pool");
+        var layout = _overviewSurfaceSetLayout;
+        var allocation = new DescriptorSetAllocateInfo
+        { SType = StructureType.DescriptorSetAllocateInfo, DescriptorPool = _overviewSurfacePool, DescriptorSetCount = 1, PSetLayouts = &layout };
+        Check(_vk.AllocateDescriptorSets(_device, &allocation, out _overviewSurfaceSet), "allocate overview surface set");
+        var bufferInfos=stackalloc DescriptorBufferInfo[2]
+        { new(){Buffer=_overviewSurfaceBuffer,Range=bytes}, new(){Buffer=_overviewPatchBuffer,Range=patchBytes} };
+        var writes=stackalloc WriteDescriptorSet[2];
+        for(uint i=0;i<2;i++) writes[i]=new(){SType=StructureType.WriteDescriptorSet,DstSet=_overviewSurfaceSet,
+            DstBinding=i,DescriptorCount=1,DescriptorType=DescriptorType.StorageBuffer,PBufferInfo=&bufferInfos[i]};
+        _vk.UpdateDescriptorSets(_device, 2, writes, 0, null);
+    }
+
+    private void EnsureOverviewSurfaceData(SystemOverview system)
+    {
+        AssertOwnerThread();
+        if (system.Bodies.Length > OverviewSurfaceCapacity)
+            throw new InvalidOperationException($"Overview has {system.Bodies.Length} bodies; surface table limit is {OverviewSurfaceCapacity}.");
+        bool changed = system.Bodies.Length != _overviewSurfaceCache.Length;
+        if (!changed)
+            for (int i = 0; i < system.Bodies.Length; i++)
+                if (_overviewSurfaceIds[i] != system.Bodies[i].Id.Value || _overviewSurfaceCache[i] != system.Bodies[i].Surface)
+                { changed = true; break; }
+        if (!changed) return;
+        var records = new GpuQuery[system.Bodies.Length];
+        for (int i = 0; i < records.Length; i++)
+        {
+            if (system.Bodies[i].Surface is not { } d) continue;
+            records[i] = new GpuQuery
+            {
+                SeedRadiusTempWater = d.SeedRadiusTempWater,
+                AirGeoAgeMorph = d.AirGeoAgeMorph,
+                ErosionVolcanicLatitudeSeason = d.ErosionVolcanicLatitudeSeason,
+                LapseHeatTidalTilt = d.LapseHeatTidalTilt,
+                ReliefCoastMountainValley = d.ReliefCoastMountainValley,
+                Locked = d.Locked,
+            };
+            float[] sites = CreateSiteTable(d.Seed % 100000);
+            fixed (float* destination = records[i].Sites) sites.CopyTo(new Span<float>(destination, sites.Length));
+        }
+        fixed (GpuQuery* source = records)
+            System.Buffer.MemoryCopy(source, _overviewSurfaceMapped,
+                (long)(OverviewSurfaceCapacity * sizeof(GpuQuery)), (long)(records.Length * sizeof(GpuQuery)));
+        _overviewSurfaceIds = system.Bodies.Select(x => x.Id.Value).ToArray();
+        _overviewSurfaceCache = system.Bodies.Select(x => x.Surface).ToArray();
+        OverviewSurfaceUploadBytes += (ulong)(records.Length * sizeof(GpuQuery));
+    }
+
+    private void EnsureOverviewPatchData(OverviewFrame frame)
+    {
+        int count=frame.TerrainPatches.IsDefault?0:frame.TerrainPatches.Length;
+        if(count>OverviewPatchCapacity) throw new InvalidOperationException($"Terrain patch upload budget exceeded: {count}/{OverviewPatchCapacity}.");
+        GpuPatch[] patches=_overviewPatchScratch;
+        Array.Clear(patches,0,count);
+        if(frame.TerrainDiagnostic && count>0)
+        {
+            int bodyIndex=-1;
+            for(int i=0;i<frame.System.Bodies.Length;i++) if(frame.System.Bodies[i].Id==frame.SelectedId){bodyIndex=i;break;}
+            if(bodyIndex<0) return;
+            var body=frame.System.Bodies[bodyIndex];
+            Vector3d bodyPosition=body.Position(OverviewScaleMode.Physical);
+            var rotation=body.BodyFixedToWorld.Components;
+            var quaternion=new Vector4((float)rotation.X,(float)rotation.Y,(float)rotation.Z,(float)rotation.W);
+            for(int i=0;i<count;i++)
+            {
+                var tile=frame.TerrainPatches[i]; var qd=tile.CenterDirection;
+                // Anchor in double precision after camera subtraction; patch vertices add only local deltas.
+                Vector3d anchor=bodyPosition-frame.Camera.Position+body.BodyFixedToWorld.Apply(body.RadiusM*qd);
+                patches[i]=new GpuPatch
+                {
+                    CenterBodyIndex=new((float)anchor.X,(float)anchor.Y,(float)anchor.Z,bodyIndex),
+                    CenterDirection=new((float)qd.X,(float)qd.Y,(float)qd.Z,0),
+                    BodyRotation=quaternion,
+                    TintRadius=new(body.Color,(float)body.RadiusM),
+                    Tile=new(tile.Face,tile.Level,tile.X,tile.Y),
+                    EdgeFlags=new(tile.StitchEdges,0,0,0),
+                };
+            }
+        }
+        if(count>0)
+        {
+            fixed(GpuPatch* source=patches)
+                System.Buffer.MemoryCopy(source,_overviewPatchMapped,(long)OverviewPatchCapacity*sizeof(GpuPatch),(long)(count*sizeof(GpuPatch)));
+            OverviewPatchUploadBytes+=(ulong)(count*sizeof(GpuPatch));
+        }
+    }
+
+    [StructLayout(LayoutKind.Sequential,Pack=4)]
+    private struct GpuPatch { public Vector4 CenterBodyIndex,CenterDirection,BodyRotation,TintRadius,Tile,EdgeFlags; }
+
+    private void DestroyOverviewSurfaceResources()
+    {
+        if (_overviewSurfaceMapped != null && _overviewSurfaceMemory.Handle != 0)
+            _vk.UnmapMemory(_device, _overviewSurfaceMemory);
+        if (_overviewPatchMapped != null && _overviewPatchMemory.Handle != 0)
+            _vk.UnmapMemory(_device, _overviewPatchMemory);
+        if (_overviewSurfacePool.Handle != 0) _vk.DestroyDescriptorPool(_device, _overviewSurfacePool, null);
+        if (_overviewSurfaceBuffer.Handle != 0) _vk.DestroyBuffer(_device, _overviewSurfaceBuffer, null);
+        if (_overviewSurfaceMemory.Handle != 0) _vk.FreeMemory(_device, _overviewSurfaceMemory, null);
+        if (_overviewPatchBuffer.Handle != 0) _vk.DestroyBuffer(_device,_overviewPatchBuffer,null);
+        if (_overviewPatchMemory.Handle != 0) _vk.FreeMemory(_device,_overviewPatchMemory,null);
+        if (_overviewSurfaceSetLayout.Handle != 0) _vk.DestroyDescriptorSetLayout(_device, _overviewSurfaceSetLayout, null);
+        _overviewSurfaceMapped = null;
+    }
+
+    public ulong OverviewSurfaceUploadBytes { get; private set; }
+    public ulong OverviewPatchUploadBytes { get; private set; }
 
     private ShaderModule CompileShader(Shaderc shaderc, Compiler* compiler, string file, ShaderKind kind)
     {
@@ -42,6 +197,13 @@ public sealed unsafe partial class VulkanRenderer
             ?? throw new InvalidOperationException($"Missing embedded shader {file}.");
         using var reader = new StreamReader(stream);
         string source = reader.ReadToEnd();
+        if (source.Contains("#include \"surface_field.glsl\"", StringComparison.Ordinal))
+        {
+            using var fieldStream = typeof(VulkanRenderer).Assembly.GetManifestResourceStream("surface_field.glsl")
+                ?? throw new InvalidOperationException("Missing embedded surface field shader.");
+            using var fieldReader = new StreamReader(fieldStream);
+            source = source.Replace("#include \"surface_field.glsl\"", fieldReader.ReadToEnd(), StringComparison.Ordinal);
+        }
         var result = shaderc.CompileIntoSpv(compiler, source, (nuint)System.Text.Encoding.UTF8.GetByteCount(source),
             kind, file, "main", null);
         if (result == null)
@@ -156,5 +318,6 @@ public sealed unsafe partial class VulkanRenderer
             _vk.DestroyShaderModule(_device, _overviewFragment, null);
         if (_overviewVertex.Handle != 0)
             _vk.DestroyShaderModule(_device, _overviewVertex, null);
+        DestroyOverviewSurfaceResources();
     }
 }

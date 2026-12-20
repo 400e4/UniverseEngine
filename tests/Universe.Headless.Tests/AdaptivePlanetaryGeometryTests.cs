@@ -26,8 +26,12 @@ public sealed class AdaptivePlanetaryGeometryTests
         var b = AdaptivePlanetaryGeometry.Select(6e6, 1000, Math.PI / 4, 1080, 2, 12, 256);
         Assert.Equal(a.Tiles, b.Tiles);
         Assert.InRange(a.Tiles.Count, 6, 256);
-        Assert.Equal(a.Tiles.Count, a.Tiles.Distinct().Count());
+        Assert.True(a.Tiles.Count == a.Tiles.Distinct().Count(), string.Join(";", a.Tiles.GroupBy(t => t).Where(g => g.Count() > 1).Select(g => $"{g.Key} x{g.Count()}")));
         Assert.All(a.Tiles, t => Assert.True(t.Level is >= 0 and <= 12));
+        Assert.True(a.IsBalanced);
+        Assert.True(AdaptivePlanetaryGeometry.AreNeighborsBalanced(a.Tiles,12));
+        Assert.True(a.Tiles.Select(t=>t.Level).Distinct().Count()>1,"Projected-error selection should retain adaptive levels under the patch budget.");
+        Assert.Contains(a.Tiles,t=>AdaptivePlanetaryGeometry.StitchMask(t,a.Tiles,12)!=0);
     }
 
     [Fact]
@@ -45,5 +49,19 @@ public sealed class AdaptivePlanetaryGeometryTests
             double length = Math.Sqrt(v.PositionLocalM.X*v.PositionLocalM.X + v.PositionLocalM.Y*v.PositionLocalM.Y + v.PositionLocalM.Z*v.PositionLocalM.Z);
             Assert.Equal(descriptor.RadiusM + v.ElevationM, length, 7);
         }
+    }
+
+    [Fact]
+    public void SelectionTracksAltitudeAndRetainsPreviousRefinementAcrossHysteresisBand()
+    {
+        var orbital=AdaptivePlanetaryGeometry.Select(6e6,7*6e6,Math.PI/4,1080,2,12,64);
+        var near=AdaptivePlanetaryGeometry.Select(6e6,.001*6e6,Math.PI/4,1080,2,12,64);
+        Assert.True(near.Tiles.Max(t=>t.Level)>=orbital.Tiles.Max(t=>t.Level));
+
+        var entered=AdaptivePlanetaryGeometry.Select(6e6,1000,Math.PI/4,1080,2,12,256);
+        var held=AdaptivePlanetaryGeometry.Select(6e6,1000,Math.PI/4,1080,2,12,256,.15,
+            previousTiles:entered.Tiles.ToHashSet());
+        Assert.Equal(entered.Tiles,held.Tiles);
+        Assert.True(AdaptivePlanetaryGeometry.AreNeighborsBalanced(near.Tiles,12));
     }
 }

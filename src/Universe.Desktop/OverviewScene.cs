@@ -4,6 +4,7 @@ using Universe.Core;
 using Universe.Generation;
 using Universe.Rendering;
 using Universe.Simulation;
+using Universe.Terrain;
 using static Universe.Generation.DiskGenerator;
 using static Universe.Generation.PlanetarySystemGenerator;
 using static Universe.Generation.StellarUnits;
@@ -53,14 +54,19 @@ internal sealed class OverviewSceneModel
                     Vector3.Lerp(new(.66f, .45f, .28f), new(.50f, .76f, .90f), (float)sourceRing.IceFraction), default)
                 : null;
             string label = $"{planet.Class} · zone {planet.Ordinal}";
+            var planetSurface = ResolveSurface(planet.Id, secondaries.LegacyRotationSeed,
+                planet.Class != PlanetClass.Rocky, planet.MassKg / EarthMassKg, planet.GasFraction,
+                planet.IceFraction, planet.RadiusM, planet.TemperatureK, secondaries.Rotation);
             templates.Add(new(byKey[key], label, PlanetOverviewRadius(planet.RadiusM), planet.MassKg,
-                planet.RadiusM, planet.TemperatureK, PlanetColor(planet), ring, default));
+                planet.RadiusM, planet.TemperatureK, PlanetColor(planet), ring, default, planetSurface));
             foreach (var moon in secondaries.Satellites.Moons)
             {
                 string moonKey = $"{key}.L{moon.Ordinal + 1}";
                 templates.Add(new(byKey[moonKey], $"Moon {moon.Ordinal + 1} of {label}", MoonOverviewRadius(moon.RadiusM),
                     moon.MassKg, moon.RadiusM, moon.TemperatureK, PlanetColor(moon.Composition, PlanetClass.Rocky), null,
-                    default));
+                    default, ResolveSurface(moon.Id, moon.LegacySeed, moon.GasFraction > .25,
+                        moon.MassKg / EarthMassKg, moon.GasFraction, moon.IceFraction, moon.RadiusM,
+                        moon.TemperatureK, moon.Rotation)));
             }
         }
 
@@ -123,12 +129,15 @@ internal sealed class OverviewSceneModel
                 ? Math.IEEERemainder(spin.PhaseAtEpochRadians
                     + spin.AngularVelocityRadiansPerSecond * (timeSeconds - spin.EpochSeconds), Math.Tau)
                 : 0;
-            bodies.Add(new(template.Definition.Id, template.Definition.Key, template.Label,
+            Rotation3d bodyOrientation = state.BodyFixedFrameId is { } bodyFixed
+                ? snapshot.Frames.Orientation(bodyFixed) : Rotation3d.Identity;
+            bodies.Add(new OverviewBody(template.Definition.Id, template.Definition.Key, template.Label,
                 state.BarycentricPositionMetres, overviewPositions[template.Definition.Id], template.RadiusM,
                 template.OverviewRadius, template.Color, template.MassKg, template.RadiusM,
                 template.Definition.Orbit?.SemiMajorAxisMetres ?? 0, template.TemperatureK, spinPhase,
                 snapshot.Bodies[template.LightSourceId].BarycentricPositionMetres,
-                overviewPositions[template.LightSourceId], ring));
+                overviewPositions[template.LightSourceId], ring)
+            { Surface = template.Surface, BodyFixedToWorld = bodyOrientation });
         }
 
         var guides = ImmutableArray.CreateBuilder<OverviewOrbitGuide>(_guides.Length);
@@ -182,6 +191,21 @@ internal sealed class OverviewSceneModel
     private static Vector3 StarColor(StellarRgb color) => Vector3.Clamp(
         new Vector3((float)color.Red, (float)color.Green, (float)color.Blue) * .70f, new(.04f), Vector3.One);
 
+    private static SurfaceRenderDescriptor ResolveSurface(StableId id, int seed, bool gas, double massEarth,
+        double gasFraction, double iceFraction, double radiusM, double temperatureK, BodyRotation rotation)
+    {
+        var d = SurfaceDescriptor.FromBody(new SurfaceBodyProperties(id, seed, gas, massEarth,
+            gasFraction, iceFraction, radiusM, temperatureK, rotation.PeriodSeconds / 3600,
+            rotation.AxialTiltRadians, rotation.Locked));
+        return new(d.BodyId, d.Seed, d.IsGasBody,
+            new(d.Seed % 100000, (float)d.RadiusM, (float)d.SurfaceTemperatureK, (float)d.Water),
+            new((float)d.Air, (float)d.Geo, (float)d.Age, (float)d.Morph),
+            new((float)d.Erosion, (float)d.Volcanic, (float)d.LatitudeCoolingK, (float)d.SeasonAmplitudeK),
+            new((float)d.LapseRateKPerKm, (float)d.HeatTransport, (float)d.TidalContrastK, (float)d.ClimateTilt),
+            new((float)d.ContinentRelief, (float)d.CoastRoughness, (float)d.MountainRelief, (float)d.ValleyDepth),
+            d.ClimateLocked ? 1 : 0);
+    }
+
     private static Vector3 PlanetColor(PlanetState planet) => PlanetColor(planet.Composition, planet.Class);
 
     private static Vector3 PlanetColor(PlanetComposition composition, PlanetClass planetClass)
@@ -197,7 +221,8 @@ internal sealed class OverviewSceneModel
     }
 
     private sealed record BodyTemplate(OrbitBodyDefinition Definition, string Label, double OverviewRadius,
-        double MassKg, double RadiusM, double TemperatureK, Vector3 Color, OverviewRing? Ring, StableId LightSourceId);
+        double MassKg, double RadiusM, double TemperatureK, Vector3 Color, OverviewRing? Ring, StableId LightSourceId,
+        SurfaceRenderDescriptor? Surface = null);
 
     private sealed record GuideTemplate(StableId BodyId, StableId ParentId, KeplerianElements Elements);
 }

@@ -14,7 +14,7 @@ public readonly record struct PlanetTile(int Face, int Level, int X, int Y) : IC
 }
 
 public readonly record struct PlanetTileBounds(Vector3d CenterDirection, double AngularRadius);
-public readonly record struct PlanetTileSelection(IReadOnlyList<PlanetTile> Tiles, int Evaluations, int Culled);
+public readonly record struct PlanetTileSelection(IReadOnlyList<PlanetTile> Tiles, int Evaluations, int Culled, bool IsBalanced = true);
 public readonly record struct PlanetVertex(Vector3d PositionLocalM, Vector3d Direction, double ElevationM);
 
 /// <summary>Bounded cube-sphere quadtree and canonical CPU surface mesh builder. Mesh positions are body-local metres.</summary>
@@ -59,14 +59,24 @@ public static class AdaptivePlanetaryGeometry
     }
 
     public static PlanetTileSelection Select(double radiusM, double cameraAltitudeM, double verticalFovRadians,
-        int viewportHeight, double pixelError, int maxLevel, int maxTiles, double hysteresis = .15)
+        int viewportHeight, double pixelError, int maxLevel, int maxTiles, double hysteresis = .15,
+        Vector3d cameraRadialDirection = default, IReadOnlySet<PlanetTile>? previousTiles = null,
+        Vector3d cameraForwardDirection = default, double aspectRatio = 16.0/9.0)
     {
         if (!double.IsFinite(radiusM) || radiusM <= 0 || cameraAltitudeM < 0 || !double.IsFinite(cameraAltitudeM) ||
             verticalFovRadians is <= 0 or >= Math.PI || viewportHeight <= 0 || pixelError <= 0 || !double.IsFinite(pixelError) ||
-            maxLevel is < 0 or > MaximumLevel || maxTiles is < 6 or > MaximumTiles || hysteresis is < 0 or > .5)
+            maxLevel is < 0 or > MaximumLevel || maxTiles is < 6 or > MaximumTiles || hysteresis is < 0 or > .5 ||
+            !double.IsFinite(aspectRatio) || aspectRatio <= 0)
             throw new ArgumentOutOfRangeException(nameof(radiusM));
+        double radialLength = Math.Sqrt(LengthSquared(cameraRadialDirection));
+        if (radialLength == 0) cameraRadialDirection = new(0, 0, 1);
+        else cameraRadialDirection = (1 / radialLength) * cameraRadialDirection;
+        double forwardLength=Math.Sqrt(LengthSquared(cameraForwardDirection));
+        if(forwardLength==0) cameraForwardDirection=-1*cameraRadialDirection;
+        else cameraForwardDirection=(1/forwardLength)*cameraForwardDirection;
         double distance = radiusM + cameraAltitudeM;
         double focal = viewportHeight / (2 * Math.Tan(verticalFovRadians / 2));
+        int refinementLimit=Math.Max(6,maxTiles/4);
         var result = new List<PlanetTile>(Math.Min(maxTiles, 512));
         int evaluations = 0, culled = 0;
         var stack = new Stack<PlanetTile>();
@@ -76,12 +86,28 @@ public static class AdaptivePlanetaryGeometry
             PlanetTile t = stack.Pop(); evaluations++;
             var b = Bounds(t);
             double centerDistance = Math.Sqrt(LengthSquared(radiusM * b.CenterDirection - new Vector3d(0, 0, distance)));
-            double cameraAngle = Math.Acos(Math.Clamp(b.CenterDirection.Z, -1, 1));
-            if (cameraAltitudeM > 0 && cameraAngle > Math.PI / 2 + Math.Acos(Math.Clamp(radiusM / distance, -1, 1)) + b.AngularRadius)
+            double cameraAngle = Math.Acos(Math.Clamp(Dot(b.CenterDirection, cameraRadialDirection), -1, 1));
+            double minimumOccludingRadius=radiusM*(1-MaximumSupportedElevationFraction);
+            double maximumSurfaceRadius=radiusM*(1+MaximumSupportedElevationFraction);
+            if (cameraAltitudeM > 0 && cameraAngle > Math.PI / 2 + Math.Acos(Math.Clamp(minimumOccludingRadius / distance, -1, 1)) + b.AngularRadius)
             { culled++; continue; }
-            double error = radiusM * b.AngularRadius * b.AngularRadius / Math.Max(radiusM * .001, centerDistance) * focal;
-            bool split = t.Level < maxLevel && error > pixelError * (t.Level == 0 ? 1 : 1 - hysteresis);
-            if (split && result.Count + stack.Count + 4 <= maxTiles)
+            if(cameraAltitudeM>0)
+            {
+                Vector3d ray=radiusM*b.CenterDirection-distance*cameraRadialDirection;
+                double rayLength=Math.Sqrt(LengthSquared(ray));
+                double cone=Math.Atan(Math.Tan(verticalFovRadians/2)*Math.Sqrt(1+aspectRatio*aspectRatio));
+                double patchRadius=maximumSurfaceRadius*Math.Sin(Math.Min(Math.PI/2,b.AngularRadius));
+                double apparentRadius=rayLength<=patchRadius?Math.PI/2:Math.Asin(Math.Clamp(patchRadius/rayLength,0,1));
+                if(rayLength>0 && Math.Acos(Math.Clamp(Dot((1/rayLength)*ray,cameraForwardDirection),-1,1))>cone+apparentRadius)
+                { culled++; continue; }
+            }
+            double error = maximumSurfaceRadius * b.AngularRadius * b.AngularRadius * .125 / Math.Max(radiusM * .001, centerDistance) * focal;
+            bool wasSplit = false;
+            if(previousTiles is not null)
+                foreach(var previous in previousTiles)
+                    if(previous.Level>t.Level && IsAncestor(t,previous)){wasSplit=true;break;}
+            bool split = t.Level < maxLevel && error > pixelError * (wasSplit ? 1 - hysteresis : 1 + hysteresis);
+            if (split && result.Count + stack.Count + 4 <= refinementLimit)
             {
                 int x = t.X * 2, y = t.Y * 2, l = t.Level + 1;
                 stack.Push(new(t.Face, l, x + 1, y + 1)); stack.Push(new(t.Face, l, x, y + 1));
@@ -89,9 +115,19 @@ public static class AdaptivePlanetaryGeometry
             }
             else result.Add(t);
         }
+        bool balanced = Balance(result, maxTiles, maxLevel);
+        if(!balanced)
+        {
+            // If refinement exhausts the patch budget, use a complete uniform cover.
+            // It is crack-free by construction and never leaves missing parent coverage.
+            result.Clear();
+            int uniformLevel=Math.Min(maxLevel,Math.Max(0,(int)Math.Floor(Math.Log(maxTiles/6.0,4))));
+            int side=1<<uniformLevel;
+            for(int face=0;face<6;face++) for(int y=0;y<side;y++) for(int x=0;x<side;x++) result.Add(new(face,uniformLevel,x,y));
+            balanced=true; culled=0;
+        }
         result.Sort();
-        Balance(result, maxTiles);
-        return new(result, evaluations, culled);
+        return new(result, evaluations, culled, balanced);
     }
 
     public static PlanetVertex[] BuildMesh(PlanetTile tile, SurfaceDescriptor descriptor, int resolution)
@@ -120,11 +156,92 @@ public static class AdaptivePlanetaryGeometry
         }
     }
 
-    private static void Balance(List<PlanetTile> tiles, int limit)
+    private static bool Balance(List<PlanetTile> tiles, int limit, int maxLevel)
     {
-        // Selection is conservatively capped; renderer may retain coarser neighbors when a budget is exhausted.
-        if (tiles.Count > limit) tiles.RemoveRange(limit, tiles.Count - limit);
+        var selected = new HashSet<PlanetTile>(tiles);
+        int budget = limit * 16;
+        while (budget-- > 0)
+        {
+            bool changed = false;
+            for(int tileIndex=0;tileIndex<tiles.Count;tileIndex++)
+            {
+                PlanetTile tile=tiles[tileIndex];
+                for(int probeIndex=0;probeIndex<12;probeIndex++)
+                {
+                    var (_,adjacent)=EdgeNeighbor(tile,probeIndex,maxLevel);
+                    PlanetTile? neighbor=FindSelected(selected,adjacent,maxLevel);
+                    if(neighbor is not { } n || Math.Abs(tile.Level-n.Level)<=1) continue;
+                    PlanetTile coarse=tile.Level<n.Level?tile:n;
+                    if(tiles.Count+3>limit)return false;
+                    selected.Remove(coarse);tiles.Remove(coarse);
+                    int l=coarse.Level+1,x=coarse.X*2,y=coarse.Y*2;
+                    AddChild(new(coarse.Face,l,x,y)); AddChild(new(coarse.Face,l,x+1,y));
+                    AddChild(new(coarse.Face,l,x,y+1)); AddChild(new(coarse.Face,l,x+1,y+1));
+                    changed=true;break;
+                }
+                if(changed)break;
+            }
+            if (changed) continue;
+            return true;
+        }
+        return false;
+
+        void AddChild(PlanetTile child){if(selected.Add(child))tiles.Add(child);}
     }
+
+    public static int StitchMask(PlanetTile tile,IReadOnlyList<PlanetTile> tiles,int maxLevel)
+    {
+        var selected=tiles as IReadOnlySet<PlanetTile>??tiles.ToHashSet();
+        return StitchMask(tile,selected,maxLevel);
+    }
+
+    public static int StitchMask(PlanetTile tile,IReadOnlySet<PlanetTile> selected,int maxLevel)
+    {
+        int mask=0;
+        for(int i=0;i<12;i++)
+        {
+            var (edge,probe)=EdgeNeighbor(tile,i,maxLevel);
+            PlanetTile? n=FindSelected(selected,probe,maxLevel);
+            if(n is { } neighbor && neighbor.Level>tile.Level) mask|=1<<edge;
+        }
+        return mask;
+    }
+
+    public static bool AreNeighborsBalanced(IReadOnlyList<PlanetTile> tiles,int maxLevel)
+    {
+        var selected=tiles as HashSet<PlanetTile>??tiles.ToHashSet();
+        foreach(var tile in tiles) for(int i=0;i<12;i++)
+        {var (_,probe)=EdgeNeighbor(tile,i,maxLevel);var n=FindSelected(selected,probe,maxLevel);if(n is { } neighbor&&Math.Abs(tile.Level-neighbor.Level)>1)return false;}
+        return true;
+    }
+
+    private static (int Edge,PlanetTile Probe) EdgeNeighbor(PlanetTile t,int sample,int maxLevel)
+    {
+        double n = Math.ScaleB(1.0,t.Level), u0=2*t.X/n-1, u1=2*(t.X+1)/n-1, v0=2*t.Y/n-1, v1=2*(t.Y+1)/n-1;
+        int step=sample/4+1,edge=sample%4;double a=step*.25;
+        double v=v0+(v1-v0)*a,u=u0+(u1-u0)*a,eps=1e-5/n;
+        double pu0=edge switch{0=>u0-eps,1=>u1+eps,_=>u};
+        double pv0=edge switch{2=>v0-eps,3=>v1+eps,_=>v};
+        Vector3d raw=FaceVector(t.Face,pu0,pv0);var (face,pu,pv)=Project(raw);
+        double scale=Math.ScaleB(1.0,maxLevel);int maxIndex=(1<<Math.Min(maxLevel,30))-1;
+        int x=Math.Clamp((int)Math.Floor((pu+1)*.5*scale),0,maxIndex);
+        int y=Math.Clamp((int)Math.Floor((pv+1)*.5*scale),0,maxIndex);
+        return(edge,new(face,maxLevel,x,y));
+    }
+    private static PlanetTile? FindSelected(IReadOnlySet<PlanetTile> selected, PlanetTile probe, int maxLevel)
+    {
+        for (int l=maxLevel;l>=0;l--)
+        {
+            int shift=maxLevel-l; var t=new PlanetTile(probe.Face,l,probe.X>>shift,probe.Y>>shift);
+            if (selected.Contains(t)) return t;
+        }
+        return null;
+    }
+    private static bool IsAncestor(PlanetTile a, PlanetTile b) => a.Face==b.Face && a.Level<=b.Level &&
+        (b.X>>(b.Level-a.Level))==a.X && (b.Y>>(b.Level-a.Level))==a.Y;
+    private static double Dot(Vector3d a,Vector3d b)=>a.X*b.X+a.Y*b.Y+a.Z*b.Z;
+    private static Vector3d FaceVector(int face,double u,double v)=>face switch
+    {0=>new(1,v,-u),1=>new(-1,v,u),2=>new(u,1,-v),3=>new(u,-1,v),4=>new(u,v,1),_=>new(-u,v,-1)};
     private static void Validate(PlanetTile t)
     {
         if ((uint)t.Face >= 6 || t.Level is < 0 or > MaximumLevel || t.X < 0 || t.Y < 0 ||

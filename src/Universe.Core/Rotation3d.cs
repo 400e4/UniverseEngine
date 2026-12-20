@@ -11,6 +11,9 @@ public readonly struct Rotation3d
         (_imaginary, _real, _initialized) = (imaginary, real, true);
 
     private double Real => _initialized ? _real : 1;
+    /// <summary>Quaternion components in X, Y, Z, W order for GPU transport.</summary>
+    public (double X, double Y, double Z, double W) Components =>
+        (_imaginary.X, _imaginary.Y, _imaginary.Z, Real);
 
     public static Rotation3d Identity => default;
 
