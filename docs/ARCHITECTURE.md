@@ -4,6 +4,9 @@
 Desktop-first C#/.NET and Vulkan; select bindings and windowing via ADR and smoke test. The web prototype G4.5.2 is a behavioral reference, not a source architecture. Keep deterministic domain logic independent of rendering. SI units, double precision hierarchical frames, camera-relative float GPU coordinates. Version generation algorithms and configuration; stable object IDs. No global mutable world singleton.
 
 ## Repository
+
+Migration is source-first. Recover behavior already present in the archived prototypes before adding new domain or rendering behavior. Keep source-faithful appearance and geometry experiments distinct from validated native versions, and carry unresolved differences to their owning milestone. See [the N3.R crosswalk](N3-R-SOURCE-CROSSWALK.md).
+
 ```
 src/Universe.Core/
 src/Universe.Generation/
