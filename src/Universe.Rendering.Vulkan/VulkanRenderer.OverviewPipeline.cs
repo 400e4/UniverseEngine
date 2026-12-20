@@ -121,7 +121,7 @@ public sealed unsafe partial class VulkanRenderer
                 ErosionVolcanicLatitudeSeason = d.ErosionVolcanicLatitudeSeason,
                 LapseHeatTidalTilt = d.LapseHeatTidalTilt,
                 ReliefCoastMountainValley = d.ReliefCoastMountainValley,
-                Locked = d.Locked, Flag1 = TerrainMorphologyVersion, Flag2 = d.IsGasBody ? 1 : 0,
+                Locked = d.Locked, Flag1 = TerrainMorphologyVersion, Flag2 = d.IsGasBody ? 1 : 0, Flag3=BitConverter.SingleToInt32Bits(d.IceFraction),
             };
             float[] sites = CreateSiteTable(d.Seed % 100000);
             fixed (float* destination = records[i].Sites) sites.CopyTo(new Span<float>(destination, sites.Length));

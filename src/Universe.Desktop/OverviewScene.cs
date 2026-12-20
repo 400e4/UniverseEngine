@@ -203,7 +203,7 @@ internal sealed class OverviewSceneModel
             new((float)d.Erosion, (float)d.Volcanic, (float)d.LatitudeCoolingK, (float)d.SeasonAmplitudeK),
             new((float)d.LapseRateKPerKm, (float)d.HeatTransport, (float)d.TidalContrastK, (float)d.ClimateTilt),
             new((float)d.ContinentRelief, (float)d.CoastRoughness, (float)d.MountainRelief, (float)d.ValleyDepth),
-            d.ClimateLocked ? 1 : 0);
+            d.ClimateLocked ? 1 : 0, (float)d.IceFraction);
     }
 
     private static Vector3 PlanetColor(PlanetState planet) => PlanetColor(planet.Composition, planet.Class);

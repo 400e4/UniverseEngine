@@ -18,6 +18,7 @@ public sealed record SurfaceDescriptor(
     double ContinentRelief, double CoastRoughness, double MountainRelief,
     double ValleyDepth)
 {
+    public double IceFraction { get; init; }
     public const int CurrentFieldVersion = 2;
     public const int LegacyFieldVersion = 1;
 
@@ -60,7 +61,7 @@ public sealed record SurfaceDescriptor(
         var resolved = Create(body.Id, body.Seed, body.IsGasBody, body.RadiusM, surfaceTemperature,
             water, air, geo, age, morph, erosion, volcanic, 65, 42, 6.5, .7, 100,
             Math.Sin(body.AxialTiltRadians), body.ClimateLocked);
-        return resolved;
+        return resolved with { IceFraction = body.IceFraction };
     }
 
     public static SurfaceDescriptor Create(StableId bodyId, int seed, bool isGasBody,
@@ -236,12 +237,13 @@ public static class PlanetarySurface
         float coast = Fb(Mul(s, 13)); land = F(land + d.CoastRoughness * (coast - .45f) * 2); float continental = Sm(-.30f, .36f, land), upland = Sm(.05f, .5f, land), mountain = F(Math.Exp(-edge * 28) * d.Geo * upland * (.3 + .7 * Fb(Mul(s, 19)))); float drainage = F(Math.Pow(Math.Max(0, 1 - Math.Abs(DrainNoise(q, seed) - .5) * 2), 9));
         float h = (continental - .48f) * (float)d.ContinentRelief + mountain * (float)d.MountainRelief + (fine - .5f) * .003f * (1 - (float)d.Erosion * .8f) - drainage * (float)d.ValleyDepth * (float)d.Erosion * upland;
         h = Mix(h, (province - .5f) * .025f + ridge * (.004f + .009f * Fb(Mul(s, 18))) + (fine - .5f) * .004f * (1 - (float)d.Erosion * .85f), 1 - Sm(.005f, .09f, (float)d.Water)); float baseHeight = h; h = Impact(q, seed, d, h); float crater = h - baseHeight, sea = -.013f + (float)Math.Sqrt(d.Water) * .030f, transport = Math.Clamp((float)d.Air * (float)d.HeatTransport, 0, .95f); float t = (float)d.SurfaceTemperatureK + (float)d.LatitudeCoolingK * (.33f - Math.Abs(q[1]) * Math.Abs(q[1])) * (1 - transport * .6f) + (float)Math.Sin(seas * 6.2831853f) * (float)d.ClimateTilt * q[1] * (float)d.SeasonAmplitudeK * (1 - transport * .5f) - Math.Min(75, Math.Max(0, h - sea) * (float)(d.RadiusM / 1000) * (float)d.LapseRateKPerKm * .12f) + q[2] * (float)d.TidalContrastK * (1 - transport) * (d.ClimateLocked ? 1 : 0);
+        if (!double.IsFinite(d.IceFraction) || d.IceFraction is < 0 or > 1) throw new ArgumentOutOfRangeException(nameof(d.IceFraction));
         float macroField = 0, basinField = 0, chainField = 0;
         if (d.FieldVersion == SurfaceDescriptor.CurrentFieldVersion)
         {
             // Version 2 adds broad warped provinces, regional basin relief and a
-            // coherent ridge network. Amplitudes are radius fractions, bounded
-            // to 1.8% of radius; these are morphology proxies, not tectonic plates.
+            // coherent ridge network. Radius-relative amplitudes are capped
+            // by a 250 km reference radius; these are morphology proxies, not tectonic plates.
             float macro = macroField = Fb(Mul(s, .72f));
             float basin = basinField = Fb(Mul(Add(s, new float[] { 17.25f, -8.5f, 4.75f }), 1.35f));
             float chain = chainField = Fb(Mul(Add(s, new float[] { -3.5f, 11.75f, 22.0f }), 5.25f));
@@ -250,6 +252,8 @@ public static class PlanetarySurface
             float rocky = d.IsGasBody ? 0 : 1;
             float extra = rocky * (macro - .5f) * .018f + rocky * (basin - .5f) * .006f * climateDamp
                 + rocky * Math.Max(0, chain - .48f) * .012f * activity;
+            float reliefScale = (float)(Math.Min(1, 250_000 / d.RadiusM) * (1 - .5 * d.IceFraction));
+            extra = F(extra * reliefScale);
             h = F(h + extra); t = F(t - Math.Min(18, Math.Max(0, extra) * (float)(d.RadiusM / 1000) * (float)d.LapseRateKPerKm * .08f));
         }
         return new(w[0], w[1], w[2], edge, land, continental, upland, mountain, drainage, ridge, fine, province, coast, baseHeight, crater, h, h * d.RadiusM, t, d.Water >= .015 ? 1 - Sm(sea - .0005f, sea + .0005f, h) : 0, macroField, basinField, chainField);

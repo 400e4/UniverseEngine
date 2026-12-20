@@ -8,6 +8,24 @@ namespace Universe.Headless.Tests;
 public sealed class PlanetarySurfaceTests(ITestOutputHelper output)
 {
     [Fact]
+    public void VersionTwoReliefHasMetricCapAndIceProxy()
+    {
+        var d=SurfaceDescriptor.FromBody(new SurfaceBodyProperties(new StableId(35),42,false,1,0,.02,6_000_000,288,24,.4,false));
+        foreach(double radius in new[]{250_000d,1_700_000d,6_000_000d,70_000_000d})
+        foreach(int i in Enumerable.Range(0,64))
+        {
+            var q=SurfaceCoordinates.FromLatitudeLongitude(-89+178d*i/63,i*137.507764);
+            var v2=d with { RadiusM=radius };var v1=v2 with { FieldVersion=1 };
+            Assert.InRange(Math.Abs(PlanetarySurface.Query(v2,q).ElevationM-PlanetarySurface.Query(v1,q).ElevationM),0,4751);
+        }
+        var point=new Vector3d(1,0,1);
+        double legacy=PlanetarySurface.Query(d with { FieldVersion=1 },point).ElevationM;
+        double rock=PlanetarySurface.Query(d with { IceFraction=0 },point).ElevationM-legacy;
+        double ice=PlanetarySurface.Query(d with { IceFraction=1 },point).ElevationM-legacy;
+        Assert.InRange(Math.Abs(ice-rock*.5),0,1);
+    }
+
+    [Fact]
     public void VersionTwoSeedAtlasIsDiverseAndRadiusUsesMetres()
     {
         var baseDescriptor=SurfaceDescriptor.FromBody(new SurfaceBodyProperties(new StableId(35),42,false,1,0,.02,6_000_000,288,24,.4,false));
@@ -21,8 +39,8 @@ public sealed class PlanetarySurfaceTests(ITestOutputHelper output)
             signatures.Add(string.Join(",",samples.Take(8).Select(x=>x.HeightFraction.ToString("R",System.Globalization.CultureInfo.InvariantCulture))));
             var q=new Vector3d(1,1,1);
             var a=PlanetarySurface.Query(d,q);var b=PlanetarySurface.Query(d with { RadiusM=1_700_000 },q);
-            Assert.Equal(a.HeightFraction,b.HeightFraction);
-            Assert.InRange(Math.Abs(a.ElevationM/b.ElevationM-6_000_000d/1_700_000),0,1e-10);
+            Assert.InRange(Math.Abs(a.HeightFraction-b.HeightFraction),0,.019);
+            Assert.Equal(b.HeightFraction*1_700_000,b.ElevationM);
         }
         Assert.Equal(6,signatures.Count);
     }

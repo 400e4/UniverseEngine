@@ -21,3 +21,5 @@ persistent GPU descriptor table; generation/session state stays immutable.
 Compute result stride grows from 80 to 96 bytes. Three additional five-octave
 noise fields add bounded work. No continuous readback is introduced. Current
 geometry budgets remain unchanged. These fields are not tectonic simulation.
+
+The added relief uses min(radius,250 km) and explicit ice-fraction damping. The 4.75 km conservative addition cap prevents large-body amplitude growth. Geometric fragment normals expose existing triangle slopes without additional surface evaluations.

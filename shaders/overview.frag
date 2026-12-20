@@ -38,7 +38,9 @@ void main() {
         else if(debugMode>=7 && debugMode<=9){float v=clamp(terrainDebug.x,0.0,1.0);color=mix(vec3(.08,.13,.25),vec3(.95,.74,.3),v); }
         if(showLod && debugMode!=5)color=mix(color,lodColor,.34);
         if(showPatch)color=mix(color,debugMode==6?vec3(.92,.92,.98):vec3(.97,.94,.86),line*.78);
-        float facing=max(dot(normalize(normal),normalize(-position)),0.0);
+        vec3 terrainNormal=normalize(cross(dFdx(position),dFdy(position)));
+        if(dot(terrainNormal,normal)<0.0)terrainNormal=-terrainNormal;
+        float facing=max(dot(terrainNormal,normalize(-position)),0.0);
         color*=.28+.72*facing;
     } else if (draw.shape.x == 0) {
         vec3 n = normalize(normal);

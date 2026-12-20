@@ -642,7 +642,7 @@ internal static class Program
             d.IsGasBody, d.RadiusM, d.SurfaceTemperatureK, d.Water, d.Air, d.Geo, d.Age, d.Morph, d.Erosion,
             d.Volcanic, d.LatitudeCoolingK, d.SeasonAmplitudeK, d.LapseRateKPerKm, d.HeatTransport,
             d.TidalContrastK, d.ClimateTilt, d.ClimateLocked, d.ContinentRelief, d.CoastRoughness,
-            d.MountainRelief, d.ValleyDepth);
+            d.MountainRelief, d.ValleyDepth, d.IceFraction);
         static double[] Values(SurfaceSample s) => [s.WarpX, s.WarpY, s.WarpZ, s.Edge, s.Land, s.Continental, s.Upland, s.Mountain, s.Drainage, s.Ridge, s.Fine, s.Province, s.CoastNoise, s.BaseHeight, s.Craters, s.HeightFraction, s.ElevationM, s.TemperatureK, s.OceanMask, s.MacroRelief, s.BasinRelief, s.ChainRelief];
         static double[] GpuValues(VulkanRenderer.SurfaceGpuSample s) => [s.WarpX, s.WarpY, s.WarpZ, s.Edge, s.Land, s.Continental, s.Upland, s.Mountain, s.Drainage, s.Ridge, s.Fine, s.Province, s.CoastNoise, s.BaseHeight, s.Craters, s.HeightFraction, s.ElevationM, s.TemperatureK, s.OceanMask, s.MacroRelief, s.BasinRelief, s.ChainRelief];
         static string[] GetFieldNames() => ["warpX", "warpY", "warpZ", "edge", "land", "continental", "upland", "mountain", "drainage", "ridge", "fine", "province", "coastNoise", "base", "craters", "height", "elevationM", "temperatureK", "oceanMask", "macroRelief", "basinRelief", "chainRelief"];
@@ -656,7 +656,7 @@ internal static class Program
         d.ErosionVolcanicLatitudeSeason.Z, d.ErosionVolcanicLatitudeSeason.W,
         d.LapseHeatTidalTilt.X, d.LapseHeatTidalTilt.Y, d.LapseHeatTidalTilt.Z,
         d.LapseHeatTidalTilt.W, d.Locked != 0, d.ReliefCoastMountainValley.X,
-        d.ReliefCoastMountainValley.Y, d.ReliefCoastMountainValley.Z, d.ReliefCoastMountainValley.W);
+        d.ReliefCoastMountainValley.Y, d.ReliefCoastMountainValley.Z, d.ReliefCoastMountainValley.W) with { IceFraction=d.IceFraction };
 
     private static string DescribeSelectedBody(OverviewBody body, OverviewConfiguration configuration, string device)
     {
@@ -671,5 +671,5 @@ internal static class Program
         d.BodyId.Value, d.FieldVersion, d.Seed, d.IsGasBody, d.RadiusM, d.SurfaceTemperatureK, d.Water, d.Air,
         d.Geo, d.Age, d.Morph, d.Erosion, d.Volcanic, d.LatitudeCoolingK, d.SeasonAmplitudeK,
         d.LapseRateKPerKm, d.HeatTransport, d.TidalContrastK, d.ClimateTilt, d.ClimateLocked,
-        d.ContinentRelief, d.CoastRoughness, d.MountainRelief, d.ValleyDepth);
+        d.ContinentRelief, d.CoastRoughness, d.MountainRelief, d.ValleyDepth, d.IceFraction);
 }

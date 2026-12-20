@@ -34,7 +34,7 @@ public sealed unsafe partial class VulkanRenderer
         double Water, double Air, double Geo, double Age, double Morph, double Erosion, double Volcanic,
         double LatitudeCoolingK, double SeasonAmplitudeK, double LapseRateKPerKm, double HeatTransport,
         double TidalContrastK, double ClimateTilt, bool ClimateLocked, double ContinentRelief,
-        double CoastRoughness, double MountainRelief, double ValleyDepth);
+        double CoastRoughness, double MountainRelief, double ValleyDepth, double IceFraction = 0);
     public readonly record struct SurfaceGpuQuery(SurfaceGpuDescriptor Descriptor, Vector3d Direction, double Season = 0);
     public readonly record struct SurfaceGpuSample(
         double WarpX, double WarpY, double WarpZ, double Edge, double Land, double Continental, double Upland,
@@ -98,7 +98,7 @@ public sealed unsafe partial class VulkanRenderer
                 ErosionVolcanicLatitudeSeason = new((float)d.Erosion, (float)d.Volcanic, (float)d.LatitudeCoolingK, (float)d.SeasonAmplitudeK),
                 LapseHeatTidalTilt = new((float)d.LapseRateKPerKm, (float)d.HeatTransport, (float)d.TidalContrastK, (float)d.ClimateTilt),
                 ReliefCoastMountainValley = new((float)d.ContinentRelief, (float)d.CoastRoughness, (float)d.MountainRelief, (float)d.ValleyDepth),
-                Locked = d.ClimateLocked ? 1 : 0, Flag1 = d.FieldVersion, Flag2 = d.IsGasBody ? 1 : 0,
+                Locked = d.ClimateLocked ? 1 : 0, Flag1 = d.FieldVersion, Flag2 = d.IsGasBody ? 1 : 0, Flag3=BitConverter.SingleToInt32Bits((float)d.IceFraction),
             };
             int normalizedSeed = d.Seed % 100000;
             if (!siteCache.TryGetValue(normalizedSeed, out var sites)) siteCache[normalizedSeed] = sites = CreateSiteTable(normalizedSeed);
@@ -218,14 +218,14 @@ public sealed unsafe partial class VulkanRenderer
             throw new ArgumentOutOfRangeException(nameof(d), $"Invalid body identity, radius or temperature at query index {index}.");
         Span<double> values = stackalloc double[]
         {
-            d.Water, d.Air, d.Geo, d.Age, d.Morph, d.Erosion, d.Volcanic, d.LatitudeCoolingK,
+            d.IceFraction, d.Water, d.Air, d.Geo, d.Age, d.Morph, d.Erosion, d.Volcanic, d.LatitudeCoolingK,
             d.SeasonAmplitudeK, d.LapseRateKPerKm, d.HeatTransport, d.TidalContrastK, d.ClimateTilt,
             d.ContinentRelief, d.CoastRoughness, d.MountainRelief, d.ValleyDepth,
         };
         for (int i = 0; i < values.Length; i++)
             if (!double.IsFinite(values[i]) || !float.IsFinite((float)values[i]))
                 throw new ArgumentOutOfRangeException(nameof(d), $"Non-finite or out-of-float-range body parameter at query index {index}.");
-        if (d.Water is < 0 or > 1 || d.Air is < 0 or > 1 || d.Geo is < 0 or > 1 || d.Age is < 0 or > 1 ||
+        if (d.IceFraction is < 0 or > 1 || d.Water is < 0 or > 1 || d.Air is < 0 or > 1 || d.Geo is < 0 or > 1 || d.Age is < 0 or > 1 ||
             d.Morph is < 0 or > 1 || d.Erosion is < 0 or > 1 || d.Volcanic is < 0 or > 1 || d.HeatTransport is < 0 or > 1 ||
             d.LatitudeCoolingK <= 0 || d.SeasonAmplitudeK <= 0 || d.LapseRateKPerKm <= 0 || d.TidalContrastK <= 0 ||
             d.ContinentRelief <= 0 || d.CoastRoughness <= 0 || d.MountainRelief <= 0 || d.ValleyDepth <= 0)
