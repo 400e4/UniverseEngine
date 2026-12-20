@@ -84,4 +84,23 @@ public sealed class AdaptivePlanetaryGeometryTests
         Assert.True(AdaptivePlanetaryGeometry.AreNeighborsBalanced(lookingAtBody.Tiles,12));
         Assert.All(lookingAtBody.Diagnostics.FinalTiles,x=>Assert.True(double.IsFinite(x.ProjectedDiameterPixels)&&x.ProjectedDiameterPixels>0));
     }
+
+    [Fact]
+    public void NegativeTerrainClearanceUsesActualRadialPositionAndCameraOrientation()
+    {
+        const double radius=6_000_000, radialAltitude=-120_000;
+        var radial=new Vector3d(0,0,1);
+        var toward=AdaptivePlanetaryGeometry.Select(radius,radialAltitude,Math.PI/4,1080,2,12,64,.15,
+            radial,cameraForwardDirection:new(0,0,-1),collectDiagnostics:true);
+        var rotated=AdaptivePlanetaryGeometry.Select(radius,radialAltitude,Math.PI/4,1080,2,12,64,.15,
+            radial,cameraForwardDirection:new(1,0,0),collectDiagnostics:true);
+        var away=AdaptivePlanetaryGeometry.Select(radius,radialAltitude,Math.PI/4,1080,2,12,64,.15,
+            radial,cameraForwardDirection:new(0,0,1),collectDiagnostics:true);
+        Assert.InRange(toward.Tiles.Count,1,64);
+        Assert.True(toward.Diagnostics!.FinalTiles.All(x=>x.CenterDistanceM>0));
+        Assert.NotEqual(toward.Tiles,rotated.Tiles);
+        Assert.True(away.Tiles.Count < toward.Tiles.Count);
+        Assert.True(away.Diagnostics!.FrustumCulled>0);
+        Assert.True(AdaptivePlanetaryGeometry.AreNeighborsBalanced(toward.Tiles,12));
+    }
 }

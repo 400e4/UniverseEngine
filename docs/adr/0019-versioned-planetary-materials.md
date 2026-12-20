@@ -29,3 +29,5 @@ contracts.
 
 Surface detail is limited by current terrain geometry LOD. No dense maps,
 continuous surface navigation, liquid or atmosphere rendering is introduced.
+
+Current Vulkan atlas evidence varies seeds for a single rocky archetype and does not isolate descriptor-driven material differences. Controlled same-seed, same-camera archetype comparisons remain an N3.5 visual acceptance item. Full high-resolution LOD maturation remains deferred to N3.L.

@@ -277,7 +277,9 @@ internal sealed unsafe class OverviewControls : IDisposable
                     Vector3d forwardFixed=target.BodyFixedToWorld.ApplyInverse((1/forwardLength)*forwardWorld);
                     double cameraClearance = _terrainBenchmarkBody is { } benchmarkBody && benchmarkBody.Id == target.Id
                         ? _benchmarkClearanceM : distance-target.RadiusM;
-                    var selection = AdaptivePlanetaryGeometry.Select(target.RadiusM, Math.Max(0,cameraClearance),
+                    // Selection geometry must use the actual radial position, including
+                    // negative datum clearance when terrain rises above the camera.
+                    var selection = AdaptivePlanetaryGeometry.Select(target.RadiusM, cameraClearance,
                         Math.PI/4, Math.Max(1,extent.Y), 2, 12, 64, .15, radialFixed,
                         _previousTerrainTiles.GetValueOrDefault(target.Id),forwardFixed,(double)Math.Max(1,extent.X)/Math.Max(1,extent.Y),
                         _terrainCollectDiagnostics);

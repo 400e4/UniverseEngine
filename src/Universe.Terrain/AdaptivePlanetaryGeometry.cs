@@ -73,7 +73,8 @@ public static class AdaptivePlanetaryGeometry
         Vector3d cameraRadialDirection = default, IReadOnlySet<PlanetTile>? previousTiles = null,
         Vector3d cameraForwardDirection = default, double aspectRatio = 16.0/9.0, bool collectDiagnostics = false)
     {
-        if (!double.IsFinite(radiusM) || radiusM <= 0 || cameraAltitudeM < 0 || !double.IsFinite(cameraAltitudeM) ||
+        if (!double.IsFinite(radiusM) || radiusM <= 0 || !double.IsFinite(cameraAltitudeM) ||
+            cameraAltitudeM < -radiusM * MaximumSupportedElevationFraction || radiusM + cameraAltitudeM <= 0 ||
             verticalFovRadians is <= 0 or >= Math.PI || viewportHeight <= 0 || pixelError <= 0 || !double.IsFinite(pixelError) ||
             maxLevel is < 0 or > MaximumLevel || maxTiles is < 6 or > MaximumTiles || hysteresis is < 0 or > .5 ||
             !double.IsFinite(aspectRatio) || aspectRatio <= 0)
@@ -108,13 +109,13 @@ public static class AdaptivePlanetaryGeometry
             double centerDistance = Math.Sqrt(LengthSquared(radiusM * b.CenterDirection - distance * cameraRadialDirection));
             double cameraAngle = Math.Acos(Math.Clamp(Dot(b.CenterDirection, cameraRadialDirection), -1, 1));
             double horizonMargin=0, frustumMargin=0;
-            if (cameraAltitudeM > 0)
+            if (distance > minimumOccludingRadius)
             {
                 double horizonLimit=Math.PI/2+Math.Acos(Math.Clamp(minimumOccludingRadius/distance,-1,1))+b.AngularRadius;
                 horizonMargin=horizonLimit-cameraAngle;
                 if(horizonMargin<0){culled++;horizonCulled++;diagnosticRows?.Add(new(t,PlanetTileDecision.HorizonCulled,0,centerDistance,horizonMargin,frustumMargin));continue;}
             }
-            if(cameraAltitudeM>0)
+            if(distance > minimumOccludingRadius)
             {
                 Vector3d ray=radiusM*b.CenterDirection-distance*cameraRadialDirection;
                 double rayLength=Math.Sqrt(LengthSquared(ray));
