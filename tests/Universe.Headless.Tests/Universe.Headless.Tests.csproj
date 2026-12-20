@@ -47,6 +47,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <None Include="../../tests/fixtures/morphology.v2.json" Link="morphology.v2.json" CopyToOutputDirectory="PreserveNewest" />
     <None Include="../../reference/web/surface-fixtures.v1.json" Link="surface-fixtures.v1.json" CopyToOutputDirectory="PreserveNewest" />
     <None Include="../../reference/web/surface-season-probes.v1.json" Link="surface-season-probes.v1.json" CopyToOutputDirectory="PreserveNewest" />
     <None Include="../../shaders/surface_query.comp" Link="surface_query.comp" CopyToOutputDirectory="PreserveNewest" />

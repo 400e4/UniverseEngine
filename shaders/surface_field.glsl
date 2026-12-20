@@ -1,5 +1,5 @@
 struct Query { vec4 directionSeason; vec4 seedRadiusTempWater; vec4 airGeoAgeMorph; vec4 erosionVolcanicLatitudeSeason; vec4 lapseHeatTidalTilt; vec4 reliefCoastMountainValley; ivec4 flags; vec4 sites[87]; };
-struct Result { vec4 warpEdge; vec4 masks; vec4 relief; vec4 climate; vec4 elevation; };
+struct Result { vec4 warpEdge; vec4 masks; vec4 relief; vec4 climate; vec4 elevation; vec4 morphology; };
 layout(std430, set=0, binding=0) readonly buffer SurfaceBodies { Query items[]; } inputData;
 
 const int Q=4096;
@@ -11,12 +11,14 @@ int smoothI(int t) { int u=(t*t+2048)/Q; return (u*(3*Q-2*t)+2048)/Q; }
 int noiseI(ivec3 p) { ivec3 i=p>>12; ivec3 f=p-i*Q; f=ivec3(smoothI(f.x),smoothI(f.y),smoothI(f.z)); return lerpI(lerpI(lerpI(int(khash(i)),int(khash(i+ivec3(1,0,0))),f.x),lerpI(int(khash(i+ivec3(0,1,0))),int(khash(i+ivec3(1,1,0))),f.x),f.y),lerpI(lerpI(int(khash(i+ivec3(0,0,1))),int(khash(i+ivec3(1,0,1))),f.x),lerpI(int(khash(i+ivec3(0,1,1))),int(khash(i+ivec3(1,1,1))),f.x),f.y),f.z); }
 int fbmI(ivec3 p) { int v=0; for(int i=0;i<5;i++){ v+=noiseI(p)*(16>>i); p=p*2+ivec3(70861); } return v; }
 ivec3 canon(vec3 q,float seed,int f) { ivec3 a; for(int i=0;i<3;i++) a[i]=int(floor((floor(q[i]*1048576.0)+floor(randv(int(seed),101+i,0)*2097152.0))*float(f)/256.0+0.5)); return a; }
-float fb(vec3 p) { return float(fbmI(ivec3(floor(p*4096.0+0.5))))/131072.0; }
+float fb(vec3 p) { precise vec3 scaled=p*4096.0; precise vec3 shifted=scaled+0.5; return float(fbmI(ivec3(floor(shifted))))/131072.0; }
 float sm(float a,float b,float x) { precise float delta=x-a; precise float width=b-a; precise float ratio=delta/width; precise float t=clamp(ratio,0.0,1.0); precise float square=t*t; precise float twice=2.0*t; precise float curve=3.0-twice; precise float result=square*curve; return result; }
 vec3 site(Query d,int i) { return d.sites[i].xyz; }
 vec3 normCpu(vec3 a) { precise float x2=a.x*a.x; precise float y2=a.y*a.y; precise float z2=a.z*a.z; precise float xy=x2+y2; precise float xyz=xy+z2; precise float len=sqrt(xyz); precise float inv=1.0/len; return a*inv; }
 float distCpu(vec3 a,vec3 b) { precise float x=a.x+(-b.x); precise float y=a.y+(-b.y); precise float z=a.z+(-b.z); precise float x2=x*x; precise float y2=y*y; precise float z2=z*z; precise float xy=x2+y2; precise float xyz=xy+z2; return sqrt(xyz); }
 float drain(vec3 q,float seed) { int a=fbmI(canon(q,seed,4)); ivec3 p=canon(q,seed,12); p+=ivec3(int(floor((float(a)*3.0+16.0)/32.0))); return float(noiseI(p))/4096.0; }
+
+float morphologyNoise(vec3 s,vec3 offset,float frequency) { precise vec3 shifted=s+offset; precise vec3 scaled=shifted*frequency; return fb(scaled); }
 
 Result evaluate(Query d) {
  vec3 q=d.directionSeason.xyz; float season=d.directionSeason.w,seed=d.seedRadiusTempWater.x,radius=d.seedRadiusTempWater.y,temp=d.seedRadiusTempWater.z,water=d.seedRadiusTempWater.w;
@@ -51,5 +53,7 @@ Result evaluate(Query d) {
  float crater=h-base;precise float seaRoot=sqrt(water);precise float seaOffset=seaRoot*0.030;precise float sea=-0.013+seaOffset;
  precise float oceanLo=sea-0.0005; precise float oceanHi=sea+0.0005; precise float oceanSmooth=sm(oceanLo,oceanHi,h); precise float ocean=water>=0.015?1.0-oceanSmooth:0.0;
  float t=temp+latCool*(0.33-abs(q.y)*abs(q.y))*(1.0-transport*0.6)+sin(season*6.2831853)*tilt*q.y*seasonAmp*(1.0-transport*0.5)-min(75.0,max(0.0,h-sea)*(radius/1000.0)*lapse*0.12)+q.z*tidal*(1.0-transport)*(d.flags.x!=0?1.0:0.0);
- Result r; r.warpEdge=vec4(w,edge);r.masks=vec4(land,continental,upland,mountain);r.relief=vec4(drainage,ridge,fine,province);r.climate=vec4(coast,base,crater,t);r.elevation=vec4(h,h*radius,t,ocean);return r;
+ if(d.flags.y==2){ float macro=morphologyNoise(s,vec3(0),0.72); float basin=morphologyNoise(s,vec3(17.25,-8.5,4.75),1.35); float chain=morphologyNoise(s,vec3(-3.5,11.75,22.0),5.25); float climateDamp=clamp(1.0-erosion*0.55,0.2,1.0); float rocky=d.flags.z!=0?0.0:1.0; float extra=rocky*(macro-0.5)*0.018+rocky*(basin-0.5)*0.006*climateDamp+rocky*ridge*(0.3+0.7*chain)*0.006*(1.0-age*0.45); extra*=min(1.0,250000.0/radius)*(1.0-0.5*intBitsToFloat(d.flags.w)); h+=extra; t-=min(18.0,max(0.0,extra)*(radius/1000.0)*lapse*0.08); }
+ ocean=water>=0.015?1.0-sm(oceanLo,oceanHi,h):0.0;
+ Result r; r.warpEdge=vec4(w,edge);r.masks=vec4(land,continental,upland,mountain);r.relief=vec4(drainage,ridge,fine,province);r.climate=vec4(coast,base,crater,t);r.elevation=vec4(h,h*radius,t,ocean);r.morphology=d.flags.y==2?vec4(morphologyNoise(s,vec3(0),0.72),morphologyNoise(s,vec3(17.25,-8.5,4.75),1.35),morphologyNoise(s,vec3(-3.5,11.75,22.0),5.25),0):vec4(0);return r;
 }

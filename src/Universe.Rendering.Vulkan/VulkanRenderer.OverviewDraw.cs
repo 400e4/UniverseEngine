@@ -98,7 +98,7 @@ public sealed unsafe partial class VulkanRenderer
             draw.Color = new(body.Color, (float)body.RotationPhaseRadians);
             draw.Shape = new(0, 0, star ? 1 : 0, selected ? 1 : 0);
             draw.Light = new(light, gamma);
-            if (frame.TerrainDiagnostic && selected && body.Surface is { IsGasBody: false } && frame.System.IsPhysicalScale)
+            if (frame.DrawSelectedTerrain && selected && body.Surface is { IsGasBody: false } && frame.System.IsPhysicalScale)
             {
                 DrawTerrainTiles(frame, body, bodyIndex, ref draw, gamma);
                 continue;
@@ -123,7 +123,7 @@ public sealed unsafe partial class VulkanRenderer
             for(int edge=0;edge<4;edge++) if((patch.StitchEdges&(1<<edge))!=0) LastTerrainTriangleCount+=4;
         var projection = frame.Camera.ViewProjection((double)_extent.Width/_extent.Height, frame.System);
         draw.Projection = projection;
-        draw.Shape = new(5,0,0,frame.TerrainDebugMode);
+        draw.Shape = new(5,0,0,frame.TerrainDiagnostic ? frame.TerrainDebugMode : 0);
         draw.Color = new(body.Color,0);
         draw.Light = new(0,0,0,gamma);
         OverviewDraw terrainDraw=draw;

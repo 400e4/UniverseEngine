@@ -1,0 +1,353 @@
+{
+  "review-42-v1-orbit": {
+    "morphologyVersion": 1,
+    "seed": 42,
+    "body": "P1",
+    "bodyId": 9226752348222770370,
+    "RadiusM": 11399695.275523197,
+    "simulationSeconds": 0,
+    "camera": {
+      "Target": {
+        "X": -818647274264.058,
+        "Y": 139705264483.86523,
+        "Z": -1091631231.4679008
+      },
+      "Distance": 91197562.20418558,
+      "Yaw": 0.18,
+      "Pitch": 0.72,
+      "Position": {
+        "X": -818634999486.3146,
+        "Y": 139765398758.50385,
+        "Z": -1024176104.1829742
+      }
+    },
+    "radialAltitudeM": 79797866.92866237,
+    "sampledElevationM": -20286.483698002994,
+    "canonicalClearanceM": 79818153.41236037,
+    "lodDistribution": {
+      "1": 9,
+      "2": 11,
+      "3": 4,
+      "0": 3
+    },
+    "terrainOverlayEnabled": false,
+    "bodyFixedToWorld": [
+      -0.03205727023365511,
+      -0.024272199176755133,
+      0.49766809642893783,
+      -0.8664350278982766
+    ]
+  },
+  "review-42-v1-regional": {
+    "morphologyVersion": 1,
+    "seed": 42,
+    "body": "P1",
+    "bodyId": 9226752348222770370,
+    "RadiusM": 11399695.275523197,
+    "simulationSeconds": 0,
+    "camera": {
+      "Target": {
+        "X": -818647274264.058,
+        "Y": 139705264483.86523,
+        "Z": -1091631231.4679008
+      },
+      "Distance": 11399634.876438458,
+      "Yaw": 0.18,
+      "Pitch": 0.72,
+      "Position": {
+        "X": -818645739924.9695,
+        "Y": 139712781228.36884,
+        "Z": -1083199385.232031
+      }
+    },
+    "radialAltitudeM": -60.399084739387035,
+    "sampledElevationM": -20286.483698002994,
+    "canonicalClearanceM": 20226.08461326454,
+    "lodDistribution": {
+      "1": 9,
+      "2": 11,
+      "3": 4,
+      "0": 3
+    },
+    "terrainOverlayEnabled": false,
+    "bodyFixedToWorld": [
+      -0.03205727023365511,
+      -0.024272199176755133,
+      0.49766809642893783,
+      -0.8664350278982766
+    ]
+  },
+  "review-42-v1-close": {
+    "morphologyVersion": 1,
+    "seed": 42,
+    "body": "P1",
+    "bodyId": 9226752348222770370,
+    "RadiusM": 11399695.275523197,
+    "simulationSeconds": 0,
+    "camera": {
+      "Target": {
+        "X": -818647274264.058,
+        "Y": 139705264483.86523,
+        "Z": -1091631231.4679008
+      },
+      "Distance": 11379834.876438458,
+      "Yaw": 0.18,
+      "Pitch": 0.72,
+      "Position": {
+        "X": -818645742589.9596,
+        "Y": 139712768172.55234,
+        "Z": -1083214030.4866626
+      }
+    },
+    "radialAltitudeM": -19860.399084739387,
+    "sampledElevationM": -20286.483698002994,
+    "canonicalClearanceM": 426.08461326453835,
+    "lodDistribution": {
+      "1": 9,
+      "2": 11,
+      "3": 4,
+      "0": 3
+    },
+    "terrainOverlayEnabled": false,
+    "bodyFixedToWorld": [
+      -0.03205727023365511,
+      -0.024272199176755133,
+      0.49766809642893783,
+      -0.8664350278982766
+    ]
+  },
+  "review-42-v2-orbit": {
+    "morphologyVersion": 2,
+    "seed": 42,
+    "body": "P1",
+    "bodyId": 9226752348222770370,
+    "RadiusM": 11399695.275523197,
+    "simulationSeconds": 0,
+    "camera": {
+      "Target": {
+        "X": -818647274264.058,
+        "Y": 139705264483.86523,
+        "Z": -1091631231.4679008
+      },
+      "Distance": 91197562.20418558,
+      "Yaw": 0.18,
+      "Pitch": 0.72,
+      "Position": {
+        "X": -818634999486.3146,
+        "Y": 139765398758.50385,
+        "Z": -1024176104.1829742
+      }
+    },
+    "radialAltitudeM": 79797866.92866237,
+    "sampledElevationM": -20060.399084738456,
+    "canonicalClearanceM": 79817927.3277471,
+    "lodDistribution": {
+      "1": 9,
+      "2": 11,
+      "3": 4,
+      "0": 3
+    },
+    "terrainOverlayEnabled": false,
+    "bodyFixedToWorld": [
+      -0.03205727023365511,
+      -0.024272199176755133,
+      0.49766809642893783,
+      -0.8664350278982766
+    ]
+  },
+  "review-42-v2-regional": {
+    "morphologyVersion": 2,
+    "seed": 42,
+    "body": "P1",
+    "bodyId": 9226752348222770370,
+    "RadiusM": 11399695.275523197,
+    "simulationSeconds": 0,
+    "camera": {
+      "Target": {
+        "X": -818647274264.058,
+        "Y": 139705264483.86523,
+        "Z": -1091631231.4679008
+      },
+      "Distance": 11399634.876438458,
+      "Yaw": 0.18,
+      "Pitch": 0.72,
+      "Position": {
+        "X": -818645739924.9695,
+        "Y": 139712781228.36884,
+        "Z": -1083199385.232031
+      }
+    },
+    "radialAltitudeM": -60.399084739387035,
+    "sampledElevationM": -20060.399084738456,
+    "canonicalClearanceM": 20000,
+    "lodDistribution": {
+      "1": 9,
+      "2": 11,
+      "3": 4,
+      "0": 3
+    },
+    "terrainOverlayEnabled": false,
+    "bodyFixedToWorld": [
+      -0.03205727023365511,
+      -0.024272199176755133,
+      0.49766809642893783,
+      -0.8664350278982766
+    ]
+  },
+  "review-42-v2-close": {
+    "morphologyVersion": 2,
+    "seed": 42,
+    "body": "P1",
+    "bodyId": 9226752348222770370,
+    "RadiusM": 11399695.275523197,
+    "simulationSeconds": 0,
+    "camera": {
+      "Target": {
+        "X": -818647274264.058,
+        "Y": 139705264483.86523,
+        "Z": -1091631231.4679008
+      },
+      "Distance": 11379834.876438458,
+      "Yaw": 0.18,
+      "Pitch": 0.72,
+      "Position": {
+        "X": -818645742589.9596,
+        "Y": 139712768172.55234,
+        "Z": -1083214030.4866626
+      }
+    },
+    "radialAltitudeM": -19860.399084739387,
+    "sampledElevationM": -20060.399084738456,
+    "canonicalClearanceM": 200,
+    "lodDistribution": {
+      "1": 9,
+      "2": 11,
+      "3": 4,
+      "0": 3
+    },
+    "terrainOverlayEnabled": false,
+    "bodyFixedToWorld": [
+      -0.03205727023365511,
+      -0.024272199176755133,
+      0.49766809642893783,
+      -0.8664350278982766
+    ]
+  },
+  "review-14-v2-orbit": {
+    "morphologyVersion": 2,
+    "seed": 14,
+    "body": "P1",
+    "bodyId": 199394703939933389,
+    "RadiusM": 3254718.371873551,
+    "simulationSeconds": 0,
+    "camera": {
+      "Target": {
+        "X": 6053960660.451653,
+        "Y": 125460597285.17093,
+        "Z": -37561057.25990665
+      },
+      "Distance": 26037746.97498841,
+      "Yaw": 0.18,
+      "Pitch": 0.72,
+      "Position": {
+        "X": 6057465222.956743,
+        "Y": 125477766176.41891,
+        "Z": -18301994.912624475
+      }
+    },
+    "radialAltitudeM": 22783028.60311486,
+    "sampledElevationM": -1767.521357756079,
+    "canonicalClearanceM": 22784796.124472614,
+    "lodDistribution": {
+      "1": 9,
+      "2": 11,
+      "3": 4,
+      "0": 3
+    },
+    "terrainOverlayEnabled": false,
+    "bodyFixedToWorld": [
+      -0.0373080817822353,
+      -0.07566954861527965,
+      0.9634610580521714,
+      -0.25421450797128037
+    ]
+  },
+  "review-14-v2-regional": {
+    "morphologyVersion": 2,
+    "seed": 14,
+    "body": "P1",
+    "bodyId": 199394703939933389,
+    "RadiusM": 3254718.371873551,
+    "simulationSeconds": 0,
+    "camera": {
+      "Target": {
+        "X": 6053960660.451653,
+        "Y": 125460597285.17093,
+        "Z": -37561057.25990665
+      },
+      "Distance": 3273489.3511607014,
+      "Yaw": 0.18,
+      "Pitch": 0.72,
+      "Position": {
+        "X": 6054401257.253362,
+        "Y": 125462755773.87294,
+        "Z": -35139790.33663069
+      }
+    },
+    "radialAltitudeM": 18770.979287150316,
+    "sampledElevationM": -1767.521357756079,
+    "canonicalClearanceM": 20538.500644906555,
+    "lodDistribution": {
+      "1": 9,
+      "2": 11,
+      "3": 4,
+      "0": 3
+    },
+    "terrainOverlayEnabled": false,
+    "bodyFixedToWorld": [
+      -0.0373080817822353,
+      -0.07566954861527965,
+      0.9634610580521714,
+      -0.25421450797128037
+    ]
+  },
+  "review-14-v2-close": {
+    "morphologyVersion": 2,
+    "seed": 14,
+    "body": "P1",
+    "bodyId": 199394703939933389,
+    "RadiusM": 3254718.371873551,
+    "simulationSeconds": 0,
+    "camera": {
+      "Target": {
+        "X": 6053960660.451653,
+        "Y": 125460597285.17093,
+        "Z": -37561057.25990665
+      },
+      "Distance": 3253689.3511607014,
+      "Yaw": 0.18,
+      "Pitch": 0.72,
+      "Position": {
+        "X": 6054398592.263274,
+        "Y": 125462742718.05644,
+        "Z": -35154435.591262065
+      }
+    },
+    "radialAltitudeM": -1029.020712849684,
+    "sampledElevationM": -1767.521357756079,
+    "canonicalClearanceM": 738.500644906555,
+    "lodDistribution": {
+      "1": 9,
+      "2": 11,
+      "3": 4,
+      "0": 3
+    },
+    "terrainOverlayEnabled": false,
+    "bodyFixedToWorld": [
+      -0.0373080817822353,
+      -0.07566954861527965,
+      0.9634610580521714,
+      -0.25421450797128037
+    ]
+  }
+}

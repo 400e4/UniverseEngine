@@ -85,7 +85,7 @@ public static class AdaptivePlanetaryGeometry
         {
             PlanetTile t = stack.Pop(); evaluations++;
             var b = Bounds(t);
-            double centerDistance = Math.Sqrt(LengthSquared(radiusM * b.CenterDirection - new Vector3d(0, 0, distance)));
+            double centerDistance = Math.Sqrt(LengthSquared(radiusM * b.CenterDirection - distance * cameraRadialDirection));
             double cameraAngle = Math.Acos(Math.Clamp(Dot(b.CenterDirection, cameraRadialDirection), -1, 1));
             double minimumOccludingRadius=radiusM*(1-MaximumSupportedElevationFraction);
             double maximumSurfaceRadius=radiusM*(1+MaximumSupportedElevationFraction);

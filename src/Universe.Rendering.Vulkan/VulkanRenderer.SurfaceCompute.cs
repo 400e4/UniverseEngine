@@ -26,7 +26,7 @@ public sealed unsafe partial class VulkanRenderer
     [StructLayout(LayoutKind.Sequential, Pack = 4)]
     private struct GpuResult
     {
-        public Vector4 WarpEdge, Masks, Relief, Climate, Elevation;
+        public Vector4 WarpEdge, Masks, Relief, Climate, Elevation, Morphology;
     }
 
     public readonly record struct SurfaceGpuDescriptor(
@@ -34,12 +34,13 @@ public sealed unsafe partial class VulkanRenderer
         double Water, double Air, double Geo, double Age, double Morph, double Erosion, double Volcanic,
         double LatitudeCoolingK, double SeasonAmplitudeK, double LapseRateKPerKm, double HeatTransport,
         double TidalContrastK, double ClimateTilt, bool ClimateLocked, double ContinentRelief,
-        double CoastRoughness, double MountainRelief, double ValleyDepth);
+        double CoastRoughness, double MountainRelief, double ValleyDepth, double IceFraction = 0);
     public readonly record struct SurfaceGpuQuery(SurfaceGpuDescriptor Descriptor, Vector3d Direction, double Season = 0);
     public readonly record struct SurfaceGpuSample(
         double WarpX, double WarpY, double WarpZ, double Edge, double Land, double Continental, double Upland,
         double Mountain, double Drainage, double Ridge, double Fine, double Province, double CoastNoise,
-        double BaseHeight, double Craters, double HeightFraction, double ElevationM, double TemperatureK, double OceanMask);
+        double BaseHeight, double Craters, double HeightFraction, double ElevationM, double TemperatureK, double OceanMask,
+        double MacroRelief = 0, double BasinRelief = 0, double ChainRelief = 0);
     public readonly record struct SurfaceGpuResult(SurfaceGpuSample Sample, double DispatchMilliseconds, double EndToEndMilliseconds);
 
     private void CreateSurfaceComputeShader()
@@ -83,7 +84,7 @@ public sealed unsafe partial class VulkanRenderer
         for (int i = 0; i < queries.Length; i++)
         {
             var q = queries[i]; var d = q.Descriptor;
-            if (d.FieldVersion != 1) throw new NotSupportedException($"Unsupported surface field version {d.FieldVersion}.");
+            if (d.FieldVersion is not (1 or 2)) throw new NotSupportedException($"Unsupported surface field version {d.FieldVersion}.");
             ValidateDescriptor(d, i);
             double magnitude = Math.Sqrt(q.Direction.X * q.Direction.X + q.Direction.Y * q.Direction.Y + q.Direction.Z * q.Direction.Z);
             if (!double.IsFinite(q.Season) || !double.IsFinite(q.Direction.X) || !double.IsFinite(q.Direction.Y) || !double.IsFinite(q.Direction.Z) || magnitude == 0 || !double.IsFinite(magnitude))
@@ -97,7 +98,7 @@ public sealed unsafe partial class VulkanRenderer
                 ErosionVolcanicLatitudeSeason = new((float)d.Erosion, (float)d.Volcanic, (float)d.LatitudeCoolingK, (float)d.SeasonAmplitudeK),
                 LapseHeatTidalTilt = new((float)d.LapseRateKPerKm, (float)d.HeatTransport, (float)d.TidalContrastK, (float)d.ClimateTilt),
                 ReliefCoastMountainValley = new((float)d.ContinentRelief, (float)d.CoastRoughness, (float)d.MountainRelief, (float)d.ValleyDepth),
-                Locked = d.ClimateLocked ? 1 : 0,
+                Locked = d.ClimateLocked ? 1 : 0, Flag1 = d.FieldVersion, Flag2 = d.IsGasBody ? 1 : 0, Flag3=BitConverter.SingleToInt32Bits((float)d.IceFraction),
             };
             int normalizedSeed = d.Seed % 100000;
             if (!siteCache.TryGetValue(normalizedSeed, out var sites)) siteCache[normalizedSeed] = sites = CreateSiteTable(normalizedSeed);
@@ -172,7 +173,8 @@ public sealed unsafe partial class VulkanRenderer
                 var g = gpu[i];
                 var s = new SurfaceGpuSample(g.WarpEdge.X, g.WarpEdge.Y, g.WarpEdge.Z, g.WarpEdge.W,
                     g.Masks.X, g.Masks.Y, g.Masks.Z, g.Masks.W, g.Relief.X, g.Relief.Y, g.Relief.Z, g.Relief.W,
-                    g.Climate.X, g.Climate.Y, g.Climate.Z, g.Elevation.X, g.Elevation.Y, g.Elevation.Z, g.Elevation.W);
+                    g.Climate.X, g.Climate.Y, g.Climate.Z, g.Elevation.X, g.Elevation.Y, g.Elevation.Z, g.Elevation.W,
+                    g.Morphology.X, g.Morphology.Y, g.Morphology.Z);
                 results[i] = new(s, dispatchMs, endToEndMs);
             }
             return results;
@@ -216,14 +218,14 @@ public sealed unsafe partial class VulkanRenderer
             throw new ArgumentOutOfRangeException(nameof(d), $"Invalid body identity, radius or temperature at query index {index}.");
         Span<double> values = stackalloc double[]
         {
-            d.Water, d.Air, d.Geo, d.Age, d.Morph, d.Erosion, d.Volcanic, d.LatitudeCoolingK,
+            d.IceFraction, d.Water, d.Air, d.Geo, d.Age, d.Morph, d.Erosion, d.Volcanic, d.LatitudeCoolingK,
             d.SeasonAmplitudeK, d.LapseRateKPerKm, d.HeatTransport, d.TidalContrastK, d.ClimateTilt,
             d.ContinentRelief, d.CoastRoughness, d.MountainRelief, d.ValleyDepth,
         };
         for (int i = 0; i < values.Length; i++)
             if (!double.IsFinite(values[i]) || !float.IsFinite((float)values[i]))
                 throw new ArgumentOutOfRangeException(nameof(d), $"Non-finite or out-of-float-range body parameter at query index {index}.");
-        if (d.Water is < 0 or > 1 || d.Air is < 0 or > 1 || d.Geo is < 0 or > 1 || d.Age is < 0 or > 1 ||
+        if (d.IceFraction is < 0 or > 1 || d.Water is < 0 or > 1 || d.Air is < 0 or > 1 || d.Geo is < 0 or > 1 || d.Age is < 0 or > 1 ||
             d.Morph is < 0 or > 1 || d.Erosion is < 0 or > 1 || d.Volcanic is < 0 or > 1 || d.HeatTransport is < 0 or > 1 ||
             d.LatitudeCoolingK <= 0 || d.SeasonAmplitudeK <= 0 || d.LapseRateKPerKm <= 0 || d.TidalContrastK <= 0 ||
             d.ContinentRelief <= 0 || d.CoastRoughness <= 0 || d.MountainRelief <= 0 || d.ValleyDepth <= 0)

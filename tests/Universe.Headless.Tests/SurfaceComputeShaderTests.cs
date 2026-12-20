@@ -33,7 +33,7 @@ public sealed unsafe class SurfaceComputeShaderTests
     [Fact]
     public void SurfaceQueryShaderCompilesToSpirvWithoutGpu()
     {
-        string source = File.ReadAllText("surface_query.comp");
+        string source = File.ReadAllText("surface_query.comp").Replace("#include \"surface_field.glsl\"", File.ReadAllText("surface_field.glsl"), StringComparison.Ordinal);
         using var shaderc = Shaderc.GetApi();
         Compiler* compiler = shaderc.CompilerInitialize();
         Assert.NotEqual((nint)0, (nint)compiler);

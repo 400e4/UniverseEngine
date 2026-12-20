@@ -3,6 +3,21 @@ using System.Runtime.InteropServices;
 using Universe.Core;
 using Universe.Terrain;
 
+if (args.Length==2 && args[0]=="--write-morphology-fixtures")
+{
+    var cases = new List<object>();
+    foreach(int seed in new[]{-1,0,14,31,42,99999,100000})
+    foreach(double radius in new[]{250_000d,1_700_000d,6_000_000d})
+    {
+        var body=new SurfaceBodyProperties(new StableId(35),seed,false,1,0,.02,radius,288,24,.4,false);
+        var d=SurfaceDescriptor.FromBody(body);
+        Vector3d[] fixtureDirections=[new(0,1,0),new(0,-1,0),new(1,0,1),new(-1,0,-1),new(1,1,1),new(0,0,1)];
+        cases.Add(new { body, descriptor=d, samples=fixtureDirections.Select(q=>new { direction=q, sample=PlanetarySurface.Query(d,q) }).ToArray() });
+    }
+    File.WriteAllText(args[1],System.Text.Json.JsonSerializer.Serialize(new { schemaVersion=1, morphologyVersion=2, cases },new System.Text.Json.JsonSerializerOptions { WriteIndented=true })+"\n");
+    return;
+}
+
 const int Warmup = 1000, Count = 10000;
 var descriptor = SurfaceDescriptor.FromBody(new SurfaceBodyProperties(new StableId(0x2a), 42, false, 1, 0, .02, 6_000_000, 288, 24, 23.4 * Math.PI / 180, false));
 var directions = Enumerable.Range(0, Count).Select(i =>

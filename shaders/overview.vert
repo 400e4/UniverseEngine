@@ -77,7 +77,9 @@ void main() {
         surface=grid/4.0;
         terrainHeight=field.elevation.x;
         terrainLod=float(level);
+        int mode=int(draw.shape.w+0.5)&255;
         terrainDebug=vec4(field.relief.w,field.climate.x,field.climate.z,float(face));
+        if(mode>=7 && mode<=9) terrainDebug.x=field.morphology[mode-7];
         gl_Position=draw.viewProjection*vec4(position,1.0);
         return;
     } else if (draw.shape.x == 0) {

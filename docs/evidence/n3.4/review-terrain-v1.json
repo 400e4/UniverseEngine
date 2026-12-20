@@ -1,0 +1,428 @@
+[
+  {
+    "scene": {
+      "morphologyVersion": 1,
+      "seed": 42,
+      "body": "P1",
+      "bodyId": 9226752348222770370,
+      "RadiusM": 11399695.275523197,
+      "simulationSeconds": 0,
+      "camera": {
+        "Target": {
+          "X": -818647274264.058,
+          "Y": 139705264483.86523,
+          "Z": -1091631231.4679008
+        },
+        "Distance": 91197562.20418558,
+        "Yaw": 0.18,
+        "Pitch": 0.72,
+        "Position": {
+          "X": -818634999486.3146,
+          "Y": 139765398758.50385,
+          "Z": -1024176104.1829742
+        }
+      },
+      "radialAltitudeM": 79797866.92866237,
+      "sampledElevationM": -20286.483698002994,
+      "canonicalClearanceM": 79818153.41236037,
+      "lodDistribution": {
+        "1": 9,
+        "2": 11,
+        "3": 4,
+        "0": 3
+      },
+      "terrainOverlayEnabled": false,
+      "bodyFixedToWorld": [
+        -0.03205727023365511,
+        -0.024272199176755133,
+        0.49766809642893783,
+        -0.8664350278982766
+      ]
+    },
+    "phase": 0,
+    "altitude": "orbital",
+    "camera": "stationary",
+    "resolution": "1920x1080",
+    "warmupFrames": 60,
+    "frames": 240,
+    "frameMilliseconds": {
+      "p50": 16.6653,
+      "p95": 16.7105,
+      "p99": 17.2475
+    },
+    "cpuRecordSubmitPresentMilliseconds": {
+      "p50": 16.5935,
+      "p95": 16.6426,
+      "p99": 17.1332
+    },
+    "gpuMilliseconds": {
+      "p50": 5.291392,
+      "p95": 5.520576,
+      "p99": 5.579808
+    },
+    "patches": 27,
+    "triangles": 928,
+    "deviceMemoryBytes": 141955072,
+    "persistentUploadBytesTotal": 788128,
+    "managedBytes": 113248,
+    "workingSetBytes": 187867136,
+    "privateBytes": 267497472,
+    "queueDepth": 1,
+    "allocationsBoundedPerFrame": true
+  },
+  {
+    "scene": {
+      "morphologyVersion": 1,
+      "seed": 42,
+      "body": "P1",
+      "bodyId": 9226752348222770370,
+      "RadiusM": 11399695.275523197,
+      "simulationSeconds": 0,
+      "camera": {
+        "Target": {
+          "X": -818647274264.058,
+          "Y": 139705264483.86523,
+          "Z": -1091631231.4679008
+        },
+        "Distance": 91197562.20418558,
+        "Yaw": 1.439999999999995,
+        "Pitch": 0.8880000000000015,
+        "Position": {
+          "X": -818590223310.0822,
+          "Y": 139776016589.55502,
+          "Z": -1084126330.209918
+        }
+      },
+      "radialAltitudeM": 79797866.92866237,
+      "sampledElevationM": 15338.484714655206,
+      "canonicalClearanceM": 79782528.44394772,
+      "lodDistribution": {
+        "1": 9,
+        "2": 11,
+        "3": 4,
+        "0": 3
+      },
+      "terrainOverlayEnabled": false,
+      "bodyFixedToWorld": [
+        -0.03205727023365511,
+        -0.024272199176755133,
+        0.49766809642893783,
+        -0.8664350278982766
+      ]
+    },
+    "phase": 1,
+    "altitude": "orbital",
+    "camera": "moving",
+    "resolution": "1920x1080",
+    "warmupFrames": 60,
+    "frames": 240,
+    "frameMilliseconds": {
+      "p50": 16.665,
+      "p95": 16.7503,
+      "p99": 16.9145
+    },
+    "cpuRecordSubmitPresentMilliseconds": {
+      "p50": 16.2872,
+      "p95": 16.3981,
+      "p99": 16.5128
+    },
+    "gpuMilliseconds": {
+      "p50": 5.298048,
+      "p95": 5.579168,
+      "p99": 5.677088
+    },
+    "patches": 27,
+    "triangles": 928,
+    "deviceMemoryBytes": 150409216,
+    "persistentUploadBytesTotal": 1565728,
+    "managedBytes": 5575680,
+    "workingSetBytes": 182009856,
+    "privateBytes": 259305472,
+    "queueDepth": 1,
+    "allocationsBoundedPerFrame": true
+  },
+  {
+    "scene": {
+      "morphologyVersion": 1,
+      "seed": 42,
+      "body": "P1",
+      "bodyId": 9226752348222770370,
+      "RadiusM": 11399695.275523197,
+      "simulationSeconds": 0,
+      "camera": {
+        "Target": {
+          "X": -818647274264.058,
+          "Y": 139705264483.86523,
+          "Z": -1091631231.4679008
+        },
+        "Distance": 11399634.876438458,
+        "Yaw": 0.18,
+        "Pitch": 0.72,
+        "Position": {
+          "X": -818645739924.9695,
+          "Y": 139712781228.36884,
+          "Z": -1083199385.232031
+        }
+      },
+      "radialAltitudeM": -60.399084739387035,
+      "sampledElevationM": -20286.483698002994,
+      "canonicalClearanceM": 20226.08461326454,
+      "lodDistribution": {
+        "1": 9,
+        "2": 11,
+        "3": 4,
+        "0": 3
+      },
+      "terrainOverlayEnabled": false,
+      "bodyFixedToWorld": [
+        -0.03205727023365511,
+        -0.024272199176755133,
+        0.49766809642893783,
+        -0.8664350278982766
+      ]
+    },
+    "phase": 2,
+    "altitude": "regional-20km",
+    "camera": "stationary",
+    "resolution": "1920x1080",
+    "warmupFrames": 60,
+    "frames": 240,
+    "frameMilliseconds": {
+      "p50": 16.6651,
+      "p95": 16.7718,
+      "p99": 16.8988
+    },
+    "cpuRecordSubmitPresentMilliseconds": {
+      "p50": 16.6007,
+      "p95": 16.6696,
+      "p99": 16.74
+    },
+    "gpuMilliseconds": {
+      "p50": 5.569824,
+      "p95": 5.855232,
+      "p99": 6.010944
+    },
+    "patches": 27,
+    "triangles": 928,
+    "deviceMemoryBytes": 150409216,
+    "persistentUploadBytesTotal": 2343328,
+    "managedBytes": 107456,
+    "workingSetBytes": 173400064,
+    "privateBytes": 251592704,
+    "queueDepth": 1,
+    "allocationsBoundedPerFrame": true
+  },
+  {
+    "scene": {
+      "morphologyVersion": 1,
+      "seed": 42,
+      "body": "P1",
+      "bodyId": 9226752348222770370,
+      "RadiusM": 11399695.275523197,
+      "simulationSeconds": 0,
+      "camera": {
+        "Target": {
+          "X": -818647274264.058,
+          "Y": 139705264483.86523,
+          "Z": -1091631231.4679008
+        },
+        "Distance": 11435310.437852476,
+        "Yaw": 1.439999999999995,
+        "Pitch": 0.8880000000000015,
+        "Position": {
+          "X": -818640120614.8406,
+          "Y": 139714136127.72433,
+          "Z": -1090690187.9398038
+        }
+      },
+      "radialAltitudeM": 35615.162329278886,
+      "sampledElevationM": 15338.484714655206,
+      "canonicalClearanceM": 20276.67761462333,
+      "lodDistribution": {
+        "1": 9,
+        "2": 11,
+        "3": 4,
+        "0": 3
+      },
+      "terrainOverlayEnabled": false,
+      "bodyFixedToWorld": [
+        -0.03205727023365511,
+        -0.024272199176755133,
+        0.49766809642893783,
+        -0.8664350278982766
+      ]
+    },
+    "phase": 3,
+    "altitude": "regional-20km",
+    "camera": "moving",
+    "resolution": "1920x1080",
+    "warmupFrames": 60,
+    "frames": 240,
+    "frameMilliseconds": {
+      "p50": 16.6663,
+      "p95": 16.7184,
+      "p99": 16.8529
+    },
+    "cpuRecordSubmitPresentMilliseconds": {
+      "p50": 16.3327,
+      "p95": 16.392,
+      "p99": 16.466
+    },
+    "gpuMilliseconds": {
+      "p50": 5.334528,
+      "p95": 5.630688,
+      "p99": 5.8512
+    },
+    "patches": 27,
+    "triangles": 928,
+    "deviceMemoryBytes": 150409216,
+    "persistentUploadBytesTotal": 3120928,
+    "managedBytes": 5575680,
+    "workingSetBytes": 176398336,
+    "privateBytes": 254717952,
+    "queueDepth": 1,
+    "allocationsBoundedPerFrame": true
+  },
+  {
+    "scene": {
+      "morphologyVersion": 1,
+      "seed": 42,
+      "body": "P1",
+      "bodyId": 9226752348222770370,
+      "RadiusM": 11399695.275523197,
+      "simulationSeconds": 0,
+      "camera": {
+        "Target": {
+          "X": -818647274264.058,
+          "Y": 139705264483.86523,
+          "Z": -1091631231.4679008
+        },
+        "Distance": 11379834.876438458,
+        "Yaw": 0.18,
+        "Pitch": 0.72,
+        "Position": {
+          "X": -818645742589.9596,
+          "Y": 139712768172.55234,
+          "Z": -1083214030.4866626
+        }
+      },
+      "radialAltitudeM": -19860.399084739387,
+      "sampledElevationM": -20286.483698002994,
+      "canonicalClearanceM": 426.08461326453835,
+      "lodDistribution": {
+        "1": 9,
+        "2": 11,
+        "3": 4,
+        "0": 3
+      },
+      "terrainOverlayEnabled": false,
+      "bodyFixedToWorld": [
+        -0.03205727023365511,
+        -0.024272199176755133,
+        0.49766809642893783,
+        -0.8664350278982766
+      ]
+    },
+    "phase": 4,
+    "altitude": "closer-diagnostic-200m",
+    "camera": "stationary",
+    "resolution": "1920x1080",
+    "warmupFrames": 60,
+    "frames": 240,
+    "frameMilliseconds": {
+      "p50": 16.6706,
+      "p95": 16.8387,
+      "p99": 16.9837
+    },
+    "cpuRecordSubmitPresentMilliseconds": {
+      "p50": 16.5216,
+      "p95": 16.7011,
+      "p99": 16.774
+    },
+    "gpuMilliseconds": {
+      "p50": 5.564512,
+      "p95": 5.781024,
+      "p99": 5.902112
+    },
+    "patches": 27,
+    "triangles": 928,
+    "deviceMemoryBytes": 150409216,
+    "persistentUploadBytesTotal": 3898528,
+    "managedBytes": 107456,
+    "workingSetBytes": 169242624,
+    "privateBytes": 246067200,
+    "queueDepth": 1,
+    "allocationsBoundedPerFrame": true
+  },
+  {
+    "scene": {
+      "morphologyVersion": 1,
+      "seed": 42,
+      "body": "P1",
+      "bodyId": 9226752348222770370,
+      "RadiusM": 11399695.275523197,
+      "simulationSeconds": 0,
+      "camera": {
+        "Target": {
+          "X": -818647274264.058,
+          "Y": 139705264483.86523,
+          "Z": -1091631231.4679008
+        },
+        "Distance": 11415510.437852476,
+        "Yaw": 1.439999999999995,
+        "Pitch": 0.8880000000000015,
+        "Position": {
+          "X": -818640133001.234,
+          "Y": 139714120766.6592,
+          "Z": -1090691817.3369205
+        }
+      },
+      "radialAltitudeM": 15815.162329278886,
+      "sampledElevationM": 15338.484714655206,
+      "canonicalClearanceM": 476.67761462333146,
+      "lodDistribution": {
+        "1": 9,
+        "2": 11,
+        "3": 4,
+        "0": 3
+      },
+      "terrainOverlayEnabled": false,
+      "bodyFixedToWorld": [
+        -0.03205727023365511,
+        -0.024272199176755133,
+        0.49766809642893783,
+        -0.8664350278982766
+      ]
+    },
+    "phase": 5,
+    "altitude": "closer-diagnostic-200m",
+    "camera": "moving",
+    "resolution": "1920x1080",
+    "warmupFrames": 60,
+    "frames": 240,
+    "frameMilliseconds": {
+      "p50": 16.6652,
+      "p95": 16.825,
+      "p99": 16.863
+    },
+    "cpuRecordSubmitPresentMilliseconds": {
+      "p50": 16.2098,
+      "p95": 16.4026,
+      "p99": 16.4323
+    },
+    "gpuMilliseconds": {
+      "p50": 5.358592,
+      "p95": 5.664096,
+      "p99": 5.856768
+    },
+    "patches": 27,
+    "triangles": 928,
+    "deviceMemoryBytes": 150409216,
+    "persistentUploadBytesTotal": 4676128,
+    "managedBytes": 5575680,
+    "workingSetBytes": 177438720,
+    "privateBytes": 254361600,
+    "queueDepth": 1,
+    "allocationsBoundedPerFrame": true
+  }
+]

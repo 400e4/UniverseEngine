@@ -1,0 +1,4119 @@
+{
+  "run": "N3.2 Vulkan surface query parity",
+  "device": "NVIDIA GeForce GTX 1050",
+  "driver": 2350350336,
+  "validationLayer": "unavailable; compute dispatch executed without validation layer",
+  "schemaVersion": 2,
+  "fieldVersion": 2,
+  "bodyCases": [
+    {
+      "body": "surface.rocky-earth",
+      "inputSeed": 42,
+      "normalizedSeed": 42,
+      "radiusM": 6000000,
+      "gasAppearance": false,
+      "directions": 526,
+      "targetedSamples": [
+        {
+          "Label": "target-high-gradient",
+          "Score": 0.7029317021369934,
+          "direction": {
+            "X": 0.5325680867346443,
+            "Y": 0.2248824890702963,
+            "Z": -0.81596513350838
+          }
+        },
+        {
+          "Label": "target-coast",
+          "Score": 0.0007571542519144714,
+          "direction": {
+            "X": 0.41617456113726314,
+            "Y": 0.14822376519441605,
+            "Z": 0.8971223161274036
+          }
+        },
+        {
+          "Label": "target-crater",
+          "Score": 0.0069666411727666855,
+          "direction": {
+            "X": -0.551273089284789,
+            "Y": 0.7951442450284958,
+            "Z": -0.25267293212465086
+          }
+        }
+      ]
+    },
+    {
+      "body": "surface.icy-world",
+      "inputSeed": 14,
+      "normalizedSeed": 14,
+      "radiusM": 4200000,
+      "gasAppearance": false,
+      "directions": 526,
+      "targetedSamples": [
+        {
+          "Label": "target-high-gradient",
+          "Score": 0.9789953827857971,
+          "direction": {
+            "X": -0.11700945104298716,
+            "Y": 0.8888648082502186,
+            "Z": 0.44297645650860595
+          }
+        },
+        {
+          "Label": "target-coast",
+          "Score": 0.0007118189241737127,
+          "direction": {
+            "X": 0.5918967563744596,
+            "Y": 0.44657570309937,
+            "Z": 0.6709905894978685
+          }
+        },
+        {
+          "Label": "target-crater",
+          "Score": 0.01552429050207138,
+          "direction": {
+            "X": 0.2696565582614649,
+            "Y": -0.33629996376112103,
+            "Z": 0.902323486872003
+          }
+        }
+      ]
+    },
+    {
+      "body": "surface.ocean-world",
+      "inputSeed": 31,
+      "normalizedSeed": 31,
+      "radiusM": 6500000,
+      "gasAppearance": false,
+      "directions": 526,
+      "targetedSamples": [
+        {
+          "Label": "target-high-gradient",
+          "Score": 0.9244200587272644,
+          "direction": {
+            "X": 0.447007761814143,
+            "Y": -0.430416198913008,
+            "Z": 0.7841721472936847
+          }
+        },
+        {
+          "Label": "target-coast",
+          "Score": 0.0001061356088030152,
+          "direction": {
+            "X": -0.7581434708404268,
+            "Y": -0.2051940062083304,
+            "Z": -0.6189619515270762
+          }
+        },
+        {
+          "Label": "target-crater",
+          "Score": 0.0004212465137243271,
+          "direction": {
+            "X": -0.8127090093263586,
+            "Y": 0.4355455404147506,
+            "Z": 0.38704540868558535
+          }
+        }
+      ]
+    },
+    {
+      "body": "surface.dry-world",
+      "inputSeed": 0,
+      "normalizedSeed": 0,
+      "radiusM": 5900000,
+      "gasAppearance": false,
+      "directions": 526,
+      "targetedSamples": [
+        {
+          "Label": "target-high-gradient",
+          "Score": 0.8517210483551025,
+          "direction": {
+            "X": 0.6910895224903076,
+            "Y": -0.7085144631564617,
+            "Z": -0.14283741597434987
+          }
+        },
+        {
+          "Label": "target-coast",
+          "Score": 0.00030570864328183234,
+          "direction": {
+            "X": -0.33439451865351405,
+            "Y": -0.6153950928710401,
+            "Z": -0.7137711016598589
+          }
+        },
+        {
+          "Label": "target-crater",
+          "Score": 0.011730732396245003,
+          "direction": {
+            "X": 0.6643096095368738,
+            "Y": 0.7402639505453408,
+            "Z": -0.10345059787150376
+          }
+        }
+      ]
+    },
+    {
+      "body": "surface.cratered-world",
+      "inputSeed": 99999,
+      "normalizedSeed": 99999,
+      "radiusM": 1800000,
+      "gasAppearance": false,
+      "directions": 526,
+      "targetedSamples": [
+        {
+          "Label": "target-high-gradient",
+          "Score": 1.1707170009613037,
+          "direction": {
+            "X": -0.4555859770262633,
+            "Y": -0.8677821862511337,
+            "Z": -0.19848298355835894
+          }
+        },
+        {
+          "Label": "target-coast",
+          "Score": 0.00025934100267477334,
+          "direction": {
+            "X": -0.7608654606483395,
+            "Y": 0.6485019321553409,
+            "Z": -0.022999886590583392
+          }
+        },
+        {
+          "Label": "target-crater",
+          "Score": 0.01822436973452568,
+          "direction": {
+            "X": -0.11808659387500292,
+            "Y": -0.9421730362810194,
+            "Z": 0.313632788547379
+          }
+        }
+      ]
+    },
+    {
+      "body": "surface.gas-world",
+      "inputSeed": -1,
+      "normalizedSeed": -1,
+      "radiusM": 70000000,
+      "gasAppearance": true,
+      "directions": 526,
+      "targetedSamples": [
+        {
+          "Label": "target-high-gradient",
+          "Score": 0.9336805939674377,
+          "direction": {
+            "X": 0.9716220603520481,
+            "Y": -0.1299383952282369,
+            "Z": -0.19765268852902415
+          }
+        },
+        {
+          "Label": "target-coast",
+          "Score": 0.0014652145328000188,
+          "direction": {
+            "X": 0.21120323864972596,
+            "Y": 0.8732301420532167,
+            "Z": -0.43916091696960685
+          }
+        },
+        {
+          "Label": "target-crater",
+          "Score": 0.00725922966375947,
+          "direction": {
+            "X": -0.8606984472163066,
+            "Y": -0.027536976151168346,
+            "Z": 0.5083698436216381
+          }
+        }
+      ]
+    },
+    {
+      "body": "surface.seed-wrap-world",
+      "inputSeed": 100000,
+      "normalizedSeed": 0,
+      "radiusM": 6000000,
+      "gasAppearance": false,
+      "directions": 526,
+      "targetedSamples": [
+        {
+          "Label": "target-high-gradient",
+          "Score": 0.8517210483551025,
+          "direction": {
+            "X": 0.6910895224903076,
+            "Y": -0.7085144631564617,
+            "Z": -0.14283741597434987
+          }
+        },
+        {
+          "Label": "target-coast",
+          "Score": 0.00030570864328183234,
+          "direction": {
+            "X": -0.33439451865351405,
+            "Y": -0.6153950928710401,
+            "Z": -0.7137711016598589
+          }
+        },
+        {
+          "Label": "target-crater",
+          "Score": 0.006032454781234264,
+          "direction": {
+            "X": -0.6469915153432598,
+            "Y": -0.5956297325901687,
+            "Z": -0.4760537792396953
+          }
+        }
+      ]
+    },
+    {
+      "version": 2,
+      "body": "surface.rocky-earth",
+      "seed": 42,
+      "directions": 523
+    },
+    {
+      "version": 2,
+      "body": "surface.icy-world",
+      "seed": 14,
+      "directions": 523
+    },
+    {
+      "version": 2,
+      "body": "surface.ocean-world",
+      "seed": 31,
+      "directions": 523
+    },
+    {
+      "version": 2,
+      "body": "surface.dry-world",
+      "seed": 0,
+      "directions": 523
+    },
+    {
+      "version": 2,
+      "body": "surface.cratered-world",
+      "seed": 99999,
+      "directions": 523
+    },
+    {
+      "version": 2,
+      "body": "surface.gas-world",
+      "seed": -1,
+      "directions": 523
+    },
+    {
+      "version": 2,
+      "body": "surface.seed-wrap-world",
+      "seed": 0,
+      "directions": 523
+    },
+    {
+      "body": "seed-boundary--2147483648",
+      "inputSeed": -2147483648,
+      "normalizedSeed": -83648,
+      "radiusM": 6000000,
+      "gasAppearance": false,
+      "directions": 256
+    },
+    {
+      "body": "seed-boundary-2147483647",
+      "inputSeed": 2147483647,
+      "normalizedSeed": 83647,
+      "radiusM": 6000000,
+      "gasAppearance": false,
+      "directions": 256
+    }
+  ],
+  "paritySamples": 7855,
+  "sampleCountsByVersion": {
+    "1": 3682,
+    "2": 4173
+  },
+  "cpuGpuErrorsByVersion": {
+    "v1": {
+      "base": {
+        "count": 3682,
+        "mean": 7.743174083088765e-10,
+        "p95": 5.587935447692871e-09,
+        "p99": 1.0244548320770264e-08,
+        "max": 2.421438694000244e-08,
+        "worstReproduction": {
+          "version": 1,
+          "body": "surface.gas-world",
+          "inputSeed": -1,
+          "normalizedSeed": -1,
+          "descriptor": {
+            "BodyId": {
+              "Value": 1000
+            },
+            "FieldVersion": 1,
+            "Seed": -1,
+            "IsGasBody": true,
+            "RadiusM": 70000000,
+            "SurfaceTemperatureK": 316.873406452514,
+            "Water": 0,
+            "Air": 1,
+            "Geo": 0.7156526781618595,
+            "Age": 0.9440599093213677,
+            "Morph": 0.4755720964167267,
+            "Erosion": 0.7,
+            "Volcanic": 0.04003367571078045,
+            "LatitudeCoolingK": 65,
+            "SeasonAmplitudeK": 42,
+            "LapseRateKPerKm": 6.5,
+            "HeatTransport": 0.7,
+            "TidalContrastK": 100,
+            "ClimateTilt": 0.45399049973954675,
+            "ClimateLocked": false,
+            "ContinentRelief": 0.034,
+            "CoastRoughness": 0.19,
+            "MountainRelief": 0.012,
+            "ValleyDepth": 0.004,
+            "IceFraction": 0
+          },
+          "point": "fibonacci-050",
+          "direction": {
+            "X": 0.6488299241301322,
+            "Y": 0.60546875,
+            "Z": 0.46089838611859374
+          },
+          "season": 0,
+          "field": "base",
+          "cpu": 0.005199944134801626,
+          "gpu": 0.005199919920414686,
+          "tolerance": 2e-05
+        }
+      },
+      "basinRelief": {
+        "count": 3682,
+        "mean": 0,
+        "p95": 0,
+        "p99": 0,
+        "max": 0,
+        "worstReproduction": {
+          "version": 1,
+          "body": "surface.rocky-earth",
+          "inputSeed": 42,
+          "normalizedSeed": 42,
+          "descriptor": {
+            "BodyId": {
+              "Value": 1043
+            },
+            "FieldVersion": 1,
+            "Seed": 42,
+            "IsGasBody": false,
+            "RadiusM": 6000000,
+            "SurfaceTemperatureK": 321.08992150262833,
+            "Water": 0.1521472420141869,
+            "Air": 0.23783381080014118,
+            "Geo": 0.2841552644968033,
+            "Age": 0.6697340414393693,
+            "Morph": 0.6247446539346129,
+            "Erosion": 0.5924959451998221,
+            "Volcanic": 0.07956827737265662,
+            "LatitudeCoolingK": 65,
+            "SeasonAmplitudeK": 42,
+            "LapseRateKPerKm": 6.5,
+            "HeatTransport": 0.7,
+            "TidalContrastK": 100,
+            "ClimateTilt": 0.39714789063478056,
+            "ClimateLocked": false,
+            "ContinentRelief": 0.034,
+            "CoastRoughness": 0.19,
+            "MountainRelief": 0.012,
+            "ValleyDepth": 0.004,
+            "IceFraction": 0.02
+          },
+          "point": "equator-origin",
+          "direction": {
+            "X": 0,
+            "Y": 0,
+            "Z": 1
+          },
+          "season": 0,
+          "field": "basinRelief",
+          "cpu": 0,
+          "gpu": 0,
+          "tolerance": 2e-05
+        }
+      },
+      "chainRelief": {
+        "count": 3682,
+        "mean": 0,
+        "p95": 0,
+        "p99": 0,
+        "max": 0,
+        "worstReproduction": {
+          "version": 1,
+          "body": "surface.rocky-earth",
+          "inputSeed": 42,
+          "normalizedSeed": 42,
+          "descriptor": {
+            "BodyId": {
+              "Value": 1043
+            },
+            "FieldVersion": 1,
+            "Seed": 42,
+            "IsGasBody": false,
+            "RadiusM": 6000000,
+            "SurfaceTemperatureK": 321.08992150262833,
+            "Water": 0.1521472420141869,
+            "Air": 0.23783381080014118,
+            "Geo": 0.2841552644968033,
+            "Age": 0.6697340414393693,
+            "Morph": 0.6247446539346129,
+            "Erosion": 0.5924959451998221,
+            "Volcanic": 0.07956827737265662,
+            "LatitudeCoolingK": 65,
+            "SeasonAmplitudeK": 42,
+            "LapseRateKPerKm": 6.5,
+            "HeatTransport": 0.7,
+            "TidalContrastK": 100,
+            "ClimateTilt": 0.39714789063478056,
+            "ClimateLocked": false,
+            "ContinentRelief": 0.034,
+            "CoastRoughness": 0.19,
+            "MountainRelief": 0.012,
+            "ValleyDepth": 0.004,
+            "IceFraction": 0.02
+          },
+          "point": "equator-origin",
+          "direction": {
+            "X": 0,
+            "Y": 0,
+            "Z": 1
+          },
+          "season": 0,
+          "field": "chainRelief",
+          "cpu": 0,
+          "gpu": 0,
+          "tolerance": 2e-05
+        }
+      },
+      "coastNoise": {
+        "count": 3682,
+        "mean": 0,
+        "p95": 0,
+        "p99": 0,
+        "max": 0,
+        "worstReproduction": {
+          "version": 1,
+          "body": "surface.rocky-earth",
+          "inputSeed": 42,
+          "normalizedSeed": 42,
+          "descriptor": {
+            "BodyId": {
+              "Value": 1043
+            },
+            "FieldVersion": 1,
+            "Seed": 42,
+            "IsGasBody": false,
+            "RadiusM": 6000000,
+            "SurfaceTemperatureK": 321.08992150262833,
+            "Water": 0.1521472420141869,
+            "Air": 0.23783381080014118,
+            "Geo": 0.2841552644968033,
+            "Age": 0.6697340414393693,
+            "Morph": 0.6247446539346129,
+            "Erosion": 0.5924959451998221,
+            "Volcanic": 0.07956827737265662,
+            "LatitudeCoolingK": 65,
+            "SeasonAmplitudeK": 42,
+            "LapseRateKPerKm": 6.5,
+            "HeatTransport": 0.7,
+            "TidalContrastK": 100,
+            "ClimateTilt": 0.39714789063478056,
+            "ClimateLocked": false,
+            "ContinentRelief": 0.034,
+            "CoastRoughness": 0.19,
+            "MountainRelief": 0.012,
+            "ValleyDepth": 0.004,
+            "IceFraction": 0.02
+          },
+          "point": "equator-origin",
+          "direction": {
+            "X": 0,
+            "Y": 0,
+            "Z": 1
+          },
+          "season": 0,
+          "field": "coastNoise",
+          "cpu": 0.7492752075195312,
+          "gpu": 0.7492752075195312,
+          "tolerance": 2e-05
+        }
+      },
+      "continental": {
+        "count": 3682,
+        "mean": 3.310739810590257e-08,
+        "p95": 2.086162567138672e-07,
+        "p99": 3.2782554626464844e-07,
+        "max": 5.662441253662109e-07,
+        "worstReproduction": {
+          "version": 1,
+          "body": "surface.gas-world",
+          "inputSeed": -1,
+          "normalizedSeed": -1,
+          "descriptor": {
+            "BodyId": {
+              "Value": 1000
+            },
+            "FieldVersion": 1,
+            "Seed": -1,
+            "IsGasBody": true,
+            "RadiusM": 70000000,
+            "SurfaceTemperatureK": 316.873406452514,
+            "Water": 0,
+            "Air": 1,
+            "Geo": 0.7156526781618595,
+            "Age": 0.9440599093213677,
+            "Morph": 0.4755720964167267,
+            "Erosion": 0.7,
+            "Volcanic": 0.04003367571078045,
+            "LatitudeCoolingK": 65,
+            "SeasonAmplitudeK": 42,
+            "LapseRateKPerKm": 6.5,
+            "HeatTransport": 0.7,
+            "TidalContrastK": 100,
+            "ClimateTilt": 0.45399049973954675,
+            "ClimateLocked": false,
+            "ContinentRelief": 0.034,
+            "CoastRoughness": 0.19,
+            "MountainRelief": 0.012,
+            "ValleyDepth": 0.004,
+            "IceFraction": 0
+          },
+          "point": "random-xorshift-040",
+          "direction": {
+            "X": 0.9064634648478815,
+            "Y": -0.3938697720877826,
+            "Z": -0.15228456760779022
+          },
+          "season": 0,
+          "field": "continental",
+          "cpu": 0.29375410079956055,
+          "gpu": 0.2937546670436859,
+          "tolerance": 2e-05
+        }
+      },
+      "craters": {
+        "count": 3682,
+        "mean": 5.42871014603061e-11,
+        "p95": 0,
+        "p99": 1.862645149230957e-09,
+        "max": 7.450580596923828e-09,
+        "worstReproduction": {
+          "version": 1,
+          "body": "surface.cratered-world",
+          "inputSeed": 99999,
+          "normalizedSeed": 99999,
+          "descriptor": {
+            "BodyId": {
+              "Value": 101000
+            },
+            "FieldVersion": 1,
+            "Seed": 99999,
+            "IsGasBody": false,
+            "RadiusM": 1800000,
+            "SurfaceTemperatureK": 225.3948233135254,
+            "Water": 0,
+            "Air": 0.11065029256596383,
+            "Geo": 0.024209241466596722,
+            "Age": 0.681667891331017,
+            "Morph": 0.9837417895905674,
+            "Erosion": 0.07745520479617468,
+            "Volcanic": 0.007706578885338317,
+            "LatitudeCoolingK": 65,
+            "SeasonAmplitudeK": 42,
+            "LapseRateKPerKm": 6.5,
+            "HeatTransport": 0.7,
+            "TidalContrastK": 100,
+            "ClimateTilt": 0.03489949670250097,
+            "ClimateLocked": false,
+            "ContinentRelief": 0.034,
+            "CoastRoughness": 0.19,
+            "MountainRelief": 0.012,
+            "ValleyDepth": 0.004,
+            "IceFraction": 0
+          },
+          "point": "fibonacci-216",
+          "direction": {
+            "X": -0.7221567377115792,
+            "Y": -0.69140625,
+            "Z": -0.021143406506686967
+          },
+          "season": 0,
+          "field": "craters",
+          "cpu": 0.00041743949986994267,
+          "gpu": 0.00041743204928934574,
+          "tolerance": 2e-05
+        }
+      },
+      "drainage": {
+        "count": 3682,
+        "mean": 6.068665986530989e-08,
+        "p95": 2.384185791015625e-07,
+        "p99": 2.980232238769531e-07,
+        "max": 4.76837158203125e-07,
+        "worstReproduction": {
+          "version": 1,
+          "body": "surface.icy-world",
+          "inputSeed": 14,
+          "normalizedSeed": 14,
+          "descriptor": {
+            "BodyId": {
+              "Value": 1015
+            },
+            "FieldVersion": 1,
+            "Seed": 14,
+            "IsGasBody": false,
+            "RadiusM": 4200000,
+            "SurfaceTemperatureK": 154.6038334537495,
+            "Water": 0,
+            "Air": 0.21277755294882458,
+            "Geo": 0.05958166704513132,
+            "Age": 0.35384935210458934,
+            "Morph": 0.010706712491810322,
+            "Erosion": 0.1489442870641772,
+            "Volcanic": 0.03849873276390024,
+            "LatitudeCoolingK": 65,
+            "SeasonAmplitudeK": 42,
+            "LapseRateKPerKm": 6.5,
+            "HeatTransport": 0.7,
+            "TidalContrastK": 100,
+            "ClimateTilt": 0.08715574274765817,
+            "ClimateLocked": false,
+            "ContinentRelief": 0.034,
+            "CoastRoughness": 0.19,
+            "MountainRelief": 0.012,
+            "ValleyDepth": 0.004,
+            "IceFraction": 0.82
+          },
+          "point": "random-xorshift-119",
+          "direction": {
+            "X": -0.6478704140651149,
+            "Y": -0.7129702451638877,
+            "Z": -0.26821140186435455
+          },
+          "season": 0,
+          "field": "drainage",
+          "cpu": 0.7514592409133911,
+          "gpu": 0.7514597177505493,
+          "tolerance": 2e-05
+        }
+      },
+      "edge": {
+        "count": 3682,
+        "mean": 4.827814456303075e-08,
+        "p95": 1.1920928955078125e-07,
+        "p99": 1.7881393432617188e-07,
+        "max": 3.3527612686157227e-07,
+        "worstReproduction": {
+          "version": 1,
+          "body": "surface.ocean-world",
+          "inputSeed": 31,
+          "normalizedSeed": 31,
+          "descriptor": {
+            "BodyId": {
+              "Value": 1032
+            },
+            "FieldVersion": 1,
+            "Seed": 31,
+            "IsGasBody": false,
+            "RadiusM": 6500000,
+            "SurfaceTemperatureK": 329.9045061786075,
+            "Water": 1,
+            "Air": 0.3227511381587414,
+            "Geo": 0.29986418122425673,
+            "Age": 0.04891713825054467,
+            "Morph": 0.9315404777880758,
+            "Erosion": 1,
+            "Volcanic": 0,
+            "LatitudeCoolingK": 65,
+            "SeasonAmplitudeK": 42,
+            "LapseRateKPerKm": 6.5,
+            "HeatTransport": 0.7,
+            "TidalContrastK": 100,
+            "ClimateTilt": 0.3090169943749474,
+            "ClimateLocked": false,
+            "ContinentRelief": 0.034,
+            "CoastRoughness": 0.19,
+            "MountainRelief": 0.012,
+            "ValleyDepth": 0.004,
+            "IceFraction": 0.35
+          },
+          "point": "random-xorshift-145",
+          "direction": {
+            "X": 0.790403542268012,
+            "Y": 0.5238840132951736,
+            "Z": -0.3175024109891471
+          },
+          "season": 0,
+          "field": "edge",
+          "cpu": 0.08469557762145996,
+          "gpu": 0.08469591289758682,
+          "tolerance": 2e-05
+        }
+      },
+      "elevationM": {
+        "count": 3682,
+        "mean": 0.012516466516997343,
+        "p95": 0.05160966515541077,
+        "p99": 0.22766023874282837,
+        "max": 1.683186113834381,
+        "worstReproduction": {
+          "version": 1,
+          "body": "surface.gas-world",
+          "inputSeed": -1,
+          "normalizedSeed": -1,
+          "descriptor": {
+            "BodyId": {
+              "Value": 1000
+            },
+            "FieldVersion": 1,
+            "Seed": -1,
+            "IsGasBody": true,
+            "RadiusM": 70000000,
+            "SurfaceTemperatureK": 316.873406452514,
+            "Water": 0,
+            "Air": 1,
+            "Geo": 0.7156526781618595,
+            "Age": 0.9440599093213677,
+            "Morph": 0.4755720964167267,
+            "Erosion": 0.7,
+            "Volcanic": 0.04003367571078045,
+            "LatitudeCoolingK": 65,
+            "SeasonAmplitudeK": 42,
+            "LapseRateKPerKm": 6.5,
+            "HeatTransport": 0.7,
+            "TidalContrastK": 100,
+            "ClimateTilt": 0.45399049973954675,
+            "ClimateLocked": false,
+            "ContinentRelief": 0.034,
+            "CoastRoughness": 0.19,
+            "MountainRelief": 0.012,
+            "ValleyDepth": 0.004,
+            "IceFraction": 0
+          },
+          "point": "fibonacci-050",
+          "direction": {
+            "X": 0.6488299241301322,
+            "Y": 0.60546875,
+            "Z": 0.46089838611859374
+          },
+          "season": 0,
+          "field": "elevationM",
+          "cpu": 363996.08943611383,
+          "gpu": 363994.40625,
+          "tolerance": 1400.0000000000002
+        }
+      },
+      "fine": {
+        "count": 3682,
+        "mean": 0,
+        "p95": 0,
+        "p99": 0,
+        "max": 0,
+        "worstReproduction": {
+          "version": 1,
+          "body": "surface.rocky-earth",
+          "inputSeed": 42,
+          "normalizedSeed": 42,
+          "descriptor": {
+            "BodyId": {
+              "Value": 1043
+            },
+            "FieldVersion": 1,
+            "Seed": 42,
+            "IsGasBody": false,
+            "RadiusM": 6000000,
+            "SurfaceTemperatureK": 321.08992150262833,
+            "Water": 0.1521472420141869,
+            "Air": 0.23783381080014118,
+            "Geo": 0.2841552644968033,
+            "Age": 0.6697340414393693,
+            "Morph": 0.6247446539346129,
+            "Erosion": 0.5924959451998221,
+            "Volcanic": 0.07956827737265662,
+            "LatitudeCoolingK": 65,
+            "SeasonAmplitudeK": 42,
+            "LapseRateKPerKm": 6.5,
+            "HeatTransport": 0.7,
+            "TidalContrastK": 100,
+            "ClimateTilt": 0.39714789063478056,
+            "ClimateLocked": false,
+            "ContinentRelief": 0.034,
+            "CoastRoughness": 0.19,
+            "MountainRelief": 0.012,
+            "ValleyDepth": 0.004,
+            "IceFraction": 0.02
+          },
+          "point": "equator-origin",
+          "direction": {
+            "X": 0,
+            "Y": 0,
+            "Z": 1
+          },
+          "season": 0,
+          "field": "fine",
+          "cpu": 0.5813369750976562,
+          "gpu": 0.5813369750976562,
+          "tolerance": 2e-05
+        }
+      },
+      "height": {
+        "count": 3682,
+        "mean": 8.18716163245181e-10,
+        "p95": 5.587935447692871e-09,
+        "p99": 1.0128132998943329e-08,
+        "max": 2.421438694000244e-08,
+        "worstReproduction": {
+          "version": 1,
+          "body": "surface.gas-world",
+          "inputSeed": -1,
+          "normalizedSeed": -1,
+          "descriptor": {
+            "BodyId": {
+              "Value": 1000
+            },
+            "FieldVersion": 1,
+            "Seed": -1,
+            "IsGasBody": true,
+            "RadiusM": 70000000,
+            "SurfaceTemperatureK": 316.873406452514,
+            "Water": 0,
+            "Air": 1,
+            "Geo": 0.7156526781618595,
+            "Age": 0.9440599093213677,
+            "Morph": 0.4755720964167267,
+            "Erosion": 0.7,
+            "Volcanic": 0.04003367571078045,
+            "LatitudeCoolingK": 65,
+            "SeasonAmplitudeK": 42,
+            "LapseRateKPerKm": 6.5,
+            "HeatTransport": 0.7,
+            "TidalContrastK": 100,
+            "ClimateTilt": 0.45399049973954675,
+            "ClimateLocked": false,
+            "ContinentRelief": 0.034,
+            "CoastRoughness": 0.19,
+            "MountainRelief": 0.012,
+            "ValleyDepth": 0.004,
+            "IceFraction": 0
+          },
+          "point": "fibonacci-050",
+          "direction": {
+            "X": 0.6488299241301322,
+            "Y": 0.60546875,
+            "Z": 0.46089838611859374
+          },
+          "season": 0,
+          "field": "height",
+          "cpu": 0.005199944134801626,
+          "gpu": 0.005199919920414686,
+          "tolerance": 2e-05
+        }
+      },
+      "land": {
+        "count": 3682,
+        "mean": 4.3977736944876794e-08,
+        "p95": 1.2014061212539673e-07,
+        "p99": 2.384185791015625e-07,
+        "max": 4.76837158203125e-07,
+        "worstReproduction": {
+          "version": 1,
+          "body": "surface.dry-world",
+          "inputSeed": 0,
+          "normalizedSeed": 0,
+          "descriptor": {
+            "BodyId": {
+              "Value": 1001
+            },
+            "FieldVersion": 1,
+            "Seed": 0,
+            "IsGasBody": false,
+            "RadiusM": 5900000,
+            "SurfaceTemperatureK": 509.8646387836311,
+            "Water": 0,
+            "Air": 0.07090209125734855,
+            "Geo": 0.059539207319418586,
+            "Age": 0.1462021479383111,
+            "Morph": 0.6489853798411787,
+            "Erosion": 0.04963146388014398,
+            "Volcanic": 0.05083444732277517,
+            "LatitudeCoolingK": 65,
+            "SeasonAmplitudeK": 42,
+            "LapseRateKPerKm": 6.5,
+            "HeatTransport": 0.7,
+            "TidalContrastK": 100,
+            "ClimateTilt": 0.01745240643728351,
+            "ClimateLocked": false,
+            "ContinentRelief": 0.034,
+            "CoastRoughness": 0.19,
+            "MountainRelief": 0.012,
+            "ValleyDepth": 0.004,
+            "IceFraction": 0
+          },
+          "point": "fibonacci-016",
+          "direction": {
+            "X": 0.3755319424466244,
+            "Y": 0.87109375,
+            "Z": 0.31649871865965373
+          },
+          "season": 0,
+          "field": "land",
+          "cpu": -0.9019720554351807,
+          "gpu": -0.9019715785980225,
+          "tolerance": 2e-05
+        }
+      },
+      "macroRelief": {
+        "count": 3682,
+        "mean": 0,
+        "p95": 0,
+        "p99": 0,
+        "max": 0,
+        "worstReproduction": {
+          "version": 1,
+          "body": "surface.rocky-earth",
+          "inputSeed": 42,
+          "normalizedSeed": 42,
+          "descriptor": {
+            "BodyId": {
+              "Value": 1043
+            },
+            "FieldVersion": 1,
+            "Seed": 42,
+            "IsGasBody": false,
+            "RadiusM": 6000000,
+            "SurfaceTemperatureK": 321.08992150262833,
+            "Water": 0.1521472420141869,
+            "Air": 0.23783381080014118,
+            "Geo": 0.2841552644968033,
+            "Age": 0.6697340414393693,
+            "Morph": 0.6247446539346129,
+            "Erosion": 0.5924959451998221,
+            "Volcanic": 0.07956827737265662,
+            "LatitudeCoolingK": 65,
+            "SeasonAmplitudeK": 42,
+            "LapseRateKPerKm": 6.5,
+            "HeatTransport": 0.7,
+            "TidalContrastK": 100,
+            "ClimateTilt": 0.39714789063478056,
+            "ClimateLocked": false,
+            "ContinentRelief": 0.034,
+            "CoastRoughness": 0.19,
+            "MountainRelief": 0.012,
+            "ValleyDepth": 0.004,
+            "IceFraction": 0.02
+          },
+          "point": "equator-origin",
+          "direction": {
+            "X": 0,
+            "Y": 0,
+            "Z": 1
+          },
+          "season": 0,
+          "field": "macroRelief",
+          "cpu": 0,
+          "gpu": 0,
+          "tolerance": 2e-05
+        }
+      },
+      "mountain": {
+        "count": 3682,
+        "mean": 4.6364204605750386e-09,
+        "p95": 1.6763806343078613e-08,
+        "p99": 1.043081283569336e-07,
+        "max": 1.0728836059570312e-06,
+        "worstReproduction": {
+          "version": 1,
+          "body": "surface.gas-world",
+          "inputSeed": -1,
+          "normalizedSeed": -1,
+          "descriptor": {
+            "BodyId": {
+              "Value": 1000
+            },
+            "FieldVersion": 1,
+            "Seed": -1,
+            "IsGasBody": true,
+            "RadiusM": 70000000,
+            "SurfaceTemperatureK": 316.873406452514,
+            "Water": 0,
+            "Air": 1,
+            "Geo": 0.7156526781618595,
+            "Age": 0.9440599093213677,
+            "Morph": 0.4755720964167267,
+            "Erosion": 0.7,
+            "Volcanic": 0.04003367571078045,
+            "LatitudeCoolingK": 65,
+            "SeasonAmplitudeK": 42,
+            "LapseRateKPerKm": 6.5,
+            "HeatTransport": 0.7,
+            "TidalContrastK": 100,
+            "ClimateTilt": 0.45399049973954675,
+            "ClimateLocked": false,
+            "ContinentRelief": 0.034,
+            "CoastRoughness": 0.19,
+            "MountainRelief": 0.012,
+            "ValleyDepth": 0.004,
+            "IceFraction": 0
+          },
+          "point": "fibonacci-050",
+          "direction": {
+            "X": 0.6488299241301322,
+            "Y": 0.60546875,
+            "Z": 0.46089838611859374
+          },
+          "season": 0,
+          "field": "mountain",
+          "cpu": 0.3561294376850128,
+          "gpu": 0.35612836480140686,
+          "tolerance": 2e-05
+        }
+      },
+      "oceanMask": {
+        "count": 3682,
+        "mean": 2.9203362078980088e-08,
+        "p95": 0,
+        "p99": 0,
+        "max": 1.3828277587890625e-05,
+        "worstReproduction": {
+          "version": 1,
+          "body": "surface.seed-wrap-world",
+          "inputSeed": 0,
+          "normalizedSeed": 0,
+          "descriptor": {
+            "BodyId": {
+              "Value": 101001
+            },
+            "FieldVersion": 1,
+            "Seed": 0,
+            "IsGasBody": false,
+            "RadiusM": 6000000,
+            "SurfaceTemperatureK": 330.4957474028041,
+            "Water": 0.150059666917625,
+            "Air": 0.30543818445765436,
+            "Geo": 0.07366854270609716,
+            "Age": 0.47198858694173396,
+            "Morph": 0.7099637731444091,
+            "Erosion": 0.6339737964897081,
+            "Volcanic": 0.03306083571866325,
+            "LatitudeCoolingK": 65,
+            "SeasonAmplitudeK": 42,
+            "LapseRateKPerKm": 6.5,
+            "HeatTransport": 0.7,
+            "TidalContrastK": 100,
+            "ClimateTilt": 0.39714789063478056,
+            "ClimateLocked": false,
+            "ContinentRelief": 0.034,
+            "CoastRoughness": 0.19,
+            "MountainRelief": 0.012,
+            "ValleyDepth": 0.004,
+            "IceFraction": 0.02
+          },
+          "point": "fibonacci-026",
+          "direction": {
+            "X": 0.553082922402144,
+            "Y": 0.79296875,
+            "Z": -0.2555383385532228
+          },
+          "season": 0,
+          "field": "oceanMask",
+          "cpu": 0.6900163888931274,
+          "gpu": 0.6900025606155396,
+          "tolerance": 2e-05
+        }
+      },
+      "province": {
+        "count": 3682,
+        "mean": 0,
+        "p95": 0,
+        "p99": 0,
+        "max": 0,
+        "worstReproduction": {
+          "version": 1,
+          "body": "surface.rocky-earth",
+          "inputSeed": 42,
+          "normalizedSeed": 42,
+          "descriptor": {
+            "BodyId": {
+              "Value": 1043
+            },
+            "FieldVersion": 1,
+            "Seed": 42,
+            "IsGasBody": false,
+            "RadiusM": 6000000,
+            "SurfaceTemperatureK": 321.08992150262833,
+            "Water": 0.1521472420141869,
+            "Air": 0.23783381080014118,
+            "Geo": 0.2841552644968033,
+            "Age": 0.6697340414393693,
+            "Morph": 0.6247446539346129,
+            "Erosion": 0.5924959451998221,
+            "Volcanic": 0.07956827737265662,
+            "LatitudeCoolingK": 65,
+            "SeasonAmplitudeK": 42,
+            "LapseRateKPerKm": 6.5,
+            "HeatTransport": 0.7,
+            "TidalContrastK": 100,
+            "ClimateTilt": 0.39714789063478056,
+            "ClimateLocked": false,
+            "ContinentRelief": 0.034,
+            "CoastRoughness": 0.19,
+            "MountainRelief": 0.012,
+            "ValleyDepth": 0.004,
+            "IceFraction": 0.02
+          },
+          "point": "equator-origin",
+          "direction": {
+            "X": 0,
+            "Y": 0,
+            "Z": 1
+          },
+          "season": 0,
+          "field": "province",
+          "cpu": 0.49272918701171875,
+          "gpu": 0.49272918701171875,
+          "tolerance": 2e-05
+        }
+      },
+      "ridge": {
+        "count": 3682,
+        "mean": 2.468818355107337e-08,
+        "p95": 1.043081283569336e-07,
+        "p99": 5.066394805908203e-07,
+        "max": 2.682209014892578e-06,
+        "worstReproduction": {
+          "version": 1,
+          "body": "surface.gas-world",
+          "inputSeed": -1,
+          "normalizedSeed": -1,
+          "descriptor": {
+            "BodyId": {
+              "Value": 1000
+            },
+            "FieldVersion": 1,
+            "Seed": -1,
+            "IsGasBody": true,
+            "RadiusM": 70000000,
+            "SurfaceTemperatureK": 316.873406452514,
+            "Water": 0,
+            "Air": 1,
+            "Geo": 0.7156526781618595,
+            "Age": 0.9440599093213677,
+            "Morph": 0.4755720964167267,
+            "Erosion": 0.7,
+            "Volcanic": 0.04003367571078045,
+            "LatitudeCoolingK": 65,
+            "SeasonAmplitudeK": 42,
+            "LapseRateKPerKm": 6.5,
+            "HeatTransport": 0.7,
+            "TidalContrastK": 100,
+            "ClimateTilt": 0.45399049973954675,
+            "ClimateLocked": false,
+            "ContinentRelief": 0.034,
+            "CoastRoughness": 0.19,
+            "MountainRelief": 0.012,
+            "ValleyDepth": 0.004,
+            "IceFraction": 0
+          },
+          "point": "fibonacci-050",
+          "direction": {
+            "X": 0.6488299241301322,
+            "Y": 0.60546875,
+            "Z": 0.46089838611859374
+          },
+          "season": 0,
+          "field": "ridge",
+          "cpu": 0.6860610842704773,
+          "gpu": 0.6860584020614624,
+          "tolerance": 2e-05
+        }
+      },
+      "temperatureK": {
+        "count": 3682,
+        "mean": 2.619107736963607e-06,
+        "p95": 3.0517578125e-05,
+        "p99": 3.0517578125e-05,
+        "max": 9.1552734375e-05,
+        "worstReproduction": {
+          "version": 1,
+          "body": "surface.rocky-earth",
+          "inputSeed": 42,
+          "normalizedSeed": 42,
+          "descriptor": {
+            "BodyId": {
+              "Value": 1043
+            },
+            "FieldVersion": 1,
+            "Seed": 42,
+            "IsGasBody": false,
+            "RadiusM": 6000000,
+            "SurfaceTemperatureK": 321.08992150262833,
+            "Water": 0.1521472420141869,
+            "Air": 0.23783381080014118,
+            "Geo": 0.2841552644968033,
+            "Age": 0.6697340414393693,
+            "Morph": 0.6247446539346129,
+            "Erosion": 0.5924959451998221,
+            "Volcanic": 0.07956827737265662,
+            "LatitudeCoolingK": 65,
+            "SeasonAmplitudeK": 42,
+            "LapseRateKPerKm": 6.5,
+            "HeatTransport": 0.7,
+            "TidalContrastK": 100,
+            "ClimateTilt": 0.39714789063478056,
+            "ClimateLocked": false,
+            "ContinentRelief": 0.034,
+            "CoastRoughness": 0.19,
+            "MountainRelief": 0.012,
+            "ValleyDepth": 0.004,
+            "IceFraction": 0.02
+          },
+          "point": "fibonacci-081",
+          "direction": {
+            "X": 0.8646211376390024,
+            "Y": 0.36328125,
+            "Z": -0.34706918870201486
+          },
+          "season": 0,
+          "field": "temperatureK",
+          "cpu": 317.34881591796875,
+          "gpu": 317.3487243652344,
+          "tolerance": 0.002
+        }
+      },
+      "upland": {
+        "count": 3682,
+        "mean": 2.3073349764942686e-08,
+        "p95": 1.7881393432617188e-07,
+        "p99": 3.5762786865234375e-07,
+        "max": 7.152557373046875e-07,
+        "worstReproduction": {
+          "version": 1,
+          "body": "surface.rocky-earth",
+          "inputSeed": 42,
+          "normalizedSeed": 42,
+          "descriptor": {
+            "BodyId": {
+              "Value": 1043
+            },
+            "FieldVersion": 1,
+            "Seed": 42,
+            "IsGasBody": false,
+            "RadiusM": 6000000,
+            "SurfaceTemperatureK": 321.08992150262833,
+            "Water": 0.1521472420141869,
+            "Air": 0.23783381080014118,
+            "Geo": 0.2841552644968033,
+            "Age": 0.6697340414393693,
+            "Morph": 0.6247446539346129,
+            "Erosion": 0.5924959451998221,
+            "Volcanic": 0.07956827737265662,
+            "LatitudeCoolingK": 65,
+            "SeasonAmplitudeK": 42,
+            "LapseRateKPerKm": 6.5,
+            "HeatTransport": 0.7,
+            "TidalContrastK": 100,
+            "ClimateTilt": 0.39714789063478056,
+            "ClimateLocked": false,
+            "ContinentRelief": 0.034,
+            "CoastRoughness": 0.19,
+            "MountainRelief": 0.012,
+            "ValleyDepth": 0.004,
+            "IceFraction": 0.02
+          },
+          "point": "random-xorshift-111",
+          "direction": {
+            "X": 0.37649336220841717,
+            "Y": 0.3138946103863418,
+            "Z": -0.8716208589653005
+          },
+          "season": 0,
+          "field": "upland",
+          "cpu": 0.2619520127773285,
+          "gpu": 0.2619527280330658,
+          "tolerance": 2e-05
+        }
+      },
+      "warpX": {
+        "count": 3682,
+        "mean": 1.5377343175978294e-08,
+        "p95": 5.960464477539063e-08,
+        "p99": 1.1920928955078125e-07,
+        "max": 1.1920928955078125e-07,
+        "worstReproduction": {
+          "version": 1,
+          "body": "surface.rocky-earth",
+          "inputSeed": 42,
+          "normalizedSeed": 42,
+          "descriptor": {
+            "BodyId": {
+              "Value": 1043
+            },
+            "FieldVersion": 1,
+            "Seed": 42,
+            "IsGasBody": false,
+            "RadiusM": 6000000,
+            "SurfaceTemperatureK": 321.08992150262833,
+            "Water": 0.1521472420141869,
+            "Air": 0.23783381080014118,
+            "Geo": 0.2841552644968033,
+            "Age": 0.6697340414393693,
+            "Morph": 0.6247446539346129,
+            "Erosion": 0.5924959451998221,
+            "Volcanic": 0.07956827737265662,
+            "LatitudeCoolingK": 65,
+            "SeasonAmplitudeK": 42,
+            "LapseRateKPerKm": 6.5,
+            "HeatTransport": 0.7,
+            "TidalContrastK": 100,
+            "ClimateTilt": 0.39714789063478056,
+            "ClimateLocked": false,
+            "ContinentRelief": 0.034,
+            "CoastRoughness": 0.19,
+            "MountainRelief": 0.012,
+            "ValleyDepth": 0.004,
+            "IceFraction": 0.02
+          },
+          "point": "fibonacci-063",
+          "direction": {
+            "X": 0.7951577399481509,
+            "Y": 0.50390625,
+            "Z": 0.3373464981461738
+          },
+          "season": 0,
+          "field": "warpX",
+          "cpu": 0.7925530672073364,
+          "gpu": 0.7925529479980469,
+          "tolerance": 2e-06
+        }
+      },
+      "warpY": {
+        "count": 3682,
+        "mean": 1.520026193922593e-08,
+        "p95": 5.960464477539063e-08,
+        "p99": 1.1920928955078125e-07,
+        "max": 1.1920928955078125e-07,
+        "worstReproduction": {
+          "version": 1,
+          "body": "surface.rocky-earth",
+          "inputSeed": 42,
+          "normalizedSeed": 42,
+          "descriptor": {
+            "BodyId": {
+              "Value": 1043
+            },
+            "FieldVersion": 1,
+            "Seed": 42,
+            "IsGasBody": false,
+            "RadiusM": 6000000,
+            "SurfaceTemperatureK": 321.08992150262833,
+            "Water": 0.1521472420141869,
+            "Air": 0.23783381080014118,
+            "Geo": 0.2841552644968033,
+            "Age": 0.6697340414393693,
+            "Morph": 0.6247446539346129,
+            "Erosion": 0.5924959451998221,
+            "Volcanic": 0.07956827737265662,
+            "LatitudeCoolingK": 65,
+            "SeasonAmplitudeK": 42,
+            "LapseRateKPerKm": 6.5,
+            "HeatTransport": 0.7,
+            "TidalContrastK": 100,
+            "ClimateTilt": 0.39714789063478056,
+            "ClimateLocked": false,
+            "ContinentRelief": 0.034,
+            "CoastRoughness": 0.19,
+            "MountainRelief": 0.012,
+            "ValleyDepth": 0.004,
+            "IceFraction": 0.02
+          },
+          "point": "fibonacci-009",
+          "direction": {
+            "X": -0.34945773077046965,
+            "Y": 0.92578125,
+            "Z": 0.14425107123758718
+          },
+          "season": 0,
+          "field": "warpY",
+          "cpu": 0.9271936416625977,
+          "gpu": 0.9271935224533081,
+          "tolerance": 2e-06
+        }
+      },
+      "warpZ": {
+        "count": 3682,
+        "mean": 1.5491839715935764e-08,
+        "p95": 5.960464477539063e-08,
+        "p99": 1.1920928955078125e-07,
+        "max": 1.1920928955078125e-07,
+        "worstReproduction": {
+          "version": 1,
+          "body": "surface.rocky-earth",
+          "inputSeed": 42,
+          "normalizedSeed": 42,
+          "descriptor": {
+            "BodyId": {
+              "Value": 1043
+            },
+            "FieldVersion": 1,
+            "Seed": 42,
+            "IsGasBody": false,
+            "RadiusM": 6000000,
+            "SurfaceTemperatureK": 321.08992150262833,
+            "Water": 0.1521472420141869,
+            "Air": 0.23783381080014118,
+            "Geo": 0.2841552644968033,
+            "Age": 0.6697340414393693,
+            "Morph": 0.6247446539346129,
+            "Erosion": 0.5924959451998221,
+            "Volcanic": 0.07956827737265662,
+            "LatitudeCoolingK": 65,
+            "SeasonAmplitudeK": 42,
+            "LapseRateKPerKm": 6.5,
+            "HeatTransport": 0.7,
+            "TidalContrastK": 100,
+            "ClimateTilt": 0.39714789063478056,
+            "ClimateLocked": false,
+            "ContinentRelief": 0.034,
+            "CoastRoughness": 0.19,
+            "MountainRelief": 0.012,
+            "ValleyDepth": 0.004,
+            "IceFraction": 0.02
+          },
+          "point": "fibonacci-065",
+          "direction": {
+            "X": 0.40976412447102906,
+            "Y": 0.48828125,
+            "Z": -0.7705029417172452
+          },
+          "season": 0,
+          "field": "warpZ",
+          "cpu": -0.7835507988929749,
+          "gpu": -0.7835509181022644,
+          "tolerance": 2e-06
+        }
+      }
+    },
+    "v2": {
+      "base": {
+        "count": 4173,
+        "mean": 7.954576225018876e-10,
+        "p95": 6.05359673500061e-09,
+        "p99": 1.0011717677116394e-08,
+        "max": 2.2351741790771484e-08,
+        "worstReproduction": {
+          "version": 2,
+          "body": "surface.gas-world",
+          "inputSeed": -1,
+          "normalizedSeed": -1,
+          "descriptor": {
+            "BodyId": {
+              "Value": 3500
+            },
+            "FieldVersion": 2,
+            "Seed": -1,
+            "IsGasBody": true,
+            "RadiusM": 70000000,
+            "SurfaceTemperatureK": 316.873406452514,
+            "Water": 0,
+            "Air": 1,
+            "Geo": 0.7156526781618595,
+            "Age": 0.9440599093213677,
+            "Morph": 0.4755720964167267,
+            "Erosion": 0.7,
+            "Volcanic": 0.04003367571078045,
+            "LatitudeCoolingK": 65,
+            "SeasonAmplitudeK": 42,
+            "LapseRateKPerKm": 6.5,
+            "HeatTransport": 0.7,
+            "TidalContrastK": 100,
+            "ClimateTilt": 0.45399049973954675,
+            "ClimateLocked": false,
+            "ContinentRelief": 0.034,
+            "CoastRoughness": 0.19,
+            "MountainRelief": 0.012,
+            "ValleyDepth": 0.004,
+            "IceFraction": 0
+          },
+          "point": "v2-probe-103",
+          "direction": {
+            "X": 0.48722485294020623,
+            "Y": 0.638671875,
+            "Z": 0.5955755021501294
+          },
+          "season": 0,
+          "field": "base",
+          "cpu": 0.005064674653112888,
+          "gpu": 0.0050646523013710976,
+          "tolerance": 2e-05
+        }
+      },
+      "basinRelief": {
+        "count": 4173,
+        "mean": 0,
+        "p95": 0,
+        "p99": 0,
+        "max": 0,
+        "worstReproduction": {
+          "version": 2,
+          "body": "surface.rocky-earth",
+          "inputSeed": 42,
+          "normalizedSeed": 42,
+          "descriptor": {
+            "BodyId": {
+              "Value": 3500
+            },
+            "FieldVersion": 2,
+            "Seed": 42,
+            "IsGasBody": false,
+            "RadiusM": 6000000,
+            "SurfaceTemperatureK": 321.08992150262833,
+            "Water": 0.1521472420141869,
+            "Air": 0.23783381080014118,
+            "Geo": 0.2841552644968033,
+            "Age": 0.6697340414393693,
+            "Morph": 0.6247446539346129,
+            "Erosion": 0.5924959451998221,
+            "Volcanic": 0.07956827737265662,
+            "LatitudeCoolingK": 65,
+            "SeasonAmplitudeK": 42,
+            "LapseRateKPerKm": 6.5,
+            "HeatTransport": 0.7,
+            "TidalContrastK": 100,
+            "ClimateTilt": 0.39714789063478056,
+            "ClimateLocked": false,
+            "ContinentRelief": 0.034,
+            "CoastRoughness": 0.19,
+            "MountainRelief": 0.012,
+            "ValleyDepth": 0.004,
+            "IceFraction": 0.02
+          },
+          "point": "v2-probe-000",
+          "direction": {
+            "X": 0,
+            "Y": 0,
+            "Z": 1
+          },
+          "season": 0,
+          "field": "basinRelief",
+          "cpu": 0.48557281494140625,
+          "gpu": 0.48557281494140625,
+          "tolerance": 2e-05
+        }
+      },
+      "chainRelief": {
+        "count": 4173,
+        "mean": 0,
+        "p95": 0,
+        "p99": 0,
+        "max": 0,
+        "worstReproduction": {
+          "version": 2,
+          "body": "surface.rocky-earth",
+          "inputSeed": 42,
+          "normalizedSeed": 42,
+          "descriptor": {
+            "BodyId": {
+              "Value": 3500
+            },
+            "FieldVersion": 2,
+            "Seed": 42,
+            "IsGasBody": false,
+            "RadiusM": 6000000,
+            "SurfaceTemperatureK": 321.08992150262833,
+            "Water": 0.1521472420141869,
+            "Air": 0.23783381080014118,
+            "Geo": 0.2841552644968033,
+            "Age": 0.6697340414393693,
+            "Morph": 0.6247446539346129,
+            "Erosion": 0.5924959451998221,
+            "Volcanic": 0.07956827737265662,
+            "LatitudeCoolingK": 65,
+            "SeasonAmplitudeK": 42,
+            "LapseRateKPerKm": 6.5,
+            "HeatTransport": 0.7,
+            "TidalContrastK": 100,
+            "ClimateTilt": 0.39714789063478056,
+            "ClimateLocked": false,
+            "ContinentRelief": 0.034,
+            "CoastRoughness": 0.19,
+            "MountainRelief": 0.012,
+            "ValleyDepth": 0.004,
+            "IceFraction": 0.02
+          },
+          "point": "v2-probe-000",
+          "direction": {
+            "X": 0,
+            "Y": 0,
+            "Z": 1
+          },
+          "season": 0,
+          "field": "chainRelief",
+          "cpu": 0.37255096435546875,
+          "gpu": 0.37255096435546875,
+          "tolerance": 2e-05
+        }
+      },
+      "coastNoise": {
+        "count": 4173,
+        "mean": 0,
+        "p95": 0,
+        "p99": 0,
+        "max": 0,
+        "worstReproduction": {
+          "version": 2,
+          "body": "surface.rocky-earth",
+          "inputSeed": 42,
+          "normalizedSeed": 42,
+          "descriptor": {
+            "BodyId": {
+              "Value": 3500
+            },
+            "FieldVersion": 2,
+            "Seed": 42,
+            "IsGasBody": false,
+            "RadiusM": 6000000,
+            "SurfaceTemperatureK": 321.08992150262833,
+            "Water": 0.1521472420141869,
+            "Air": 0.23783381080014118,
+            "Geo": 0.2841552644968033,
+            "Age": 0.6697340414393693,
+            "Morph": 0.6247446539346129,
+            "Erosion": 0.5924959451998221,
+            "Volcanic": 0.07956827737265662,
+            "LatitudeCoolingK": 65,
+            "SeasonAmplitudeK": 42,
+            "LapseRateKPerKm": 6.5,
+            "HeatTransport": 0.7,
+            "TidalContrastK": 100,
+            "ClimateTilt": 0.39714789063478056,
+            "ClimateLocked": false,
+            "ContinentRelief": 0.034,
+            "CoastRoughness": 0.19,
+            "MountainRelief": 0.012,
+            "ValleyDepth": 0.004,
+            "IceFraction": 0.02
+          },
+          "point": "v2-probe-000",
+          "direction": {
+            "X": 0,
+            "Y": 0,
+            "Z": 1
+          },
+          "season": 0,
+          "field": "coastNoise",
+          "cpu": 0.7492752075195312,
+          "gpu": 0.7492752075195312,
+          "tolerance": 2e-05
+        }
+      },
+      "continental": {
+        "count": 4173,
+        "mean": 3.216557626167467e-08,
+        "p95": 2.2351741790771484e-07,
+        "p99": 2.980232238769531e-07,
+        "max": 5.364418029785156e-07,
+        "worstReproduction": {
+          "version": 2,
+          "body": "surface.cratered-world",
+          "inputSeed": 99999,
+          "normalizedSeed": 99999,
+          "descriptor": {
+            "BodyId": {
+              "Value": 3500
+            },
+            "FieldVersion": 2,
+            "Seed": 99999,
+            "IsGasBody": false,
+            "RadiusM": 1800000,
+            "SurfaceTemperatureK": 225.3948233135254,
+            "Water": 0,
+            "Air": 0.11065029256596383,
+            "Geo": 0.024209241466596722,
+            "Age": 0.681667891331017,
+            "Morph": 0.9837417895905674,
+            "Erosion": 0.07745520479617468,
+            "Volcanic": 0.007706578885338317,
+            "LatitudeCoolingK": 65,
+            "SeasonAmplitudeK": 42,
+            "LapseRateKPerKm": 6.5,
+            "HeatTransport": 0.7,
+            "TidalContrastK": 100,
+            "ClimateTilt": 0.03489949670250097,
+            "ClimateLocked": false,
+            "ContinentRelief": 0.034,
+            "CoastRoughness": 0.19,
+            "MountainRelief": 0.012,
+            "ValleyDepth": 0.004,
+            "IceFraction": 0
+          },
+          "point": "v2-probe-416",
+          "direction": {
+            "X": -0.26904278659146913,
+            "Y": -0.583984375,
+            "Z": -0.7658839525273764
+          },
+          "season": 0,
+          "field": "continental",
+          "cpu": 0.592822790145874,
+          "gpu": 0.592823326587677,
+          "tolerance": 2e-05
+        }
+      },
+      "craters": {
+        "count": 4173,
+        "mean": 5.85546332511675e-11,
+        "p95": 0,
+        "p99": 1.862645149230957e-09,
+        "max": 1.0710209608078003e-08,
+        "worstReproduction": {
+          "version": 2,
+          "body": "surface.cratered-world",
+          "inputSeed": 99999,
+          "normalizedSeed": 99999,
+          "descriptor": {
+            "BodyId": {
+              "Value": 3500
+            },
+            "FieldVersion": 2,
+            "Seed": 99999,
+            "IsGasBody": false,
+            "RadiusM": 1800000,
+            "SurfaceTemperatureK": 225.3948233135254,
+            "Water": 0,
+            "Air": 0.11065029256596383,
+            "Geo": 0.024209241466596722,
+            "Age": 0.681667891331017,
+            "Morph": 0.9837417895905674,
+            "Erosion": 0.07745520479617468,
+            "Volcanic": 0.007706578885338317,
+            "LatitudeCoolingK": 65,
+            "SeasonAmplitudeK": 42,
+            "LapseRateKPerKm": 6.5,
+            "HeatTransport": 0.7,
+            "TidalContrastK": 100,
+            "ClimateTilt": 0.03489949670250097,
+            "ClimateLocked": false,
+            "ContinentRelief": 0.034,
+            "CoastRoughness": 0.19,
+            "MountainRelief": 0.012,
+            "ValleyDepth": 0.004,
+            "IceFraction": 0
+          },
+          "point": "v2-probe-405",
+          "direction": {
+            "X": -0.8405300145832602,
+            "Y": -0.541015625,
+            "Z": 0.028484874767565244
+          },
+          "season": 0,
+          "field": "craters",
+          "cpu": 0.0012115563731640577,
+          "gpu": 0.0012115456629544497,
+          "tolerance": 2e-05
+        }
+      },
+      "drainage": {
+        "count": 4173,
+        "mean": 6.228645436880656e-08,
+        "p95": 2.384185791015625e-07,
+        "p99": 3.5762786865234375e-07,
+        "max": 4.76837158203125e-07,
+        "worstReproduction": {
+          "version": 2,
+          "body": "surface.rocky-earth",
+          "inputSeed": 42,
+          "normalizedSeed": 42,
+          "descriptor": {
+            "BodyId": {
+              "Value": 3500
+            },
+            "FieldVersion": 2,
+            "Seed": 42,
+            "IsGasBody": false,
+            "RadiusM": 6000000,
+            "SurfaceTemperatureK": 321.08992150262833,
+            "Water": 0.1521472420141869,
+            "Air": 0.23783381080014118,
+            "Geo": 0.2841552644968033,
+            "Age": 0.6697340414393693,
+            "Morph": 0.6247446539346129,
+            "Erosion": 0.5924959451998221,
+            "Volcanic": 0.07956827737265662,
+            "LatitudeCoolingK": 65,
+            "SeasonAmplitudeK": 42,
+            "LapseRateKPerKm": 6.5,
+            "HeatTransport": 0.7,
+            "TidalContrastK": 100,
+            "ClimateTilt": 0.39714789063478056,
+            "ClimateLocked": false,
+            "ContinentRelief": 0.034,
+            "CoastRoughness": 0.19,
+            "MountainRelief": 0.012,
+            "ValleyDepth": 0.004,
+            "IceFraction": 0.02
+          },
+          "point": "v2-probe-136",
+          "direction": {
+            "X": -0.02296307996559154,
+            "Y": 0.509765625,
+            "Z": -0.86000680493055
+          },
+          "season": 0,
+          "field": "drainage",
+          "cpu": 0.7514592409133911,
+          "gpu": 0.7514597177505493,
+          "tolerance": 2e-05
+        }
+      },
+      "edge": {
+        "count": 4173,
+        "mean": 4.723999434365676e-08,
+        "p95": 1.1920928955078125e-07,
+        "p99": 1.7881393432617188e-07,
+        "max": 2.8312206268310547e-07,
+        "worstReproduction": {
+          "version": 2,
+          "body": "seed-boundary-2147483647",
+          "inputSeed": 2147483647,
+          "normalizedSeed": 83647,
+          "descriptor": {
+            "BodyId": {
+              "Value": 2147483647
+            },
+            "FieldVersion": 2,
+            "Seed": 2147483647,
+            "IsGasBody": false,
+            "RadiusM": 6000000,
+            "SurfaceTemperatureK": 288,
+            "Water": 0.2,
+            "Air": 0.2,
+            "Geo": 0.2,
+            "Age": 0.2,
+            "Morph": 0.2,
+            "Erosion": 0.2,
+            "Volcanic": 0.2,
+            "LatitudeCoolingK": 65,
+            "SeasonAmplitudeK": 42,
+            "LapseRateKPerKm": 6.5,
+            "HeatTransport": 0.7,
+            "TidalContrastK": 100,
+            "ClimateTilt": 0.4,
+            "ClimateLocked": false,
+            "ContinentRelief": 0.034,
+            "CoastRoughness": 0.19,
+            "MountainRelief": 0.012,
+            "ValleyDepth": 0.004,
+            "IceFraction": 0
+          },
+          "point": "seed-boundary-196",
+          "direction": {
+            "X": 0.559990508991312,
+            "Y": -0.53515625,
+            "Z": -0.6324700925147282
+          },
+          "season": 0,
+          "field": "edge",
+          "cpu": 0.1420295536518097,
+          "gpu": 0.14202983677387238,
+          "tolerance": 2e-05
+        }
+      },
+      "elevationM": {
+        "count": 4173,
+        "mean": 0.012679691232576899,
+        "p95": 0.04904669523239136,
+        "p99": 0.24152809381484985,
+        "max": 1.5694679021835327,
+        "worstReproduction": {
+          "version": 2,
+          "body": "surface.gas-world",
+          "inputSeed": -1,
+          "normalizedSeed": -1,
+          "descriptor": {
+            "BodyId": {
+              "Value": 3500
+            },
+            "FieldVersion": 2,
+            "Seed": -1,
+            "IsGasBody": true,
+            "RadiusM": 70000000,
+            "SurfaceTemperatureK": 316.873406452514,
+            "Water": 0,
+            "Air": 1,
+            "Geo": 0.7156526781618595,
+            "Age": 0.9440599093213677,
+            "Morph": 0.4755720964167267,
+            "Erosion": 0.7,
+            "Volcanic": 0.04003367571078045,
+            "LatitudeCoolingK": 65,
+            "SeasonAmplitudeK": 42,
+            "LapseRateKPerKm": 6.5,
+            "HeatTransport": 0.7,
+            "TidalContrastK": 100,
+            "ClimateTilt": 0.45399049973954675,
+            "ClimateLocked": false,
+            "ContinentRelief": 0.034,
+            "CoastRoughness": 0.19,
+            "MountainRelief": 0.012,
+            "ValleyDepth": 0.004,
+            "IceFraction": 0
+          },
+          "point": "v2-probe-103",
+          "direction": {
+            "X": 0.48722485294020623,
+            "Y": 0.638671875,
+            "Z": 0.5955755021501294
+          },
+          "season": 0,
+          "field": "elevationM",
+          "cpu": 354527.2257179022,
+          "gpu": 354525.65625,
+          "tolerance": 1400.0000000000002
+        }
+      },
+      "fine": {
+        "count": 4173,
+        "mean": 0,
+        "p95": 0,
+        "p99": 0,
+        "max": 0,
+        "worstReproduction": {
+          "version": 2,
+          "body": "surface.rocky-earth",
+          "inputSeed": 42,
+          "normalizedSeed": 42,
+          "descriptor": {
+            "BodyId": {
+              "Value": 3500
+            },
+            "FieldVersion": 2,
+            "Seed": 42,
+            "IsGasBody": false,
+            "RadiusM": 6000000,
+            "SurfaceTemperatureK": 321.08992150262833,
+            "Water": 0.1521472420141869,
+            "Air": 0.23783381080014118,
+            "Geo": 0.2841552644968033,
+            "Age": 0.6697340414393693,
+            "Morph": 0.6247446539346129,
+            "Erosion": 0.5924959451998221,
+            "Volcanic": 0.07956827737265662,
+            "LatitudeCoolingK": 65,
+            "SeasonAmplitudeK": 42,
+            "LapseRateKPerKm": 6.5,
+            "HeatTransport": 0.7,
+            "TidalContrastK": 100,
+            "ClimateTilt": 0.39714789063478056,
+            "ClimateLocked": false,
+            "ContinentRelief": 0.034,
+            "CoastRoughness": 0.19,
+            "MountainRelief": 0.012,
+            "ValleyDepth": 0.004,
+            "IceFraction": 0.02
+          },
+          "point": "v2-probe-000",
+          "direction": {
+            "X": 0,
+            "Y": 0,
+            "Z": 1
+          },
+          "season": 0,
+          "field": "fine",
+          "cpu": 0.5813369750976562,
+          "gpu": 0.5813369750976562,
+          "tolerance": 2e-05
+        }
+      },
+      "height": {
+        "count": 4173,
+        "mean": 8.461168914907914e-10,
+        "p95": 6.05359673500061e-09,
+        "p99": 1.0011717677116394e-08,
+        "max": 2.2351741790771484e-08,
+        "worstReproduction": {
+          "version": 2,
+          "body": "surface.gas-world",
+          "inputSeed": -1,
+          "normalizedSeed": -1,
+          "descriptor": {
+            "BodyId": {
+              "Value": 3500
+            },
+            "FieldVersion": 2,
+            "Seed": -1,
+            "IsGasBody": true,
+            "RadiusM": 70000000,
+            "SurfaceTemperatureK": 316.873406452514,
+            "Water": 0,
+            "Air": 1,
+            "Geo": 0.7156526781618595,
+            "Age": 0.9440599093213677,
+            "Morph": 0.4755720964167267,
+            "Erosion": 0.7,
+            "Volcanic": 0.04003367571078045,
+            "LatitudeCoolingK": 65,
+            "SeasonAmplitudeK": 42,
+            "LapseRateKPerKm": 6.5,
+            "HeatTransport": 0.7,
+            "TidalContrastK": 100,
+            "ClimateTilt": 0.45399049973954675,
+            "ClimateLocked": false,
+            "ContinentRelief": 0.034,
+            "CoastRoughness": 0.19,
+            "MountainRelief": 0.012,
+            "ValleyDepth": 0.004,
+            "IceFraction": 0
+          },
+          "point": "v2-probe-103",
+          "direction": {
+            "X": 0.48722485294020623,
+            "Y": 0.638671875,
+            "Z": 0.5955755021501294
+          },
+          "season": 0,
+          "field": "height",
+          "cpu": 0.005064674653112888,
+          "gpu": 0.0050646523013710976,
+          "tolerance": 2e-05
+        }
+      },
+      "land": {
+        "count": 4173,
+        "mean": 4.1664215132840496e-08,
+        "p95": 1.1920928955078125e-07,
+        "p99": 2.384185791015625e-07,
+        "max": 4.76837158203125e-07,
+        "worstReproduction": {
+          "version": 2,
+          "body": "surface.dry-world",
+          "inputSeed": 0,
+          "normalizedSeed": 0,
+          "descriptor": {
+            "BodyId": {
+              "Value": 3500
+            },
+            "FieldVersion": 2,
+            "Seed": 0,
+            "IsGasBody": false,
+            "RadiusM": 5900000,
+            "SurfaceTemperatureK": 509.8646387836311,
+            "Water": 0,
+            "Air": 0.07090209125734855,
+            "Geo": 0.059539207319418586,
+            "Age": 0.1462021479383111,
+            "Morph": 0.6489853798411787,
+            "Erosion": 0.04963146388014398,
+            "Volcanic": 0.05083444732277517,
+            "LatitudeCoolingK": 65,
+            "SeasonAmplitudeK": 42,
+            "LapseRateKPerKm": 6.5,
+            "HeatTransport": 0.7,
+            "TidalContrastK": 100,
+            "ClimateTilt": 0.01745240643728351,
+            "ClimateLocked": false,
+            "ContinentRelief": 0.034,
+            "CoastRoughness": 0.19,
+            "MountainRelief": 0.012,
+            "ValleyDepth": 0.004,
+            "IceFraction": 0
+          },
+          "point": "v2-probe-394",
+          "direction": {
+            "X": -0.2313511942498166,
+            "Y": -0.498046875,
+            "Z": 0.8357188134904695
+          },
+          "season": 0,
+          "field": "land",
+          "cpu": -0.5511989593505859,
+          "gpu": -0.5511984825134277,
+          "tolerance": 2e-05
+        }
+      },
+      "macroRelief": {
+        "count": 4173,
+        "mean": 0,
+        "p95": 0,
+        "p99": 0,
+        "max": 0,
+        "worstReproduction": {
+          "version": 2,
+          "body": "surface.rocky-earth",
+          "inputSeed": 42,
+          "normalizedSeed": 42,
+          "descriptor": {
+            "BodyId": {
+              "Value": 3500
+            },
+            "FieldVersion": 2,
+            "Seed": 42,
+            "IsGasBody": false,
+            "RadiusM": 6000000,
+            "SurfaceTemperatureK": 321.08992150262833,
+            "Water": 0.1521472420141869,
+            "Air": 0.23783381080014118,
+            "Geo": 0.2841552644968033,
+            "Age": 0.6697340414393693,
+            "Morph": 0.6247446539346129,
+            "Erosion": 0.5924959451998221,
+            "Volcanic": 0.07956827737265662,
+            "LatitudeCoolingK": 65,
+            "SeasonAmplitudeK": 42,
+            "LapseRateKPerKm": 6.5,
+            "HeatTransport": 0.7,
+            "TidalContrastK": 100,
+            "ClimateTilt": 0.39714789063478056,
+            "ClimateLocked": false,
+            "ContinentRelief": 0.034,
+            "CoastRoughness": 0.19,
+            "MountainRelief": 0.012,
+            "ValleyDepth": 0.004,
+            "IceFraction": 0.02
+          },
+          "point": "v2-probe-000",
+          "direction": {
+            "X": 0,
+            "Y": 0,
+            "Z": 1
+          },
+          "season": 0,
+          "field": "macroRelief",
+          "cpu": 0.5033950805664062,
+          "gpu": 0.5033950805664062,
+          "tolerance": 2e-05
+        }
+      },
+      "mountain": {
+        "count": 4173,
+        "mean": 4.562401028339992e-09,
+        "p95": 1.4435499906539917e-08,
+        "p99": 1.1920928955078125e-07,
+        "max": 6.854534149169922e-07,
+        "worstReproduction": {
+          "version": 2,
+          "body": "surface.gas-world",
+          "inputSeed": -1,
+          "normalizedSeed": -1,
+          "descriptor": {
+            "BodyId": {
+              "Value": 3500
+            },
+            "FieldVersion": 2,
+            "Seed": -1,
+            "IsGasBody": true,
+            "RadiusM": 70000000,
+            "SurfaceTemperatureK": 316.873406452514,
+            "Water": 0,
+            "Air": 1,
+            "Geo": 0.7156526781618595,
+            "Age": 0.9440599093213677,
+            "Morph": 0.4755720964167267,
+            "Erosion": 0.7,
+            "Volcanic": 0.04003367571078045,
+            "LatitudeCoolingK": 65,
+            "SeasonAmplitudeK": 42,
+            "LapseRateKPerKm": 6.5,
+            "HeatTransport": 0.7,
+            "TidalContrastK": 100,
+            "ClimateTilt": 0.45399049973954675,
+            "ClimateLocked": false,
+            "ContinentRelief": 0.034,
+            "CoastRoughness": 0.19,
+            "MountainRelief": 0.012,
+            "ValleyDepth": 0.004,
+            "IceFraction": 0
+          },
+          "point": "v2-probe-155",
+          "direction": {
+            "X": 0.8999946810004567,
+            "Y": 0.435546875,
+            "Z": 0.01756399295776982
+          },
+          "season": 0,
+          "field": "mountain",
+          "cpu": 0.3393543064594269,
+          "gpu": 0.3393549919128418,
+          "tolerance": 2e-05
+        }
+      },
+      "oceanMask": {
+        "count": 4173,
+        "mean": 2.5338758646427744e-08,
+        "p95": 0,
+        "p99": 0,
+        "max": 1.71661376953125e-05,
+        "worstReproduction": {
+          "version": 2,
+          "body": "surface.rocky-earth",
+          "inputSeed": 42,
+          "normalizedSeed": 42,
+          "descriptor": {
+            "BodyId": {
+              "Value": 3500
+            },
+            "FieldVersion": 2,
+            "Seed": 42,
+            "IsGasBody": false,
+            "RadiusM": 6000000,
+            "SurfaceTemperatureK": 321.08992150262833,
+            "Water": 0.1521472420141869,
+            "Air": 0.23783381080014118,
+            "Geo": 0.2841552644968033,
+            "Age": 0.6697340414393693,
+            "Morph": 0.6247446539346129,
+            "Erosion": 0.5924959451998221,
+            "Volcanic": 0.07956827737265662,
+            "LatitudeCoolingK": 65,
+            "SeasonAmplitudeK": 42,
+            "LapseRateKPerKm": 6.5,
+            "HeatTransport": 0.7,
+            "TidalContrastK": 100,
+            "ClimateTilt": 0.39714789063478056,
+            "ClimateLocked": false,
+            "ContinentRelief": 0.034,
+            "CoastRoughness": 0.19,
+            "MountainRelief": 0.012,
+            "ValleyDepth": 0.004,
+            "IceFraction": 0.02
+          },
+          "point": "v2-probe-178",
+          "direction": {
+            "X": 0.22377229087724546,
+            "Y": 0.345703125,
+            "Z": -0.9112712610418393
+          },
+          "season": 0,
+          "field": "oceanMask",
+          "cpu": 0.4095989465713501,
+          "gpu": 0.4095817804336548,
+          "tolerance": 2e-05
+        }
+      },
+      "province": {
+        "count": 4173,
+        "mean": 0,
+        "p95": 0,
+        "p99": 0,
+        "max": 0,
+        "worstReproduction": {
+          "version": 2,
+          "body": "surface.rocky-earth",
+          "inputSeed": 42,
+          "normalizedSeed": 42,
+          "descriptor": {
+            "BodyId": {
+              "Value": 3500
+            },
+            "FieldVersion": 2,
+            "Seed": 42,
+            "IsGasBody": false,
+            "RadiusM": 6000000,
+            "SurfaceTemperatureK": 321.08992150262833,
+            "Water": 0.1521472420141869,
+            "Air": 0.23783381080014118,
+            "Geo": 0.2841552644968033,
+            "Age": 0.6697340414393693,
+            "Morph": 0.6247446539346129,
+            "Erosion": 0.5924959451998221,
+            "Volcanic": 0.07956827737265662,
+            "LatitudeCoolingK": 65,
+            "SeasonAmplitudeK": 42,
+            "LapseRateKPerKm": 6.5,
+            "HeatTransport": 0.7,
+            "TidalContrastK": 100,
+            "ClimateTilt": 0.39714789063478056,
+            "ClimateLocked": false,
+            "ContinentRelief": 0.034,
+            "CoastRoughness": 0.19,
+            "MountainRelief": 0.012,
+            "ValleyDepth": 0.004,
+            "IceFraction": 0.02
+          },
+          "point": "v2-probe-000",
+          "direction": {
+            "X": 0,
+            "Y": 0,
+            "Z": 1
+          },
+          "season": 0,
+          "field": "province",
+          "cpu": 0.49272918701171875,
+          "gpu": 0.49272918701171875,
+          "tolerance": 2e-05
+        }
+      },
+      "ridge": {
+        "count": 4173,
+        "mean": 2.7584933941411966e-08,
+        "p95": 1.341104507446289e-07,
+        "p99": 5.811452865600586e-07,
+        "max": 2.5033950805664062e-06,
+        "worstReproduction": {
+          "version": 2,
+          "body": "surface.gas-world",
+          "inputSeed": -1,
+          "normalizedSeed": -1,
+          "descriptor": {
+            "BodyId": {
+              "Value": 3500
+            },
+            "FieldVersion": 2,
+            "Seed": -1,
+            "IsGasBody": true,
+            "RadiusM": 70000000,
+            "SurfaceTemperatureK": 316.873406452514,
+            "Water": 0,
+            "Air": 1,
+            "Geo": 0.7156526781618595,
+            "Age": 0.9440599093213677,
+            "Morph": 0.4755720964167267,
+            "Erosion": 0.7,
+            "Volcanic": 0.04003367571078045,
+            "LatitudeCoolingK": 65,
+            "SeasonAmplitudeK": 42,
+            "LapseRateKPerKm": 6.5,
+            "HeatTransport": 0.7,
+            "TidalContrastK": 100,
+            "ClimateTilt": 0.45399049973954675,
+            "ClimateLocked": false,
+            "ContinentRelief": 0.034,
+            "CoastRoughness": 0.19,
+            "MountainRelief": 0.012,
+            "ValleyDepth": 0.004,
+            "IceFraction": 0
+          },
+          "point": "v2-probe-103",
+          "direction": {
+            "X": 0.48722485294020623,
+            "Y": 0.638671875,
+            "Z": 0.5955755021501294
+          },
+          "season": 0,
+          "field": "ridge",
+          "cpu": 0.6251693964004517,
+          "gpu": 0.6251668930053711,
+          "tolerance": 2e-05
+        }
+      },
+      "temperatureK": {
+        "count": 4173,
+        "mean": 2.8137163152632996e-06,
+        "p95": 3.0517578125e-05,
+        "p99": 3.0517578125e-05,
+        "max": 6.103515625e-05,
+        "worstReproduction": {
+          "version": 2,
+          "body": "surface.rocky-earth",
+          "inputSeed": 42,
+          "normalizedSeed": 42,
+          "descriptor": {
+            "BodyId": {
+              "Value": 3500
+            },
+            "FieldVersion": 2,
+            "Seed": 42,
+            "IsGasBody": false,
+            "RadiusM": 6000000,
+            "SurfaceTemperatureK": 321.08992150262833,
+            "Water": 0.1521472420141869,
+            "Air": 0.23783381080014118,
+            "Geo": 0.2841552644968033,
+            "Age": 0.6697340414393693,
+            "Morph": 0.6247446539346129,
+            "Erosion": 0.5924959451998221,
+            "Volcanic": 0.07956827737265662,
+            "LatitudeCoolingK": 65,
+            "SeasonAmplitudeK": 42,
+            "LapseRateKPerKm": 6.5,
+            "HeatTransport": 0.7,
+            "TidalContrastK": 100,
+            "ClimateTilt": 0.39714789063478056,
+            "ClimateLocked": false,
+            "ContinentRelief": 0.034,
+            "CoastRoughness": 0.19,
+            "MountainRelief": 0.012,
+            "ValleyDepth": 0.004,
+            "IceFraction": 0.02
+          },
+          "point": "v2-probe-139",
+          "direction": {
+            "X": 0.6738431334195126,
+            "Y": 0.498046875,
+            "Z": -0.5457881840477194
+          },
+          "season": 0,
+          "field": "temperatureK",
+          "cpu": 295.7143249511719,
+          "gpu": 295.7142639160156,
+          "tolerance": 0.002
+        }
+      },
+      "upland": {
+        "count": 4173,
+        "mean": 2.0738547957602066e-08,
+        "p95": 1.7881393432617188e-07,
+        "p99": 3.2782554626464844e-07,
+        "max": 4.76837158203125e-07,
+        "worstReproduction": {
+          "version": 2,
+          "body": "surface.rocky-earth",
+          "inputSeed": 42,
+          "normalizedSeed": 42,
+          "descriptor": {
+            "BodyId": {
+              "Value": 3500
+            },
+            "FieldVersion": 2,
+            "Seed": 42,
+            "IsGasBody": false,
+            "RadiusM": 6000000,
+            "SurfaceTemperatureK": 321.08992150262833,
+            "Water": 0.1521472420141869,
+            "Air": 0.23783381080014118,
+            "Geo": 0.2841552644968033,
+            "Age": 0.6697340414393693,
+            "Morph": 0.6247446539346129,
+            "Erosion": 0.5924959451998221,
+            "Volcanic": 0.07956827737265662,
+            "LatitudeCoolingK": 65,
+            "SeasonAmplitudeK": 42,
+            "LapseRateKPerKm": 6.5,
+            "HeatTransport": 0.7,
+            "TidalContrastK": 100,
+            "ClimateTilt": 0.39714789063478056,
+            "ClimateLocked": false,
+            "ContinentRelief": 0.034,
+            "CoastRoughness": 0.19,
+            "MountainRelief": 0.012,
+            "ValleyDepth": 0.004,
+            "IceFraction": 0.02
+          },
+          "point": "v2-probe-174",
+          "direction": {
+            "X": -0.0612367695166982,
+            "Y": 0.361328125,
+            "Z": 0.9304257327391279
+          },
+          "season": 0,
+          "field": "upland",
+          "cpu": 0.6041496992111206,
+          "gpu": 0.6041501760482788,
+          "tolerance": 2e-05
+        }
+      },
+      "warpX": {
+        "count": 4173,
+        "mean": 1.4738821729293672e-08,
+        "p95": 5.960464477539063e-08,
+        "p99": 1.1920928955078125e-07,
+        "max": 1.1920928955078125e-07,
+        "worstReproduction": {
+          "version": 2,
+          "body": "surface.rocky-earth",
+          "inputSeed": 42,
+          "normalizedSeed": 42,
+          "descriptor": {
+            "BodyId": {
+              "Value": 3500
+            },
+            "FieldVersion": 2,
+            "Seed": 42,
+            "IsGasBody": false,
+            "RadiusM": 6000000,
+            "SurfaceTemperatureK": 321.08992150262833,
+            "Water": 0.1521472420141869,
+            "Air": 0.23783381080014118,
+            "Geo": 0.2841552644968033,
+            "Age": 0.6697340414393693,
+            "Morph": 0.6247446539346129,
+            "Erosion": 0.5924959451998221,
+            "Volcanic": 0.07956827737265662,
+            "LatitudeCoolingK": 65,
+            "SeasonAmplitudeK": 42,
+            "LapseRateKPerKm": 6.5,
+            "HeatTransport": 0.7,
+            "TidalContrastK": 100,
+            "ClimateTilt": 0.39714789063478056,
+            "ClimateLocked": false,
+            "ContinentRelief": 0.034,
+            "CoastRoughness": 0.19,
+            "MountainRelief": 0.012,
+            "ValleyDepth": 0.004,
+            "IceFraction": 0.02
+          },
+          "point": "v2-probe-057",
+          "direction": {
+            "X": -0.5193371874679851,
+            "Y": 0.818359375,
+            "Z": -0.24612358493743006
+          },
+          "season": 0,
+          "field": "warpX",
+          "cpu": -0.5263809561729431,
+          "gpu": -0.5263808369636536,
+          "tolerance": 2e-06
+        }
+      },
+      "warpY": {
+        "count": 4173,
+        "mean": 1.502407658037281e-08,
+        "p95": 5.960464477539063e-08,
+        "p99": 1.1920928955078125e-07,
+        "max": 1.1920928955078125e-07,
+        "worstReproduction": {
+          "version": 2,
+          "body": "surface.rocky-earth",
+          "inputSeed": 42,
+          "normalizedSeed": 42,
+          "descriptor": {
+            "BodyId": {
+              "Value": 3500
+            },
+            "FieldVersion": 2,
+            "Seed": 42,
+            "IsGasBody": false,
+            "RadiusM": 6000000,
+            "SurfaceTemperatureK": 321.08992150262833,
+            "Water": 0.1521472420141869,
+            "Air": 0.23783381080014118,
+            "Geo": 0.2841552644968033,
+            "Age": 0.6697340414393693,
+            "Morph": 0.6247446539346129,
+            "Erosion": 0.5924959451998221,
+            "Volcanic": 0.07956827737265662,
+            "LatitudeCoolingK": 65,
+            "SeasonAmplitudeK": 42,
+            "LapseRateKPerKm": 6.5,
+            "HeatTransport": 0.7,
+            "TidalContrastK": 100,
+            "ClimateTilt": 0.39714789063478056,
+            "ClimateLocked": false,
+            "ContinentRelief": 0.034,
+            "CoastRoughness": 0.19,
+            "MountainRelief": 0.012,
+            "ValleyDepth": 0.004,
+            "IceFraction": 0.02
+          },
+          "point": "v2-probe-013",
+          "direction": {
+            "X": 0.012188250577684002,
+            "Y": 0.990234375,
+            "Z": -0.13887882889848602
+          },
+          "season": 0,
+          "field": "warpY",
+          "cpu": 0.9904667139053345,
+          "gpu": 0.990466833114624,
+          "tolerance": 2e-06
+        }
+      },
+      "warpZ": {
+        "count": 4173,
+        "mean": 1.4468976634599424e-08,
+        "p95": 5.960464477539063e-08,
+        "p99": 1.1920928955078125e-07,
+        "max": 1.1920928955078125e-07,
+        "worstReproduction": {
+          "version": 2,
+          "body": "surface.rocky-earth",
+          "inputSeed": 42,
+          "normalizedSeed": 42,
+          "descriptor": {
+            "BodyId": {
+              "Value": 3500
+            },
+            "FieldVersion": 2,
+            "Seed": 42,
+            "IsGasBody": false,
+            "RadiusM": 6000000,
+            "SurfaceTemperatureK": 321.08992150262833,
+            "Water": 0.1521472420141869,
+            "Air": 0.23783381080014118,
+            "Geo": 0.2841552644968033,
+            "Age": 0.6697340414393693,
+            "Morph": 0.6247446539346129,
+            "Erosion": 0.5924959451998221,
+            "Volcanic": 0.07956827737265662,
+            "LatitudeCoolingK": 65,
+            "SeasonAmplitudeK": 42,
+            "LapseRateKPerKm": 6.5,
+            "HeatTransport": 0.7,
+            "TidalContrastK": 100,
+            "ClimateTilt": 0.39714789063478056,
+            "ClimateLocked": false,
+            "ContinentRelief": 0.034,
+            "CoastRoughness": 0.19,
+            "MountainRelief": 0.012,
+            "ValleyDepth": 0.004,
+            "IceFraction": 0.02
+          },
+          "point": "v2-probe-234",
+          "direction": {
+            "X": 0.43122030693474644,
+            "Y": 0.126953125,
+            "Z": 0.8932703683319163
+          },
+          "season": 0,
+          "field": "warpZ",
+          "cpu": 0.9004858732223511,
+          "gpu": 0.9004857540130615,
+          "tolerance": 2e-06
+        }
+      }
+    }
+  },
+  "determinismByVersion": {
+    "1": true,
+    "2": true
+  },
+  "cpuGpuErrors": {
+    "base": {
+      "mean": 7.855482312022482e-10,
+      "p95": 6.05359673500061e-09,
+      "p99": 1.0128132998943329e-08,
+      "max": 2.421438694000244e-08,
+      "tolerance": "2E-05"
+    },
+    "basinRelief": {
+      "mean": 0,
+      "p95": 0,
+      "p99": 0,
+      "max": 0,
+      "tolerance": "2E-05"
+    },
+    "chainRelief": {
+      "mean": 0,
+      "p95": 0,
+      "p99": 0,
+      "max": 0,
+      "tolerance": "2E-05"
+    },
+    "coastNoise": {
+      "mean": 0,
+      "p95": 0,
+      "p99": 0,
+      "max": 0,
+      "tolerance": "2E-05"
+    },
+    "continental": {
+      "mean": 3.260705150425228e-08,
+      "p95": 2.2351741790771484e-07,
+      "p99": 2.980232238769531e-07,
+      "max": 5.662441253662109e-07,
+      "tolerance": "2E-05"
+    },
+    "craters": {
+      "mean": 5.655424470196933e-11,
+      "p95": 0,
+      "p99": 1.862645149230957e-09,
+      "max": 1.0710209608078003e-08,
+      "tolerance": "2E-05"
+    },
+    "drainage": {
+      "mean": 6.153655705984735e-08,
+      "p95": 2.384185791015625e-07,
+      "p99": 2.980232238769531e-07,
+      "max": 4.76837158203125e-07,
+      "tolerance": "2E-05"
+    },
+    "edge": {
+      "mean": 4.772662312885537e-08,
+      "p95": 1.1920928955078125e-07,
+      "p99": 1.7881393432617188e-07,
+      "max": 3.3527612686157227e-07,
+      "tolerance": "2E-05"
+    },
+    "elevationM": {
+      "mean": 0.012603180296515292,
+      "p95": 0.0499366819858551,
+      "p99": 0.23927518725395203,
+      "max": 1.683186113834381,
+      "tolerance": "2e-5 * body radius in metres"
+    },
+    "fine": {
+      "mean": 0,
+      "p95": 0,
+      "p99": 0,
+      "max": 0,
+      "tolerance": "2E-05"
+    },
+    "height": {
+      "mean": 8.332729091355607e-10,
+      "p95": 6.05359673500061e-09,
+      "p99": 1.0128132998943329e-08,
+      "max": 2.421438694000244e-08,
+      "tolerance": "2E-05"
+    },
+    "land": {
+      "mean": 4.2748669278215117e-08,
+      "p95": 1.1920928955078125e-07,
+      "p99": 2.384185791015625e-07,
+      "max": 4.76837158203125e-07,
+      "tolerance": "2E-05"
+    },
+    "macroRelief": {
+      "mean": 0,
+      "p95": 0,
+      "p99": 0,
+      "max": 0,
+      "tolerance": "2E-05"
+    },
+    "mountain": {
+      "mean": 4.597097342724389e-09,
+      "p95": 1.4901161193847656e-08,
+      "p99": 1.1175870895385742e-07,
+      "max": 1.0728836059570312e-06,
+      "tolerance": "2E-05"
+    },
+    "oceanMask": {
+      "mean": 2.71502761306617e-08,
+      "p95": 0,
+      "p99": 0,
+      "max": 1.71661376953125e-05,
+      "tolerance": "2E-05"
+    },
+    "province": {
+      "mean": 0,
+      "p95": 0,
+      "p99": 0,
+      "max": 0,
+      "tolerance": "2E-05"
+    },
+    "ridge": {
+      "mean": 2.622709372025007e-08,
+      "p95": 1.2293457984924316e-07,
+      "p99": 5.364418029785156e-07,
+      "max": 2.682209014892578e-06,
+      "tolerance": "2E-05"
+    },
+    "temperatureK": {
+      "mean": 2.7224943184078613e-06,
+      "p95": 3.0517578125e-05,
+      "p99": 3.0517578125e-05,
+      "max": 9.1552734375e-05,
+      "tolerance": "0.002"
+    },
+    "upland": {
+      "mean": 2.1832977016116155e-08,
+      "p95": 1.7881393432617188e-07,
+      "p99": 3.5762786865234375e-07,
+      "max": 7.152557373046875e-07,
+      "tolerance": "2E-05"
+    },
+    "warpX": {
+      "mean": 1.5038126117160352e-08,
+      "p95": 5.960464477539063e-08,
+      "p99": 1.1920928955078125e-07,
+      "max": 1.1920928955078125e-07,
+      "tolerance": "2E-06"
+    },
+    "warpY": {
+      "mean": 1.5106662766406825e-08,
+      "p95": 5.960464477539063e-08,
+      "p99": 1.1920928955078125e-07,
+      "max": 1.1920928955078125e-07,
+      "tolerance": "2E-06"
+    },
+    "warpZ": {
+      "mean": 1.4948439634660582e-08,
+      "p95": 5.960464477539063e-08,
+      "p99": 1.1920928955078125e-07,
+      "max": 1.1920928955078125e-07,
+      "tolerance": "2E-06"
+    }
+  },
+  "gpuArchivedSourceErrors": {
+    "base": {
+      "mean": 9.761712938704371e-10,
+      "p95": 6.05359673500061e-09,
+      "p99": 7.450580596923828e-09,
+      "max": 7.450580596923828e-09,
+      "tolerance": "2E-05"
+    },
+    "coastNoise": {
+      "mean": 0,
+      "p95": 0,
+      "p99": 0,
+      "max": 0,
+      "tolerance": "2E-05"
+    },
+    "continental": {
+      "mean": 2.396038987419822e-08,
+      "p95": 1.7881393432617188e-07,
+      "p99": 2.086162567138672e-07,
+      "max": 2.086162567138672e-07,
+      "tolerance": "2E-05"
+    },
+    "craters": {
+      "mean": 1.2095098371629592e-11,
+      "p95": 0,
+      "p99": 9.313225746154785e-10,
+      "max": 9.313225746154785e-10,
+      "tolerance": "2E-05"
+    },
+    "drainage": {
+      "mean": 6.115573053091715e-08,
+      "p95": 1.6763326815549817e-07,
+      "p99": 1.8259782758045517e-07,
+      "max": 1.8259782758045517e-07,
+      "tolerance": "2E-05"
+    },
+    "edge": {
+      "mean": 4.105076387331083e-08,
+      "p95": 8.940696716308594e-08,
+      "p99": 8.940696716308594e-08,
+      "max": 8.940696716308594e-08,
+      "tolerance": "2E-05"
+    },
+    "fine": {
+      "mean": 0,
+      "p95": 0,
+      "p99": 0,
+      "max": 0,
+      "tolerance": "2E-05"
+    },
+    "height": {
+      "mean": 9.882663922420666e-10,
+      "p95": 6.05359673500061e-09,
+      "p99": 7.450580596923828e-09,
+      "max": 7.450580596923828e-09,
+      "tolerance": "2E-05"
+    },
+    "land": {
+      "mean": 4.133309323508506e-08,
+      "p95": 1.0875940448240584e-07,
+      "p99": 2.491728826603534e-07,
+      "max": 2.491728826603534e-07,
+      "tolerance": "2E-05"
+    },
+    "mountain": {
+      "mean": 3.171319053423029e-09,
+      "p95": 2.345095036042355e-08,
+      "p99": 8.883701796413845e-08,
+      "max": 8.883701796413845e-08,
+      "tolerance": "2E-05"
+    },
+    "oceanMask": {
+      "mean": 4.180065997235187e-08,
+      "p95": 0,
+      "p99": 1.6093254089355469e-06,
+      "max": 1.6093254089355469e-06,
+      "tolerance": "2E-05"
+    },
+    "province": {
+      "mean": 0,
+      "p95": 0,
+      "p99": 0,
+      "max": 0,
+      "tolerance": "2E-05"
+    },
+    "ridge": {
+      "mean": 2.3765988129939164e-08,
+      "p95": 6.576735145369383e-08,
+      "p99": 6.562243847207938e-07,
+      "max": 6.562243847207938e-07,
+      "tolerance": "2E-05"
+    },
+    "temperatureK": {
+      "mean": 9.88535382534733e-06,
+      "p95": 2.9798664172631106e-05,
+      "p99": 4.514233472718843e-05,
+      "max": 4.514233472718843e-05,
+      "tolerance": "0.002"
+    },
+    "upland": {
+      "mean": 1.0498545386574486e-08,
+      "p95": 1.1920928955078125e-07,
+      "p99": 1.7881393432617188e-07,
+      "max": 1.7881393432617188e-07,
+      "tolerance": "2E-05"
+    },
+    "warpX": {
+      "mean": 8.00695512201879e-09,
+      "p95": 5.960464477539063e-08,
+      "p99": 5.960464477539063e-08,
+      "max": 5.960464477539063e-08,
+      "tolerance": "2E-06"
+    },
+    "warpY": {
+      "mean": 1.4133122447249178e-08,
+      "p95": 5.960464477539063e-08,
+      "p99": 1.1920928955078125e-07,
+      "max": 1.1920928955078125e-07,
+      "tolerance": "2E-06"
+    },
+    "warpZ": {
+      "mean": 1.6428167363265892e-08,
+      "p95": 1.1920928955078125e-07,
+      "p99": 1.1920928955078125e-07,
+      "max": 1.1920928955078125e-07,
+      "tolerance": "2E-06"
+    }
+  },
+  "elevationErrorsByBody": {
+    "v1/surface.rocky-earth": {
+      "mean": 0.01343764680235898,
+      "p95": 0.05482006072998047,
+      "p99": 0.08515681885182858,
+      "max": 0.10423898696899414
+    },
+    "v1/surface.icy-world": {
+      "mean": 0.0006135598722731999,
+      "p95": 0.0026841051876544952,
+      "p99": 0.008318126201629639,
+      "max": 0.013714119791984558
+    },
+    "v1/surface.ocean-world": {
+      "mean": 0.012047494586580167,
+      "p95": 0.05203033983707428,
+      "p99": 0.08724957704544067,
+      "max": 0.12051162123680115
+    },
+    "v1/surface.dry-world": {
+      "mean": 0.0006680253274763577,
+      "p95": 0.0029760897159576416,
+      "p99": 0.006207600235939026,
+      "max": 0.011651672422885895
+    },
+    "v1/surface.cratered-world": {
+      "mean": 0.0003823692124237806,
+      "p95": 0.0015425682067871094,
+      "p99": 0.006668612360954285,
+      "max": 0.013526082038879395
+    },
+    "v1/surface.gas-world": {
+      "mean": 0.05345564418359033,
+      "p95": 0.3090736120939255,
+      "p99": 0.6851208806037903,
+      "max": 1.683186113834381
+    },
+    "v1/surface.seed-wrap-world": {
+      "mean": 0.007010525634278589,
+      "p95": 0.03815126419067383,
+      "p99": 0.05988186597824097,
+      "max": 0.07283592224121094
+    },
+    "v2/surface.rocky-earth": {
+      "mean": 0.012771324555516016,
+      "p95": 0.05040311813354492,
+      "p99": 0.06619930267333984,
+      "max": 0.10060751438140869
+    },
+    "v2/surface.icy-world": {
+      "mean": 0.0007302418694409398,
+      "p95": 0.00334002822637558,
+      "p99": 0.011066943407058716,
+      "max": 0.019347049295902252
+    },
+    "v2/surface.ocean-world": {
+      "mean": 0.010307888426714672,
+      "p95": 0.05079081654548645,
+      "p99": 0.06678798794746399,
+      "max": 0.09658747911453247
+    },
+    "v2/surface.dry-world": {
+      "mean": 0.0006598254604964921,
+      "p95": 0.0019570663571357727,
+      "p99": 0.008599236607551575,
+      "max": 0.01629786007106304
+    },
+    "v2/surface.cratered-world": {
+      "mean": 0.0004108238426156442,
+      "p95": 0.0021342486143112183,
+      "p99": 0.006687462329864502,
+      "max": 0.019342616200447083
+    },
+    "v2/surface.gas-world": {
+      "mean": 0.060470554143327054,
+      "p95": 0.3841662108898163,
+      "p99": 0.7630282938480377,
+      "max": 1.5694679021835327
+    },
+    "v2/surface.seed-wrap-world": {
+      "mean": 0.008585749895634204,
+      "p95": 0.04835247993469238,
+      "p99": 0.06112644076347351,
+      "max": 0.10307800769805908
+    },
+    "v2/seed-boundary--2147483648": {
+      "mean": 0.005444904265459627,
+      "p95": 0.034121155738830566,
+      "p99": 0.05451250076293945,
+      "max": 0.06217318773269653
+    },
+    "v2/seed-boundary-2147483647": {
+      "mean": 0.00933482240725425,
+      "p95": 0.04761922359466553,
+      "p99": 0.05599260330200195,
+      "max": 0.06090913712978363
+    }
+  },
+  "cpuGpuWorstCases": {
+    "warpX": {
+      "version": 1,
+      "body": "surface.rocky-earth",
+      "inputSeed": 42,
+      "normalizedSeed": 42,
+      "descriptor": {
+        "BodyId": {
+          "Value": 1043
+        },
+        "FieldVersion": 1,
+        "Seed": 42,
+        "IsGasBody": false,
+        "RadiusM": 6000000,
+        "SurfaceTemperatureK": 321.08992150262833,
+        "Water": 0.1521472420141869,
+        "Air": 0.23783381080014118,
+        "Geo": 0.2841552644968033,
+        "Age": 0.6697340414393693,
+        "Morph": 0.6247446539346129,
+        "Erosion": 0.5924959451998221,
+        "Volcanic": 0.07956827737265662,
+        "LatitudeCoolingK": 65,
+        "SeasonAmplitudeK": 42,
+        "LapseRateKPerKm": 6.5,
+        "HeatTransport": 0.7,
+        "TidalContrastK": 100,
+        "ClimateTilt": 0.39714789063478056,
+        "ClimateLocked": false,
+        "ContinentRelief": 0.034,
+        "CoastRoughness": 0.19,
+        "MountainRelief": 0.012,
+        "ValleyDepth": 0.004,
+        "IceFraction": 0.02
+      },
+      "point": "fibonacci-063",
+      "direction": {
+        "X": 0.7951577399481509,
+        "Y": 0.50390625,
+        "Z": 0.3373464981461738
+      },
+      "season": 0,
+      "field": "warpX",
+      "cpu": 0.7925530672073364,
+      "gpu": 0.7925529479980469,
+      "tolerance": 2e-06
+    },
+    "warpY": {
+      "version": 1,
+      "body": "surface.rocky-earth",
+      "inputSeed": 42,
+      "normalizedSeed": 42,
+      "descriptor": {
+        "BodyId": {
+          "Value": 1043
+        },
+        "FieldVersion": 1,
+        "Seed": 42,
+        "IsGasBody": false,
+        "RadiusM": 6000000,
+        "SurfaceTemperatureK": 321.08992150262833,
+        "Water": 0.1521472420141869,
+        "Air": 0.23783381080014118,
+        "Geo": 0.2841552644968033,
+        "Age": 0.6697340414393693,
+        "Morph": 0.6247446539346129,
+        "Erosion": 0.5924959451998221,
+        "Volcanic": 0.07956827737265662,
+        "LatitudeCoolingK": 65,
+        "SeasonAmplitudeK": 42,
+        "LapseRateKPerKm": 6.5,
+        "HeatTransport": 0.7,
+        "TidalContrastK": 100,
+        "ClimateTilt": 0.39714789063478056,
+        "ClimateLocked": false,
+        "ContinentRelief": 0.034,
+        "CoastRoughness": 0.19,
+        "MountainRelief": 0.012,
+        "ValleyDepth": 0.004,
+        "IceFraction": 0.02
+      },
+      "point": "fibonacci-009",
+      "direction": {
+        "X": -0.34945773077046965,
+        "Y": 0.92578125,
+        "Z": 0.14425107123758718
+      },
+      "season": 0,
+      "field": "warpY",
+      "cpu": 0.9271936416625977,
+      "gpu": 0.9271935224533081,
+      "tolerance": 2e-06
+    },
+    "warpZ": {
+      "version": 1,
+      "body": "surface.rocky-earth",
+      "inputSeed": 42,
+      "normalizedSeed": 42,
+      "descriptor": {
+        "BodyId": {
+          "Value": 1043
+        },
+        "FieldVersion": 1,
+        "Seed": 42,
+        "IsGasBody": false,
+        "RadiusM": 6000000,
+        "SurfaceTemperatureK": 321.08992150262833,
+        "Water": 0.1521472420141869,
+        "Air": 0.23783381080014118,
+        "Geo": 0.2841552644968033,
+        "Age": 0.6697340414393693,
+        "Morph": 0.6247446539346129,
+        "Erosion": 0.5924959451998221,
+        "Volcanic": 0.07956827737265662,
+        "LatitudeCoolingK": 65,
+        "SeasonAmplitudeK": 42,
+        "LapseRateKPerKm": 6.5,
+        "HeatTransport": 0.7,
+        "TidalContrastK": 100,
+        "ClimateTilt": 0.39714789063478056,
+        "ClimateLocked": false,
+        "ContinentRelief": 0.034,
+        "CoastRoughness": 0.19,
+        "MountainRelief": 0.012,
+        "ValleyDepth": 0.004,
+        "IceFraction": 0.02
+      },
+      "point": "fibonacci-065",
+      "direction": {
+        "X": 0.40976412447102906,
+        "Y": 0.48828125,
+        "Z": -0.7705029417172452
+      },
+      "season": 0,
+      "field": "warpZ",
+      "cpu": -0.7835507988929749,
+      "gpu": -0.7835509181022644,
+      "tolerance": 2e-06
+    },
+    "edge": {
+      "version": 1,
+      "body": "surface.ocean-world",
+      "inputSeed": 31,
+      "normalizedSeed": 31,
+      "descriptor": {
+        "BodyId": {
+          "Value": 1032
+        },
+        "FieldVersion": 1,
+        "Seed": 31,
+        "IsGasBody": false,
+        "RadiusM": 6500000,
+        "SurfaceTemperatureK": 329.9045061786075,
+        "Water": 1,
+        "Air": 0.3227511381587414,
+        "Geo": 0.29986418122425673,
+        "Age": 0.04891713825054467,
+        "Morph": 0.9315404777880758,
+        "Erosion": 1,
+        "Volcanic": 0,
+        "LatitudeCoolingK": 65,
+        "SeasonAmplitudeK": 42,
+        "LapseRateKPerKm": 6.5,
+        "HeatTransport": 0.7,
+        "TidalContrastK": 100,
+        "ClimateTilt": 0.3090169943749474,
+        "ClimateLocked": false,
+        "ContinentRelief": 0.034,
+        "CoastRoughness": 0.19,
+        "MountainRelief": 0.012,
+        "ValleyDepth": 0.004,
+        "IceFraction": 0.35
+      },
+      "point": "random-xorshift-145",
+      "direction": {
+        "X": 0.790403542268012,
+        "Y": 0.5238840132951736,
+        "Z": -0.3175024109891471
+      },
+      "season": 0,
+      "field": "edge",
+      "cpu": 0.08469557762145996,
+      "gpu": 0.08469591289758682,
+      "tolerance": 2e-05
+    },
+    "land": {
+      "version": 1,
+      "body": "surface.dry-world",
+      "inputSeed": 0,
+      "normalizedSeed": 0,
+      "descriptor": {
+        "BodyId": {
+          "Value": 1001
+        },
+        "FieldVersion": 1,
+        "Seed": 0,
+        "IsGasBody": false,
+        "RadiusM": 5900000,
+        "SurfaceTemperatureK": 509.8646387836311,
+        "Water": 0,
+        "Air": 0.07090209125734855,
+        "Geo": 0.059539207319418586,
+        "Age": 0.1462021479383111,
+        "Morph": 0.6489853798411787,
+        "Erosion": 0.04963146388014398,
+        "Volcanic": 0.05083444732277517,
+        "LatitudeCoolingK": 65,
+        "SeasonAmplitudeK": 42,
+        "LapseRateKPerKm": 6.5,
+        "HeatTransport": 0.7,
+        "TidalContrastK": 100,
+        "ClimateTilt": 0.01745240643728351,
+        "ClimateLocked": false,
+        "ContinentRelief": 0.034,
+        "CoastRoughness": 0.19,
+        "MountainRelief": 0.012,
+        "ValleyDepth": 0.004,
+        "IceFraction": 0
+      },
+      "point": "fibonacci-016",
+      "direction": {
+        "X": 0.3755319424466244,
+        "Y": 0.87109375,
+        "Z": 0.31649871865965373
+      },
+      "season": 0,
+      "field": "land",
+      "cpu": -0.9019720554351807,
+      "gpu": -0.9019715785980225,
+      "tolerance": 2e-05
+    },
+    "continental": {
+      "version": 1,
+      "body": "surface.gas-world",
+      "inputSeed": -1,
+      "normalizedSeed": -1,
+      "descriptor": {
+        "BodyId": {
+          "Value": 1000
+        },
+        "FieldVersion": 1,
+        "Seed": -1,
+        "IsGasBody": true,
+        "RadiusM": 70000000,
+        "SurfaceTemperatureK": 316.873406452514,
+        "Water": 0,
+        "Air": 1,
+        "Geo": 0.7156526781618595,
+        "Age": 0.9440599093213677,
+        "Morph": 0.4755720964167267,
+        "Erosion": 0.7,
+        "Volcanic": 0.04003367571078045,
+        "LatitudeCoolingK": 65,
+        "SeasonAmplitudeK": 42,
+        "LapseRateKPerKm": 6.5,
+        "HeatTransport": 0.7,
+        "TidalContrastK": 100,
+        "ClimateTilt": 0.45399049973954675,
+        "ClimateLocked": false,
+        "ContinentRelief": 0.034,
+        "CoastRoughness": 0.19,
+        "MountainRelief": 0.012,
+        "ValleyDepth": 0.004,
+        "IceFraction": 0
+      },
+      "point": "random-xorshift-040",
+      "direction": {
+        "X": 0.9064634648478815,
+        "Y": -0.3938697720877826,
+        "Z": -0.15228456760779022
+      },
+      "season": 0,
+      "field": "continental",
+      "cpu": 0.29375410079956055,
+      "gpu": 0.2937546670436859,
+      "tolerance": 2e-05
+    },
+    "upland": {
+      "version": 1,
+      "body": "surface.rocky-earth",
+      "inputSeed": 42,
+      "normalizedSeed": 42,
+      "descriptor": {
+        "BodyId": {
+          "Value": 1043
+        },
+        "FieldVersion": 1,
+        "Seed": 42,
+        "IsGasBody": false,
+        "RadiusM": 6000000,
+        "SurfaceTemperatureK": 321.08992150262833,
+        "Water": 0.1521472420141869,
+        "Air": 0.23783381080014118,
+        "Geo": 0.2841552644968033,
+        "Age": 0.6697340414393693,
+        "Morph": 0.6247446539346129,
+        "Erosion": 0.5924959451998221,
+        "Volcanic": 0.07956827737265662,
+        "LatitudeCoolingK": 65,
+        "SeasonAmplitudeK": 42,
+        "LapseRateKPerKm": 6.5,
+        "HeatTransport": 0.7,
+        "TidalContrastK": 100,
+        "ClimateTilt": 0.39714789063478056,
+        "ClimateLocked": false,
+        "ContinentRelief": 0.034,
+        "CoastRoughness": 0.19,
+        "MountainRelief": 0.012,
+        "ValleyDepth": 0.004,
+        "IceFraction": 0.02
+      },
+      "point": "random-xorshift-111",
+      "direction": {
+        "X": 0.37649336220841717,
+        "Y": 0.3138946103863418,
+        "Z": -0.8716208589653005
+      },
+      "season": 0,
+      "field": "upland",
+      "cpu": 0.2619520127773285,
+      "gpu": 0.2619527280330658,
+      "tolerance": 2e-05
+    },
+    "mountain": {
+      "version": 1,
+      "body": "surface.gas-world",
+      "inputSeed": -1,
+      "normalizedSeed": -1,
+      "descriptor": {
+        "BodyId": {
+          "Value": 1000
+        },
+        "FieldVersion": 1,
+        "Seed": -1,
+        "IsGasBody": true,
+        "RadiusM": 70000000,
+        "SurfaceTemperatureK": 316.873406452514,
+        "Water": 0,
+        "Air": 1,
+        "Geo": 0.7156526781618595,
+        "Age": 0.9440599093213677,
+        "Morph": 0.4755720964167267,
+        "Erosion": 0.7,
+        "Volcanic": 0.04003367571078045,
+        "LatitudeCoolingK": 65,
+        "SeasonAmplitudeK": 42,
+        "LapseRateKPerKm": 6.5,
+        "HeatTransport": 0.7,
+        "TidalContrastK": 100,
+        "ClimateTilt": 0.45399049973954675,
+        "ClimateLocked": false,
+        "ContinentRelief": 0.034,
+        "CoastRoughness": 0.19,
+        "MountainRelief": 0.012,
+        "ValleyDepth": 0.004,
+        "IceFraction": 0
+      },
+      "point": "fibonacci-050",
+      "direction": {
+        "X": 0.6488299241301322,
+        "Y": 0.60546875,
+        "Z": 0.46089838611859374
+      },
+      "season": 0,
+      "field": "mountain",
+      "cpu": 0.3561294376850128,
+      "gpu": 0.35612836480140686,
+      "tolerance": 2e-05
+    },
+    "drainage": {
+      "version": 1,
+      "body": "surface.icy-world",
+      "inputSeed": 14,
+      "normalizedSeed": 14,
+      "descriptor": {
+        "BodyId": {
+          "Value": 1015
+        },
+        "FieldVersion": 1,
+        "Seed": 14,
+        "IsGasBody": false,
+        "RadiusM": 4200000,
+        "SurfaceTemperatureK": 154.6038334537495,
+        "Water": 0,
+        "Air": 0.21277755294882458,
+        "Geo": 0.05958166704513132,
+        "Age": 0.35384935210458934,
+        "Morph": 0.010706712491810322,
+        "Erosion": 0.1489442870641772,
+        "Volcanic": 0.03849873276390024,
+        "LatitudeCoolingK": 65,
+        "SeasonAmplitudeK": 42,
+        "LapseRateKPerKm": 6.5,
+        "HeatTransport": 0.7,
+        "TidalContrastK": 100,
+        "ClimateTilt": 0.08715574274765817,
+        "ClimateLocked": false,
+        "ContinentRelief": 0.034,
+        "CoastRoughness": 0.19,
+        "MountainRelief": 0.012,
+        "ValleyDepth": 0.004,
+        "IceFraction": 0.82
+      },
+      "point": "random-xorshift-119",
+      "direction": {
+        "X": -0.6478704140651149,
+        "Y": -0.7129702451638877,
+        "Z": -0.26821140186435455
+      },
+      "season": 0,
+      "field": "drainage",
+      "cpu": 0.7514592409133911,
+      "gpu": 0.7514597177505493,
+      "tolerance": 2e-05
+    },
+    "ridge": {
+      "version": 1,
+      "body": "surface.gas-world",
+      "inputSeed": -1,
+      "normalizedSeed": -1,
+      "descriptor": {
+        "BodyId": {
+          "Value": 1000
+        },
+        "FieldVersion": 1,
+        "Seed": -1,
+        "IsGasBody": true,
+        "RadiusM": 70000000,
+        "SurfaceTemperatureK": 316.873406452514,
+        "Water": 0,
+        "Air": 1,
+        "Geo": 0.7156526781618595,
+        "Age": 0.9440599093213677,
+        "Morph": 0.4755720964167267,
+        "Erosion": 0.7,
+        "Volcanic": 0.04003367571078045,
+        "LatitudeCoolingK": 65,
+        "SeasonAmplitudeK": 42,
+        "LapseRateKPerKm": 6.5,
+        "HeatTransport": 0.7,
+        "TidalContrastK": 100,
+        "ClimateTilt": 0.45399049973954675,
+        "ClimateLocked": false,
+        "ContinentRelief": 0.034,
+        "CoastRoughness": 0.19,
+        "MountainRelief": 0.012,
+        "ValleyDepth": 0.004,
+        "IceFraction": 0
+      },
+      "point": "fibonacci-050",
+      "direction": {
+        "X": 0.6488299241301322,
+        "Y": 0.60546875,
+        "Z": 0.46089838611859374
+      },
+      "season": 0,
+      "field": "ridge",
+      "cpu": 0.6860610842704773,
+      "gpu": 0.6860584020614624,
+      "tolerance": 2e-05
+    },
+    "fine": {
+      "version": 1,
+      "body": "surface.rocky-earth",
+      "inputSeed": 42,
+      "normalizedSeed": 42,
+      "descriptor": {
+        "BodyId": {
+          "Value": 1043
+        },
+        "FieldVersion": 1,
+        "Seed": 42,
+        "IsGasBody": false,
+        "RadiusM": 6000000,
+        "SurfaceTemperatureK": 321.08992150262833,
+        "Water": 0.1521472420141869,
+        "Air": 0.23783381080014118,
+        "Geo": 0.2841552644968033,
+        "Age": 0.6697340414393693,
+        "Morph": 0.6247446539346129,
+        "Erosion": 0.5924959451998221,
+        "Volcanic": 0.07956827737265662,
+        "LatitudeCoolingK": 65,
+        "SeasonAmplitudeK": 42,
+        "LapseRateKPerKm": 6.5,
+        "HeatTransport": 0.7,
+        "TidalContrastK": 100,
+        "ClimateTilt": 0.39714789063478056,
+        "ClimateLocked": false,
+        "ContinentRelief": 0.034,
+        "CoastRoughness": 0.19,
+        "MountainRelief": 0.012,
+        "ValleyDepth": 0.004,
+        "IceFraction": 0.02
+      },
+      "point": "equator-origin",
+      "direction": {
+        "X": 0,
+        "Y": 0,
+        "Z": 1
+      },
+      "season": 0,
+      "field": "fine",
+      "cpu": 0.5813369750976562,
+      "gpu": 0.5813369750976562,
+      "tolerance": 2e-05
+    },
+    "province": {
+      "version": 1,
+      "body": "surface.rocky-earth",
+      "inputSeed": 42,
+      "normalizedSeed": 42,
+      "descriptor": {
+        "BodyId": {
+          "Value": 1043
+        },
+        "FieldVersion": 1,
+        "Seed": 42,
+        "IsGasBody": false,
+        "RadiusM": 6000000,
+        "SurfaceTemperatureK": 321.08992150262833,
+        "Water": 0.1521472420141869,
+        "Air": 0.23783381080014118,
+        "Geo": 0.2841552644968033,
+        "Age": 0.6697340414393693,
+        "Morph": 0.6247446539346129,
+        "Erosion": 0.5924959451998221,
+        "Volcanic": 0.07956827737265662,
+        "LatitudeCoolingK": 65,
+        "SeasonAmplitudeK": 42,
+        "LapseRateKPerKm": 6.5,
+        "HeatTransport": 0.7,
+        "TidalContrastK": 100,
+        "ClimateTilt": 0.39714789063478056,
+        "ClimateLocked": false,
+        "ContinentRelief": 0.034,
+        "CoastRoughness": 0.19,
+        "MountainRelief": 0.012,
+        "ValleyDepth": 0.004,
+        "IceFraction": 0.02
+      },
+      "point": "equator-origin",
+      "direction": {
+        "X": 0,
+        "Y": 0,
+        "Z": 1
+      },
+      "season": 0,
+      "field": "province",
+      "cpu": 0.49272918701171875,
+      "gpu": 0.49272918701171875,
+      "tolerance": 2e-05
+    },
+    "coastNoise": {
+      "version": 1,
+      "body": "surface.rocky-earth",
+      "inputSeed": 42,
+      "normalizedSeed": 42,
+      "descriptor": {
+        "BodyId": {
+          "Value": 1043
+        },
+        "FieldVersion": 1,
+        "Seed": 42,
+        "IsGasBody": false,
+        "RadiusM": 6000000,
+        "SurfaceTemperatureK": 321.08992150262833,
+        "Water": 0.1521472420141869,
+        "Air": 0.23783381080014118,
+        "Geo": 0.2841552644968033,
+        "Age": 0.6697340414393693,
+        "Morph": 0.6247446539346129,
+        "Erosion": 0.5924959451998221,
+        "Volcanic": 0.07956827737265662,
+        "LatitudeCoolingK": 65,
+        "SeasonAmplitudeK": 42,
+        "LapseRateKPerKm": 6.5,
+        "HeatTransport": 0.7,
+        "TidalContrastK": 100,
+        "ClimateTilt": 0.39714789063478056,
+        "ClimateLocked": false,
+        "ContinentRelief": 0.034,
+        "CoastRoughness": 0.19,
+        "MountainRelief": 0.012,
+        "ValleyDepth": 0.004,
+        "IceFraction": 0.02
+      },
+      "point": "equator-origin",
+      "direction": {
+        "X": 0,
+        "Y": 0,
+        "Z": 1
+      },
+      "season": 0,
+      "field": "coastNoise",
+      "cpu": 0.7492752075195312,
+      "gpu": 0.7492752075195312,
+      "tolerance": 2e-05
+    },
+    "base": {
+      "version": 1,
+      "body": "surface.gas-world",
+      "inputSeed": -1,
+      "normalizedSeed": -1,
+      "descriptor": {
+        "BodyId": {
+          "Value": 1000
+        },
+        "FieldVersion": 1,
+        "Seed": -1,
+        "IsGasBody": true,
+        "RadiusM": 70000000,
+        "SurfaceTemperatureK": 316.873406452514,
+        "Water": 0,
+        "Air": 1,
+        "Geo": 0.7156526781618595,
+        "Age": 0.9440599093213677,
+        "Morph": 0.4755720964167267,
+        "Erosion": 0.7,
+        "Volcanic": 0.04003367571078045,
+        "LatitudeCoolingK": 65,
+        "SeasonAmplitudeK": 42,
+        "LapseRateKPerKm": 6.5,
+        "HeatTransport": 0.7,
+        "TidalContrastK": 100,
+        "ClimateTilt": 0.45399049973954675,
+        "ClimateLocked": false,
+        "ContinentRelief": 0.034,
+        "CoastRoughness": 0.19,
+        "MountainRelief": 0.012,
+        "ValleyDepth": 0.004,
+        "IceFraction": 0
+      },
+      "point": "fibonacci-050",
+      "direction": {
+        "X": 0.6488299241301322,
+        "Y": 0.60546875,
+        "Z": 0.46089838611859374
+      },
+      "season": 0,
+      "field": "base",
+      "cpu": 0.005199944134801626,
+      "gpu": 0.005199919920414686,
+      "tolerance": 2e-05
+    },
+    "craters": {
+      "version": 2,
+      "body": "surface.cratered-world",
+      "inputSeed": 99999,
+      "normalizedSeed": 99999,
+      "descriptor": {
+        "BodyId": {
+          "Value": 3500
+        },
+        "FieldVersion": 2,
+        "Seed": 99999,
+        "IsGasBody": false,
+        "RadiusM": 1800000,
+        "SurfaceTemperatureK": 225.3948233135254,
+        "Water": 0,
+        "Air": 0.11065029256596383,
+        "Geo": 0.024209241466596722,
+        "Age": 0.681667891331017,
+        "Morph": 0.9837417895905674,
+        "Erosion": 0.07745520479617468,
+        "Volcanic": 0.007706578885338317,
+        "LatitudeCoolingK": 65,
+        "SeasonAmplitudeK": 42,
+        "LapseRateKPerKm": 6.5,
+        "HeatTransport": 0.7,
+        "TidalContrastK": 100,
+        "ClimateTilt": 0.03489949670250097,
+        "ClimateLocked": false,
+        "ContinentRelief": 0.034,
+        "CoastRoughness": 0.19,
+        "MountainRelief": 0.012,
+        "ValleyDepth": 0.004,
+        "IceFraction": 0
+      },
+      "point": "v2-probe-405",
+      "direction": {
+        "X": -0.8405300145832602,
+        "Y": -0.541015625,
+        "Z": 0.028484874767565244
+      },
+      "season": 0,
+      "field": "craters",
+      "cpu": 0.0012115563731640577,
+      "gpu": 0.0012115456629544497,
+      "tolerance": 2e-05
+    },
+    "height": {
+      "version": 1,
+      "body": "surface.gas-world",
+      "inputSeed": -1,
+      "normalizedSeed": -1,
+      "descriptor": {
+        "BodyId": {
+          "Value": 1000
+        },
+        "FieldVersion": 1,
+        "Seed": -1,
+        "IsGasBody": true,
+        "RadiusM": 70000000,
+        "SurfaceTemperatureK": 316.873406452514,
+        "Water": 0,
+        "Air": 1,
+        "Geo": 0.7156526781618595,
+        "Age": 0.9440599093213677,
+        "Morph": 0.4755720964167267,
+        "Erosion": 0.7,
+        "Volcanic": 0.04003367571078045,
+        "LatitudeCoolingK": 65,
+        "SeasonAmplitudeK": 42,
+        "LapseRateKPerKm": 6.5,
+        "HeatTransport": 0.7,
+        "TidalContrastK": 100,
+        "ClimateTilt": 0.45399049973954675,
+        "ClimateLocked": false,
+        "ContinentRelief": 0.034,
+        "CoastRoughness": 0.19,
+        "MountainRelief": 0.012,
+        "ValleyDepth": 0.004,
+        "IceFraction": 0
+      },
+      "point": "fibonacci-050",
+      "direction": {
+        "X": 0.6488299241301322,
+        "Y": 0.60546875,
+        "Z": 0.46089838611859374
+      },
+      "season": 0,
+      "field": "height",
+      "cpu": 0.005199944134801626,
+      "gpu": 0.005199919920414686,
+      "tolerance": 2e-05
+    },
+    "elevationM": {
+      "version": 1,
+      "body": "surface.gas-world",
+      "inputSeed": -1,
+      "normalizedSeed": -1,
+      "descriptor": {
+        "BodyId": {
+          "Value": 1000
+        },
+        "FieldVersion": 1,
+        "Seed": -1,
+        "IsGasBody": true,
+        "RadiusM": 70000000,
+        "SurfaceTemperatureK": 316.873406452514,
+        "Water": 0,
+        "Air": 1,
+        "Geo": 0.7156526781618595,
+        "Age": 0.9440599093213677,
+        "Morph": 0.4755720964167267,
+        "Erosion": 0.7,
+        "Volcanic": 0.04003367571078045,
+        "LatitudeCoolingK": 65,
+        "SeasonAmplitudeK": 42,
+        "LapseRateKPerKm": 6.5,
+        "HeatTransport": 0.7,
+        "TidalContrastK": 100,
+        "ClimateTilt": 0.45399049973954675,
+        "ClimateLocked": false,
+        "ContinentRelief": 0.034,
+        "CoastRoughness": 0.19,
+        "MountainRelief": 0.012,
+        "ValleyDepth": 0.004,
+        "IceFraction": 0
+      },
+      "point": "fibonacci-050",
+      "direction": {
+        "X": 0.6488299241301322,
+        "Y": 0.60546875,
+        "Z": 0.46089838611859374
+      },
+      "season": 0,
+      "field": "elevationM",
+      "cpu": 363996.08943611383,
+      "gpu": 363994.40625,
+      "tolerance": 1400.0000000000002
+    },
+    "temperatureK": {
+      "version": 1,
+      "body": "surface.rocky-earth",
+      "inputSeed": 42,
+      "normalizedSeed": 42,
+      "descriptor": {
+        "BodyId": {
+          "Value": 1043
+        },
+        "FieldVersion": 1,
+        "Seed": 42,
+        "IsGasBody": false,
+        "RadiusM": 6000000,
+        "SurfaceTemperatureK": 321.08992150262833,
+        "Water": 0.1521472420141869,
+        "Air": 0.23783381080014118,
+        "Geo": 0.2841552644968033,
+        "Age": 0.6697340414393693,
+        "Morph": 0.6247446539346129,
+        "Erosion": 0.5924959451998221,
+        "Volcanic": 0.07956827737265662,
+        "LatitudeCoolingK": 65,
+        "SeasonAmplitudeK": 42,
+        "LapseRateKPerKm": 6.5,
+        "HeatTransport": 0.7,
+        "TidalContrastK": 100,
+        "ClimateTilt": 0.39714789063478056,
+        "ClimateLocked": false,
+        "ContinentRelief": 0.034,
+        "CoastRoughness": 0.19,
+        "MountainRelief": 0.012,
+        "ValleyDepth": 0.004,
+        "IceFraction": 0.02
+      },
+      "point": "fibonacci-081",
+      "direction": {
+        "X": 0.8646211376390024,
+        "Y": 0.36328125,
+        "Z": -0.34706918870201486
+      },
+      "season": 0,
+      "field": "temperatureK",
+      "cpu": 317.34881591796875,
+      "gpu": 317.3487243652344,
+      "tolerance": 0.002
+    },
+    "oceanMask": {
+      "version": 2,
+      "body": "surface.rocky-earth",
+      "inputSeed": 42,
+      "normalizedSeed": 42,
+      "descriptor": {
+        "BodyId": {
+          "Value": 3500
+        },
+        "FieldVersion": 2,
+        "Seed": 42,
+        "IsGasBody": false,
+        "RadiusM": 6000000,
+        "SurfaceTemperatureK": 321.08992150262833,
+        "Water": 0.1521472420141869,
+        "Air": 0.23783381080014118,
+        "Geo": 0.2841552644968033,
+        "Age": 0.6697340414393693,
+        "Morph": 0.6247446539346129,
+        "Erosion": 0.5924959451998221,
+        "Volcanic": 0.07956827737265662,
+        "LatitudeCoolingK": 65,
+        "SeasonAmplitudeK": 42,
+        "LapseRateKPerKm": 6.5,
+        "HeatTransport": 0.7,
+        "TidalContrastK": 100,
+        "ClimateTilt": 0.39714789063478056,
+        "ClimateLocked": false,
+        "ContinentRelief": 0.034,
+        "CoastRoughness": 0.19,
+        "MountainRelief": 0.012,
+        "ValleyDepth": 0.004,
+        "IceFraction": 0.02
+      },
+      "point": "v2-probe-178",
+      "direction": {
+        "X": 0.22377229087724546,
+        "Y": 0.345703125,
+        "Z": -0.9112712610418393
+      },
+      "season": 0,
+      "field": "oceanMask",
+      "cpu": 0.4095989465713501,
+      "gpu": 0.4095817804336548,
+      "tolerance": 2e-05
+    },
+    "macroRelief": {
+      "version": 1,
+      "body": "surface.rocky-earth",
+      "inputSeed": 42,
+      "normalizedSeed": 42,
+      "descriptor": {
+        "BodyId": {
+          "Value": 1043
+        },
+        "FieldVersion": 1,
+        "Seed": 42,
+        "IsGasBody": false,
+        "RadiusM": 6000000,
+        "SurfaceTemperatureK": 321.08992150262833,
+        "Water": 0.1521472420141869,
+        "Air": 0.23783381080014118,
+        "Geo": 0.2841552644968033,
+        "Age": 0.6697340414393693,
+        "Morph": 0.6247446539346129,
+        "Erosion": 0.5924959451998221,
+        "Volcanic": 0.07956827737265662,
+        "LatitudeCoolingK": 65,
+        "SeasonAmplitudeK": 42,
+        "LapseRateKPerKm": 6.5,
+        "HeatTransport": 0.7,
+        "TidalContrastK": 100,
+        "ClimateTilt": 0.39714789063478056,
+        "ClimateLocked": false,
+        "ContinentRelief": 0.034,
+        "CoastRoughness": 0.19,
+        "MountainRelief": 0.012,
+        "ValleyDepth": 0.004,
+        "IceFraction": 0.02
+      },
+      "point": "equator-origin",
+      "direction": {
+        "X": 0,
+        "Y": 0,
+        "Z": 1
+      },
+      "season": 0,
+      "field": "macroRelief",
+      "cpu": 0,
+      "gpu": 0,
+      "tolerance": 2e-05
+    },
+    "basinRelief": {
+      "version": 1,
+      "body": "surface.rocky-earth",
+      "inputSeed": 42,
+      "normalizedSeed": 42,
+      "descriptor": {
+        "BodyId": {
+          "Value": 1043
+        },
+        "FieldVersion": 1,
+        "Seed": 42,
+        "IsGasBody": false,
+        "RadiusM": 6000000,
+        "SurfaceTemperatureK": 321.08992150262833,
+        "Water": 0.1521472420141869,
+        "Air": 0.23783381080014118,
+        "Geo": 0.2841552644968033,
+        "Age": 0.6697340414393693,
+        "Morph": 0.6247446539346129,
+        "Erosion": 0.5924959451998221,
+        "Volcanic": 0.07956827737265662,
+        "LatitudeCoolingK": 65,
+        "SeasonAmplitudeK": 42,
+        "LapseRateKPerKm": 6.5,
+        "HeatTransport": 0.7,
+        "TidalContrastK": 100,
+        "ClimateTilt": 0.39714789063478056,
+        "ClimateLocked": false,
+        "ContinentRelief": 0.034,
+        "CoastRoughness": 0.19,
+        "MountainRelief": 0.012,
+        "ValleyDepth": 0.004,
+        "IceFraction": 0.02
+      },
+      "point": "equator-origin",
+      "direction": {
+        "X": 0,
+        "Y": 0,
+        "Z": 1
+      },
+      "season": 0,
+      "field": "basinRelief",
+      "cpu": 0,
+      "gpu": 0,
+      "tolerance": 2e-05
+    },
+    "chainRelief": {
+      "version": 1,
+      "body": "surface.rocky-earth",
+      "inputSeed": 42,
+      "normalizedSeed": 42,
+      "descriptor": {
+        "BodyId": {
+          "Value": 1043
+        },
+        "FieldVersion": 1,
+        "Seed": 42,
+        "IsGasBody": false,
+        "RadiusM": 6000000,
+        "SurfaceTemperatureK": 321.08992150262833,
+        "Water": 0.1521472420141869,
+        "Air": 0.23783381080014118,
+        "Geo": 0.2841552644968033,
+        "Age": 0.6697340414393693,
+        "Morph": 0.6247446539346129,
+        "Erosion": 0.5924959451998221,
+        "Volcanic": 0.07956827737265662,
+        "LatitudeCoolingK": 65,
+        "SeasonAmplitudeK": 42,
+        "LapseRateKPerKm": 6.5,
+        "HeatTransport": 0.7,
+        "TidalContrastK": 100,
+        "ClimateTilt": 0.39714789063478056,
+        "ClimateLocked": false,
+        "ContinentRelief": 0.034,
+        "CoastRoughness": 0.19,
+        "MountainRelief": 0.012,
+        "ValleyDepth": 0.004,
+        "IceFraction": 0.02
+      },
+      "point": "equator-origin",
+      "direction": {
+        "X": 0,
+        "Y": 0,
+        "Z": 1
+      },
+      "season": 0,
+      "field": "chainRelief",
+      "cpu": 0,
+      "gpu": 0,
+      "tolerance": 2e-05
+    }
+  },
+  "toleranceFailures": 0,
+  "sourceToleranceFailures": 0,
+  "discreteOceanPresenceMismatches": 0,
+  "toleranceFailureExamples": [],
+  "repeatedDispatchDeterministic": true,
+  "batchOrderStable": true,
+  "bufferBoundariesStable": true,
+  "bufferBoundaryCounts": [
+    0,
+    1,
+    63,
+    64,
+    65,
+    526
+  ],
+  "inputChecks": {
+    "rejectedZero": true,
+    "rejectedNonFinite": true,
+    "rejectedNonFiniteSeason": true,
+    "rejectedDescriptor": true,
+    "rejectedVersion": true,
+    "rejectedOversize": true,
+    "emptyBatchAccepted": true
+  },
+  "stressBatch": {
+    "count": 4096,
+    "warmupDispatches": 2,
+    "measuredDispatches": 10,
+    "dispatchMilliseconds": {
+      "p50": 5.52096,
+      "p95": 5.77584,
+      "p99": 5.77584
+    },
+    "endToEndReadbackMilliseconds": {
+      "p50": 13.1369,
+      "p95": 15.1859,
+      "p99": 15.1859
+    },
+    "gpuQueriesPerSecond": 741899.9594273461,
+    "endToEndQueriesPerSecond": 311793.497704938,
+    "cpuBatchMilliseconds": 168.3758,
+    "serializedQueueDepth": 1,
+    "managedBytesPerDispatch": 7341828,
+    "managedBytesPerQuery": 1792.4384765625,
+    "managedHeapBytes": 29949032,
+    "workingSetBytes": 161419264,
+    "privateBytes": 217370624,
+    "deviceLocalHeapUsageBytes": 54579200
+  }
+}
