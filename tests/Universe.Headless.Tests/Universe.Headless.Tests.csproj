@@ -43,6 +43,7 @@
     <ProjectReference Include="..\..\src\Universe.Streaming\Universe.Streaming.csproj" />
     <ProjectReference Include="..\..\src\Universe.Generation\Universe.Generation.csproj" />
     <ProjectReference Include="..\..\src\Universe.Terrain\Universe.Terrain.csproj" />
+    <ProjectReference Include="..\..\src\Universe.Diagnostics\Universe.Diagnostics.csproj" />
   </ItemGroup>
 
   <ItemGroup>

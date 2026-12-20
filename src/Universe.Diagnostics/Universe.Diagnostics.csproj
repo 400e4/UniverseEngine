@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="..\Universe.Core\Universe.Core.csproj" />
+    <ProjectReference Include="..\Universe.Terrain\Universe.Terrain.csproj" />
+    <ProjectReference Include="..\Universe.Rendering\Universe.Rendering.csproj" />
+  </ItemGroup>
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+</Project>
