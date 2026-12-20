@@ -15,6 +15,9 @@ layout(location = 2) out vec2 surface;
 layout(location = 3) out float terrainHeight;
 layout(location = 4) out float terrainLod;
 layout(location = 5) out vec4 terrainDebug;
+layout(location = 6) out vec4 terrainMaterial;
+layout(location = 7) out vec4 terrainMaterialWeights0;
+layout(location = 8) out vec2 terrainMaterialWeights1;
 struct TerrainPatchData { vec4 centerBodyIndex; vec4 centerDirection; vec4 bodyRotation; vec4 tintRadius; vec4 tile; vec4 edgeFlags; };
 layout(std430,set=0,binding=1) readonly buffer TerrainPatches { TerrainPatchData items[]; } patchData;
 
@@ -79,6 +82,9 @@ void main() {
         terrainLod=float(level);
         int mode=int(draw.shape.w+0.5)&255;
         terrainDebug=vec4(field.relief.w,field.climate.x,field.climate.z,float(face));
+        terrainMaterial=field.material;
+        terrainMaterialWeights0=field.materialWeights0;
+        terrainMaterialWeights1=field.materialWeights1.xy;
         if(mode>=7 && mode<=9) terrainDebug.x=field.morphology[mode-7];
         gl_Position=draw.viewProjection*vec4(position,1.0);
         return;
@@ -135,9 +141,11 @@ void main() {
         surface = vec2(0);
         terrainHeight = 0.0;
         terrainDebug = vec4(0.0);
+        terrainMaterial=vec4(0.25,0.2,0.16,0.85); terrainMaterialWeights0=vec4(1,0,0,0); terrainMaterialWeights1=vec2(0);
         normal = vec3(0, 1, 0);
         position = draw.centerRadius.xyz + orbit;
     }
+    if(draw.shape.x!=5){terrainMaterial=vec4(0.25,0.2,0.16,0.85);terrainMaterialWeights0=vec4(1,0,0,0);terrainMaterialWeights1=vec2(0);}
     gl_Position = draw.viewProjection * vec4(position, 1);
 }
 

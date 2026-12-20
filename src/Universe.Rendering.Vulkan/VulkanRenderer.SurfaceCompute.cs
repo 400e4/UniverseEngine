@@ -26,7 +26,7 @@ public sealed unsafe partial class VulkanRenderer
     [StructLayout(LayoutKind.Sequential, Pack = 4)]
     private struct GpuResult
     {
-        public Vector4 WarpEdge, Masks, Relief, Climate, Elevation, Morphology;
+        public Vector4 WarpEdge, Masks, Relief, Climate, Elevation, Morphology, Material, MaterialWeights0, MaterialWeights1;
     }
 
     public readonly record struct SurfaceGpuDescriptor(
@@ -40,7 +40,10 @@ public sealed unsafe partial class VulkanRenderer
         double WarpX, double WarpY, double WarpZ, double Edge, double Land, double Continental, double Upland,
         double Mountain, double Drainage, double Ridge, double Fine, double Province, double CoastNoise,
         double BaseHeight, double Craters, double HeightFraction, double ElevationM, double TemperatureK, double OceanMask,
-        double MacroRelief = 0, double BasinRelief = 0, double ChainRelief = 0);
+        double MacroRelief = 0, double BasinRelief = 0, double ChainRelief = 0,
+        double AlbedoR = 0, double AlbedoG = 0, double AlbedoB = 0, double Roughness = 0,
+        double RockWeight = 0, double IronProxyWeight = 0, double BasaltWeight = 0,
+        double SedimentWeight = 0, double RegolithWeight = 0, double IceWeight = 0);
     public readonly record struct SurfaceGpuResult(SurfaceGpuSample Sample, double DispatchMilliseconds, double EndToEndMilliseconds);
 
     private void CreateSurfaceComputeShader()
@@ -174,7 +177,9 @@ public sealed unsafe partial class VulkanRenderer
                 var s = new SurfaceGpuSample(g.WarpEdge.X, g.WarpEdge.Y, g.WarpEdge.Z, g.WarpEdge.W,
                     g.Masks.X, g.Masks.Y, g.Masks.Z, g.Masks.W, g.Relief.X, g.Relief.Y, g.Relief.Z, g.Relief.W,
                     g.Climate.X, g.Climate.Y, g.Climate.Z, g.Elevation.X, g.Elevation.Y, g.Elevation.Z, g.Elevation.W,
-                    g.Morphology.X, g.Morphology.Y, g.Morphology.Z);
+                    g.Morphology.X, g.Morphology.Y, g.Morphology.Z, g.Material.X, g.Material.Y, g.Material.Z,
+                    g.Material.W, g.MaterialWeights0.X, g.MaterialWeights0.Y, g.MaterialWeights0.Z,
+                    g.MaterialWeights0.W, g.MaterialWeights1.X, g.MaterialWeights1.Y);
                 results[i] = new(s, dispatchMs, endToEndMs);
             }
             return results;

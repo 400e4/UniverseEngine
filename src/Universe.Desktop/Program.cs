@@ -240,6 +240,20 @@ internal static class Program
                         inspection.Fields = inspection.Sample.Fields.Concat([new DiagnosticField("gpuElevationErrorM",
                             DiagnosticAvailability.Available, inspection.Sample.GpuAbsoluteElevationErrorM)]).Concat(
                             inspection.Sample.GpuAbsoluteErrors ?? []).ToArray();
+                        var cpuMaterial = PlanetaryMaterial.Query(PlanetaryMaterialDescriptor.FromSurface(descriptor),
+                            inspection.Sample.CpuSample ?? throw new InvalidOperationException("CPU material sample is unavailable."), inspection.Sample.BodyFixedDirection);
+                        var gpuMaterial = new PlanetaryMaterialSample(gpu.AlbedoR, gpu.AlbedoG, gpu.AlbedoB, gpu.Roughness,
+                            gpu.RockWeight, gpu.IronProxyWeight, gpu.BasaltWeight, gpu.SedimentWeight, gpu.RegolithWeight, gpu.IceWeight,
+                            PlanetaryMaterialDescriptor.CurrentVersion);
+                        var materialFields = new[] { ("albedoLinearR", cpuMaterial.AlbedoR, gpuMaterial.AlbedoR),
+                            ("albedoLinearG", cpuMaterial.AlbedoG, gpuMaterial.AlbedoG), ("albedoLinearB", cpuMaterial.AlbedoB, gpuMaterial.AlbedoB),
+                            ("roughness", cpuMaterial.Roughness, gpuMaterial.Roughness), ("rockWeight", cpuMaterial.Rock, gpuMaterial.Rock),
+                            ("ironProxyWeight", cpuMaterial.IronProxy, gpuMaterial.IronProxy), ("basaltProxyWeight", cpuMaterial.Basalt, gpuMaterial.Basalt),
+                            ("sedimentProxyWeight", cpuMaterial.Sediment, gpuMaterial.Sediment), ("regolithProxyWeight", cpuMaterial.Regolith, gpuMaterial.Regolith),
+                            ("iceWeight", cpuMaterial.Ice, gpuMaterial.Ice) };
+                        inspection.Fields = inspection.Fields.Concat(materialFields.Select(x => new DiagnosticField(
+                            $"gpuAbsoluteError.material.{x.Item1}", DiagnosticAvailability.Available, Math.Abs(x.Item2 - x.Item3),
+                            "CPU/GPU material field absolute error; tolerance 2e-5."))).ToArray();
                     }
                     else diagnosticsUi.SetStatus("Run a valid solid-body CPU surface query before GPU comparison.");
                 }
@@ -269,7 +283,7 @@ internal static class Program
                         backend.DeviceName, $"driverVersion={backend.DriverVersion}; framebuffer={size.X}x{size.Y}; scale={exportFrame.System.ScaleMode}",
                         sample?.GpuAbsoluteErrors, inspection.Descriptor, sample?.Fields,
                         backend.TerrainMorphologyVersion, exportFrame.System.TimeSeconds, exportFrame.DrawSelectedTerrain,
-                        exportFrame.TerrainDiagnostic ? exportFrame.TerrainDebugMode : null);
+                        exportFrame.TerrainDiagnostic ? exportFrame.TerrainDebugMode : null, PlanetaryMaterialDescriptor.CurrentVersion);
                     File.WriteAllText(path, DiagnosticJson.Serialize(export));
                     diagnosticsUi.SetStatus($"Exported {path}");
                 }
@@ -360,6 +374,8 @@ internal static class Program
         var sourceStats = new Dictionary<string, List<double>>(StringComparer.Ordinal);
         var worstCases = new Dictionary<string, (double Error, object Probe)>(StringComparer.Ordinal);
         var bodyElevationErrors = new Dictionary<string, List<double>>(StringComparer.Ordinal);
+        string[] materialNames = ["albedoR", "albedoG", "albedoB", "roughness", "rock", "ironProxy", "basalt", "sediment", "regolith", "ice"];
+        var materialErrors = materialNames.Select(_ => new List<double>()).ToArray();
         var tolerances = new Dictionary<string, double>(StringComparer.Ordinal)
         {
             ["warpX"] = 2e-6, ["warpY"] = 2e-6, ["warpZ"] = 2e-6,
@@ -400,6 +416,22 @@ internal static class Program
                 if (error > tolerance) { toleranceFailures++; if (failures.Count < 25) failures.Add(reproduction); }
             }
             if ((cpu.OceanMask > 0) != (gpu.OceanMask > 0)) discreteMismatches++;
+            if (!descriptor.IsGasBody)
+            {
+                var material = PlanetaryMaterial.Query(PlanetaryMaterialDescriptor.FromSurface(descriptor), cpu, query.Direction);
+                double[] cm = [material.AlbedoR, material.AlbedoG, material.AlbedoB, material.Roughness, material.Rock, material.IronProxy, material.Basalt, material.Sediment, material.Regolith, material.Ice];
+                double[] gm = [gpu.AlbedoR, gpu.AlbedoG, gpu.AlbedoB, gpu.Roughness, gpu.RockWeight, gpu.IronProxyWeight, gpu.BasaltWeight, gpu.SedimentWeight, gpu.RegolithWeight, gpu.IceWeight];
+                for (int m = 0; m < cm.Length; m++)
+                {
+                    double error = Math.Abs(cm[m] - gm[m]);
+                    materialErrors[m].Add(error);
+                    if (!double.IsFinite(gm[m]) || error > 2e-5)
+                    {
+                        toleranceFailures++;
+                        if (failures.Count < 25) failures.Add(new { version, body, point = label, field = $"material.{m}", cpu = cm[m], gpu = gm[m], tolerance = 2e-5 });
+                    }
+                }
+            }
         }
         void CheckDeterminism(int version, VulkanRenderer.SurfaceGpuQuery[] batch, VulkanRenderer.SurfaceGpuResult[] output)
         {
@@ -611,11 +643,13 @@ internal static class Program
         });
         Console.WriteLine(JsonSerializer.Serialize(new
         {
-            run = "N3.2 Vulkan surface query parity", device = renderer.DeviceName, driver = renderer.DriverVersion,
+            run = "N3.5 Vulkan surface and material parity", device = renderer.DeviceName, driver = renderer.DriverVersion,
             validationLayer = "unavailable; compute dispatch executed without validation layer",
             schemaVersion = 2, fieldVersion = SurfaceDescriptor.CurrentFieldVersion, bodyCases = cases, paritySamples = sampleTotal,
             sampleCountsByVersion = versionCounts, cpuGpuErrorsByVersion = versionStatistics.Report(), determinismByVersion = versionDeterminism,
             cpuGpuErrors = Summarize(fieldStats), gpuArchivedSourceErrors = Summarize(sourceStats),
+            materialParity = new { version = PlanetaryMaterialDescriptor.CurrentVersion, samples = materialErrors[0].Count,
+                fields = materialNames.Select((name, i) => { double[] values = materialErrors[i].Order().ToArray(); return new { name, mean = values.Average(), p95 = Percentile(values,.95), p99 = Percentile(values,.99), max = values[^1], tolerance = 2e-5 }; }).ToArray() },
             elevationErrorsByBody = bodyElevationErrors.ToDictionary(x => x.Key, x =>
             {
                 double[] values = x.Value.Order().ToArray();

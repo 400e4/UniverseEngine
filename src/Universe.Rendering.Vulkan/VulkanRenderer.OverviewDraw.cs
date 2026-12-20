@@ -125,7 +125,9 @@ public sealed unsafe partial class VulkanRenderer
         draw.Projection = projection;
         draw.Shape = new(5,0,0,frame.TerrainDiagnostic ? frame.TerrainDebugMode : 0);
         draw.Color = new(body.Color,0);
-        draw.Light = new(0,0,0,gamma);
+        Vector3 sun = frame.Camera.Relative(body.PhysicalLightPosition) - frame.Camera.Relative(body.PhysicalPosition);
+        if (sun.LengthSquared() > 0) sun = Vector3.Normalize(sun); else sun = Vector3.UnitY;
+        draw.Light = new(sun,gamma);
         OverviewDraw terrainDraw=draw;
         DrawOverviewPrimitive(&terrainDraw,4*4*6 + 4*4*6,0,(uint)LastTerrainPatchCount);
     }

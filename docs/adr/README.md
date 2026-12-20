@@ -21,3 +21,4 @@
 | [0017](0017-developer-inspector-ui.md) | Dear ImGui and ImGui.NET for developer inspection panels |
 
 | [0018](0018-versioned-morphology.md) | Versioned morphology and shared GPU evaluation |
+| [0019](0019-versioned-planetary-materials.md) | Versioned physically driven planetary material appearance |
