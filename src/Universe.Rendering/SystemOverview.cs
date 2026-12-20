@@ -20,6 +20,8 @@ public readonly record struct OverviewBody(StableId Id, string Key, string Label
     double RotationPhaseRadians, Vector3d PhysicalLightPosition, Vector3d OverviewLightPosition,
     OverviewRing? Ring)
 {
+    public SurfaceRenderDescriptor? Surface { get; init; }
+    public Rotation3d BodyFixedToWorld { get; init; }
     public bool IsStar => Key is "A" or "B" or "C";
     public Vector3d Position(OverviewScaleMode mode) => mode == OverviewScaleMode.Physical ? PhysicalPosition : OverviewPosition;
     public double DrawRadius(OverviewScaleMode mode) => mode == OverviewScaleMode.Physical ? PhysicalRadiusM : OverviewRadius;
@@ -40,7 +42,15 @@ public sealed record SystemOverview(OverviewConfiguration Configuration, string 
 }
 
 public readonly record struct OverviewFrame(SystemOverview System, OverviewCamera Camera, StableId SelectedId,
-    bool IsTracking, bool IsPaused, double TimeScale);
+    bool IsTracking, bool IsPaused, double TimeScale, bool TerrainDiagnostic = false,
+    ImmutableArray<SurfacePatch> TerrainPatches = default);
+
+public readonly record struct SurfacePatch(int Face, int Level, int X, int Y, Vector3d CenterDirection,int StitchEdges);
+
+/// <summary>Backend-neutral resolved N3.1 field values for GPU surface geometry.</summary>
+public readonly record struct SurfaceRenderDescriptor(StableId BodyId, int Seed, bool IsGasBody,
+    Vector4 SeedRadiusTempWater, Vector4 AirGeoAgeMorph, Vector4 ErosionVolcanicLatitudeSeason,
+    Vector4 LapseHeatTidalTilt, Vector4 ReliefCoastMountainValley, int Locked);
 
 /// <summary>Camera values use the active view units; camera-relative subtraction remains double precision.</summary>
 public readonly record struct OverviewCamera(Vector3d Target, double Distance, double Yaw, double Pitch)

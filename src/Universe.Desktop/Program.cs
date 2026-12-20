@@ -13,7 +13,7 @@ namespace Universe.Desktop;
 
 internal static class Program
 {
-    private const string Usage = "Usage: Universe.Desktop [--seed <integer>] [--mass <solar>] [--metallicity <dex>] [--disk-percent <percent>] [--lifetime <Myr>] [--population <procedural|manual>] [--view <overview|physical>] [--validate] [--smoke [--no-validation] | --benchmark | --benchmark-scene | --surface-gpu [--surface-gpu-count <count>]]";
+    private const string Usage = "Usage: Universe.Desktop [--seed <integer>] [--mass <solar>] [--metallicity <dex>] [--disk-percent <percent>] [--lifetime <Myr>] [--population <procedural|manual>] [--view <overview|physical>] [--validate] [--smoke [--no-validation] | --benchmark | --benchmark-scene | --terrain-benchmark | --surface-gpu [--surface-gpu-count <count>]]";
 
     private static int Main(string[] args)
     {
@@ -23,7 +23,7 @@ internal static class Program
             return 0;
         }
 
-        bool smoke = false, benchmark = false, benchmarkScene = false, validation = false, noValidation = false, surfaceGpu = false;
+        bool smoke = false, benchmark = false, benchmarkScene = false, terrainBenchmark = false, validation = false, noValidation = false, surfaceGpu = false;
         int surfaceGpuCount = 4096;
         long seed = (long)OverviewScene.DefaultSeed;
         double massSolar = 1, metallicity = 0, diskPercent = 3, lifetimeMyr = 3;
@@ -36,6 +36,7 @@ internal static class Program
                 case "--smoke": smoke = true; break;
                 case "--benchmark": benchmark = true; break;
                 case "--benchmark-scene": benchmarkScene = true; break;
+                case "--terrain-benchmark": terrainBenchmark = true; break;
                 case "--surface-gpu": surfaceGpu = true; break;
                 case "--surface-gpu-count" when i + 1 < args.Length && int.TryParse(args[i + 1], NumberStyles.None, CultureInfo.InvariantCulture, out int batch) && batch is >= 256 and <= 65536:
                     surfaceGpuCount = batch; i++; break;
@@ -67,7 +68,8 @@ internal static class Program
             Console.Error.WriteLine("Invalid generation settings. Mass must be 0.08–60 solar, metallicity −2.5–0.7 dex, disk 0.1–10%, and lifetime 0.5–10 Myr.");
             return 2;
         }
-        if ((smoke && (benchmark || benchmarkScene || surfaceGpu)) || (benchmark && (benchmarkScene || surfaceGpu)) || (benchmarkScene && surfaceGpu))
+        int benchmarkModes=(benchmark?1:0)+(benchmarkScene?1:0)+(terrainBenchmark?1:0)+(surfaceGpu?1:0);
+        if ((smoke && benchmarkModes>0) || benchmarkModes>1)
         {
             Console.Error.WriteLine(Usage);
             return 2;
@@ -77,8 +79,8 @@ internal static class Program
         {
             var input = new StellarGenerationInput(seed, automatic, massSolar * StellarUnits.SolarMassKg,
                 metallicity, diskPercent, lifetimeMyr * StellarUnits.MyrSeconds);
-            var overview = benchmark || surfaceGpu ? null : OverviewScene.Create(input);
-            return Run(smoke, benchmark || benchmarkScene, validation || (smoke && !noValidation), overview, scaleMode, surfaceGpu, surfaceGpuCount);
+            var overview = (benchmark && !terrainBenchmark) || surfaceGpu ? null : OverviewScene.Create(input);
+            return Run(smoke, benchmark || benchmarkScene || terrainBenchmark, validation || (smoke && !noValidation), overview, scaleMode, surfaceGpu, surfaceGpuCount, terrainBenchmark);
         }
         catch (Exception error)
         {
@@ -97,7 +99,7 @@ internal static class Program
     }
 
     private static int Run(bool smoke, bool benchmark, bool validation, OverviewSceneModel? overview,
-        OverviewScaleMode scaleMode, bool surfaceGpu, int surfaceGpuCount)
+        OverviewScaleMode scaleMode, bool surfaceGpu, int surfaceGpuCount, bool terrainBenchmark)
     {
         DesktopSettings settings = DesktopSettings.Load();
         var options = WindowOptions.DefaultVulkan;
@@ -111,7 +113,8 @@ internal static class Program
         using IWindow window = Window.Create(options);
         VulkanRenderer? renderer = null;
         OverviewControls? controls = null;
-        FrameBenchmark? measurements = benchmark ? new() : null;
+        FrameBenchmark? measurements = benchmark && !terrainBenchmark ? new() : null;
+        TerrainBenchmark? terrainMeasurements=terrainBenchmark?new():null;
         bool completed = false;
         int presentedFrames = 0;
         int resizedFrames = 0;
@@ -133,6 +136,7 @@ internal static class Program
             if (overview is not null)
             {
                 controls = new OverviewControls(window, overview, scaleMode);
+                if(terrainBenchmark) controls.BeginTerrainBenchmark();
                 var c = overview.Configuration;
                 Console.WriteLine(FormattableString.Invariant(
                     $"Generated seed {c.Seed}: {overview.GeneratedSystem.Intrinsic.Planets.Length} planets, {overview.GeneratedSystem.Planets.Sum(p => p.Satellites.Moons.Length)} moons, {overview.Multiplicity}. Effective input: {c.StellarMassSolar:G4} solar masses, [Fe/H] {c.MetallicityDex:G3}, disk {c.DiskPercent:G3}%, lifetime {c.DiskLifetimeMyr:G3} Myr, {c.Population}."));
@@ -146,10 +150,19 @@ internal static class Program
                 throw new TimeoutException("Timed out waiting for the Vulkan run to complete.");
 
             VulkanRenderer backend = renderer!;
+            if(terrainMeasurements is { Complete:false })
+                controls!.SetTerrainBenchmarkPose(terrainMeasurements.Phase,0);
             Vector2D<int> size = window.FramebufferSize;
             FrameTiming? timing = backend.Render((uint)Math.Max(0, size.X), (uint)Math.Max(0, size.Y), controls?.Frame);
             if (timing is not { } frame)
                 return;
+            if (controls is { TerrainDiagnostic: true } && presentedFrames++ % 30 == 0)
+            {
+                ulong gpuBytes=backend.ReadDeviceLocalHeapUsageBytes()??0;
+                controls.ReportTerrainPerformance(frame.CpuRecordSubmitPresentMilliseconds,frame.GpuMilliseconds,
+                    gpuBytes,backend.OverviewSurfaceUploadBytes+backend.OverviewPatchUploadBytes);
+                Console.WriteLine(FormattableString.Invariant($"terrain frame: CPU {frame.CpuRecordSubmitPresentMilliseconds:F3} ms, GPU {frame.GpuMilliseconds:F3} ms, GPU heap {gpuBytes} B, persistent uploads {backend.OverviewSurfaceUploadBytes+backend.OverviewPatchUploadBytes} B"));
+            }
 
             if (smoke)
             {
@@ -178,6 +191,13 @@ internal static class Program
                     overview?.Configuration.Seed, backend.OverviewDepthAllocationBytes);
                 completed = true;
                 window.Close();
+            }
+            if(terrainMeasurements is { Complete:false } terrainRun)
+            {
+                ulong heap=backend.ReadDeviceLocalHeapUsageBytes()??0;
+                if(terrainRun.Add(frame,controls!.TerrainPatchCount,controls.TerrainTriangleCount,heap,
+                    backend.OverviewSurfaceUploadBytes+backend.OverviewPatchUploadBytes))
+                {completed=true;window.Close();}
             }
         };
 

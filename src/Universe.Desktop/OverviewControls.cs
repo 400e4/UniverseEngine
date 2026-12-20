@@ -4,6 +4,8 @@ using Silk.NET.Windowing;
 using Universe.Core;
 using Universe.Rendering;
 using Universe.Simulation;
+using Universe.Terrain;
+using System.Collections.Immutable;
 
 namespace Universe.Desktop;
 
@@ -24,8 +26,47 @@ internal sealed unsafe class OverviewControls : IDisposable
     private StableId _selectedId;
     private double _x, _y;
     private bool _orbiting, _panning, _tracking;
+    private bool _terrainDiagnostic;
     private long _lastPollTimestamp = Stopwatch.GetTimestamp();
     private long _lastTitleTimestamp;
+    private readonly Dictionary<StableId, HashSet<PlanetTile>> _previousTerrainTiles = [];
+    private SurfacePatch[] _terrainPatchScratch = new SurfacePatch[64];
+    private ImmutableArray<SurfacePatch> _cachedTerrainPatches=[];
+    private TerrainSelectionCacheKey? _terrainSelectionKey;
+    private SystemOverview? _cachedSystem;
+    private double _cachedTime=double.NaN;
+    private OverviewScaleMode _cachedScale;
+    private int _terrainPatchCount, _terrainTriangles, _terrainEvaluations, _terrainCulled;
+    private int _terrainMinimumLevel,_terrainMaximumLevel;
+    private double _terrainSelectionMilliseconds, _terrainCpuMilliseconds, _terrainGpuMilliseconds;
+    private ulong _terrainGpuBytes, _terrainUploadBytes;
+    public bool TerrainDiagnostic => _terrainDiagnostic;
+    public int TerrainPatchCount => _terrainPatchCount;
+    public int TerrainTriangleCount => _terrainTriangles;
+    private OverviewBody? _terrainBenchmarkBody;
+    private int _terrainBenchmarkPhase=-1;
+
+    public void BeginTerrainBenchmark()
+    {
+        var system=CurrentSystem;
+        _terrainBenchmarkBody=system.Bodies.FirstOrDefault(b=>b.Surface is { IsGasBody:false });
+        if(_terrainBenchmarkBody is not { } body || body.Surface is null || body.Id.Value==0)
+            throw new InvalidOperationException("No solid body is available for the terrain benchmark.");
+        _selectedId=body.Id; _terrainDiagnostic=true; _scaleMode=OverviewScaleMode.Physical;
+        _clock.IsPaused=true; _tracking=true;
+        _camera=_camera.Focus(body,_scaleMode) with { Distance=body.RadiusM*8, Yaw=.18, Pitch=.72 };
+    }
+
+    public void SetTerrainBenchmarkPose(int phase, int frame)
+    {
+        if(_terrainBenchmarkBody is not { } body) throw new InvalidOperationException("Terrain benchmark was not started.");
+        if(_terrainBenchmarkPhase!=phase){_terrainBenchmarkPhase=phase;_camera=_camera with {Yaw=.18,Pitch=.72};}
+        int altitudeBand=phase/2; bool moving=(phase&1)!=0;
+        double altitudeFactor=altitudeBand switch {0=>7,1=>1,_=>.05};
+        double distance=body.RadiusM*(1+altitudeFactor);
+        _camera=_camera with { Target=body.Position(OverviewScaleMode.Physical), Distance=distance };
+        if(moving) _camera=_camera.Rotate(-.6,.08);
+    }
 
     public OverviewControls(IWindow window, OverviewSceneModel scene, OverviewScaleMode scaleMode)
     {
@@ -44,7 +85,15 @@ internal sealed unsafe class OverviewControls : IDisposable
         UpdateTitle(initial);
     }
 
-    private SystemOverview CurrentSystem => _scene.Evaluate(_clock.Seconds, _scaleMode);
+    private SystemOverview CurrentSystem
+    {
+        get
+        {
+            if(_cachedSystem is not null && _cachedTime==_clock.Seconds && _cachedScale==_scaleMode) return _cachedSystem;
+            _cachedTime=_clock.Seconds;_cachedScale=_scaleMode;_cachedSystem=_scene.Evaluate(_cachedTime,_cachedScale);
+            return _cachedSystem;
+        }
+    }
 
     public OverviewFrame Frame
     {
@@ -53,8 +102,61 @@ internal sealed unsafe class OverviewControls : IDisposable
             SystemOverview system = CurrentSystem;
             if (_tracking && system.Bodies.FirstOrDefault(x => x.Id == _selectedId) is { } selected)
                 _camera = _camera with { Target = selected.Position(_scaleMode) };
-            return new(system, _camera, _selectedId, _tracking, _clock.IsPaused, _clock.TimeScale);
+            ImmutableArray<SurfacePatch> patches = [];
+            if (_terrainDiagnostic && system.IsPhysicalScale && system.Bodies.FirstOrDefault(x => x.Id == _selectedId) is { } target &&
+                target.Surface is { IsGasBody: false })
+            {
+                var extent = _window.FramebufferSize;
+                var key=new TerrainSelectionCacheKey(target.Id,_camera,target.Position(OverviewScaleMode.Physical),
+                    target.BodyFixedToWorld,Math.Max(1,extent.X),Math.Max(1,extent.Y));
+                if(_terrainSelectionKey==key) patches=_cachedTerrainPatches;
+                else
+                {
+                    long selectionStart=Stopwatch.GetTimestamp();
+                    Vector3d offset = _camera.Position - target.Position(OverviewScaleMode.Physical);
+                    double distance = Math.Sqrt(offset.X*offset.X+offset.Y*offset.Y+offset.Z*offset.Z);
+                    Vector3d radialFixed = target.BodyFixedToWorld.ApplyInverse((1/distance)*offset);
+                    Vector3d forwardWorld=_camera.Target-_camera.Position;
+                    double forwardLength=Math.Sqrt(forwardWorld.X*forwardWorld.X+forwardWorld.Y*forwardWorld.Y+forwardWorld.Z*forwardWorld.Z);
+                    Vector3d forwardFixed=target.BodyFixedToWorld.ApplyInverse((1/forwardLength)*forwardWorld);
+                    var selection = AdaptivePlanetaryGeometry.Select(target.RadiusM, Math.Max(0,distance-target.RadiusM),
+                        Math.PI/4, Math.Max(1,extent.Y), 2, 12, 64, .15, radialFixed,
+                        _previousTerrainTiles.GetValueOrDefault(target.Id),forwardFixed,(double)Math.Max(1,extent.X)/Math.Max(1,extent.Y));
+                    if(!_previousTerrainTiles.TryGetValue(target.Id,out var oldTiles)) _previousTerrainTiles[target.Id]=oldTiles=[];
+                    oldTiles.Clear();foreach(var tile in selection.Tiles)oldTiles.Add(tile);
+                    _terrainSelectionMilliseconds=Stopwatch.GetElapsedTime(selectionStart).TotalMilliseconds;
+                    _terrainEvaluations=selection.Evaluations; _terrainCulled=selection.Culled;
+                    if(_terrainPatchScratch.Length<selection.Tiles.Count)_terrainPatchScratch=new SurfacePatch[64];
+                    var selectedTiles=selection.Tiles.ToHashSet();
+                    for(int i=0;i<selection.Tiles.Count;i++)
+                    {var t=selection.Tiles[i];_terrainPatchScratch[i]=new(t.Face,t.Level,t.X,t.Y,
+                        AdaptivePlanetaryGeometry.Bounds(t).CenterDirection,
+                        AdaptivePlanetaryGeometry.StitchMask(t,selectedTiles,12));}
+                    _cachedTerrainPatches=ImmutableArray.Create(_terrainPatchScratch,0,selection.Tiles.Count);
+                    _terrainSelectionKey=key; patches=_cachedTerrainPatches;
+                    _terrainPatchCount=patches.Length; _terrainTriangles=patches.Length*4*4*2;
+                    int stitchedEdges=0;
+                    foreach(var patch in patches)
+                        for(int edge=0;edge<4;edge++) if((patch.StitchEdges&(1<<edge))!=0) stitchedEdges++;
+                    _terrainTriangles+=stitchedEdges*4;
+                    _terrainMinimumLevel=selection.Tiles.Count==0?0:selection.Tiles[0].Level;
+                    _terrainMaximumLevel=0;
+                    foreach(var tile in selection.Tiles){_terrainMinimumLevel=Math.Min(_terrainMinimumLevel,tile.Level);_terrainMaximumLevel=Math.Max(_terrainMaximumLevel,tile.Level);}
+                }
+            }
+            else _terrainSelectionKey=null;
+            return new(system, _camera, _selectedId, _tracking, _clock.IsPaused, _clock.TimeScale, _terrainDiagnostic, patches);
         }
+    }
+
+    private readonly record struct TerrainSelectionCacheKey(StableId Id,OverviewCamera Camera,Vector3d Position,
+        Universe.Core.Rotation3d Orientation,int Width,int Height);
+
+    public void ReportTerrainPerformance(double cpuMs,double gpuMs,ulong gpuBytes,ulong uploadBytes)
+    {
+        _terrainCpuMilliseconds=cpuMs; _terrainGpuMilliseconds=gpuMs;
+        _terrainGpuBytes=gpuBytes; _terrainUploadBytes=uploadBytes;
+        if(_terrainDiagnostic) UpdateTitle(CurrentSystem);
     }
 
     public void Poll()
@@ -92,7 +194,23 @@ internal sealed unsafe class OverviewControls : IDisposable
                 _camera = _camera.Focus(system.Bodies.Single(x => x.Id == _selectedId), _scaleMode);
                 _tracking = false;
                 break;
+            case Keys.G:
+                _terrainDiagnostic = !_terrainDiagnostic;
+                if (_terrainDiagnostic)
+                {
+                    _scaleMode = OverviewScaleMode.Physical;
+                    system = CurrentSystem;
+                    _camera = _camera.Focus(system.Bodies.Single(x => x.Id == _selectedId), _scaleMode);
+                    _tracking = true;
+                }
+                else _tracking = false;
+                break;
             case Keys.T: _tracking = !_tracking; break;
+            case Keys.LeftBracket when _terrainDiagnostic:
+                double surfaceClearance=system.Bodies.Single(x=>x.Id==_selectedId).RadiusM*1.05;
+                _camera = _camera with { Distance = Math.Max(surfaceClearance, _camera.Distance * .5) };
+                break;
+            case Keys.RightBracket when _terrainDiagnostic: _camera = _camera with { Distance = Math.Min(system.Extent * 15, _camera.Distance * 2) }; break;
             case Keys.Space: _clock.IsPaused = !_clock.IsPaused; break;
             case Keys.Equal: _clock.TimeScale = Math.Clamp(_clock.TimeScale * 10, -1e12, 1e12); break;
             case Keys.Minus: _clock.TimeScale = Math.Clamp(_clock.TimeScale / 10, -1e12, 1e12); break;
@@ -119,7 +237,7 @@ internal sealed unsafe class OverviewControls : IDisposable
         var selected = system.Bodies.SingleOrDefault(x => x.Id == _selectedId);
         string time = FormattableString.Invariant($"t={system.TimeSeconds / DaySeconds:F2} d, {( _clock.IsPaused ? "paused" : $"{_clock.TimeScale / DaySeconds:G3} sim d/s" )}");
         _window.Title = FormattableString.Invariant(
-            $"UniverseEngine | seed {configuration.Seed} · {configuration.StellarMassSolar:G4} M☉ · [Fe/H] {configuration.MetallicityDex:G3} · disk {configuration.DiskPercent:G3}% · {configuration.DiskLifetimeMyr:G3} Myr · {configuration.Population} · {_scene.Multiplicity} | {system.ScaleMode} · {time} | {Describe(selected, system.ScaleMode)}");
+            $"UniverseEngine{(_terrainDiagnostic ? FormattableString.Invariant($" | TERRAIN GPU · G exits · [ ] altitude · {_terrainPatchCount} patches L{_terrainMinimumLevel}-{_terrainMaximumLevel}/{_terrainTriangles} tris · select {_terrainSelectionMilliseconds:F2} ms ({_terrainEvaluations} eval, {_terrainCulled} culled) · CPU/GPU {_terrainCpuMilliseconds:F2}/{_terrainGpuMilliseconds:F2} ms · GPU {_terrainGpuBytes/1048576.0:F1} MiB · uploads {_terrainUploadBytes} B") : "")} | seed {configuration.Seed} · {configuration.StellarMassSolar:G4} M☉ · [Fe/H] {configuration.MetallicityDex:G3} · disk {configuration.DiskPercent:G3}% · {configuration.DiskLifetimeMyr:G3} Myr · {configuration.Population} · {_scene.Multiplicity} | {system.ScaleMode} · {time} | {Describe(selected, system.ScaleMode)}");
         if (!system.IsPhysicalScale)
             _window.Title = _window.Title.Replace("Compressed", "Compressed markers", StringComparison.Ordinal);
     }

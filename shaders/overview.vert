@@ -1,4 +1,5 @@
 #version 450
+#include "surface_field.glsl"
 
 layout(push_constant) uniform Draw {
     mat4 viewProjection;
@@ -11,15 +12,73 @@ layout(push_constant) uniform Draw {
 layout(location = 0) out vec3 normal;
 layout(location = 1) out vec3 position;
 layout(location = 2) out vec2 surface;
+layout(location = 3) out float terrainHeight;
+layout(location = 4) out float terrainLod;
+struct TerrainPatchData { vec4 centerBodyIndex; vec4 centerDirection; vec4 bodyRotation; vec4 tintRadius; vec4 tile; vec4 edgeFlags; };
+layout(std430,set=0,binding=1) readonly buffer TerrainPatches { TerrainPatchData items[]; } patchData;
 
 const float pi = 3.14159265359;
 const ivec2 corners[6] = ivec2[](ivec2(0,0), ivec2(1,0), ivec2(1,1),
                                 ivec2(0,0), ivec2(1,1), ivec2(0,1));
+vec3 faceVector(int face, float u, float v);
+vec3 quatRotate(vec4 q,vec3 v);
 
 void main() {
     int cell = gl_VertexIndex / 6;
     ivec2 corner = corners[gl_VertexIndex % 6];
-    if (draw.shape.x == 0) {
+    if (draw.shape.x == 5) {
+        TerrainPatchData terrainPatch=patchData.items[gl_InstanceIndex];
+        int face=int(terrainPatch.tile.x), level=int(terrainPatch.tile.y), tx=int(terrainPatch.tile.z), ty=int(terrainPatch.tile.w);
+        int bodyIndex=int(terrainPatch.centerBodyIndex.w);
+        float scale=exp2(float(level));
+        int vertex=gl_VertexIndex%192;
+        vec2 grid;
+        if(vertex<96)
+        {
+            int cell=vertex/6, corner=vertex%6;
+            ivec2 c=corners[corner]; int ix=cell%4, iy=cell/4;
+            int bits=int(terrainPatch.edgeFlags.x);
+            bool replaced=((iy==0 && (bits&4)!=0 && corner<3) || (ix==3 && (bits&2)!=0 && corner<3) ||
+                (iy==3 && (bits&8)!=0 && corner>=3) || (ix==0 && (bits&1)!=0 && corner>=3));
+            if(replaced){gl_Position=vec4(2,2,2,1);return;}
+            grid=vec2(ix+c.x,iy+c.y);
+        }
+        else
+        {
+            int extra=vertex-96,edge=extra/24,segment=(extra%24)/6,corner=extra%6;
+            int bit=edge==0?1:edge==1?2:edge==2?4:8;
+            if((int(terrainPatch.edgeFlags.x)&bit)==0){gl_Position=vec4(2,2,2,1);return;}
+            float x=float(segment), y=float(segment), m=float(segment)+.5;
+            if(edge==2){grid=corner==0?vec2(x,0):corner==1?vec2(m,0):corner==2?vec2(x+1,1):corner==3?vec2(m,0):corner==4?vec2(x+1,0):vec2(x+1,1);}
+            else if(edge==1){grid=corner==0?vec2(4,y):corner==1?vec2(4,m):corner==2?vec2(3,y):corner==3?vec2(4,m):corner==4?vec2(4,y+1):vec2(3,y);}
+            else if(edge==3){grid=corner==0?vec2(x+1,4):corner==1?vec2(m,4):corner==2?vec2(x,3):corner==3?vec2(m,4):corner==4?vec2(x,4):vec2(x,3);}
+            else {grid=corner==0?vec2(0,y+1):corner==1?vec2(0,m):corner==2?vec2(1,y+1):corner==3?vec2(0,m):corner==4?vec2(0,y):vec2(1,y+1);}
+        }
+        float u=2.0*(float(tx)+(grid.x/4.0))/scale-1.0;
+        float v=2.0*(float(ty)+(grid.y/4.0))/scale-1.0;
+        float uc=2.0*(float(tx)+0.5)/scale-1.0, vc=2.0*(float(ty)+0.5)/scale-1.0;
+        vec3 raw=faceVector(face,u,v), rawCenter=faceVector(face,uc,vc);
+        vec3 q=normalize(raw); vec3 qCenter=terrainPatch.centerDirection.xyz;
+        Query d=inputData.items[bodyIndex]; d.directionSeason=vec4(q,0.0);
+        Result field=evaluate(d);
+        float radius=terrainPatch.tintRadius.w, elevation=clamp(field.elevation.y,-0.25*radius,0.25*radius);
+        vec3 deltaRaw=raw-rawCenter;
+        float centerLength=length(rawCenter);
+        float along=dot(qCenter,deltaRaw);
+        vec3 tangent=deltaRaw-qCenter*along;
+        float tangentSquared=dot(tangent,tangent);
+        float norm=sqrt((centerLength+along)*(centerLength+along)+tangentSquared);
+        vec3 sphereDelta=tangent/norm-qCenter*(tangentSquared/(norm*(norm+centerLength+along)));
+        vec3 localDelta=sphereDelta*radius+q*elevation;
+        vec3 rotatedDelta=quatRotate(terrainPatch.bodyRotation, localDelta);
+        position=terrainPatch.centerBodyIndex.xyz+rotatedDelta;
+        normal=quatRotate(terrainPatch.bodyRotation,q);
+        surface=grid/4.0;
+        terrainHeight=field.elevation.x;
+        terrainLod=float(level);
+        gl_Position=draw.viewProjection*vec4(position,1.0);
+        return;
+    } else if (draw.shape.x == 0) {
         surface = vec2(cell % 28 + corner.x, cell / 28 + corner.y) / vec2(28, 18);
         float longitude = 2 * pi * surface.x;
         float latitude = pi * surface.y;
@@ -70,8 +129,16 @@ void main() {
         if (orbitRadius > 0)
             orbit += orbit / orbitRadius * ((corner.y * 2 - 1) * draw.light.y);
         surface = vec2(0);
+        terrainHeight = 0.0;
         normal = vec3(0, 1, 0);
         position = draw.centerRadius.xyz + orbit;
     }
     gl_Position = draw.viewProjection * vec4(position, 1);
 }
+
+vec3 faceVector(int face, float u, float v) {
+    if(face==0)return vec3(1,v,-u); if(face==1)return vec3(-1,v,u);
+    if(face==2)return vec3(u,1,-v); if(face==3)return vec3(u,-1,v);
+    if(face==4)return vec3(u,v,1); return vec3(-u,v,-1);
+}
+vec3 quatRotate(vec4 q,vec3 v) { return v+2.0*cross(q.xyz,cross(q.xyz,v)+q.w*v); }

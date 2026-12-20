@@ -1,6 +1,8 @@
 using System.Numerics;
 using System.Runtime.InteropServices;
 using Silk.NET.Vulkan;
+using Universe.Core;
+using Universe.Rendering;
 
 namespace Universe.Rendering.Vulkan;
 
@@ -35,6 +37,8 @@ public sealed unsafe partial class VulkanRenderer
         var viewport = new Viewport(0, 0, _extent.Width, _extent.Height, 0, 1);
         _vk.CmdBeginRenderPass(_command, &pass, SubpassContents.Inline);
         _vk.CmdBindPipeline(_command, PipelineBindPoint.Graphics, targets.Pipeline);
+        var surfaceSet = _overviewSurfaceSet;
+        _vk.CmdBindDescriptorSets(_command, PipelineBindPoint.Graphics, _overviewLayout, 0, 1, &surfaceSet, 0, null);
         _vk.CmdSetViewport(_command, 0, 1, &viewport);
         _vk.CmdSetScissor(_command, 0, 1, &bounds);
 
@@ -57,8 +61,9 @@ public sealed unsafe partial class VulkanRenderer
             DrawOverviewPrimitive(&draw, 128 * 6);
         }
 
-        foreach (var body in frame.System.Bodies.AsSpan())
+        for (int bodyIndex = 0; bodyIndex < frame.System.Bodies.Length; bodyIndex++)
         {
+            var body = frame.System.Bodies[bodyIndex];
             bool star = body.IsStar;
             bool selected = body.Id == frame.SelectedId;
             var center = camera.Relative(body.Position(frame.System.ScaleMode));
@@ -88,16 +93,40 @@ public sealed unsafe partial class VulkanRenderer
             draw.Color = new(body.Color, (float)body.RotationPhaseRadians);
             draw.Shape = new(0, 0, star ? 1 : 0, selected ? 1 : 0);
             draw.Light = new(light, gamma);
-            DrawOverviewPrimitive(&draw, 28 * 18 * 6);
+            if (frame.TerrainDiagnostic && selected && body.Surface is { IsGasBody: false } && frame.System.IsPhysicalScale)
+            {
+                DrawTerrainTiles(frame, body, bodyIndex, ref draw, gamma);
+                continue;
+            }
+            else
+                DrawOverviewPrimitive(&draw, 28 * 18 * 6);
         }
         _vk.CmdEndRenderPass(_command);
         _vk.CmdWriteTimestamp(_command, PipelineStageFlags.BottomOfPipeBit, _timestamps, 1);
         Check(_vk.EndCommandBuffer(_command), "finish overview commands");
     }
 
-    private void DrawOverviewPrimitive(OverviewDraw* draw, uint vertices)
+    private int LastTerrainPatchCount { get; set; }
+    private int LastTerrainTriangleCount { get; set; }
+
+    private void DrawTerrainTiles(OverviewFrame frame, OverviewBody body, int bodyIndex, ref OverviewDraw draw, float gamma)
+    {
+        LastTerrainPatchCount = frame.TerrainPatches.IsDefault ? 0 : frame.TerrainPatches.Length;
+        LastTerrainTriangleCount = LastTerrainPatchCount * 4 * 4 * 2;
+        foreach(var patch in frame.TerrainPatches)
+            for(int edge=0;edge<4;edge++) if((patch.StitchEdges&(1<<edge))!=0) LastTerrainTriangleCount+=4;
+        var projection = frame.Camera.ViewProjection((double)_extent.Width/_extent.Height, frame.System);
+        draw.Projection = projection;
+        draw.Shape = new(5,0,0,0);
+        draw.Color = new(body.Color,0);
+        draw.Light = new(0,0,0,gamma);
+        OverviewDraw terrainDraw=draw;
+        DrawOverviewPrimitive(&terrainDraw,4*4*6 + 4*4*6,0,(uint)LastTerrainPatchCount);
+    }
+
+    private void DrawOverviewPrimitive(OverviewDraw* draw, uint vertices, uint firstInstance = 0,uint instances=1)
     {
         _vk.CmdPushConstants(_command, _overviewLayout, OverviewStages, 0, (uint)sizeof(OverviewDraw), draw);
-        _vk.CmdDraw(_command, vertices, 1, 0, 0);
+        _vk.CmdDraw(_command, vertices, instances, 0, firstInstance);
     }
 }

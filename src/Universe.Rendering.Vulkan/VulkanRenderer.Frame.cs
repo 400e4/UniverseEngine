@@ -70,6 +70,11 @@ public sealed unsafe partial class VulkanRenderer
             throw new ArgumentException("A scene frame is required for the overview pipeline only.", nameof(overview));
         if (framebufferWidth == 0 || framebufferHeight == 0 || !EnsureSwapchain(framebufferWidth, framebufferHeight))
             return null;
+        if (overview is { } overviewFrame)
+        {
+            EnsureOverviewSurfaceData(overviewFrame.System);
+            EnsureOverviewPatchData(overviewFrame);
+        }
 
         uint imageIndex;
         Result acquired = _swapchainApi.AcquireNextImage(_device, _swapchain, WaitNanoseconds, _imageAvailable,
