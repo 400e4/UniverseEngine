@@ -224,6 +224,9 @@ public sealed unsafe class DiagnosticsUi : IDisposable
         ImGui.SetNextWindowSize(new(Math.Max(260, width * .30f), 270), ImGuiCond.FirstUseEver);
         if (ImGui.Begin("Planetary Atlas"))
         {
+            ImGui.TextUnformatted("Representative seed atlas");
+            foreach(int atlasSeed in new[]{0,14,31,42,99999}) { if(ImGui.SmallButton($"Seed {atlasSeed}")) RequestedSeed=atlasSeed; ImGui.SameLine(); }
+            ImGui.NewLine();
             ImGui.TextUnformatted("Generated bodies · consistent focus distance · bounded to this system");
             foreach (string body in bodyLabels)
                 if (ImGui.Selectable(body, BodyKey(body) == selectedBody)) SelectedBody = BodyKey(body);

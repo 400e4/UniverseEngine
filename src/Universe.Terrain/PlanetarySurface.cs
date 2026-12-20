@@ -247,11 +247,10 @@ public static class PlanetarySurface
             float macro = macroField = Fb(Mul(s, .72f));
             float basin = basinField = Fb(Mul(Add(s, new float[] { 17.25f, -8.5f, 4.75f }), 1.35f));
             float chain = chainField = Fb(Mul(Add(s, new float[] { -3.5f, 11.75f, 22.0f }), 5.25f));
-            float activity = (float)Math.Clamp(d.Geo * (1 - d.Age * .45), 0, 1);
             float climateDamp = (float)Math.Clamp(1 - d.Erosion * .55, .2, 1);
             float rocky = d.IsGasBody ? 0 : 1;
             float extra = rocky * (macro - .5f) * .018f + rocky * (basin - .5f) * .006f * climateDamp
-                + rocky * Math.Max(0, chain - .48f) * .012f * activity;
+                + rocky * ridge * (.3f + .7f * chain) * .006f * (1 - (float)d.Age * .45f);
             float reliefScale = (float)(Math.Min(1, 250_000 / d.RadiusM) * (1 - .5 * d.IceFraction));
             extra = F(extra * reliefScale);
             h = F(h + extra); t = F(t - Math.Min(18, Math.Max(0, extra) * (float)(d.RadiusM / 1000) * (float)d.LapseRateKPerKm * .08f));

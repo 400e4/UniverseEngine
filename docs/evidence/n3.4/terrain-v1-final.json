@@ -1,0 +1,194 @@
+[
+  {
+    "phase": 0,
+    "altitude": "orbital",
+    "camera": "stationary",
+    "resolution": "1920x1080",
+    "warmupFrames": 60,
+    "frames": 240,
+    "frameMilliseconds": {
+      "p50": 16.6658,
+      "p95": 16.708,
+      "p99": 16.9736
+    },
+    "cpuRecordSubmitPresentMilliseconds": {
+      "p50": 16.6028,
+      "p95": 16.618,
+      "p99": 16.7155
+    },
+    "gpuMilliseconds": {
+      "p50": 5.42192,
+      "p95": 5.664448,
+      "p99": 5.767488
+    },
+    "patches": 27,
+    "triangles": 928,
+    "deviceMemoryBytes": 142020608,
+    "persistentUploadBytesTotal": 788128,
+    "managedBytes": 129280,
+    "workingSetBytes": 188342272,
+    "privateBytes": 263856128,
+    "queueDepth": 1,
+    "allocationsBoundedPerFrame": true
+  },
+  {
+    "phase": 1,
+    "altitude": "orbital",
+    "camera": "moving",
+    "resolution": "1920x1080",
+    "warmupFrames": 60,
+    "frames": 240,
+    "frameMilliseconds": {
+      "p50": 16.6671,
+      "p95": 16.8775,
+      "p99": 17.1431
+    },
+    "cpuRecordSubmitPresentMilliseconds": {
+      "p50": 16.2863,
+      "p95": 16.4987,
+      "p99": 16.5832
+    },
+    "gpuMilliseconds": {
+      "p50": 5.316352,
+      "p95": 5.63392,
+      "p99": 5.874208
+    },
+    "patches": 27,
+    "triangles": 928,
+    "deviceMemoryBytes": 150474752,
+    "persistentUploadBytesTotal": 1565728,
+    "managedBytes": 1634992,
+    "workingSetBytes": 178118656,
+    "privateBytes": 252514304,
+    "queueDepth": 1,
+    "allocationsBoundedPerFrame": true
+  },
+  {
+    "phase": 2,
+    "altitude": "intermediate",
+    "camera": "stationary",
+    "resolution": "1920x1080",
+    "warmupFrames": 60,
+    "frames": 240,
+    "frameMilliseconds": {
+      "p50": 16.6663,
+      "p95": 16.7892,
+      "p99": 16.902
+    },
+    "cpuRecordSubmitPresentMilliseconds": {
+      "p50": 16.6064,
+      "p95": 16.6445,
+      "p99": 16.7031
+    },
+    "gpuMilliseconds": {
+      "p50": 5.483616,
+      "p95": 5.7352,
+      "p99": 5.848544
+    },
+    "patches": 27,
+    "triangles": 928,
+    "deviceMemoryBytes": 150474752,
+    "persistentUploadBytesTotal": 2343328,
+    "managedBytes": 127808,
+    "workingSetBytes": 178397184,
+    "privateBytes": 253071360,
+    "queueDepth": 1,
+    "allocationsBoundedPerFrame": true
+  },
+  {
+    "phase": 3,
+    "altitude": "intermediate",
+    "camera": "moving",
+    "resolution": "1920x1080",
+    "warmupFrames": 60,
+    "frames": 240,
+    "frameMilliseconds": {
+      "p50": 16.666,
+      "p95": 16.7313,
+      "p99": 16.9149
+    },
+    "cpuRecordSubmitPresentMilliseconds": {
+      "p50": 16.3994,
+      "p95": 16.4707,
+      "p99": 16.4821
+    },
+    "gpuMilliseconds": {
+      "p50": 5.387264,
+      "p95": 5.629088,
+      "p99": 5.834656
+    },
+    "patches": 27,
+    "triangles": 928,
+    "deviceMemoryBytes": 150474752,
+    "persistentUploadBytesTotal": 3120928,
+    "managedBytes": 1635008,
+    "workingSetBytes": 179384320,
+    "privateBytes": 253988864,
+    "queueDepth": 1,
+    "allocationsBoundedPerFrame": true
+  },
+  {
+    "phase": 4,
+    "altitude": "near-surface",
+    "camera": "stationary",
+    "resolution": "1920x1080",
+    "warmupFrames": 60,
+    "frames": 240,
+    "frameMilliseconds": {
+      "p50": 16.6659,
+      "p95": 16.7064,
+      "p99": 16.9258
+    },
+    "cpuRecordSubmitPresentMilliseconds": {
+      "p50": 16.6101,
+      "p95": 16.6255,
+      "p99": 16.6441
+    },
+    "gpuMilliseconds": {
+      "p50": 5.72832,
+      "p95": 5.981856,
+      "p99": 6.06736
+    },
+    "patches": 27,
+    "triangles": 928,
+    "deviceMemoryBytes": 150474752,
+    "persistentUploadBytesTotal": 3898528,
+    "managedBytes": 127808,
+    "workingSetBytes": 179503104,
+    "privateBytes": 254046208,
+    "queueDepth": 1,
+    "allocationsBoundedPerFrame": true
+  },
+  {
+    "phase": 5,
+    "altitude": "near-surface",
+    "camera": "moving",
+    "resolution": "1920x1080",
+    "warmupFrames": 60,
+    "frames": 240,
+    "frameMilliseconds": {
+      "p50": 16.666,
+      "p95": 16.701,
+      "p99": 16.847
+    },
+    "cpuRecordSubmitPresentMilliseconds": {
+      "p50": 16.4584,
+      "p95": 16.4755,
+      "p99": 16.4922
+    },
+    "gpuMilliseconds": {
+      "p50": 5.450464,
+      "p95": 5.730272,
+      "p99": 5.886048
+    },
+    "patches": 27,
+    "triangles": 928,
+    "deviceMemoryBytes": 150474752,
+    "persistentUploadBytesTotal": 4676128,
+    "managedBytes": 1635744,
+    "workingSetBytes": 176046080,
+    "privateBytes": 250806272,
+    "queueDepth": 1,
+    "allocationsBoundedPerFrame": true
+  }
+]

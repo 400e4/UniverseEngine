@@ -382,8 +382,8 @@
       "tolerance": "2E-05"
     },
     "elevationM": {
-      "mean": 0.011877354812925138,
-      "p95": 0.04955852031707764,
+      "mean": 0.011890615103433231,
+      "p95": 0.04964768886566162,
       "p99": 0.19815567135810852,
       "max": 1.683186113834381,
       "tolerance": "2e-5 * body radius in metres"
@@ -396,7 +396,7 @@
       "tolerance": "2E-05"
     },
     "height": {
-      "mean": 8.410887297400099e-10,
+      "mean": 8.417271542516979e-10,
       "p95": 6.05359673500061e-09,
       "p99": 1.0128132998943329e-08,
       "max": 2.421438694000244e-08,
@@ -424,7 +424,7 @@
       "tolerance": "2E-05"
     },
     "oceanMask": {
-      "mean": 2.720154747260316e-08,
+      "mean": 2.7187335587821236e-08,
       "p95": 0,
       "p99": 0,
       "max": 1.3828277587890625e-05,
@@ -652,16 +652,16 @@
       "max": 0.07283592224121094
     },
     "seed-boundary--2147483648": {
-      "mean": 0.005223001848207787,
-      "p95": 0.032379984855651855,
+      "mean": 0.005444904265459627,
+      "p95": 0.034121155738830566,
       "p99": 0.05451250076293945,
       "max": 0.06217318773269653
     },
     "seed-boundary-2147483647": {
-      "mean": 0.009339483971416485,
-      "p95": 0.04818784445524216,
-      "p99": 0.05619436502456665,
-      "max": 0.06086011230945587
+      "mean": 0.00933482240725425,
+      "p95": 0.04761922359466553,
+      "p99": 0.05599260330200195,
+      "max": 0.06090913712978363
     }
   },
   "cpuGpuWorstCases": {
@@ -1025,24 +1025,24 @@
     "warmupDispatches": 2,
     "measuredDispatches": 10,
     "dispatchMilliseconds": {
-      "p50": 5.690816,
-      "p95": 6.037535999999999,
-      "p99": 6.037535999999999
+      "p50": 5.539264,
+      "p95": 6.104576,
+      "p99": 6.104576
     },
     "endToEndReadbackMilliseconds": {
-      "p50": 14.3184,
-      "p95": 17.4403,
-      "p99": 17.4403
+      "p50": 13.4403,
+      "p95": 18.0254,
+      "p99": 18.0254
     },
-    "gpuQueriesPerSecond": 719756.1825931466,
-    "endToEndQueriesPerSecond": 286065.48217677954,
-    "cpuBatchMilliseconds": 170.3513,
+    "gpuQueriesPerSecond": 739448.4176959249,
+    "endToEndQueriesPerSecond": 304755.1021926594,
+    "cpuBatchMilliseconds": 170.3922,
     "serializedQueueDepth": 1,
-    "managedBytesPerDispatch": 7342087,
-    "managedBytesPerQuery": 1792.5017578125,
-    "managedHeapBytes": 25833824,
-    "workingSetBytes": 193904640,
-    "privateBytes": 208175104,
-    "deviceLocalHeapUsageBytes": 52723712
+    "managedBytesPerDispatch": 7342116,
+    "managedBytesPerQuery": 1792.5087890625,
+    "managedHeapBytes": 27349424,
+    "workingSetBytes": 225943552,
+    "privateBytes": 240832512,
+    "deviceLocalHeapUsageBytes": 53379072
   }
 }
