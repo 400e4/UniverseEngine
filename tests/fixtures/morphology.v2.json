@@ -1,0 +1,4899 @@
+{
+  "schemaVersion": 1,
+  "morphologyVersion": 2,
+  "cases": [
+    {
+      "body": {
+        "Id": {
+          "Value": 35
+        },
+        "Seed": -1,
+        "IsGasBody": false,
+        "MassEarth": 1,
+        "GasFraction": 0,
+        "IceFraction": 0.02,
+        "RadiusM": 250000,
+        "SurfaceTemperatureK": 288,
+        "RotationPeriodHours": 24,
+        "AxialTiltRadians": 0.4,
+        "ClimateLocked": false
+      },
+      "descriptor": {
+        "BodyId": {
+          "Value": 35
+        },
+        "FieldVersion": 2,
+        "Seed": -1,
+        "IsGasBody": false,
+        "RadiusM": 250000,
+        "SurfaceTemperatureK": 309.76051584714276,
+        "Water": 0.15647205380912774,
+        "Air": 0.1564037076513384,
+        "Geo": 0.23855089272061983,
+        "Age": 0.9440599093213677,
+        "Morph": 0.4755720964167267,
+        "Erosion": 0.5476043460214944,
+        "Volcanic": 0.011256508083595346,
+        "LatitudeCoolingK": 65,
+        "SeasonAmplitudeK": 42,
+        "LapseRateKPerKm": 6.5,
+        "HeatTransport": 0.7,
+        "TidalContrastK": 100,
+        "ClimateTilt": 0.3894183423086505,
+        "ClimateLocked": false,
+        "ContinentRelief": 0.034,
+        "CoastRoughness": 0.19,
+        "MountainRelief": 0.012,
+        "ValleyDepth": 0.004
+      },
+      "samples": [
+        {
+          "direction": {
+            "X": 0,
+            "Y": 1,
+            "Z": 0
+          },
+          "sample": {
+            "WarpX": -0.02435225062072277,
+            "WarpY": 0.9995357394218445,
+            "WarpZ": -0.01831011474132538,
+            "Edge": 0.32743462920188904,
+            "Land": 0.0379386730492115,
+            "Continental": 0.5180390477180481,
+            "Upland": 0,
+            "Mountain": 0,
+            "Drainage": 0.15599310398101807,
+            "Ridge": 2.5146312054857844E-06,
+            "Fine": 0.5777435302734375,
+            "Province": 0.56280517578125,
+            "CoastNoise": 0.5432510375976562,
+            "BaseHeight": 0.0014243840705603361,
+            "Craters": 0,
+            "HeightFraction": 0.0019638363737612963,
+            "ElevationM": 490.95909344032407,
+            "TemperatureK": 268.50250244140625,
+            "OceanMask": 0,
+            "MacroRelief": 0.5366363525390625,
+            "BasinRelief": 0.43963623046875,
+            "ChainRelief": 0.5608367919921875
+          }
+        },
+        {
+          "direction": {
+            "X": 0,
+            "Y": -1,
+            "Z": 0
+          },
+          "sample": {
+            "WarpX": 0.0057439981028437614,
+            "WarpY": -0.9999411106109619,
+            "WarpZ": 0.009198447689414024,
+            "Edge": 0.1465342938899994,
+            "Land": -0.3199119567871094,
+            "Continental": 0,
+            "Upland": 0,
+            "Mountain": 0,
+            "Drainage": 0.0996079072356224,
+            "Ridge": 0.0014132364885881543,
+            "Fine": 0.44002532958984375,
+            "Province": 0.48717498779296875,
+            "CoastNoise": 0.516510009765625,
+            "BaseHeight": -0.016421103850007057,
+            "Craters": 0,
+            "HeightFraction": -0.017515582963824272,
+            "ElevationM": -4378.895740956068,
+            "TemperatureK": 269.0713195800781,
+            "OceanMask": 1,
+            "MacroRelief": 0.41552734375,
+            "BasinRelief": 0.5617294311523438,
+            "ChainRelief": 0.5815505981445312
+          }
+        },
+        {
+          "direction": {
+            "X": 1,
+            "Y": 0,
+            "Z": 1
+          },
+          "sample": {
+            "WarpX": 0.6851805448532104,
+            "WarpY": -0.021676501259207726,
+            "WarpZ": 0.7280505299568176,
+            "Edge": 0.10883793234825134,
+            "Land": -0.06348244100809097,
+            "Continental": 0.2932230830192566,
+            "Upland": 0,
+            "Mountain": 0,
+            "Drainage": 0.14616721868515015,
+            "Ridge": 0.005287021864205599,
+            "Fine": 0.5718994140625,
+            "Province": 0.383056640625,
+            "CoastNoise": 0.5966567993164062,
+            "BaseHeight": -0.006229211110621691,
+            "Craters": 0,
+            "HeightFraction": -0.006219934206455946,
+            "ElevationM": -1554.9835516139865,
+            "TemperatureK": 329.8002624511719,
+            "OceanMask": 1,
+            "MacroRelief": 0.524505615234375,
+            "BasinRelief": 0.39701080322265625,
+            "ChainRelief": 0.472930908203125
+          }
+        },
+        {
+          "direction": {
+            "X": -1,
+            "Y": 0,
+            "Z": -1
+          },
+          "sample": {
+            "WarpX": -0.7045949101448059,
+            "WarpY": 0.002037874422967434,
+            "WarpZ": -0.7096068263053894,
+            "Edge": 0.03806779533624649,
+            "Land": -0.9146424531936646,
+            "Continental": 0,
+            "Upland": 0,
+            "Mountain": 0,
+            "Drainage": 0.6612262725830078,
+            "Ridge": 0.06294175982475281,
+            "Fine": 0.6222305297851562,
+            "Province": 0.47118377685546875,
+            "CoastNoise": 0.486419677734375,
+            "BaseHeight": -0.016113951802253723,
+            "Craters": 0,
+            "HeightFraction": -0.01858586259186268,
+            "ElevationM": -4646.46564796567,
+            "TemperatureK": 329.8014831542969,
+            "OceanMask": 1,
+            "MacroRelief": 0.3694000244140625,
+            "BasinRelief": 0.4711151123046875,
+            "ChainRelief": 0.4442596435546875
+          }
+        },
+        {
+          "direction": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          },
+          "sample": {
+            "WarpX": 0.5913794636726379,
+            "WarpY": 0.5615110397338867,
+            "WarpZ": 0.5787708163261414,
+            "Edge": 0.16430293023586273,
+            "Land": 0.24138648808002472,
+            "Continental": 0.9147140383720398,
+            "Upland": 0.38878849148750305,
+            "Mountain": 0.00067624676739797,
+            "Drainage": 0.5594245195388794,
+            "Ridge": 0.0007587977452203631,
+            "Fine": 0.4621124267578125,
+            "Province": 0.44431304931640625,
+            "CoastNoise": 0.5642547607421875,
+            "BaseHeight": 0.01424811314791441,
+            "Craters": 0,
+            "HeightFraction": 0.015784798189997673,
+            "ElevationM": 3946.1995474994183,
+            "TemperatureK": 306.3590087890625,
+            "OceanMask": 0,
+            "MacroRelief": 0.599334716796875,
+            "BasinRelief": 0.44005584716796875,
+            "ChainRelief": 0.42423248291015625
+          }
+        },
+        {
+          "direction": {
+            "X": 0,
+            "Y": 0,
+            "Z": 1
+          },
+          "sample": {
+            "WarpX": 0.010749726556241512,
+            "WarpY": 0.018241489306092262,
+            "WarpZ": 0.9997758269309998,
+            "Edge": 0.04619883373379707,
+            "Land": 0.9041159152984619,
+            "Continental": 1,
+            "Upland": 1,
+            "Mountain": 0.043585244566202164,
+            "Drainage": 0.033876482397317886,
+            "Ridge": 0.047352682799100876,
+            "Fine": 0.5583267211914062,
+            "Province": 0.47672271728515625,
+            "CoastNoise": 0.4189910888671875,
+            "BaseHeight": 0.018227143213152885,
+            "Craters": 0,
+            "HeightFraction": 0.0184167567640543,
+            "ElevationM": 4604.189191013575,
+            "TemperatureK": 326.0015869140625,
+            "OceanMask": 0,
+            "MacroRelief": 0.5480728149414062,
+            "BasinRelief": 0.32207489013671875,
+            "ChainRelief": 0.5227127075195312
+          }
+        }
+      ]
+    },
+    {
+      "body": {
+        "Id": {
+          "Value": 35
+        },
+        "Seed": -1,
+        "IsGasBody": false,
+        "MassEarth": 1,
+        "GasFraction": 0,
+        "IceFraction": 0.02,
+        "RadiusM": 1700000,
+        "SurfaceTemperatureK": 288,
+        "RotationPeriodHours": 24,
+        "AxialTiltRadians": 0.4,
+        "ClimateLocked": false
+      },
+      "descriptor": {
+        "BodyId": {
+          "Value": 35
+        },
+        "FieldVersion": 2,
+        "Seed": -1,
+        "IsGasBody": false,
+        "RadiusM": 1700000,
+        "SurfaceTemperatureK": 309.76051584714276,
+        "Water": 0.15647205380912774,
+        "Air": 0.1564037076513384,
+        "Geo": 0.23855089272061983,
+        "Age": 0.9440599093213677,
+        "Morph": 0.4755720964167267,
+        "Erosion": 0.5476043460214944,
+        "Volcanic": 0.011256508083595346,
+        "LatitudeCoolingK": 65,
+        "SeasonAmplitudeK": 42,
+        "LapseRateKPerKm": 6.5,
+        "HeatTransport": 0.7,
+        "TidalContrastK": 100,
+        "ClimateTilt": 0.3894183423086505,
+        "ClimateLocked": false,
+        "ContinentRelief": 0.034,
+        "CoastRoughness": 0.19,
+        "MountainRelief": 0.012,
+        "ValleyDepth": 0.004
+      },
+      "samples": [
+        {
+          "direction": {
+            "X": 0,
+            "Y": 1,
+            "Z": 0
+          },
+          "sample": {
+            "WarpX": -0.02435225062072277,
+            "WarpY": 0.9995357394218445,
+            "WarpZ": -0.01831011474132538,
+            "Edge": 0.32743462920188904,
+            "Land": 0.0379386730492115,
+            "Continental": 0.5180390477180481,
+            "Upland": 0,
+            "Mountain": 0,
+            "Drainage": 0.15599310398101807,
+            "Ridge": 2.5146312054857844E-06,
+            "Fine": 0.5777435302734375,
+            "Province": 0.56280517578125,
+            "CoastNoise": 0.5432510375976562,
+            "BaseHeight": 0.0014243840705603361,
+            "Craters": 0,
+            "HeightFraction": 0.0019638363737612963,
+            "ElevationM": 3338.5218353942037,
+            "TemperatureK": 265.20330810546875,
+            "OceanMask": 0,
+            "MacroRelief": 0.5366363525390625,
+            "BasinRelief": 0.43963623046875,
+            "ChainRelief": 0.5608367919921875
+          }
+        },
+        {
+          "direction": {
+            "X": 0,
+            "Y": -1,
+            "Z": 0
+          },
+          "sample": {
+            "WarpX": 0.0057439981028437614,
+            "WarpY": -0.9999411106109619,
+            "WarpZ": 0.009198447689414024,
+            "Edge": 0.1465342938899994,
+            "Land": -0.3199119567871094,
+            "Continental": 0,
+            "Upland": 0,
+            "Mountain": 0,
+            "Drainage": 0.0996079072356224,
+            "Ridge": 0.0014132364885881543,
+            "Fine": 0.44002532958984375,
+            "Province": 0.48717498779296875,
+            "CoastNoise": 0.516510009765625,
+            "BaseHeight": -0.016421103850007057,
+            "Craters": 0,
+            "HeightFraction": -0.017515582963824272,
+            "ElevationM": -29776.491038501263,
+            "TemperatureK": 269.0713195800781,
+            "OceanMask": 1,
+            "MacroRelief": 0.41552734375,
+            "BasinRelief": 0.5617294311523438,
+            "ChainRelief": 0.5815505981445312
+          }
+        },
+        {
+          "direction": {
+            "X": 1,
+            "Y": 0,
+            "Z": 1
+          },
+          "sample": {
+            "WarpX": 0.6851805448532104,
+            "WarpY": -0.021676501259207726,
+            "WarpZ": 0.7280505299568176,
+            "Edge": 0.10883793234825134,
+            "Land": -0.06348244100809097,
+            "Continental": 0.2932230830192566,
+            "Upland": 0,
+            "Mountain": 0,
+            "Drainage": 0.14616721868515015,
+            "Ridge": 0.005287021864205599,
+            "Fine": 0.5718994140625,
+            "Province": 0.383056640625,
+            "CoastNoise": 0.5966567993164062,
+            "BaseHeight": -0.006229211110621691,
+            "Craters": 0,
+            "HeightFraction": -0.006219934206455946,
+            "ElevationM": -10573.888150975108,
+            "TemperatureK": 329.79327392578125,
+            "OceanMask": 1,
+            "MacroRelief": 0.524505615234375,
+            "BasinRelief": 0.39701080322265625,
+            "ChainRelief": 0.472930908203125
+          }
+        },
+        {
+          "direction": {
+            "X": -1,
+            "Y": 0,
+            "Z": -1
+          },
+          "sample": {
+            "WarpX": -0.7045949101448059,
+            "WarpY": 0.002037874422967434,
+            "WarpZ": -0.7096068263053894,
+            "Edge": 0.03806779533624649,
+            "Land": -0.9146424531936646,
+            "Continental": 0,
+            "Upland": 0,
+            "Mountain": 0,
+            "Drainage": 0.6612262725830078,
+            "Ridge": 0.06294175982475281,
+            "Fine": 0.6222305297851562,
+            "Province": 0.47118377685546875,
+            "CoastNoise": 0.486419677734375,
+            "BaseHeight": -0.016113951802253723,
+            "Craters": 0,
+            "HeightFraction": -0.01858586259186268,
+            "ElevationM": -31595.966406166553,
+            "TemperatureK": 329.8014831542969,
+            "OceanMask": 1,
+            "MacroRelief": 0.3694000244140625,
+            "BasinRelief": 0.4711151123046875,
+            "ChainRelief": 0.4442596435546875
+          }
+        },
+        {
+          "direction": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          },
+          "sample": {
+            "WarpX": 0.5913794636726379,
+            "WarpY": 0.5615110397338867,
+            "WarpZ": 0.5787708163261414,
+            "Edge": 0.16430293023586273,
+            "Land": 0.24138648808002472,
+            "Continental": 0.9147140383720398,
+            "Upland": 0.38878849148750305,
+            "Mountain": 0.00067624676739797,
+            "Drainage": 0.5594245195388794,
+            "Ridge": 0.0007587977452203631,
+            "Fine": 0.4621124267578125,
+            "Province": 0.44431304931640625,
+            "CoastNoise": 0.5642547607421875,
+            "BaseHeight": 0.01424811314791441,
+            "Craters": 0,
+            "HeightFraction": 0.015784798189997673,
+            "ElevationM": 26834.156922996044,
+            "TemperatureK": 287.80426025390625,
+            "OceanMask": 0,
+            "MacroRelief": 0.599334716796875,
+            "BasinRelief": 0.44005584716796875,
+            "ChainRelief": 0.42423248291015625
+          }
+        },
+        {
+          "direction": {
+            "X": 0,
+            "Y": 0,
+            "Z": 1
+          },
+          "sample": {
+            "WarpX": 0.010749726556241512,
+            "WarpY": 0.018241489306092262,
+            "WarpZ": 0.9997758269309998,
+            "Edge": 0.04619883373379707,
+            "Land": 0.9041159152984619,
+            "Continental": 1,
+            "Upland": 1,
+            "Mountain": 0.043585244566202164,
+            "Drainage": 0.033876482397317886,
+            "Ridge": 0.047352682799100876,
+            "Fine": 0.5583267211914062,
+            "Province": 0.47672271728515625,
+            "CoastNoise": 0.4189910888671875,
+            "BaseHeight": 0.018227143213152885,
+            "Craters": 0,
+            "HeightFraction": 0.0184167567640543,
+            "ElevationM": 31308.486498892307,
+            "TemperatureK": 303.9622497558594,
+            "OceanMask": 0,
+            "MacroRelief": 0.5480728149414062,
+            "BasinRelief": 0.32207489013671875,
+            "ChainRelief": 0.5227127075195312
+          }
+        }
+      ]
+    },
+    {
+      "body": {
+        "Id": {
+          "Value": 35
+        },
+        "Seed": -1,
+        "IsGasBody": false,
+        "MassEarth": 1,
+        "GasFraction": 0,
+        "IceFraction": 0.02,
+        "RadiusM": 6000000,
+        "SurfaceTemperatureK": 288,
+        "RotationPeriodHours": 24,
+        "AxialTiltRadians": 0.4,
+        "ClimateLocked": false
+      },
+      "descriptor": {
+        "BodyId": {
+          "Value": 35
+        },
+        "FieldVersion": 2,
+        "Seed": -1,
+        "IsGasBody": false,
+        "RadiusM": 6000000,
+        "SurfaceTemperatureK": 309.76051584714276,
+        "Water": 0.15647205380912774,
+        "Air": 0.1564037076513384,
+        "Geo": 0.23855089272061983,
+        "Age": 0.9440599093213677,
+        "Morph": 0.4755720964167267,
+        "Erosion": 0.5476043460214944,
+        "Volcanic": 0.011256508083595346,
+        "LatitudeCoolingK": 65,
+        "SeasonAmplitudeK": 42,
+        "LapseRateKPerKm": 6.5,
+        "HeatTransport": 0.7,
+        "TidalContrastK": 100,
+        "ClimateTilt": 0.3894183423086505,
+        "ClimateLocked": false,
+        "ContinentRelief": 0.034,
+        "CoastRoughness": 0.19,
+        "MountainRelief": 0.012,
+        "ValleyDepth": 0.004
+      },
+      "samples": [
+        {
+          "direction": {
+            "X": 0,
+            "Y": 1,
+            "Z": 0
+          },
+          "sample": {
+            "WarpX": -0.02435225062072277,
+            "WarpY": 0.9995357394218445,
+            "WarpZ": -0.01831011474132538,
+            "Edge": 0.32743462920188904,
+            "Land": 0.0379386730492115,
+            "Continental": 0.5180390477180481,
+            "Upland": 0,
+            "Mountain": 0,
+            "Drainage": 0.15599310398101807,
+            "Ridge": 2.5146312054857844E-06,
+            "Fine": 0.5777435302734375,
+            "Province": 0.56280517578125,
+            "CoastNoise": 0.5432510375976562,
+            "BaseHeight": 0.0014243840705603361,
+            "Craters": 0,
+            "HeightFraction": 0.0019638363737612963,
+            "ElevationM": 11783.018242567778,
+            "TemperatureK": 255.4195098876953,
+            "OceanMask": 0,
+            "MacroRelief": 0.5366363525390625,
+            "BasinRelief": 0.43963623046875,
+            "ChainRelief": 0.5608367919921875
+          }
+        },
+        {
+          "direction": {
+            "X": 0,
+            "Y": -1,
+            "Z": 0
+          },
+          "sample": {
+            "WarpX": 0.0057439981028437614,
+            "WarpY": -0.9999411106109619,
+            "WarpZ": 0.009198447689414024,
+            "Edge": 0.1465342938899994,
+            "Land": -0.3199119567871094,
+            "Continental": 0,
+            "Upland": 0,
+            "Mountain": 0,
+            "Drainage": 0.0996079072356224,
+            "Ridge": 0.0014132364885881543,
+            "Fine": 0.44002532958984375,
+            "Province": 0.48717498779296875,
+            "CoastNoise": 0.516510009765625,
+            "BaseHeight": -0.016421103850007057,
+            "Craters": 0,
+            "HeightFraction": -0.017515582963824272,
+            "ElevationM": -105093.49778294563,
+            "TemperatureK": 269.0713195800781,
+            "OceanMask": 1,
+            "MacroRelief": 0.41552734375,
+            "BasinRelief": 0.5617294311523438,
+            "ChainRelief": 0.5815505981445312
+          }
+        },
+        {
+          "direction": {
+            "X": 1,
+            "Y": 0,
+            "Z": 1
+          },
+          "sample": {
+            "WarpX": 0.6851805448532104,
+            "WarpY": -0.021676501259207726,
+            "WarpZ": 0.7280505299568176,
+            "Edge": 0.10883793234825134,
+            "Land": -0.06348244100809097,
+            "Continental": 0.2932230830192566,
+            "Upland": 0,
+            "Mountain": 0,
+            "Drainage": 0.14616721868515015,
+            "Ridge": 0.005287021864205599,
+            "Fine": 0.5718994140625,
+            "Province": 0.383056640625,
+            "CoastNoise": 0.5966567993164062,
+            "BaseHeight": -0.006229211110621691,
+            "Craters": 0,
+            "HeightFraction": -0.006219934206455946,
+            "ElevationM": -37319.605238735676,
+            "TemperatureK": 329.7725524902344,
+            "OceanMask": 1,
+            "MacroRelief": 0.524505615234375,
+            "BasinRelief": 0.39701080322265625,
+            "ChainRelief": 0.472930908203125
+          }
+        },
+        {
+          "direction": {
+            "X": -1,
+            "Y": 0,
+            "Z": -1
+          },
+          "sample": {
+            "WarpX": -0.7045949101448059,
+            "WarpY": 0.002037874422967434,
+            "WarpZ": -0.7096068263053894,
+            "Edge": 0.03806779533624649,
+            "Land": -0.9146424531936646,
+            "Continental": 0,
+            "Upland": 0,
+            "Mountain": 0,
+            "Drainage": 0.6612262725830078,
+            "Ridge": 0.06294175982475281,
+            "Fine": 0.6222305297851562,
+            "Province": 0.47118377685546875,
+            "CoastNoise": 0.486419677734375,
+            "BaseHeight": -0.016113951802253723,
+            "Craters": 0,
+            "HeightFraction": -0.01858586259186268,
+            "ElevationM": -111515.17555117607,
+            "TemperatureK": 329.8014831542969,
+            "OceanMask": 1,
+            "MacroRelief": 0.3694000244140625,
+            "BasinRelief": 0.4711151123046875,
+            "ChainRelief": 0.4442596435546875
+          }
+        },
+        {
+          "direction": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          },
+          "sample": {
+            "WarpX": 0.5913794636726379,
+            "WarpY": 0.5615110397338867,
+            "WarpZ": 0.5787708163261414,
+            "Edge": 0.16430293023586273,
+            "Land": 0.24138648808002472,
+            "Continental": 0.9147140383720398,
+            "Upland": 0.38878849148750305,
+            "Mountain": 0.00067624676739797,
+            "Drainage": 0.5594245195388794,
+            "Ridge": 0.0007587977452203631,
+            "Fine": 0.4621124267578125,
+            "Province": 0.44431304931640625,
+            "CoastNoise": 0.5642547607421875,
+            "BaseHeight": 0.01424811314791441,
+            "Craters": 0,
+            "HeightFraction": 0.015784798189997673,
+            "ElevationM": 94708.78913998604,
+            "TemperatureK": 232.77989196777344,
+            "OceanMask": 0,
+            "MacroRelief": 0.599334716796875,
+            "BasinRelief": 0.44005584716796875,
+            "ChainRelief": 0.42423248291015625
+          }
+        },
+        {
+          "direction": {
+            "X": 0,
+            "Y": 0,
+            "Z": 1
+          },
+          "sample": {
+            "WarpX": 0.010749726556241512,
+            "WarpY": 0.018241489306092262,
+            "WarpZ": 0.9997758269309998,
+            "Edge": 0.04619883373379707,
+            "Land": 0.9041159152984619,
+            "Continental": 1,
+            "Upland": 1,
+            "Mountain": 0.043585244566202164,
+            "Drainage": 0.033876482397317886,
+            "Ridge": 0.047352682799100876,
+            "Fine": 0.5583267211914062,
+            "Province": 0.47672271728515625,
+            "CoastNoise": 0.4189910888671875,
+            "BaseHeight": 0.018227143213152885,
+            "Craters": 0,
+            "HeightFraction": 0.0184167567640543,
+            "ElevationM": 110500.54058432579,
+            "TemperatureK": 254.2098846435547,
+            "OceanMask": 0,
+            "MacroRelief": 0.5480728149414062,
+            "BasinRelief": 0.32207489013671875,
+            "ChainRelief": 0.5227127075195312
+          }
+        }
+      ]
+    },
+    {
+      "body": {
+        "Id": {
+          "Value": 35
+        },
+        "Seed": 0,
+        "IsGasBody": false,
+        "MassEarth": 1,
+        "GasFraction": 0,
+        "IceFraction": 0.02,
+        "RadiusM": 250000,
+        "SurfaceTemperatureK": 288,
+        "RotationPeriodHours": 24,
+        "AxialTiltRadians": 0.4,
+        "ClimateLocked": false
+      },
+      "descriptor": {
+        "BodyId": {
+          "Value": 35
+        },
+        "FieldVersion": 2,
+        "Seed": 0,
+        "IsGasBody": false,
+        "RadiusM": 250000,
+        "SurfaceTemperatureK": 297.8646387836311,
+        "Water": 0.14719608532152245,
+        "Air": 0.07090209125734855,
+        "Geo": 0.07442400914927323,
+        "Age": 0.1462021479383111,
+        "Morph": 0.6489853798411787,
+        "Erosion": 0.46178050278040683,
+        "Volcanic": 0.05418976959672441,
+        "LatitudeCoolingK": 65,
+        "SeasonAmplitudeK": 42,
+        "LapseRateKPerKm": 6.5,
+        "HeatTransport": 0.7,
+        "TidalContrastK": 100,
+        "ClimateTilt": 0.3894183423086505,
+        "ClimateLocked": false,
+        "ContinentRelief": 0.034,
+        "CoastRoughness": 0.19,
+        "MountainRelief": 0.012,
+        "ValleyDepth": 0.004
+      },
+      "samples": [
+        {
+          "direction": {
+            "X": 0,
+            "Y": 1,
+            "Z": 0
+          },
+          "sample": {
+            "WarpX": -0.0010061808861792088,
+            "WarpY": 0.9996915459632874,
+            "WarpZ": -0.024815870448946953,
+            "Edge": 0.17431309819221497,
+            "Land": -0.41919657588005066,
+            "Continental": 0,
+            "Upland": 0,
+            "Mountain": 0,
+            "Drainage": 1.7912765542860143E-05,
+            "Ridge": 0.00016676331870257854,
+            "Fine": 0.36684417724609375,
+            "Province": 0.5456695556640625,
+            "CoastNoise": 0.44684600830078125,
+            "BaseHeight": -0.0165718961507082,
+            "Craters": 0,
+            "HeightFraction": -0.014768939465284348,
+            "ElevationM": -3692.234866321087,
+            "TemperatureK": 255.37710571289062,
+            "OceanMask": 1,
+            "MacroRelief": 0.6240921020507812,
+            "BasinRelief": 0.403778076171875,
+            "ChainRelief": 0.400726318359375
+          }
+        },
+        {
+          "direction": {
+            "X": 0,
+            "Y": -1,
+            "Z": 0
+          },
+          "sample": {
+            "WarpX": 0.01368590909987688,
+            "WarpY": -0.9996253252029419,
+            "WarpZ": -0.023709189146757126,
+            "Edge": 0.36497020721435547,
+            "Land": -0.3998183012008667,
+            "Continental": 0,
+            "Upland": 0,
+            "Mountain": 0,
+            "Drainage": 0.09792391210794449,
+            "Ridge": 2.1088899870846944E-07,
+            "Fine": 0.5026397705078125,
+            "Province": 0.40288543701171875,
+            "CoastNoise": 0.51519775390625,
+            "BaseHeight": -0.016315007582306862,
+            "Craters": 0,
+            "HeightFraction": -0.0162342581897974,
+            "ElevationM": -4058.5645474493504,
+            "TemperatureK": 255.6009979248047,
+            "OceanMask": 1,
+            "MacroRelief": 0.53765869140625,
+            "BasinRelief": 0.3515625,
+            "ChainRelief": 0.5606842041015625
+          }
+        },
+        {
+          "direction": {
+            "X": 1,
+            "Y": 0,
+            "Z": 1
+          },
+          "sample": {
+            "WarpX": 0.7211139798164368,
+            "WarpY": 0.002535478211939335,
+            "WarpZ": 0.6928118467330933,
+            "Edge": 0.13300596177577972,
+            "Land": 0.7221409678459167,
+            "Continental": 1,
+            "Upland": 1,
+            "Mountain": 0.0011219241423532367,
+            "Drainage": 0.0015495489351451397,
+            "Ridge": 0.0007079158676788211,
+            "Fine": 0.3544769287109375,
+            "Province": 0.42833709716796875,
+            "CoastNoise": 0.48435211181640625,
+            "BaseHeight": 0.017415311187505722,
+            "Craters": 0,
+            "HeightFraction": 0.0208023302257061,
+            "ElevationM": 5200.582556426525,
+            "TemperatureK": 314.54901123046875,
+            "OceanMask": 0,
+            "MacroRelief": 0.6500625610351562,
+            "BasinRelief": 0.6309814453125,
+            "ChainRelief": 0.5993804931640625
+          }
+        },
+        {
+          "direction": {
+            "X": -1,
+            "Y": 0,
+            "Z": -1
+          },
+          "sample": {
+            "WarpX": -0.7068500518798828,
+            "WarpY": -0.030374402180314064,
+            "WarpZ": -0.7067110538482666,
+            "Edge": 0.10237957537174225,
+            "Land": 0.17515414953231812,
+            "Continental": 0.808620035648346,
+            "Upland": 0.18902704119682312,
+            "Mountain": 0.0005903898272663355,
+            "Drainage": 0.9739397168159485,
+            "Ridge": 0.0020678171422332525,
+            "Fine": 0.6389312744140625,
+            "Province": 0.6987457275390625,
+            "CoastNoise": 0.47955322265625,
+            "BaseHeight": 0.011102930642664433,
+            "Craters": 0,
+            "HeightFraction": 0.01002439297735691,
+            "ElevationM": 2506.0982443392277,
+            "TemperatureK": 316.22021484375,
+            "OceanMask": 0,
+            "MacroRelief": 0.43518829345703125,
+            "BasinRelief": 0.5196762084960938,
+            "ChainRelief": 0.4150848388671875
+          }
+        },
+        {
+          "direction": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          },
+          "sample": {
+            "WarpX": 0.5574935078620911,
+            "WarpY": 0.6134247183799744,
+            "WarpZ": 0.5593845248222351,
+            "Edge": 0.0926591157913208,
+            "Land": -0.5334984660148621,
+            "Continental": 0,
+            "Upland": 0,
+            "Mountain": 0,
+            "Drainage": 0.003260573372244835,
+            "Ridge": 0.002905801869928837,
+            "Fine": 0.5311660766601562,
+            "Province": 0.5996780395507812,
+            "CoastNoise": 0.5365676879882812,
+            "BaseHeight": -0.016261043027043343,
+            "Craters": 0,
+            "HeightFraction": -0.013308599591255188,
+            "ElevationM": -3327.149897813797,
+            "TemperatureK": 297.2705993652344,
+            "OceanMask": 1,
+            "MacroRelief": 0.604034423828125,
+            "BasinRelief": 0.7369155883789062,
+            "ChainRelief": 0.503204345703125
+          }
+        },
+        {
+          "direction": {
+            "X": 0,
+            "Y": 0,
+            "Z": 1
+          },
+          "sample": {
+            "WarpX": 0.014756828546524048,
+            "WarpY": 0.007746559102088213,
+            "WarpZ": 0.9998611211776733,
+            "Edge": 0.2420518696308136,
+            "Land": -0.4382825195789337,
+            "Continental": 0,
+            "Upland": 0,
+            "Mountain": 0,
+            "Drainage": 0.16640180349349976,
+            "Ridge": 1.5575804354739375E-05,
+            "Fine": 0.4824371337890625,
+            "Province": 0.3638916015625,
+            "CoastNoise": 0.4849853515625,
+            "BaseHeight": -0.016353225335478783,
+            "Craters": 0,
+            "HeightFraction": -0.013065912760794163,
+            "ElevationM": -3266.4781901985407,
+            "TemperatureK": 318.24853515625,
+            "OceanMask": 1,
+            "MacroRelief": 0.6768798828125,
+            "BasinRelief": 0.5231170654296875,
+            "ChainRelief": 0.47246551513671875
+          }
+        }
+      ]
+    },
+    {
+      "body": {
+        "Id": {
+          "Value": 35
+        },
+        "Seed": 0,
+        "IsGasBody": false,
+        "MassEarth": 1,
+        "GasFraction": 0,
+        "IceFraction": 0.02,
+        "RadiusM": 1700000,
+        "SurfaceTemperatureK": 288,
+        "RotationPeriodHours": 24,
+        "AxialTiltRadians": 0.4,
+        "ClimateLocked": false
+      },
+      "descriptor": {
+        "BodyId": {
+          "Value": 35
+        },
+        "FieldVersion": 2,
+        "Seed": 0,
+        "IsGasBody": false,
+        "RadiusM": 1700000,
+        "SurfaceTemperatureK": 297.8646387836311,
+        "Water": 0.14719608532152245,
+        "Air": 0.07090209125734855,
+        "Geo": 0.07442400914927323,
+        "Age": 0.1462021479383111,
+        "Morph": 0.6489853798411787,
+        "Erosion": 0.46178050278040683,
+        "Volcanic": 0.05418976959672441,
+        "LatitudeCoolingK": 65,
+        "SeasonAmplitudeK": 42,
+        "LapseRateKPerKm": 6.5,
+        "HeatTransport": 0.7,
+        "TidalContrastK": 100,
+        "ClimateTilt": 0.3894183423086505,
+        "ClimateLocked": false,
+        "ContinentRelief": 0.034,
+        "CoastRoughness": 0.19,
+        "MountainRelief": 0.012,
+        "ValleyDepth": 0.004
+      },
+      "samples": [
+        {
+          "direction": {
+            "X": 0,
+            "Y": 1,
+            "Z": 0
+          },
+          "sample": {
+            "WarpX": -0.0010061808861792088,
+            "WarpY": 0.9996915459632874,
+            "WarpZ": -0.024815870448946953,
+            "Edge": 0.17431309819221497,
+            "Land": -0.41919657588005066,
+            "Continental": 0,
+            "Upland": 0,
+            "Mountain": 0,
+            "Drainage": 1.7912765542860143E-05,
+            "Ridge": 0.00016676331870257854,
+            "Fine": 0.36684417724609375,
+            "Province": 0.5456695556640625,
+            "CoastNoise": 0.44684600830078125,
+            "BaseHeight": -0.0165718961507082,
+            "Craters": 0,
+            "HeightFraction": -0.014768939465284348,
+            "ElevationM": -25107.19709098339,
+            "TemperatureK": 254.01768493652344,
+            "OceanMask": 1,
+            "MacroRelief": 0.6240921020507812,
+            "BasinRelief": 0.403778076171875,
+            "ChainRelief": 0.400726318359375
+          }
+        },
+        {
+          "direction": {
+            "X": 0,
+            "Y": -1,
+            "Z": 0
+          },
+          "sample": {
+            "WarpX": 0.01368590909987688,
+            "WarpY": -0.9996253252029419,
+            "WarpZ": -0.023709189146757126,
+            "Edge": 0.36497020721435547,
+            "Land": -0.3998183012008667,
+            "Continental": 0,
+            "Upland": 0,
+            "Mountain": 0,
+            "Drainage": 0.09792391210794449,
+            "Ridge": 2.1088899870846944E-07,
+            "Fine": 0.5026397705078125,
+            "Province": 0.40288543701171875,
+            "CoastNoise": 0.51519775390625,
+            "BaseHeight": -0.016315007582306862,
+            "Craters": 0,
+            "HeightFraction": -0.0162342581897974,
+            "ElevationM": -27598.238922655582,
+            "TemperatureK": 255.5401153564453,
+            "OceanMask": 1,
+            "MacroRelief": 0.53765869140625,
+            "BasinRelief": 0.3515625,
+            "ChainRelief": 0.5606842041015625
+          }
+        },
+        {
+          "direction": {
+            "X": 1,
+            "Y": 0,
+            "Z": 1
+          },
+          "sample": {
+            "WarpX": 0.7211139798164368,
+            "WarpY": 0.002535478211939335,
+            "WarpZ": 0.6928118467330933,
+            "Edge": 0.13300596177577972,
+            "Land": 0.7221409678459167,
+            "Continental": 1,
+            "Upland": 1,
+            "Mountain": 0.0011219241423532367,
+            "Drainage": 0.0015495489351451397,
+            "Ridge": 0.0007079158676788211,
+            "Fine": 0.3544769287109375,
+            "Province": 0.42833709716796875,
+            "CoastNoise": 0.48435211181640625,
+            "BaseHeight": 0.017415311187505722,
+            "Craters": 0,
+            "HeightFraction": 0.0208023302257061,
+            "ElevationM": 35363.96138370037,
+            "TemperatureK": 290.61309814453125,
+            "OceanMask": 0,
+            "MacroRelief": 0.6500625610351562,
+            "BasinRelief": 0.6309814453125,
+            "ChainRelief": 0.5993804931640625
+          }
+        },
+        {
+          "direction": {
+            "X": -1,
+            "Y": 0,
+            "Z": -1
+          },
+          "sample": {
+            "WarpX": -0.7068500518798828,
+            "WarpY": -0.030374402180314064,
+            "WarpZ": -0.7067110538482666,
+            "Edge": 0.10237957537174225,
+            "Land": 0.17515414953231812,
+            "Continental": 0.808620035648346,
+            "Upland": 0.18902704119682312,
+            "Mountain": 0.0005903898272663355,
+            "Drainage": 0.9739397168159485,
+            "Ridge": 0.0020678171422332525,
+            "Fine": 0.6389312744140625,
+            "Province": 0.6987457275390625,
+            "CoastNoise": 0.47955322265625,
+            "BaseHeight": 0.011102930642664433,
+            "Craters": 0,
+            "HeightFraction": 0.01002439297735691,
+            "ElevationM": 17041.46806150675,
+            "TemperatureK": 301.9774475097656,
+            "OceanMask": 0,
+            "MacroRelief": 0.43518829345703125,
+            "BasinRelief": 0.5196762084960938,
+            "ChainRelief": 0.4150848388671875
+          }
+        },
+        {
+          "direction": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          },
+          "sample": {
+            "WarpX": 0.5574935078620911,
+            "WarpY": 0.6134247183799744,
+            "WarpZ": 0.5593845248222351,
+            "Edge": 0.0926591157913208,
+            "Land": -0.5334984660148621,
+            "Continental": 0,
+            "Upland": 0,
+            "Mountain": 0,
+            "Drainage": 0.003260573372244835,
+            "Ridge": 0.002905801869928837,
+            "Fine": 0.5311660766601562,
+            "Province": 0.5996780395507812,
+            "CoastNoise": 0.5365676879882812,
+            "BaseHeight": -0.016261043027043343,
+            "Craters": 0,
+            "HeightFraction": -0.013308599591255188,
+            "ElevationM": -22624.61930513382,
+            "TemperatureK": 295.0444641113281,
+            "OceanMask": 1,
+            "MacroRelief": 0.604034423828125,
+            "BasinRelief": 0.7369155883789062,
+            "ChainRelief": 0.503204345703125
+          }
+        },
+        {
+          "direction": {
+            "X": 0,
+            "Y": 0,
+            "Z": 1
+          },
+          "sample": {
+            "WarpX": 0.014756828546524048,
+            "WarpY": 0.007746559102088213,
+            "WarpZ": 0.9998611211776733,
+            "Edge": 0.2420518696308136,
+            "Land": -0.4382825195789337,
+            "Continental": 0,
+            "Upland": 0,
+            "Mountain": 0,
+            "Drainage": 0.16640180349349976,
+            "Ridge": 1.5575804354739375E-05,
+            "Fine": 0.4824371337890625,
+            "Province": 0.3638916015625,
+            "CoastNoise": 0.4849853515625,
+            "BaseHeight": -0.016353225335478783,
+            "Craters": 0,
+            "HeightFraction": -0.013065912760794163,
+            "ElevationM": -22212.051693350077,
+            "TemperatureK": 315.7698974609375,
+            "OceanMask": 1,
+            "MacroRelief": 0.6768798828125,
+            "BasinRelief": 0.5231170654296875,
+            "ChainRelief": 0.47246551513671875
+          }
+        }
+      ]
+    },
+    {
+      "body": {
+        "Id": {
+          "Value": 35
+        },
+        "Seed": 0,
+        "IsGasBody": false,
+        "MassEarth": 1,
+        "GasFraction": 0,
+        "IceFraction": 0.02,
+        "RadiusM": 6000000,
+        "SurfaceTemperatureK": 288,
+        "RotationPeriodHours": 24,
+        "AxialTiltRadians": 0.4,
+        "ClimateLocked": false
+      },
+      "descriptor": {
+        "BodyId": {
+          "Value": 35
+        },
+        "FieldVersion": 2,
+        "Seed": 0,
+        "IsGasBody": false,
+        "RadiusM": 6000000,
+        "SurfaceTemperatureK": 297.8646387836311,
+        "Water": 0.14719608532152245,
+        "Air": 0.07090209125734855,
+        "Geo": 0.07442400914927323,
+        "Age": 0.1462021479383111,
+        "Morph": 0.6489853798411787,
+        "Erosion": 0.46178050278040683,
+        "Volcanic": 0.05418976959672441,
+        "LatitudeCoolingK": 65,
+        "SeasonAmplitudeK": 42,
+        "LapseRateKPerKm": 6.5,
+        "HeatTransport": 0.7,
+        "TidalContrastK": 100,
+        "ClimateTilt": 0.3894183423086505,
+        "ClimateLocked": false,
+        "ContinentRelief": 0.034,
+        "CoastRoughness": 0.19,
+        "MountainRelief": 0.012,
+        "ValleyDepth": 0.004
+      },
+      "samples": [
+        {
+          "direction": {
+            "X": 0,
+            "Y": 1,
+            "Z": 0
+          },
+          "sample": {
+            "WarpX": -0.0010061808861792088,
+            "WarpY": 0.9996915459632874,
+            "WarpZ": -0.024815870448946953,
+            "Edge": 0.17431309819221497,
+            "Land": -0.41919657588005066,
+            "Continental": 0,
+            "Upland": 0,
+            "Mountain": 0,
+            "Drainage": 1.7912765542860143E-05,
+            "Ridge": 0.00016676331870257854,
+            "Fine": 0.36684417724609375,
+            "Province": 0.5456695556640625,
+            "CoastNoise": 0.44684600830078125,
+            "BaseHeight": -0.0165718961507082,
+            "Craters": 0,
+            "HeightFraction": -0.014768939465284348,
+            "ElevationM": -88613.63679170609,
+            "TemperatureK": 249.98626708984375,
+            "OceanMask": 1,
+            "MacroRelief": 0.6240921020507812,
+            "BasinRelief": 0.403778076171875,
+            "ChainRelief": 0.400726318359375
+          }
+        },
+        {
+          "direction": {
+            "X": 0,
+            "Y": -1,
+            "Z": 0
+          },
+          "sample": {
+            "WarpX": 0.01368590909987688,
+            "WarpY": -0.9996253252029419,
+            "WarpZ": -0.023709189146757126,
+            "Edge": 0.36497020721435547,
+            "Land": -0.3998183012008667,
+            "Continental": 0,
+            "Upland": 0,
+            "Mountain": 0,
+            "Drainage": 0.09792391210794449,
+            "Ridge": 2.1088899870846944E-07,
+            "Fine": 0.5026397705078125,
+            "Province": 0.40288543701171875,
+            "CoastNoise": 0.51519775390625,
+            "BaseHeight": -0.016315007582306862,
+            "Craters": 0,
+            "HeightFraction": -0.0162342581897974,
+            "ElevationM": -97405.54913878441,
+            "TemperatureK": 255.35955810546875,
+            "OceanMask": 1,
+            "MacroRelief": 0.53765869140625,
+            "BasinRelief": 0.3515625,
+            "ChainRelief": 0.5606842041015625
+          }
+        },
+        {
+          "direction": {
+            "X": 1,
+            "Y": 0,
+            "Z": 1
+          },
+          "sample": {
+            "WarpX": 0.7211139798164368,
+            "WarpY": 0.002535478211939335,
+            "WarpZ": 0.6928118467330933,
+            "Edge": 0.13300596177577972,
+            "Land": 0.7221409678459167,
+            "Continental": 1,
+            "Upland": 1,
+            "Mountain": 0.0011219241423532367,
+            "Drainage": 0.0015495489351451397,
+            "Ridge": 0.0007079158676788211,
+            "Fine": 0.3544769287109375,
+            "Province": 0.42833709716796875,
+            "CoastNoise": 0.48435211181640625,
+            "BaseHeight": 0.017415311187505722,
+            "Craters": 0,
+            "HeightFraction": 0.0208023302257061,
+            "ElevationM": 124813.9813542366,
+            "TemperatureK": 233.10838317871094,
+            "OceanMask": 0,
+            "MacroRelief": 0.6500625610351562,
+            "BasinRelief": 0.6309814453125,
+            "ChainRelief": 0.5993804931640625
+          }
+        },
+        {
+          "direction": {
+            "X": -1,
+            "Y": 0,
+            "Z": -1
+          },
+          "sample": {
+            "WarpX": -0.7068500518798828,
+            "WarpY": -0.030374402180314064,
+            "WarpZ": -0.7067110538482666,
+            "Edge": 0.10237957537174225,
+            "Land": 0.17515414953231812,
+            "Continental": 0.808620035648346,
+            "Upland": 0.18902704119682312,
+            "Mountain": 0.0005903898272663355,
+            "Drainage": 0.9739397168159485,
+            "Ridge": 0.0020678171422332525,
+            "Fine": 0.6389312744140625,
+            "Province": 0.6987457275390625,
+            "CoastNoise": 0.47955322265625,
+            "BaseHeight": 0.011102930642664433,
+            "Craters": 0,
+            "HeightFraction": 0.01002439297735691,
+            "ElevationM": 60146.357864141464,
+            "TemperatureK": 259.740234375,
+            "OceanMask": 0,
+            "MacroRelief": 0.43518829345703125,
+            "BasinRelief": 0.5196762084960938,
+            "ChainRelief": 0.4150848388671875
+          }
+        },
+        {
+          "direction": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          },
+          "sample": {
+            "WarpX": 0.5574935078620911,
+            "WarpY": 0.6134247183799744,
+            "WarpZ": 0.5593845248222351,
+            "Edge": 0.0926591157913208,
+            "Land": -0.5334984660148621,
+            "Continental": 0,
+            "Upland": 0,
+            "Mountain": 0,
+            "Drainage": 0.003260573372244835,
+            "Ridge": 0.002905801869928837,
+            "Fine": 0.5311660766601562,
+            "Province": 0.5996780395507812,
+            "CoastNoise": 0.5365676879882812,
+            "BaseHeight": -0.016261043027043343,
+            "Craters": 0,
+            "HeightFraction": -0.013308599591255188,
+            "ElevationM": -79851.59754753113,
+            "TemperatureK": 288.44281005859375,
+            "OceanMask": 1,
+            "MacroRelief": 0.604034423828125,
+            "BasinRelief": 0.7369155883789062,
+            "ChainRelief": 0.503204345703125
+          }
+        },
+        {
+          "direction": {
+            "X": 0,
+            "Y": 0,
+            "Z": 1
+          },
+          "sample": {
+            "WarpX": 0.014756828546524048,
+            "WarpY": 0.007746559102088213,
+            "WarpZ": 0.9998611211776733,
+            "Edge": 0.2420518696308136,
+            "Land": -0.4382825195789337,
+            "Continental": 0,
+            "Upland": 0,
+            "Mountain": 0,
+            "Drainage": 0.16640180349349976,
+            "Ridge": 1.5575804354739375E-05,
+            "Fine": 0.4824371337890625,
+            "Province": 0.3638916015625,
+            "CoastNoise": 0.4849853515625,
+            "BaseHeight": -0.016353225335478783,
+            "Craters": 0,
+            "HeightFraction": -0.013065912760794163,
+            "ElevationM": -78395.47656476498,
+            "TemperatureK": 308.4194641113281,
+            "OceanMask": 1,
+            "MacroRelief": 0.6768798828125,
+            "BasinRelief": 0.5231170654296875,
+            "ChainRelief": 0.47246551513671875
+          }
+        }
+      ]
+    },
+    {
+      "body": {
+        "Id": {
+          "Value": 35
+        },
+        "Seed": 14,
+        "IsGasBody": false,
+        "MassEarth": 1,
+        "GasFraction": 0,
+        "IceFraction": 0.02,
+        "RadiusM": 250000,
+        "SurfaceTemperatureK": 288,
+        "RotationPeriodHours": 24,
+        "AxialTiltRadians": 0.4,
+        "ClimateLocked": false
+      },
+      "descriptor": {
+        "BodyId": {
+          "Value": 35
+        },
+        "FieldVersion": 2,
+        "Seed": 14,
+        "IsGasBody": false,
+        "RadiusM": 250000,
+        "SurfaceTemperatureK": 320.2502537242322,
+        "Water": 0.14988841806893774,
+        "Air": 0.23179869864291897,
+        "Geo": 0.17023333441466093,
+        "Age": 0.35384935210458934,
+        "Morph": 0.010706712491810322,
+        "Erosion": 0.5819466596430689,
+        "Volcanic": 0.09350919603502987,
+        "LatitudeCoolingK": 65,
+        "SeasonAmplitudeK": 42,
+        "LapseRateKPerKm": 6.5,
+        "HeatTransport": 0.7,
+        "TidalContrastK": 100,
+        "ClimateTilt": 0.3894183423086505,
+        "ClimateLocked": false,
+        "ContinentRelief": 0.034,
+        "CoastRoughness": 0.19,
+        "MountainRelief": 0.012,
+        "ValleyDepth": 0.004
+      },
+      "samples": [
+        {
+          "direction": {
+            "X": 0,
+            "Y": 1,
+            "Z": 0
+          },
+          "sample": {
+            "WarpX": -0.040341611951589584,
+            "WarpY": 0.9990543127059937,
+            "WarpZ": -0.016214387491345406,
+            "Edge": 0.09900851547718048,
+            "Land": 0.47276580333709717,
+            "Continental": 1,
+            "Upland": 0.9894551634788513,
+            "Mountain": 0.006736091338098049,
+            "Drainage": 0.16551142930984497,
+            "Ridge": 0.005322122015058994,
+            "Fine": 0.32381439208984375,
+            "Province": 0.5819473266601562,
+            "CoastNoise": 0.529144287109375,
+            "BaseHeight": 0.01709713786840439,
+            "Craters": 0,
+            "HeightFraction": 0.018266411498188972,
+            "ElevationM": 4566.602874547243,
+            "TemperatureK": 277.1839599609375,
+            "OceanMask": 0,
+            "MacroRelief": 0.5798873901367188,
+            "BasinRelief": 0.43413543701171875,
+            "ChainRelief": 0.40570068359375
+          }
+        },
+        {
+          "direction": {
+            "X": 0,
+            "Y": -1,
+            "Z": 0
+          },
+          "sample": {
+            "WarpX": 0.023371513932943344,
+            "WarpY": -0.9997047781944275,
+            "WarpZ": -0.006650967989116907,
+            "Edge": 0.0289147961884737,
+            "Land": -0.9128046631813049,
+            "Continental": 0,
+            "Upland": 0,
+            "Mountain": 0,
+            "Drainage": 0.010018800385296345,
+            "Ridge": 0.06187722831964493,
+            "Fine": 0.26397705078125,
+            "Province": 0.38341522216796875,
+            "CoastNoise": 0.3491973876953125,
+            "BaseHeight": -0.016698423773050308,
+            "Craters": 0,
+            "HeightFraction": -0.016300395131111145,
+            "ElevationM": -4075.0987827777863,
+            "TemperatureK": 280.8883056640625,
+            "OceanMask": 1,
+            "MacroRelief": 0.5181045532226562,
+            "BasinRelief": 0.5176849365234375,
+            "ChainRelief": 0.36461639404296875
+          }
+        },
+        {
+          "direction": {
+            "X": 1,
+            "Y": 0,
+            "Z": 1
+          },
+          "sample": {
+            "WarpX": 0.717681884765625,
+            "WarpY": -0.009857118129730225,
+            "WarpZ": 0.6963013410568237,
+            "Edge": 0.06557850539684296,
+            "Land": 0.16020484268665314,
+            "Continental": 0.78056401014328,
+            "Upland": 0.15055140852928162,
+            "Mountain": 0.002428583800792694,
+            "Drainage": 0.005506944376975298,
+            "Ridge": 0.01714869774878025,
+            "Fine": 0.42830657958984375,
+            "Province": 0.5890045166015625,
+            "CoastNoise": 0.458526611328125,
+            "BaseHeight": 0.010131441988050938,
+            "Craters": 0,
+            "HeightFraction": 0.012914719991385937,
+            "ElevationM": 3228.679997846484,
+            "TemperatureK": 337.0043640136719,
+            "OceanMask": 0,
+            "MacroRelief": 0.6093063354492188,
+            "BasinRelief": 0.6853790283203125,
+            "ChainRelief": 0.5146408081054688
+          }
+        },
+        {
+          "direction": {
+            "X": -1,
+            "Y": 0,
+            "Z": -1
+          },
+          "sample": {
+            "WarpX": -0.6919347643852234,
+            "WarpY": -0.027680667117238045,
+            "WarpZ": -0.7214292287826538,
+            "Edge": 0.4775540828704834,
+            "Land": -0.9744884371757507,
+            "Continental": 0,
+            "Upland": 0,
+            "Mountain": 0,
+            "Drainage": 0.08194766938686371,
+            "Ridge": 9.377254528430967E-09,
+            "Fine": 0.34926605224609375,
+            "Province": 0.42527008056640625,
+            "CoastNoise": 0.5171356201171875,
+            "BaseHeight": -0.016561677679419518,
+            "Craters": 0,
+            "HeightFraction": -0.018424127250909805,
+            "ElevationM": -4606.031812727451,
+            "TemperatureK": 339.6119689941406,
+            "OceanMask": 1,
+            "MacroRelief": 0.38187408447265625,
+            "BasinRelief": 0.5266265869140625,
+            "ChainRelief": 0.5703582763671875
+          }
+        },
+        {
+          "direction": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          },
+          "sample": {
+            "WarpX": 0.5965597629547119,
+            "WarpY": 0.5540321469306946,
+            "WarpZ": 0.5806589722633362,
+            "Edge": 0.18828295171260834,
+            "Land": -0.058509618043899536,
+            "Continental": 0.3036653399467468,
+            "Upland": 0,
+            "Mountain": 0,
+            "Drainage": 0.14616721868515015,
+            "Ridge": 0.0002339300117455423,
+            "Fine": 0.6091766357421875,
+            "Province": 0.46947479248046875,
+            "CoastNoise": 0.6187362670898438,
+            "BaseHeight": -0.005820332560688257,
+            "Craters": 0,
+            "HeightFraction": -0.003917687106877565,
+            "ElevationM": -979.4217767193913,
+            "TemperatureK": 319.8073425292969,
+            "OceanMask": 1,
+            "MacroRelief": 0.6214447021484375,
+            "BasinRelief": 0.4305419921875,
+            "ChainRelief": 0.4604034423828125
+          }
+        },
+        {
+          "direction": {
+            "X": 0,
+            "Y": 0,
+            "Z": 1
+          },
+          "sample": {
+            "WarpX": -0.003139409702271223,
+            "WarpY": -0.012490715831518173,
+            "WarpZ": 0.9999170303344727,
+            "Edge": 0.40526971220970154,
+            "Land": 0.7554963827133179,
+            "Continental": 1,
+            "Upland": 1,
+            "Mountain": 1.2091179542039754E-06,
+            "Drainage": 0.25175395607948303,
+            "Ridge": 1.1771199837085078E-07,
+            "Fine": 0.4665374755859375,
+            "Province": 0.44029998779296875,
+            "CoastNoise": 0.399322509765625,
+            "BaseHeight": 0.01704033464193344,
+            "Craters": 0,
+            "HeightFraction": 0.018139149993658066,
+            "ElevationM": 4534.787498414516,
+            "TemperatureK": 335.8760986328125,
+            "OceanMask": 0,
+            "MacroRelief": 0.5992889404296875,
+            "BasinRelief": 0.33126068115234375,
+            "ChainRelief": 0.42584228515625
+          }
+        }
+      ]
+    },
+    {
+      "body": {
+        "Id": {
+          "Value": 35
+        },
+        "Seed": 14,
+        "IsGasBody": false,
+        "MassEarth": 1,
+        "GasFraction": 0,
+        "IceFraction": 0.02,
+        "RadiusM": 1700000,
+        "SurfaceTemperatureK": 288,
+        "RotationPeriodHours": 24,
+        "AxialTiltRadians": 0.4,
+        "ClimateLocked": false
+      },
+      "descriptor": {
+        "BodyId": {
+          "Value": 35
+        },
+        "FieldVersion": 2,
+        "Seed": 14,
+        "IsGasBody": false,
+        "RadiusM": 1700000,
+        "SurfaceTemperatureK": 320.2502537242322,
+        "Water": 0.14988841806893774,
+        "Air": 0.23179869864291897,
+        "Geo": 0.17023333441466093,
+        "Age": 0.35384935210458934,
+        "Morph": 0.010706712491810322,
+        "Erosion": 0.5819466596430689,
+        "Volcanic": 0.09350919603502987,
+        "LatitudeCoolingK": 65,
+        "SeasonAmplitudeK": 42,
+        "LapseRateKPerKm": 6.5,
+        "HeatTransport": 0.7,
+        "TidalContrastK": 100,
+        "ClimateTilt": 0.3894183423086505,
+        "ClimateLocked": false,
+        "ContinentRelief": 0.034,
+        "CoastRoughness": 0.19,
+        "MountainRelief": 0.012,
+        "ValleyDepth": 0.004
+      },
+      "samples": [
+        {
+          "direction": {
+            "X": 0,
+            "Y": 1,
+            "Z": 0
+          },
+          "sample": {
+            "WarpX": -0.040341611951589584,
+            "WarpY": 0.9990543127059937,
+            "WarpZ": -0.016214387491345406,
+            "Edge": 0.09900851547718048,
+            "Land": 0.47276580333709717,
+            "Continental": 1,
+            "Upland": 0.9894551634788513,
+            "Mountain": 0.006736091338098049,
+            "Drainage": 0.16551142930984497,
+            "Ridge": 0.005322122015058994,
+            "Fine": 0.32381439208984375,
+            "Province": 0.5819473266601562,
+            "CoastNoise": 0.529144287109375,
+            "BaseHeight": 0.01709713786840439,
+            "Craters": 0,
+            "HeightFraction": 0.018266411498188972,
+            "ElevationM": 31052.899546921253,
+            "TemperatureK": 255.39862060546875,
+            "OceanMask": 0,
+            "MacroRelief": 0.5798873901367188,
+            "BasinRelief": 0.43413543701171875,
+            "ChainRelief": 0.40570068359375
+          }
+        },
+        {
+          "direction": {
+            "X": 0,
+            "Y": -1,
+            "Z": 0
+          },
+          "sample": {
+            "WarpX": 0.023371513932943344,
+            "WarpY": -0.9997047781944275,
+            "WarpZ": -0.006650967989116907,
+            "Edge": 0.0289147961884737,
+            "Land": -0.9128046631813049,
+            "Continental": 0,
+            "Upland": 0,
+            "Mountain": 0,
+            "Drainage": 0.010018800385296345,
+            "Ridge": 0.06187722831964493,
+            "Fine": 0.26397705078125,
+            "Province": 0.38341522216796875,
+            "CoastNoise": 0.3491973876953125,
+            "BaseHeight": -0.016698423773050308,
+            "Craters": 0,
+            "HeightFraction": -0.016300395131111145,
+            "ElevationM": -27710.671722888947,
+            "TemperatureK": 280.58819580078125,
+            "OceanMask": 1,
+            "MacroRelief": 0.5181045532226562,
+            "BasinRelief": 0.5176849365234375,
+            "ChainRelief": 0.36461639404296875
+          }
+        },
+        {
+          "direction": {
+            "X": 1,
+            "Y": 0,
+            "Z": 1
+          },
+          "sample": {
+            "WarpX": 0.717681884765625,
+            "WarpY": -0.009857118129730225,
+            "WarpZ": 0.6963013410568237,
+            "Edge": 0.06557850539684296,
+            "Land": 0.16020484268665314,
+            "Continental": 0.78056401014328,
+            "Upland": 0.15055140852928162,
+            "Mountain": 0.002428583800792694,
+            "Drainage": 0.005506944376975298,
+            "Ridge": 0.01714869774878025,
+            "Fine": 0.42830657958984375,
+            "Province": 0.5890045166015625,
+            "CoastNoise": 0.458526611328125,
+            "BaseHeight": 0.010131441988050938,
+            "Craters": 0,
+            "HeightFraction": 0.012914719991385937,
+            "ElevationM": 21955.023985356092,
+            "TemperatureK": 321.8802490234375,
+            "OceanMask": 0,
+            "MacroRelief": 0.6093063354492188,
+            "BasinRelief": 0.6853790283203125,
+            "ChainRelief": 0.5146408081054688
+          }
+        },
+        {
+          "direction": {
+            "X": -1,
+            "Y": 0,
+            "Z": -1
+          },
+          "sample": {
+            "WarpX": -0.6919347643852234,
+            "WarpY": -0.027680667117238045,
+            "WarpZ": -0.7214292287826538,
+            "Edge": 0.4775540828704834,
+            "Land": -0.9744884371757507,
+            "Continental": 0,
+            "Upland": 0,
+            "Mountain": 0,
+            "Drainage": 0.08194766938686371,
+            "Ridge": 9.377254528430967E-09,
+            "Fine": 0.34926605224609375,
+            "Province": 0.42527008056640625,
+            "CoastNoise": 0.5171356201171875,
+            "BaseHeight": -0.016561677679419518,
+            "Craters": 0,
+            "HeightFraction": -0.018424127250909805,
+            "ElevationM": -31321.01632654667,
+            "TemperatureK": 339.6119689941406,
+            "OceanMask": 1,
+            "MacroRelief": 0.38187408447265625,
+            "BasinRelief": 0.5266265869140625,
+            "ChainRelief": 0.5703582763671875
+          }
+        },
+        {
+          "direction": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          },
+          "sample": {
+            "WarpX": 0.5965597629547119,
+            "WarpY": 0.5540321469306946,
+            "WarpZ": 0.5806589722633362,
+            "Edge": 0.18828295171260834,
+            "Land": -0.058509618043899536,
+            "Continental": 0.3036653399467468,
+            "Upland": 0,
+            "Mountain": 0,
+            "Drainage": 0.14616721868515015,
+            "Ridge": 0.0002339300117455423,
+            "Fine": 0.6091766357421875,
+            "Province": 0.46947479248046875,
+            "CoastNoise": 0.6187362670898438,
+            "BaseHeight": -0.005820332560688257,
+            "Craters": 0,
+            "HeightFraction": -0.003917687106877565,
+            "ElevationM": -6660.068081691861,
+            "TemperatureK": 318.37274169921875,
+            "OceanMask": 1,
+            "MacroRelief": 0.6214447021484375,
+            "BasinRelief": 0.4305419921875,
+            "ChainRelief": 0.4604034423828125
+          }
+        },
+        {
+          "direction": {
+            "X": 0,
+            "Y": 0,
+            "Z": 1
+          },
+          "sample": {
+            "WarpX": -0.003139409702271223,
+            "WarpY": -0.012490715831518173,
+            "WarpZ": 0.9999170303344727,
+            "Edge": 0.40526971220970154,
+            "Land": 0.7554963827133179,
+            "Continental": 1,
+            "Upland": 1,
+            "Mountain": 1.2091179542039754E-06,
+            "Drainage": 0.25175395607948303,
+            "Ridge": 1.1771199837085078E-07,
+            "Fine": 0.4665374755859375,
+            "Province": 0.44029998779296875,
+            "CoastNoise": 0.399322509765625,
+            "BaseHeight": 0.01704033464193344,
+            "Craters": 0,
+            "HeightFraction": 0.018139149993658066,
+            "ElevationM": 30836.554989218712,
+            "TemperatureK": 314.2081298828125,
+            "OceanMask": 0,
+            "MacroRelief": 0.5992889404296875,
+            "BasinRelief": 0.33126068115234375,
+            "ChainRelief": 0.42584228515625
+          }
+        }
+      ]
+    },
+    {
+      "body": {
+        "Id": {
+          "Value": 35
+        },
+        "Seed": 14,
+        "IsGasBody": false,
+        "MassEarth": 1,
+        "GasFraction": 0,
+        "IceFraction": 0.02,
+        "RadiusM": 6000000,
+        "SurfaceTemperatureK": 288,
+        "RotationPeriodHours": 24,
+        "AxialTiltRadians": 0.4,
+        "ClimateLocked": false
+      },
+      "descriptor": {
+        "BodyId": {
+          "Value": 35
+        },
+        "FieldVersion": 2,
+        "Seed": 14,
+        "IsGasBody": false,
+        "RadiusM": 6000000,
+        "SurfaceTemperatureK": 320.2502537242322,
+        "Water": 0.14988841806893774,
+        "Air": 0.23179869864291897,
+        "Geo": 0.17023333441466093,
+        "Age": 0.35384935210458934,
+        "Morph": 0.010706712491810322,
+        "Erosion": 0.5819466596430689,
+        "Volcanic": 0.09350919603502987,
+        "LatitudeCoolingK": 65,
+        "SeasonAmplitudeK": 42,
+        "LapseRateKPerKm": 6.5,
+        "HeatTransport": 0.7,
+        "TidalContrastK": 100,
+        "ClimateTilt": 0.3894183423086505,
+        "ClimateLocked": false,
+        "ContinentRelief": 0.034,
+        "CoastRoughness": 0.19,
+        "MountainRelief": 0.012,
+        "ValleyDepth": 0.004
+      },
+      "samples": [
+        {
+          "direction": {
+            "X": 0,
+            "Y": 1,
+            "Z": 0
+          },
+          "sample": {
+            "WarpX": -0.040341611951589584,
+            "WarpY": 0.9990543127059937,
+            "WarpZ": -0.016214387491345406,
+            "Edge": 0.09900851547718048,
+            "Land": 0.47276580333709717,
+            "Continental": 1,
+            "Upland": 0.9894551634788513,
+            "Mountain": 0.006736091338098049,
+            "Drainage": 0.16551142930984497,
+            "Ridge": 0.005322122015058994,
+            "Fine": 0.32381439208984375,
+            "Province": 0.5819473266601562,
+            "CoastNoise": 0.529144287109375,
+            "BaseHeight": 0.01709713786840439,
+            "Craters": 0,
+            "HeightFraction": 0.018266411498188972,
+            "ElevationM": 109598.46898913383,
+            "TemperatureK": 202.29193115234375,
+            "OceanMask": 0,
+            "MacroRelief": 0.5798873901367188,
+            "BasinRelief": 0.43413543701171875,
+            "ChainRelief": 0.40570068359375
+          }
+        },
+        {
+          "direction": {
+            "X": 0,
+            "Y": -1,
+            "Z": 0
+          },
+          "sample": {
+            "WarpX": 0.023371513932943344,
+            "WarpY": -0.9997047781944275,
+            "WarpZ": -0.006650967989116907,
+            "Edge": 0.0289147961884737,
+            "Land": -0.9128046631813049,
+            "Continental": 0,
+            "Upland": 0,
+            "Mountain": 0,
+            "Drainage": 0.010018800385296345,
+            "Ridge": 0.06187722831964493,
+            "Fine": 0.26397705078125,
+            "Province": 0.38341522216796875,
+            "CoastNoise": 0.3491973876953125,
+            "BaseHeight": -0.016698423773050308,
+            "Craters": 0,
+            "HeightFraction": -0.016300395131111145,
+            "ElevationM": -97802.37078666687,
+            "TemperatureK": 279.6982116699219,
+            "OceanMask": 1,
+            "MacroRelief": 0.5181045532226562,
+            "BasinRelief": 0.5176849365234375,
+            "ChainRelief": 0.36461639404296875
+          }
+        },
+        {
+          "direction": {
+            "X": 1,
+            "Y": 0,
+            "Z": 1
+          },
+          "sample": {
+            "WarpX": 0.717681884765625,
+            "WarpY": -0.009857118129730225,
+            "WarpZ": 0.6963013410568237,
+            "Edge": 0.06557850539684296,
+            "Land": 0.16020484268665314,
+            "Continental": 0.78056401014328,
+            "Upland": 0.15055140852928162,
+            "Mountain": 0.002428583800792694,
+            "Drainage": 0.005506944376975298,
+            "Ridge": 0.01714869774878025,
+            "Fine": 0.42830657958984375,
+            "Province": 0.5890045166015625,
+            "CoastNoise": 0.458526611328125,
+            "BaseHeight": 0.010131441988050938,
+            "Craters": 0,
+            "HeightFraction": 0.012914719991385937,
+            "ElevationM": 77488.31994831562,
+            "TemperatureK": 277.0294494628906,
+            "OceanMask": 0,
+            "MacroRelief": 0.6093063354492188,
+            "BasinRelief": 0.6853790283203125,
+            "ChainRelief": 0.5146408081054688
+          }
+        },
+        {
+          "direction": {
+            "X": -1,
+            "Y": 0,
+            "Z": -1
+          },
+          "sample": {
+            "WarpX": -0.6919347643852234,
+            "WarpY": -0.027680667117238045,
+            "WarpZ": -0.7214292287826538,
+            "Edge": 0.4775540828704834,
+            "Land": -0.9744884371757507,
+            "Continental": 0,
+            "Upland": 0,
+            "Mountain": 0,
+            "Drainage": 0.08194766938686371,
+            "Ridge": 9.377254528430967E-09,
+            "Fine": 0.34926605224609375,
+            "Province": 0.42527008056640625,
+            "CoastNoise": 0.5171356201171875,
+            "BaseHeight": -0.016561677679419518,
+            "Craters": 0,
+            "HeightFraction": -0.018424127250909805,
+            "ElevationM": -110544.76350545883,
+            "TemperatureK": 339.6119689941406,
+            "OceanMask": 1,
+            "MacroRelief": 0.38187408447265625,
+            "BasinRelief": 0.5266265869140625,
+            "ChainRelief": 0.5703582763671875
+          }
+        },
+        {
+          "direction": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          },
+          "sample": {
+            "WarpX": 0.5965597629547119,
+            "WarpY": 0.5540321469306946,
+            "WarpZ": 0.5806589722633362,
+            "Edge": 0.18828295171260834,
+            "Land": -0.058509618043899536,
+            "Continental": 0.3036653399467468,
+            "Upland": 0,
+            "Mountain": 0,
+            "Drainage": 0.14616721868515015,
+            "Ridge": 0.0002339300117455423,
+            "Fine": 0.6091766357421875,
+            "Province": 0.46947479248046875,
+            "CoastNoise": 0.6187362670898438,
+            "BaseHeight": -0.005820332560688257,
+            "Craters": 0,
+            "HeightFraction": -0.003917687106877565,
+            "ElevationM": -23506.122641265392,
+            "TemperatureK": 314.1184387207031,
+            "OceanMask": 1,
+            "MacroRelief": 0.6214447021484375,
+            "BasinRelief": 0.4305419921875,
+            "ChainRelief": 0.4604034423828125
+          }
+        },
+        {
+          "direction": {
+            "X": 0,
+            "Y": 0,
+            "Z": 1
+          },
+          "sample": {
+            "WarpX": -0.003139409702271223,
+            "WarpY": -0.012490715831518173,
+            "WarpZ": 0.9999170303344727,
+            "Edge": 0.40526971220970154,
+            "Land": 0.7554963827133179,
+            "Continental": 1,
+            "Upland": 1,
+            "Mountain": 1.2091179542039754E-06,
+            "Drainage": 0.25175395607948303,
+            "Ridge": 1.1771199837085078E-07,
+            "Fine": 0.4665374755859375,
+            "Province": 0.44029998779296875,
+            "CoastNoise": 0.399322509765625,
+            "BaseHeight": 0.01704033464193344,
+            "Craters": 0,
+            "HeightFraction": 0.018139149993658066,
+            "ElevationM": 108834.8999619484,
+            "TemperatureK": 261.18365478515625,
+            "OceanMask": 0,
+            "MacroRelief": 0.5992889404296875,
+            "BasinRelief": 0.33126068115234375,
+            "ChainRelief": 0.42584228515625
+          }
+        }
+      ]
+    },
+    {
+      "body": {
+        "Id": {
+          "Value": 35
+        },
+        "Seed": 31,
+        "IsGasBody": false,
+        "MassEarth": 1,
+        "GasFraction": 0,
+        "IceFraction": 0.02,
+        "RadiusM": 250000,
+        "SurfaceTemperatureK": 288,
+        "RotationPeriodHours": 24,
+        "AxialTiltRadians": 0.4,
+        "ClimateLocked": false
+      },
+      "descriptor": {
+        "BodyId": {
+          "Value": 35
+        },
+        "FieldVersion": 2,
+        "Seed": 31,
+        "IsGasBody": false,
+        "RadiusM": 250000,
+        "SurfaceTemperatureK": 332.9045061786075,
+        "Water": 0.15319291118140943,
+        "Air": 0.3227511381587414,
+        "Geo": 0.24988681768688062,
+        "Age": 0.04891713825054467,
+        "Morph": 0.9315404777880758,
+        "Erosion": 0.6548659480190653,
+        "Volcanic": 0.2012547721546509,
+        "LatitudeCoolingK": 65,
+        "SeasonAmplitudeK": 42,
+        "LapseRateKPerKm": 6.5,
+        "HeatTransport": 0.7,
+        "TidalContrastK": 100,
+        "ClimateTilt": 0.3894183423086505,
+        "ClimateLocked": false,
+        "ContinentRelief": 0.034,
+        "CoastRoughness": 0.19,
+        "MountainRelief": 0.012,
+        "ValleyDepth": 0.004
+      },
+      "samples": [
+        {
+          "direction": {
+            "X": 0,
+            "Y": 1,
+            "Z": 0
+          },
+          "sample": {
+            "WarpX": -0.01706075482070446,
+            "WarpY": 0.9998524188995361,
+            "WarpZ": 0.002016731770709157,
+            "Edge": 0.5771591663360596,
+            "Land": -0.6500729322433472,
+            "Continental": 0,
+            "Upland": 0,
+            "Mountain": 0,
+            "Drainage": 0.12885938584804535,
+            "Ridge": 4.214507354216579E-10,
+            "Fine": 0.6415328979492188,
+            "Province": 0.5806732177734375,
+            "CoastNoise": 0.4821014404296875,
+            "BaseHeight": -0.016117846593260765,
+            "Craters": 0,
+            "HeightFraction": -0.016403520479798317,
+            "ElevationM": -4100.880119949579,
+            "TemperatureK": 295.2579650878906,
+            "OceanMask": 1,
+            "MacroRelief": 0.43573760986328125,
+            "BasinRelief": 0.726898193359375,
+            "ChainRelief": 0.42009735107421875
+          }
+        },
+        {
+          "direction": {
+            "X": 0,
+            "Y": -1,
+            "Z": 0
+          },
+          "sample": {
+            "WarpX": -0.022863149642944336,
+            "WarpY": -0.9996744394302368,
+            "WarpZ": 0.011325720697641373,
+            "Edge": 0.12151512503623962,
+            "Land": -0.05589830130338669,
+            "Continental": 0.3091856837272644,
+            "Upland": 0,
+            "Mountain": 0,
+            "Drainage": 0.10363775491714478,
+            "Ridge": 0.0035536624491214752,
+            "Fine": 0.6963958740234375,
+            "Province": 0.5605010986328125,
+            "CoastNoise": 0.5624771118164062,
+            "BaseHeight": -0.005527169909328222,
+            "Craters": 0,
+            "HeightFraction": -0.007862419821321964,
+            "ElevationM": -1965.604955330491,
+            "TemperatureK": 295.2579650878906,
+            "OceanMask": 1,
+            "MacroRelief": 0.39806365966796875,
+            "BasinRelief": 0.31980133056640625,
+            "ChainRelief": 0.545257568359375
+          }
+        },
+        {
+          "direction": {
+            "X": 1,
+            "Y": 0,
+            "Z": 1
+          },
+          "sample": {
+            "WarpX": 0.6848329901695251,
+            "WarpY": -0.019129233434796333,
+            "WarpZ": 0.7284488677978516,
+            "Edge": 0.1743241250514984,
+            "Land": -0.3053032159805298,
+            "Continental": 0,
+            "Upland": 0,
+            "Mountain": 0,
+            "Drainage": 0.8224506974220276,
+            "Ridge": 0.0005597099661827087,
+            "Fine": 0.43994903564453125,
+            "Province": 0.24703216552734375,
+            "CoastNoise": 0.49665069580078125,
+            "BaseHeight": -0.016405774280428886,
+            "Craters": 0,
+            "HeightFraction": -0.017943698912858963,
+            "ElevationM": -4485.924728214741,
+            "TemperatureK": 351.44683837890625,
+            "OceanMask": 1,
+            "MacroRelief": 0.3814544677734375,
+            "BasinRelief": 0.5527725219726562,
+            "ChainRelief": 0.6141128540039062
+          }
+        },
+        {
+          "direction": {
+            "X": -1,
+            "Y": 0,
+            "Z": -1
+          },
+          "sample": {
+            "WarpX": -0.6855634450912476,
+            "WarpY": -0.022649597376585007,
+            "WarpZ": -0.7276603579521179,
+            "Edge": 0.12081194669008255,
+            "Land": 0.12206725031137466,
+            "Continental": 0.7038147449493408,
+            "Upland": 0.06872855126857758,
+            "Mountain": 0.0004325245681684464,
+            "Drainage": 7.142439426388592E-05,
+            "Ridge": 0.0036422067787498236,
+            "Fine": 0.542236328125,
+            "Province": 0.39679718017578125,
+            "CoastNoise": 0.5420379638671875,
+            "BaseHeight": 0.007675206288695335,
+            "Craters": 0,
+            "HeightFraction": 0.0044651697389781475,
+            "ElevationM": 1116.2924347445369,
+            "TemperatureK": 349.7048645019531,
+            "OceanMask": 0,
+            "MacroRelief": 0.360076904296875,
+            "BasinRelief": 0.31989288330078125,
+            "ChainRelief": 0.42952728271484375
+          }
+        },
+        {
+          "direction": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          },
+          "sample": {
+            "WarpX": 0.5789908766746521,
+            "WarpY": 0.5840663909912109,
+            "WarpZ": 0.5688901543617249,
+            "Edge": 0.21630749106407166,
+            "Land": -0.6394937038421631,
+            "Continental": 0,
+            "Upland": 0,
+            "Mountain": 0,
+            "Drainage": 0.8005524277687073,
+            "Ridge": 0.00012876656546723098,
+            "Fine": 0.4071197509765625,
+            "Province": 0.51910400390625,
+            "CoastNoise": 0.5189590454101562,
+            "BaseHeight": -0.016452664509415627,
+            "Craters": 0,
+            "HeightFraction": -0.017541537061333656,
+            "ElevationM": -4385.384265333414,
+            "TemperatureK": 332.71722412109375,
+            "OceanMask": 1,
+            "MacroRelief": 0.39353179931640625,
+            "BasinRelief": 0.7155685424804688,
+            "ChainRelief": 0.45574188232421875
+          }
+        },
+        {
+          "direction": {
+            "X": 0,
+            "Y": 0,
+            "Z": 1
+          },
+          "sample": {
+            "WarpX": -0.00016255899390671402,
+            "WarpY": -0.006610732991248369,
+            "WarpZ": 0.9999780654907227,
+            "Edge": 0.3322705924510956,
+            "Land": 0.5005768537521362,
+            "Continental": 1,
+            "Upland": 1,
+            "Mountain": 1.4181169717630837E-05,
+            "Drainage": 0.7862430214881897,
+            "Ridge": 2.2239669306145515E-06,
+            "Fine": 0.6327667236328125,
+            "Province": 0.1756134033203125,
+            "CoastNoise": 0.58905029296875,
+            "BaseHeight": 0.015810269862413406,
+            "Craters": 0,
+            "HeightFraction": 0.015517238527536392,
+            "ElevationM": 3879.309631884098,
+            "TemperatureK": 348.1185302734375,
+            "OceanMask": 0,
+            "MacroRelief": 0.45970916748046875,
+            "BasinRelief": 0.46347808837890625,
+            "ChainRelief": 0.6751861572265625
+          }
+        }
+      ]
+    },
+    {
+      "body": {
+        "Id": {
+          "Value": 35
+        },
+        "Seed": 31,
+        "IsGasBody": false,
+        "MassEarth": 1,
+        "GasFraction": 0,
+        "IceFraction": 0.02,
+        "RadiusM": 1700000,
+        "SurfaceTemperatureK": 288,
+        "RotationPeriodHours": 24,
+        "AxialTiltRadians": 0.4,
+        "ClimateLocked": false
+      },
+      "descriptor": {
+        "BodyId": {
+          "Value": 35
+        },
+        "FieldVersion": 2,
+        "Seed": 31,
+        "IsGasBody": false,
+        "RadiusM": 1700000,
+        "SurfaceTemperatureK": 332.9045061786075,
+        "Water": 0.15319291118140943,
+        "Air": 0.3227511381587414,
+        "Geo": 0.24988681768688062,
+        "Age": 0.04891713825054467,
+        "Morph": 0.9315404777880758,
+        "Erosion": 0.6548659480190653,
+        "Volcanic": 0.2012547721546509,
+        "LatitudeCoolingK": 65,
+        "SeasonAmplitudeK": 42,
+        "LapseRateKPerKm": 6.5,
+        "HeatTransport": 0.7,
+        "TidalContrastK": 100,
+        "ClimateTilt": 0.3894183423086505,
+        "ClimateLocked": false,
+        "ContinentRelief": 0.034,
+        "CoastRoughness": 0.19,
+        "MountainRelief": 0.012,
+        "ValleyDepth": 0.004
+      },
+      "samples": [
+        {
+          "direction": {
+            "X": 0,
+            "Y": 1,
+            "Z": 0
+          },
+          "sample": {
+            "WarpX": -0.01706075482070446,
+            "WarpY": 0.9998524188995361,
+            "WarpZ": 0.002016731770709157,
+            "Edge": 0.5771591663360596,
+            "Land": -0.6500729322433472,
+            "Continental": 0,
+            "Upland": 0,
+            "Mountain": 0,
+            "Drainage": 0.12885938584804535,
+            "Ridge": 4.214507354216579E-10,
+            "Fine": 0.6415328979492188,
+            "Province": 0.5806732177734375,
+            "CoastNoise": 0.4821014404296875,
+            "BaseHeight": -0.016117846593260765,
+            "Craters": 0,
+            "HeightFraction": -0.016403520479798317,
+            "ElevationM": -27885.98481565714,
+            "TemperatureK": 295.2579650878906,
+            "OceanMask": 1,
+            "MacroRelief": 0.43573760986328125,
+            "BasinRelief": 0.726898193359375,
+            "ChainRelief": 0.42009735107421875
+          }
+        },
+        {
+          "direction": {
+            "X": 0,
+            "Y": -1,
+            "Z": 0
+          },
+          "sample": {
+            "WarpX": -0.022863149642944336,
+            "WarpY": -0.9996744394302368,
+            "WarpZ": 0.011325720697641373,
+            "Edge": 0.12151512503623962,
+            "Land": -0.05589830130338669,
+            "Continental": 0.3091856837272644,
+            "Upland": 0,
+            "Mountain": 0,
+            "Drainage": 0.10363775491714478,
+            "Ridge": 0.0035536624491214752,
+            "Fine": 0.6963958740234375,
+            "Province": 0.5605010986328125,
+            "CoastNoise": 0.5624771118164062,
+            "BaseHeight": -0.005527169909328222,
+            "Craters": 0,
+            "HeightFraction": -0.007862419821321964,
+            "ElevationM": -13366.11369624734,
+            "TemperatureK": 295.2579650878906,
+            "OceanMask": 1,
+            "MacroRelief": 0.39806365966796875,
+            "BasinRelief": 0.31980133056640625,
+            "ChainRelief": 0.545257568359375
+          }
+        },
+        {
+          "direction": {
+            "X": 1,
+            "Y": 0,
+            "Z": 1
+          },
+          "sample": {
+            "WarpX": 0.6848329901695251,
+            "WarpY": -0.019129233434796333,
+            "WarpZ": 0.7284488677978516,
+            "Edge": 0.1743241250514984,
+            "Land": -0.3053032159805298,
+            "Continental": 0,
+            "Upland": 0,
+            "Mountain": 0,
+            "Drainage": 0.8224506974220276,
+            "Ridge": 0.0005597099661827087,
+            "Fine": 0.43994903564453125,
+            "Province": 0.24703216552734375,
+            "CoastNoise": 0.49665069580078125,
+            "BaseHeight": -0.016405774280428886,
+            "Craters": 0,
+            "HeightFraction": -0.017943698912858963,
+            "ElevationM": -30504.288151860237,
+            "TemperatureK": 351.44683837890625,
+            "OceanMask": 1,
+            "MacroRelief": 0.3814544677734375,
+            "BasinRelief": 0.5527725219726562,
+            "ChainRelief": 0.6141128540039062
+          }
+        },
+        {
+          "direction": {
+            "X": -1,
+            "Y": 0,
+            "Z": -1
+          },
+          "sample": {
+            "WarpX": -0.6855634450912476,
+            "WarpY": -0.022649597376585007,
+            "WarpZ": -0.7276603579521179,
+            "Edge": 0.12081194669008255,
+            "Land": 0.12206725031137466,
+            "Continental": 0.7038147449493408,
+            "Upland": 0.06872855126857758,
+            "Mountain": 0.0004325245681684464,
+            "Drainage": 7.142439426388592E-05,
+            "Ridge": 0.0036422067787498236,
+            "Fine": 0.542236328125,
+            "Province": 0.39679718017578125,
+            "CoastNoise": 0.5420379638671875,
+            "BaseHeight": 0.007675206288695335,
+            "Craters": 0,
+            "HeightFraction": 0.0044651697389781475,
+            "ElevationM": 7590.788556262851,
+            "TemperatureK": 339.6013488769531,
+            "OceanMask": 0,
+            "MacroRelief": 0.360076904296875,
+            "BasinRelief": 0.31989288330078125,
+            "ChainRelief": 0.42952728271484375
+          }
+        },
+        {
+          "direction": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          },
+          "sample": {
+            "WarpX": 0.5789908766746521,
+            "WarpY": 0.5840663909912109,
+            "WarpZ": 0.5688901543617249,
+            "Edge": 0.21630749106407166,
+            "Land": -0.6394937038421631,
+            "Continental": 0,
+            "Upland": 0,
+            "Mountain": 0,
+            "Drainage": 0.8005524277687073,
+            "Ridge": 0.00012876656546723098,
+            "Fine": 0.4071197509765625,
+            "Province": 0.51910400390625,
+            "CoastNoise": 0.5189590454101562,
+            "BaseHeight": -0.016452664509415627,
+            "Craters": 0,
+            "HeightFraction": -0.017541537061333656,
+            "ElevationM": -29820.613004267216,
+            "TemperatureK": 332.71722412109375,
+            "OceanMask": 1,
+            "MacroRelief": 0.39353179931640625,
+            "BasinRelief": 0.7155685424804688,
+            "ChainRelief": 0.45574188232421875
+          }
+        },
+        {
+          "direction": {
+            "X": 0,
+            "Y": 0,
+            "Z": 1
+          },
+          "sample": {
+            "WarpX": -0.00016255899390671402,
+            "WarpY": -0.006610732991248369,
+            "WarpZ": 0.9999780654907227,
+            "Edge": 0.3322705924510956,
+            "Land": 0.5005768537521362,
+            "Continental": 1,
+            "Upland": 1,
+            "Mountain": 1.4181169717630837E-05,
+            "Drainage": 0.7862430214881897,
+            "Ridge": 2.2239669306145515E-06,
+            "Fine": 0.6327667236328125,
+            "Province": 0.1756134033203125,
+            "CoastNoise": 0.58905029296875,
+            "BaseHeight": 0.015810269862413406,
+            "Craters": 0,
+            "HeightFraction": 0.015517238527536392,
+            "ElevationM": 26379.305496811867,
+            "TemperatureK": 328.81427001953125,
+            "OceanMask": 0,
+            "MacroRelief": 0.45970916748046875,
+            "BasinRelief": 0.46347808837890625,
+            "ChainRelief": 0.6751861572265625
+          }
+        }
+      ]
+    },
+    {
+      "body": {
+        "Id": {
+          "Value": 35
+        },
+        "Seed": 31,
+        "IsGasBody": false,
+        "MassEarth": 1,
+        "GasFraction": 0,
+        "IceFraction": 0.02,
+        "RadiusM": 6000000,
+        "SurfaceTemperatureK": 288,
+        "RotationPeriodHours": 24,
+        "AxialTiltRadians": 0.4,
+        "ClimateLocked": false
+      },
+      "descriptor": {
+        "BodyId": {
+          "Value": 35
+        },
+        "FieldVersion": 2,
+        "Seed": 31,
+        "IsGasBody": false,
+        "RadiusM": 6000000,
+        "SurfaceTemperatureK": 332.9045061786075,
+        "Water": 0.15319291118140943,
+        "Air": 0.3227511381587414,
+        "Geo": 0.24988681768688062,
+        "Age": 0.04891713825054467,
+        "Morph": 0.9315404777880758,
+        "Erosion": 0.6548659480190653,
+        "Volcanic": 0.2012547721546509,
+        "LatitudeCoolingK": 65,
+        "SeasonAmplitudeK": 42,
+        "LapseRateKPerKm": 6.5,
+        "HeatTransport": 0.7,
+        "TidalContrastK": 100,
+        "ClimateTilt": 0.3894183423086505,
+        "ClimateLocked": false,
+        "ContinentRelief": 0.034,
+        "CoastRoughness": 0.19,
+        "MountainRelief": 0.012,
+        "ValleyDepth": 0.004
+      },
+      "samples": [
+        {
+          "direction": {
+            "X": 0,
+            "Y": 1,
+            "Z": 0
+          },
+          "sample": {
+            "WarpX": -0.01706075482070446,
+            "WarpY": 0.9998524188995361,
+            "WarpZ": 0.002016731770709157,
+            "Edge": 0.5771591663360596,
+            "Land": -0.6500729322433472,
+            "Continental": 0,
+            "Upland": 0,
+            "Mountain": 0,
+            "Drainage": 0.12885938584804535,
+            "Ridge": 4.214507354216579E-10,
+            "Fine": 0.6415328979492188,
+            "Province": 0.5806732177734375,
+            "CoastNoise": 0.4821014404296875,
+            "BaseHeight": -0.016117846593260765,
+            "Craters": 0,
+            "HeightFraction": -0.016403520479798317,
+            "ElevationM": -98421.1228787899,
+            "TemperatureK": 295.2579650878906,
+            "OceanMask": 1,
+            "MacroRelief": 0.43573760986328125,
+            "BasinRelief": 0.726898193359375,
+            "ChainRelief": 0.42009735107421875
+          }
+        },
+        {
+          "direction": {
+            "X": 0,
+            "Y": -1,
+            "Z": 0
+          },
+          "sample": {
+            "WarpX": -0.022863149642944336,
+            "WarpY": -0.9996744394302368,
+            "WarpZ": 0.011325720697641373,
+            "Edge": 0.12151512503623962,
+            "Land": -0.05589830130338669,
+            "Continental": 0.3091856837272644,
+            "Upland": 0,
+            "Mountain": 0,
+            "Drainage": 0.10363775491714478,
+            "Ridge": 0.0035536624491214752,
+            "Fine": 0.6963958740234375,
+            "Province": 0.5605010986328125,
+            "CoastNoise": 0.5624771118164062,
+            "BaseHeight": -0.005527169909328222,
+            "Craters": 0,
+            "HeightFraction": -0.007862419821321964,
+            "ElevationM": -47174.518927931786,
+            "TemperatureK": 295.2579650878906,
+            "OceanMask": 1,
+            "MacroRelief": 0.39806365966796875,
+            "BasinRelief": 0.31980133056640625,
+            "ChainRelief": 0.545257568359375
+          }
+        },
+        {
+          "direction": {
+            "X": 1,
+            "Y": 0,
+            "Z": 1
+          },
+          "sample": {
+            "WarpX": 0.6848329901695251,
+            "WarpY": -0.019129233434796333,
+            "WarpZ": 0.7284488677978516,
+            "Edge": 0.1743241250514984,
+            "Land": -0.3053032159805298,
+            "Continental": 0,
+            "Upland": 0,
+            "Mountain": 0,
+            "Drainage": 0.8224506974220276,
+            "Ridge": 0.0005597099661827087,
+            "Fine": 0.43994903564453125,
+            "Province": 0.24703216552734375,
+            "CoastNoise": 0.49665069580078125,
+            "BaseHeight": -0.016405774280428886,
+            "Craters": 0,
+            "HeightFraction": -0.017943698912858963,
+            "ElevationM": -107662.19347715378,
+            "TemperatureK": 351.44683837890625,
+            "OceanMask": 1,
+            "MacroRelief": 0.3814544677734375,
+            "BasinRelief": 0.5527725219726562,
+            "ChainRelief": 0.6141128540039062
+          }
+        },
+        {
+          "direction": {
+            "X": -1,
+            "Y": 0,
+            "Z": -1
+          },
+          "sample": {
+            "WarpX": -0.6855634450912476,
+            "WarpY": -0.022649597376585007,
+            "WarpZ": -0.7276603579521179,
+            "Edge": 0.12081194669008255,
+            "Land": 0.12206725031137466,
+            "Continental": 0.7038147449493408,
+            "Upland": 0.06872855126857758,
+            "Mountain": 0.0004325245681684464,
+            "Drainage": 7.142439426388592E-05,
+            "Ridge": 0.0036422067787498236,
+            "Fine": 0.542236328125,
+            "Province": 0.39679718017578125,
+            "CoastNoise": 0.5420379638671875,
+            "BaseHeight": 0.007675206288695335,
+            "Craters": 0,
+            "HeightFraction": 0.0044651697389781475,
+            "ElevationM": 26791.018433868885,
+            "TemperatureK": 309.6392517089844,
+            "OceanMask": 0,
+            "MacroRelief": 0.360076904296875,
+            "BasinRelief": 0.31989288330078125,
+            "ChainRelief": 0.42952728271484375
+          }
+        },
+        {
+          "direction": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          },
+          "sample": {
+            "WarpX": 0.5789908766746521,
+            "WarpY": 0.5840663909912109,
+            "WarpZ": 0.5688901543617249,
+            "Edge": 0.21630749106407166,
+            "Land": -0.6394937038421631,
+            "Continental": 0,
+            "Upland": 0,
+            "Mountain": 0,
+            "Drainage": 0.8005524277687073,
+            "Ridge": 0.00012876656546723098,
+            "Fine": 0.4071197509765625,
+            "Province": 0.51910400390625,
+            "CoastNoise": 0.5189590454101562,
+            "BaseHeight": -0.016452664509415627,
+            "Craters": 0,
+            "HeightFraction": -0.017541537061333656,
+            "ElevationM": -105249.22236800194,
+            "TemperatureK": 332.71722412109375,
+            "OceanMask": 1,
+            "MacroRelief": 0.39353179931640625,
+            "BasinRelief": 0.7155685424804688,
+            "ChainRelief": 0.45574188232421875
+          }
+        },
+        {
+          "direction": {
+            "X": 0,
+            "Y": 0,
+            "Z": 1
+          },
+          "sample": {
+            "WarpX": -0.00016255899390671402,
+            "WarpY": -0.006610732991248369,
+            "WarpZ": 0.9999780654907227,
+            "Edge": 0.3322705924510956,
+            "Land": 0.5005768537521362,
+            "Continental": 1,
+            "Upland": 1,
+            "Mountain": 1.4181169717630837E-05,
+            "Drainage": 0.7862430214881897,
+            "Ridge": 2.2239669306145515E-06,
+            "Fine": 0.6327667236328125,
+            "Province": 0.1756134033203125,
+            "CoastNoise": 0.58905029296875,
+            "BaseHeight": 0.015810269862413406,
+            "Craters": 0,
+            "HeightFraction": 0.015517238527536392,
+            "ElevationM": 93103.43116521835,
+            "TemperatureK": 276.44683837890625,
+            "OceanMask": 0,
+            "MacroRelief": 0.45970916748046875,
+            "BasinRelief": 0.46347808837890625,
+            "ChainRelief": 0.6751861572265625
+          }
+        }
+      ]
+    },
+    {
+      "body": {
+        "Id": {
+          "Value": 35
+        },
+        "Seed": 42,
+        "IsGasBody": false,
+        "MassEarth": 1,
+        "GasFraction": 0,
+        "IceFraction": 0.02,
+        "RadiusM": 250000,
+        "SurfaceTemperatureK": 288,
+        "RotationPeriodHours": 24,
+        "AxialTiltRadians": 0.4,
+        "ClimateLocked": false
+      },
+      "descriptor": {
+        "BodyId": {
+          "Value": 35
+        },
+        "FieldVersion": 2,
+        "Seed": 42,
+        "IsGasBody": false,
+        "RadiusM": 250000,
+        "SurfaceTemperatureK": 321.08992150262833,
+        "Water": 0.1521472420141869,
+        "Air": 0.23783381080014118,
+        "Geo": 0.2841552644968033,
+        "Age": 0.6697340414393693,
+        "Morph": 0.6247446539346129,
+        "Erosion": 0.5924959451998221,
+        "Volcanic": 0.07956827737265662,
+        "LatitudeCoolingK": 65,
+        "SeasonAmplitudeK": 42,
+        "LapseRateKPerKm": 6.5,
+        "HeatTransport": 0.7,
+        "TidalContrastK": 100,
+        "ClimateTilt": 0.3894183423086505,
+        "ClimateLocked": false,
+        "ContinentRelief": 0.034,
+        "CoastRoughness": 0.19,
+        "MountainRelief": 0.012,
+        "ValleyDepth": 0.004
+      },
+      "samples": [
+        {
+          "direction": {
+            "X": 0,
+            "Y": 1,
+            "Z": 0
+          },
+          "sample": {
+            "WarpX": 0.0007751486264169216,
+            "WarpY": 0.9999727010726929,
+            "WarpZ": 0.007345928344875574,
+            "Edge": 0.1598093956708908,
+            "Land": 0.3866605758666992,
+            "Continental": 1,
+            "Upland": 0.8416461944580078,
+            "Mountain": 0.001675232662819326,
+            "Drainage": 0.0010824252385646105,
+            "Ridge": 0.00105780060403049,
+            "Fine": 0.39166259765625,
+            "Province": 0.4856414794921875,
+            "CoastNoise": 0.2961273193359375,
+            "BaseHeight": 0.017526987940073013,
+            "Craters": 0,
+            "HeightFraction": 0.017387809231877327,
+            "ElevationM": 4346.952307969332,
+            "TemperatureK": 278.2192687988281,
+            "OceanMask": 0,
+            "MacroRelief": 0.5126571655273438,
+            "BasinRelief": 0.40926361083984375,
+            "ChainRelief": 0.3526153564453125
+          }
+        },
+        {
+          "direction": {
+            "X": 0,
+            "Y": -1,
+            "Z": 0
+          },
+          "sample": {
+            "WarpX": -0.009114258922636509,
+            "WarpY": -0.9999385476112366,
+            "WarpZ": -0.00629954319447279,
+            "Edge": 0.09679234772920609,
+            "Land": 0.2807938754558563,
+            "Continental": 0.9602500796318054,
+            "Upland": 0.5193086862564087,
+            "Mountain": 0.006052464712411165,
+            "Drainage": 0.06516232341527939,
+            "Ridge": 0.009600244462490082,
+            "Fine": 0.4525909423828125,
+            "Province": 0.2813262939453125,
+            "CoastNoise": 0.6650619506835938,
+            "BaseHeight": 0.016246125102043152,
+            "Craters": 0,
+            "HeightFraction": 0.015316319651901722,
+            "ElevationM": 3829.0799129754305,
+            "TemperatureK": 278.4690246582031,
+            "OceanMask": 0,
+            "MacroRelief": 0.41776275634765625,
+            "BasinRelief": 0.5999374389648438,
+            "ChainRelief": 0.5413894653320312
+          }
+        },
+        {
+          "direction": {
+            "X": 1,
+            "Y": 0,
+            "Z": 1
+          },
+          "sample": {
+            "WarpX": 0.6956623792648315,
+            "WarpY": 0.026337841525673866,
+            "WarpZ": 0.7178858518600464,
+            "Edge": 0.10791388154029846,
+            "Land": -0.02944313734769821,
+            "Continental": 0.36636313796043396,
+            "Upland": 0,
+            "Mountain": 0,
+            "Drainage": 0.2976512610912323,
+            "Ridge": 0.006504764314740896,
+            "Fine": 0.5330657958984375,
+            "Province": 0.6746749877929688,
+            "CoastNoise": 0.711822509765625,
+            "BaseHeight": -0.003811475122347474,
+            "Craters": 0,
+            "HeightFraction": -0.002000860869884491,
+            "ElevationM": -500.21521747112274,
+            "TemperatureK": 340.1618957519531,
+            "OceanMask": 1,
+            "MacroRelief": 0.623382568359375,
+            "BasinRelief": 0.39856719970703125,
+            "ChainRelief": 0.37790679931640625
+          }
+        },
+        {
+          "direction": {
+            "X": -1,
+            "Y": 0,
+            "Z": -1
+          },
+          "sample": {
+            "WarpX": -0.6887814998626709,
+            "WarpY": 0.020322121679782867,
+            "WarpZ": -0.7246840596199036,
+            "Edge": 0.6536048650741577,
+            "Land": -0.3642337918281555,
+            "Continental": 0,
+            "Upland": 0,
+            "Mountain": 0,
+            "Drainage": 0.4203847348690033,
+            "Ridge": 3.300356168911556E-11,
+            "Fine": 0.5168914794921875,
+            "Province": 0.49524688720703125,
+            "CoastNoise": 0.345977783203125,
+            "BaseHeight": -0.016293346881866455,
+            "Craters": 0,
+            "HeightFraction": -0.01796267367899418,
+            "ElevationM": -4490.668419748545,
+            "TemperatureK": 340.39727783203125,
+            "OceanMask": 1,
+            "MacroRelief": 0.39377593994140625,
+            "BasinRelief": 0.5600051879882812,
+            "ChainRelief": 0.295684814453125
+          }
+        },
+        {
+          "direction": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          },
+          "sample": {
+            "WarpX": 0.5865237712860107,
+            "WarpY": 0.565620481967926,
+            "WarpZ": 0.5797095894813538,
+            "Edge": 0.06602537631988525,
+            "Land": 0.4124574363231659,
+            "Continental": 1,
+            "Upland": 0.9011885523796082,
+            "Mountain": 0.02860068716108799,
+            "Drainage": 2.29588731599506E-05,
+            "Ridge": 0.02818056382238865,
+            "Fine": 0.4305267333984375,
+            "Province": 0.422393798828125,
+            "CoastNoise": 0.43618011474609375,
+            "BaseHeight": 0.01791353151202202,
+            "Craters": 0,
+            "HeightFraction": 0.019374344497919083,
+            "ElevationM": 4843.586124479771,
+            "TemperatureK": 316.958740234375,
+            "OceanMask": 0,
+            "MacroRelief": 0.5726242065429688,
+            "BasinRelief": 0.5370101928710938,
+            "ChainRelief": 0.48162841796875
+          }
+        },
+        {
+          "direction": {
+            "X": 0,
+            "Y": 0,
+            "Z": 1
+          },
+          "sample": {
+            "WarpX": 0.020140115171670914,
+            "WarpY": 0.011657976545393467,
+            "WarpZ": 0.9997292160987854,
+            "Edge": 0.31686535477638245,
+            "Land": 0.09335028380155563,
+            "Continental": 0.6422092914581299,
+            "Upland": 0.026052694767713547,
+            "Mountain": 6.787261668250721E-07,
+            "Drainage": 2.6066504688060377E-07,
+            "Ridge": 4.336158781370614E-06,
+            "Fine": 0.5813369750976562,
+            "Province": 0.49272918701171875,
+            "CoastNoise": 0.7492752075195312,
+            "BaseHeight": 0.0056434753350913525,
+            "Craters": 0,
+            "HeightFraction": 0.005646232049912214,
+            "ElevationM": 1411.5580124780536,
+            "TemperatureK": 339.04327392578125,
+            "OceanMask": 0,
+            "MacroRelief": 0.5033950805664062,
+            "BasinRelief": 0.48557281494140625,
+            "ChainRelief": 0.37255096435546875
+          }
+        }
+      ]
+    },
+    {
+      "body": {
+        "Id": {
+          "Value": 35
+        },
+        "Seed": 42,
+        "IsGasBody": false,
+        "MassEarth": 1,
+        "GasFraction": 0,
+        "IceFraction": 0.02,
+        "RadiusM": 1700000,
+        "SurfaceTemperatureK": 288,
+        "RotationPeriodHours": 24,
+        "AxialTiltRadians": 0.4,
+        "ClimateLocked": false
+      },
+      "descriptor": {
+        "BodyId": {
+          "Value": 35
+        },
+        "FieldVersion": 2,
+        "Seed": 42,
+        "IsGasBody": false,
+        "RadiusM": 1700000,
+        "SurfaceTemperatureK": 321.08992150262833,
+        "Water": 0.1521472420141869,
+        "Air": 0.23783381080014118,
+        "Geo": 0.2841552644968033,
+        "Age": 0.6697340414393693,
+        "Morph": 0.6247446539346129,
+        "Erosion": 0.5924959451998221,
+        "Volcanic": 0.07956827737265662,
+        "LatitudeCoolingK": 65,
+        "SeasonAmplitudeK": 42,
+        "LapseRateKPerKm": 6.5,
+        "HeatTransport": 0.7,
+        "TidalContrastK": 100,
+        "ClimateTilt": 0.3894183423086505,
+        "ClimateLocked": false,
+        "ContinentRelief": 0.034,
+        "CoastRoughness": 0.19,
+        "MountainRelief": 0.012,
+        "ValleyDepth": 0.004
+      },
+      "samples": [
+        {
+          "direction": {
+            "X": 0,
+            "Y": 1,
+            "Z": 0
+          },
+          "sample": {
+            "WarpX": 0.0007751486264169216,
+            "WarpY": 0.9999727010726929,
+            "WarpZ": 0.007345928344875574,
+            "Edge": 0.1598093956708908,
+            "Land": 0.3866605758666992,
+            "Continental": 1,
+            "Upland": 0.8416461944580078,
+            "Mountain": 0.001675232662819326,
+            "Drainage": 0.0010824252385646105,
+            "Ridge": 0.00105780060403049,
+            "Fine": 0.39166259765625,
+            "Province": 0.4856414794921875,
+            "CoastNoise": 0.2961273193359375,
+            "BaseHeight": 0.017526987940073013,
+            "Craters": 0,
+            "HeightFraction": 0.017387809231877327,
+            "ElevationM": 29559.275694191456,
+            "TemperatureK": 256.927978515625,
+            "OceanMask": 0,
+            "MacroRelief": 0.5126571655273438,
+            "BasinRelief": 0.40926361083984375,
+            "ChainRelief": 0.3526153564453125
+          }
+        },
+        {
+          "direction": {
+            "X": 0,
+            "Y": -1,
+            "Z": 0
+          },
+          "sample": {
+            "WarpX": -0.009114258922636509,
+            "WarpY": -0.9999385476112366,
+            "WarpZ": -0.00629954319447279,
+            "Edge": 0.09679234772920609,
+            "Land": 0.2807938754558563,
+            "Continental": 0.9602500796318054,
+            "Upland": 0.5193086862564087,
+            "Mountain": 0.006052464712411165,
+            "Drainage": 0.06516232341527939,
+            "Ridge": 0.009600244462490082,
+            "Fine": 0.4525909423828125,
+            "Province": 0.2813262939453125,
+            "CoastNoise": 0.6650619506835938,
+            "BaseHeight": 0.016246125102043152,
+            "Craters": 0,
+            "HeightFraction": 0.015316319651901722,
+            "ElevationM": 26037.743408232927,
+            "TemperatureK": 258.62640380859375,
+            "OceanMask": 0,
+            "MacroRelief": 0.41776275634765625,
+            "BasinRelief": 0.5999374389648438,
+            "ChainRelief": 0.5413894653320312
+          }
+        },
+        {
+          "direction": {
+            "X": 1,
+            "Y": 0,
+            "Z": 1
+          },
+          "sample": {
+            "WarpX": 0.6956623792648315,
+            "WarpY": 0.026337841525673866,
+            "WarpZ": 0.7178858518600464,
+            "Edge": 0.10791388154029846,
+            "Land": -0.02944313734769821,
+            "Continental": 0.36636313796043396,
+            "Upland": 0,
+            "Mountain": 0,
+            "Drainage": 0.2976512610912323,
+            "Ridge": 0.006504764314740896,
+            "Fine": 0.5330657958984375,
+            "Province": 0.6746749877929688,
+            "CoastNoise": 0.711822509765625,
+            "BaseHeight": -0.003811475122347474,
+            "Craters": 0,
+            "HeightFraction": -0.002000860869884491,
+            "ElevationM": -3401.4634788036346,
+            "TemperatureK": 338.79669189453125,
+            "OceanMask": 1,
+            "MacroRelief": 0.623382568359375,
+            "BasinRelief": 0.39856719970703125,
+            "ChainRelief": 0.37790679931640625
+          }
+        },
+        {
+          "direction": {
+            "X": -1,
+            "Y": 0,
+            "Z": -1
+          },
+          "sample": {
+            "WarpX": -0.6887814998626709,
+            "WarpY": 0.020322121679782867,
+            "WarpZ": -0.7246840596199036,
+            "Edge": 0.6536048650741577,
+            "Land": -0.3642337918281555,
+            "Continental": 0,
+            "Upland": 0,
+            "Mountain": 0,
+            "Drainage": 0.4203847348690033,
+            "Ridge": 3.300356168911556E-11,
+            "Fine": 0.5168914794921875,
+            "Province": 0.49524688720703125,
+            "CoastNoise": 0.345977783203125,
+            "BaseHeight": -0.016293346881866455,
+            "Craters": 0,
+            "HeightFraction": -0.01796267367899418,
+            "ElevationM": -30536.545254290104,
+            "TemperatureK": 340.39727783203125,
+            "OceanMask": 1,
+            "MacroRelief": 0.39377593994140625,
+            "BasinRelief": 0.5600051879882812,
+            "ChainRelief": 0.295684814453125
+          }
+        },
+        {
+          "direction": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          },
+          "sample": {
+            "WarpX": 0.5865237712860107,
+            "WarpY": 0.565620481967926,
+            "WarpZ": 0.5797095894813538,
+            "Edge": 0.06602537631988525,
+            "Land": 0.4124574363231659,
+            "Continental": 1,
+            "Upland": 0.9011885523796082,
+            "Mountain": 0.02860068716108799,
+            "Drainage": 2.29588731599506E-05,
+            "Ridge": 0.02818056382238865,
+            "Fine": 0.4305267333984375,
+            "Province": 0.422393798828125,
+            "CoastNoise": 0.43618011474609375,
+            "BaseHeight": 0.01791353151202202,
+            "Craters": 0,
+            "HeightFraction": 0.019374344497919083,
+            "ElevationM": 32936.38564646244,
+            "TemperatureK": 294.12884521484375,
+            "OceanMask": 0,
+            "MacroRelief": 0.5726242065429688,
+            "BasinRelief": 0.5370101928710938,
+            "ChainRelief": 0.48162841796875
+          }
+        },
+        {
+          "direction": {
+            "X": 0,
+            "Y": 0,
+            "Z": 1
+          },
+          "sample": {
+            "WarpX": 0.020140115171670914,
+            "WarpY": 0.011657976545393467,
+            "WarpZ": 0.9997292160987854,
+            "Edge": 0.31686535477638245,
+            "Land": 0.09335028380155563,
+            "Continental": 0.6422092914581299,
+            "Upland": 0.026052694767713547,
+            "Mountain": 6.787261668250721E-07,
+            "Drainage": 2.6066504688060377E-07,
+            "Ridge": 4.336158781370614E-06,
+            "Fine": 0.5813369750976562,
+            "Province": 0.49272918701171875,
+            "CoastNoise": 0.7492752075195312,
+            "BaseHeight": 0.0056434753350913525,
+            "Craters": 0,
+            "HeightFraction": 0.005646232049912214,
+            "ElevationM": 9598.594484850764,
+            "TemperatureK": 331.190185546875,
+            "OceanMask": 0,
+            "MacroRelief": 0.5033950805664062,
+            "BasinRelief": 0.48557281494140625,
+            "ChainRelief": 0.37255096435546875
+          }
+        }
+      ]
+    },
+    {
+      "body": {
+        "Id": {
+          "Value": 35
+        },
+        "Seed": 42,
+        "IsGasBody": false,
+        "MassEarth": 1,
+        "GasFraction": 0,
+        "IceFraction": 0.02,
+        "RadiusM": 6000000,
+        "SurfaceTemperatureK": 288,
+        "RotationPeriodHours": 24,
+        "AxialTiltRadians": 0.4,
+        "ClimateLocked": false
+      },
+      "descriptor": {
+        "BodyId": {
+          "Value": 35
+        },
+        "FieldVersion": 2,
+        "Seed": 42,
+        "IsGasBody": false,
+        "RadiusM": 6000000,
+        "SurfaceTemperatureK": 321.08992150262833,
+        "Water": 0.1521472420141869,
+        "Air": 0.23783381080014118,
+        "Geo": 0.2841552644968033,
+        "Age": 0.6697340414393693,
+        "Morph": 0.6247446539346129,
+        "Erosion": 0.5924959451998221,
+        "Volcanic": 0.07956827737265662,
+        "LatitudeCoolingK": 65,
+        "SeasonAmplitudeK": 42,
+        "LapseRateKPerKm": 6.5,
+        "HeatTransport": 0.7,
+        "TidalContrastK": 100,
+        "ClimateTilt": 0.3894183423086505,
+        "ClimateLocked": false,
+        "ContinentRelief": 0.034,
+        "CoastRoughness": 0.19,
+        "MountainRelief": 0.012,
+        "ValleyDepth": 0.004
+      },
+      "samples": [
+        {
+          "direction": {
+            "X": 0,
+            "Y": 1,
+            "Z": 0
+          },
+          "sample": {
+            "WarpX": 0.0007751486264169216,
+            "WarpY": 0.9999727010726929,
+            "WarpZ": 0.007345928344875574,
+            "Edge": 0.1598093956708908,
+            "Land": 0.3866605758666992,
+            "Continental": 1,
+            "Upland": 0.8416461944580078,
+            "Mountain": 0.001675232662819326,
+            "Drainage": 0.0010824252385646105,
+            "Ridge": 0.00105780060403049,
+            "Fine": 0.39166259765625,
+            "Province": 0.4856414794921875,
+            "CoastNoise": 0.2961273193359375,
+            "BaseHeight": 0.017526987940073013,
+            "Craters": 0,
+            "HeightFraction": 0.017387809231877327,
+            "ElevationM": 104326.85539126396,
+            "TemperatureK": 206.89016723632812,
+            "OceanMask": 0,
+            "MacroRelief": 0.5126571655273438,
+            "BasinRelief": 0.40926361083984375,
+            "ChainRelief": 0.3526153564453125
+          }
+        },
+        {
+          "direction": {
+            "X": 0,
+            "Y": -1,
+            "Z": 0
+          },
+          "sample": {
+            "WarpX": -0.009114258922636509,
+            "WarpY": -0.9999385476112366,
+            "WarpZ": -0.00629954319447279,
+            "Edge": 0.09679234772920609,
+            "Land": 0.2807938754558563,
+            "Continental": 0.9602500796318054,
+            "Upland": 0.5193086862564087,
+            "Mountain": 0.006052464712411165,
+            "Drainage": 0.06516232341527939,
+            "Ridge": 0.009600244462490082,
+            "Fine": 0.4525909423828125,
+            "Province": 0.2813262939453125,
+            "CoastNoise": 0.6650619506835938,
+            "BaseHeight": 0.016246125102043152,
+            "Craters": 0,
+            "HeightFraction": 0.015316319651901722,
+            "ElevationM": 91897.91791141033,
+            "TemperatureK": 206.89016723632812,
+            "OceanMask": 0,
+            "MacroRelief": 0.41776275634765625,
+            "BasinRelief": 0.5999374389648438,
+            "ChainRelief": 0.5413894653320312
+          }
+        },
+        {
+          "direction": {
+            "X": 1,
+            "Y": 0,
+            "Z": 1
+          },
+          "sample": {
+            "WarpX": 0.6956623792648315,
+            "WarpY": 0.026337841525673866,
+            "WarpZ": 0.7178858518600464,
+            "Edge": 0.10791388154029846,
+            "Land": -0.02944313734769821,
+            "Continental": 0.36636313796043396,
+            "Upland": 0,
+            "Mountain": 0,
+            "Drainage": 0.2976512610912323,
+            "Ridge": 0.006504764314740896,
+            "Fine": 0.5330657958984375,
+            "Province": 0.6746749877929688,
+            "CoastNoise": 0.711822509765625,
+            "BaseHeight": -0.003811475122347474,
+            "Craters": 0,
+            "HeightFraction": -0.002000860869884491,
+            "ElevationM": -12005.165219306946,
+            "TemperatureK": 334.7481689453125,
+            "OceanMask": 1,
+            "MacroRelief": 0.623382568359375,
+            "BasinRelief": 0.39856719970703125,
+            "ChainRelief": 0.37790679931640625
+          }
+        },
+        {
+          "direction": {
+            "X": -1,
+            "Y": 0,
+            "Z": -1
+          },
+          "sample": {
+            "WarpX": -0.6887814998626709,
+            "WarpY": 0.020322121679782867,
+            "WarpZ": -0.7246840596199036,
+            "Edge": 0.6536048650741577,
+            "Land": -0.3642337918281555,
+            "Continental": 0,
+            "Upland": 0,
+            "Mountain": 0,
+            "Drainage": 0.4203847348690033,
+            "Ridge": 3.300356168911556E-11,
+            "Fine": 0.5168914794921875,
+            "Province": 0.49524688720703125,
+            "CoastNoise": 0.345977783203125,
+            "BaseHeight": -0.016293346881866455,
+            "Craters": 0,
+            "HeightFraction": -0.01796267367899418,
+            "ElevationM": -107776.04207396507,
+            "TemperatureK": 340.39727783203125,
+            "OceanMask": 1,
+            "MacroRelief": 0.39377593994140625,
+            "BasinRelief": 0.5600051879882812,
+            "ChainRelief": 0.295684814453125
+          }
+        },
+        {
+          "direction": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          },
+          "sample": {
+            "WarpX": 0.5865237712860107,
+            "WarpY": 0.565620481967926,
+            "WarpZ": 0.5797095894813538,
+            "Edge": 0.06602537631988525,
+            "Land": 0.4124574363231659,
+            "Continental": 1,
+            "Upland": 0.9011885523796082,
+            "Mountain": 0.02860068716108799,
+            "Drainage": 2.29588731599506E-05,
+            "Ridge": 0.02818056382238865,
+            "Fine": 0.4305267333984375,
+            "Province": 0.422393798828125,
+            "CoastNoise": 0.43618011474609375,
+            "BaseHeight": 0.01791353151202202,
+            "Craters": 0,
+            "HeightFraction": 0.019374344497919083,
+            "ElevationM": 116246.0669875145,
+            "TemperatureK": 241.33718872070312,
+            "OceanMask": 0,
+            "MacroRelief": 0.5726242065429688,
+            "BasinRelief": 0.5370101928710938,
+            "ChainRelief": 0.48162841796875
+          }
+        },
+        {
+          "direction": {
+            "X": 0,
+            "Y": 0,
+            "Z": 1
+          },
+          "sample": {
+            "WarpX": 0.020140115171670914,
+            "WarpY": 0.011657976545393467,
+            "WarpZ": 0.9997292160987854,
+            "Edge": 0.31686535477638245,
+            "Land": 0.09335028380155563,
+            "Continental": 0.6422092914581299,
+            "Upland": 0.026052694767713547,
+            "Mountain": 6.787261668250721E-07,
+            "Drainage": 2.6066504688060377E-07,
+            "Ridge": 4.336158781370614E-06,
+            "Fine": 0.5813369750976562,
+            "Province": 0.49272918701171875,
+            "CoastNoise": 0.7492752075195312,
+            "BaseHeight": 0.0056434753350913525,
+            "Craters": 0,
+            "HeightFraction": 0.005646232049912214,
+            "ElevationM": 33877.392299473286,
+            "TemperatureK": 307.9017028808594,
+            "OceanMask": 0,
+            "MacroRelief": 0.5033950805664062,
+            "BasinRelief": 0.48557281494140625,
+            "ChainRelief": 0.37255096435546875
+          }
+        }
+      ]
+    },
+    {
+      "body": {
+        "Id": {
+          "Value": 35
+        },
+        "Seed": 99999,
+        "IsGasBody": false,
+        "MassEarth": 1,
+        "GasFraction": 0,
+        "IceFraction": 0.02,
+        "RadiusM": 250000,
+        "SurfaceTemperatureK": 288,
+        "RotationPeriodHours": 24,
+        "AxialTiltRadians": 0.4,
+        "ClimateLocked": false
+      },
+      "descriptor": {
+        "BodyId": {
+          "Value": 35
+        },
+        "FieldVersion": 2,
+        "Seed": 99999,
+        "IsGasBody": false,
+        "RadiusM": 250000,
+        "SurfaceTemperatureK": 323.78349091411627,
+        "Water": 0.15768837452475182,
+        "Air": 0.2571938409452108,
+        "Geo": 0.20174367888830602,
+        "Age": 0.681667891331017,
+        "Morph": 0.9837417895905674,
+        "Erosion": 0.6215631373309526,
+        "Volcanic": 0.05409450823135453,
+        "LatitudeCoolingK": 65,
+        "SeasonAmplitudeK": 42,
+        "LapseRateKPerKm": 6.5,
+        "HeatTransport": 0.7,
+        "TidalContrastK": 100,
+        "ClimateTilt": 0.3894183423086505,
+        "ClimateLocked": false,
+        "ContinentRelief": 0.034,
+        "CoastRoughness": 0.19,
+        "MountainRelief": 0.012,
+        "ValleyDepth": 0.004
+      },
+      "samples": [
+        {
+          "direction": {
+            "X": 0,
+            "Y": 1,
+            "Z": 0
+          },
+          "sample": {
+            "WarpX": -0.015303839929401875,
+            "WarpY": 0.9998736381530762,
+            "WarpZ": -0.004303081426769495,
+            "Edge": 0.42729124426841736,
+            "Land": -0.5311329364776611,
+            "Continental": 0,
+            "Upland": 0,
+            "Mountain": 0,
+            "Drainage": 0.12124548107385635,
+            "Ridge": 6.454192202909326E-08,
+            "Fine": 0.5600433349609375,
+            "Province": 0.542205810546875,
+            "CoastNoise": 0.33995819091796875,
+            "BaseHeight": -0.01622944138944149,
+            "Craters": 0,
+            "HeightFraction": -0.015708643943071365,
+            "ElevationM": -3927.1609857678413,
+            "TemperatureK": 284.8700866699219,
+            "OceanMask": 1,
+            "MacroRelief": 0.526519775390625,
+            "BasinRelief": 0.4691314697265625,
+            "ChainRelief": 0.5785140991210938
+          }
+        },
+        {
+          "direction": {
+            "X": 0,
+            "Y": -1,
+            "Z": 0
+          },
+          "sample": {
+            "WarpX": 0.0021891591604799032,
+            "WarpY": -0.9997724294662476,
+            "WarpZ": 0.02122064307332039,
+            "Edge": 0.5093138217926025,
+            "Land": -1.0050437450408936,
+            "Continental": 0,
+            "Upland": 0,
+            "Mountain": 0,
+            "Drainage": 0.00036157603608444333,
+            "Ridge": 3.656569713683666E-09,
+            "Fine": 0.38417816162109375,
+            "Province": 0.43247222900390625,
+            "CoastNoise": 0.38872528076171875,
+            "BaseHeight": -0.016494689509272575,
+            "Craters": 0,
+            "HeightFraction": -0.017620505765080452,
+            "ElevationM": -4405.126441270113,
+            "TemperatureK": 284.93780517578125,
+            "OceanMask": 1,
+            "MacroRelief": 0.42485809326171875,
+            "BasinRelief": 0.5574188232421875,
+            "ChainRelief": 0.43102264404296875
+          }
+        },
+        {
+          "direction": {
+            "X": 1,
+            "Y": 0,
+            "Z": 1
+          },
+          "sample": {
+            "WarpX": 0.6858384609222412,
+            "WarpY": -0.017962057143449783,
+            "WarpZ": 0.727532148361206,
+            "Edge": 0.10440254956483841,
+            "Land": -0.924903929233551,
+            "Continental": 0,
+            "Upland": 0,
+            "Mountain": 0,
+            "Drainage": 0.008451111614704132,
+            "Ridge": 0.005222147796303034,
+            "Fine": 0.6508560180664062,
+            "Province": 0.3722076416015625,
+            "CoastNoise": 0.6476211547851562,
+            "BaseHeight": -0.01609247364103794,
+            "Craters": 0,
+            "HeightFraction": -0.015641342848539352,
+            "ElevationM": -3910.335712134838,
+            "TemperatureK": 342.8577575683594,
+            "OceanMask": 1,
+            "MacroRelief": 0.5381317138671875,
+            "BasinRelief": 0.40715789794921875,
+            "ChainRelief": 0.5582809448242188
+          }
+        },
+        {
+          "direction": {
+            "X": -1,
+            "Y": 0,
+            "Z": -1
+          },
+          "sample": {
+            "WarpX": -0.7108622193336487,
+            "WarpY": 0.009569496847689152,
+            "WarpZ": -0.7032662630081177,
+            "Edge": 0.16482651233673096,
+            "Land": 0.3763678967952728,
+            "Continental": 1,
+            "Upland": 0.8150320649147034,
+            "Mountain": 0.0009698753710836172,
+            "Drainage": 0.1861104816198349,
+            "Ridge": 0.0006300663808360696,
+            "Fine": 0.6113052368164062,
+            "Province": 0.5049057006835938,
+            "CoastNoise": 0.4502716064453125,
+            "BaseHeight": 0.01748238503932953,
+            "Craters": 0,
+            "HeightFraction": 0.014997931197285652,
+            "ElevationM": 3749.482799321413,
+            "TemperatureK": 339.2953796386719,
+            "OceanMask": 0,
+            "MacroRelief": 0.3709259033203125,
+            "BasinRelief": 0.459197998046875,
+            "ChainRelief": 0.387481689453125
+          }
+        },
+        {
+          "direction": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          },
+          "sample": {
+            "WarpX": 0.5838415026664734,
+            "WarpY": 0.5703818798065186,
+            "WarpZ": 0.5777487754821777,
+            "Edge": 0.3298855125904083,
+            "Land": -0.9698176980018616,
+            "Continental": 0,
+            "Upland": 0,
+            "Mountain": 0,
+            "Drainage": 0.023341994732618332,
+            "Ridge": 1.9518163298926083E-06,
+            "Fine": 0.431304931640625,
+            "Province": 0.41364288330078125,
+            "CoastNoise": 0.5288925170898438,
+            "BaseHeight": -0.016423610970377922,
+            "Craters": 0,
+            "HeightFraction": -0.015035736374557018,
+            "ElevationM": -3758.9340936392546,
+            "TemperatureK": 323.4097900390625,
+            "OceanMask": 1,
+            "MacroRelief": 0.5906982421875,
+            "BasinRelief": 0.4380340576171875,
+            "ChainRelief": 0.45217132568359375
+          }
+        },
+        {
+          "direction": {
+            "X": 0,
+            "Y": 0,
+            "Z": 1
+          },
+          "sample": {
+            "WarpX": -0.004032619763165712,
+            "WarpY": 0.01510773878544569,
+            "WarpZ": 0.9998778104782104,
+            "Edge": 0.7855049967765808,
+            "Land": -0.3056428134441376,
+            "Continental": 0,
+            "Upland": 0,
+            "Mountain": 0,
+            "Drainage": 0.3814089000225067,
+            "Ridge": 2.316767925506641E-13,
+            "Fine": 0.37282562255859375,
+            "Province": 0.5716629028320312,
+            "CoastNoise": 0.30641937255859375,
+            "BaseHeight": -0.016511812806129456,
+            "Craters": 0,
+            "HeightFraction": -0.01659104786813259,
+            "ElevationM": -4147.761967033148,
+            "TemperatureK": 342.9164123535156,
+            "OceanMask": 1,
+            "MacroRelief": 0.5333023071289062,
+            "BasinRelief": 0.32813262939453125,
+            "ChainRelief": 0.47965240478515625
+          }
+        }
+      ]
+    },
+    {
+      "body": {
+        "Id": {
+          "Value": 35
+        },
+        "Seed": 99999,
+        "IsGasBody": false,
+        "MassEarth": 1,
+        "GasFraction": 0,
+        "IceFraction": 0.02,
+        "RadiusM": 1700000,
+        "SurfaceTemperatureK": 288,
+        "RotationPeriodHours": 24,
+        "AxialTiltRadians": 0.4,
+        "ClimateLocked": false
+      },
+      "descriptor": {
+        "BodyId": {
+          "Value": 35
+        },
+        "FieldVersion": 2,
+        "Seed": 99999,
+        "IsGasBody": false,
+        "RadiusM": 1700000,
+        "SurfaceTemperatureK": 323.78349091411627,
+        "Water": 0.15768837452475182,
+        "Air": 0.2571938409452108,
+        "Geo": 0.20174367888830602,
+        "Age": 0.681667891331017,
+        "Morph": 0.9837417895905674,
+        "Erosion": 0.6215631373309526,
+        "Volcanic": 0.05409450823135453,
+        "LatitudeCoolingK": 65,
+        "SeasonAmplitudeK": 42,
+        "LapseRateKPerKm": 6.5,
+        "HeatTransport": 0.7,
+        "TidalContrastK": 100,
+        "ClimateTilt": 0.3894183423086505,
+        "ClimateLocked": false,
+        "ContinentRelief": 0.034,
+        "CoastRoughness": 0.19,
+        "MountainRelief": 0.012,
+        "ValleyDepth": 0.004
+      },
+      "samples": [
+        {
+          "direction": {
+            "X": 0,
+            "Y": 1,
+            "Z": 0
+          },
+          "sample": {
+            "WarpX": -0.015303839929401875,
+            "WarpY": 0.9998736381530762,
+            "WarpZ": -0.004303081426769495,
+            "Edge": 0.42729124426841736,
+            "Land": -0.5311329364776611,
+            "Continental": 0,
+            "Upland": 0,
+            "Mountain": 0,
+            "Drainage": 0.12124548107385635,
+            "Ridge": 6.454192202909326E-08,
+            "Fine": 0.5600433349609375,
+            "Province": 0.542205810546875,
+            "CoastNoise": 0.33995819091796875,
+            "BaseHeight": -0.01622944138944149,
+            "Craters": 0,
+            "HeightFraction": -0.015708643943071365,
+            "ElevationM": -26704.69470322132,
+            "TemperatureK": 284.4774169921875,
+            "OceanMask": 1,
+            "MacroRelief": 0.526519775390625,
+            "BasinRelief": 0.4691314697265625,
+            "ChainRelief": 0.5785140991210938
+          }
+        },
+        {
+          "direction": {
+            "X": 0,
+            "Y": -1,
+            "Z": 0
+          },
+          "sample": {
+            "WarpX": 0.0021891591604799032,
+            "WarpY": -0.9997724294662476,
+            "WarpZ": 0.02122064307332039,
+            "Edge": 0.5093138217926025,
+            "Land": -1.0050437450408936,
+            "Continental": 0,
+            "Upland": 0,
+            "Mountain": 0,
+            "Drainage": 0.00036157603608444333,
+            "Ridge": 3.656569713683666E-09,
+            "Fine": 0.38417816162109375,
+            "Province": 0.43247222900390625,
+            "CoastNoise": 0.38872528076171875,
+            "BaseHeight": -0.016494689509272575,
+            "Craters": 0,
+            "HeightFraction": -0.017620505765080452,
+            "ElevationM": -29954.85980063677,
+            "TemperatureK": 284.93780517578125,
+            "OceanMask": 1,
+            "MacroRelief": 0.42485809326171875,
+            "BasinRelief": 0.5574188232421875,
+            "ChainRelief": 0.43102264404296875
+          }
+        },
+        {
+          "direction": {
+            "X": 1,
+            "Y": 0,
+            "Z": 1
+          },
+          "sample": {
+            "WarpX": 0.6858384609222412,
+            "WarpY": -0.017962057143449783,
+            "WarpZ": 0.727532148361206,
+            "Edge": 0.10440254956483841,
+            "Land": -0.924903929233551,
+            "Continental": 0,
+            "Upland": 0,
+            "Mountain": 0,
+            "Drainage": 0.008451111614704132,
+            "Ridge": 0.005222147796303034,
+            "Fine": 0.6508560180664062,
+            "Province": 0.3722076416015625,
+            "CoastNoise": 0.6476211547851562,
+            "BaseHeight": -0.01609247364103794,
+            "Craters": 0,
+            "HeightFraction": -0.015641342848539352,
+            "ElevationM": -26590.2828425169,
+            "TemperatureK": 342.5176086425781,
+            "OceanMask": 1,
+            "MacroRelief": 0.5381317138671875,
+            "BasinRelief": 0.40715789794921875,
+            "ChainRelief": 0.5582809448242188
+          }
+        },
+        {
+          "direction": {
+            "X": -1,
+            "Y": 0,
+            "Z": -1
+          },
+          "sample": {
+            "WarpX": -0.7108622193336487,
+            "WarpY": 0.009569496847689152,
+            "WarpZ": -0.7032662630081177,
+            "Edge": 0.16482651233673096,
+            "Land": 0.3763678967952728,
+            "Continental": 1,
+            "Upland": 0.8150320649147034,
+            "Mountain": 0.0009698753710836172,
+            "Drainage": 0.1861104816198349,
+            "Ridge": 0.0006300663808360696,
+            "Fine": 0.6113052368164062,
+            "Province": 0.5049057006835938,
+            "CoastNoise": 0.4502716064453125,
+            "BaseHeight": 0.01748238503932953,
+            "Craters": 0,
+            "HeightFraction": 0.014997931197285652,
+            "ElevationM": 25496.48303538561,
+            "TemperatureK": 318.29339599609375,
+            "OceanMask": 0,
+            "MacroRelief": 0.3709259033203125,
+            "BasinRelief": 0.459197998046875,
+            "ChainRelief": 0.387481689453125
+          }
+        },
+        {
+          "direction": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          },
+          "sample": {
+            "WarpX": 0.5838415026664734,
+            "WarpY": 0.5703818798065186,
+            "WarpZ": 0.5777487754821777,
+            "Edge": 0.3298855125904083,
+            "Land": -0.9698176980018616,
+            "Continental": 0,
+            "Upland": 0,
+            "Mountain": 0,
+            "Drainage": 0.023341994732618332,
+            "Ridge": 1.9518163298926083E-06,
+            "Fine": 0.431304931640625,
+            "Province": 0.41364288330078125,
+            "CoastNoise": 0.5288925170898438,
+            "BaseHeight": -0.016423610970377922,
+            "Craters": 0,
+            "HeightFraction": -0.015035736374557018,
+            "ElevationM": -25560.75183674693,
+            "TemperatureK": 322.36334228515625,
+            "OceanMask": 1,
+            "MacroRelief": 0.5906982421875,
+            "BasinRelief": 0.4380340576171875,
+            "ChainRelief": 0.45217132568359375
+          }
+        },
+        {
+          "direction": {
+            "X": 0,
+            "Y": 0,
+            "Z": 1
+          },
+          "sample": {
+            "WarpX": -0.004032619763165712,
+            "WarpY": 0.01510773878544569,
+            "WarpZ": 0.9998778104782104,
+            "Edge": 0.7855049967765808,
+            "Land": -0.3056428134441376,
+            "Continental": 0,
+            "Upland": 0,
+            "Mountain": 0,
+            "Drainage": 0.3814089000225067,
+            "Ridge": 2.316767925506641E-13,
+            "Fine": 0.37282562255859375,
+            "Province": 0.5716629028320312,
+            "CoastNoise": 0.30641937255859375,
+            "BaseHeight": -0.016511812806129456,
+            "Craters": 0,
+            "HeightFraction": -0.01659104786813259,
+            "ElevationM": -28204.781375825405,
+            "TemperatureK": 342.9164123535156,
+            "OceanMask": 1,
+            "MacroRelief": 0.5333023071289062,
+            "BasinRelief": 0.32813262939453125,
+            "ChainRelief": 0.47965240478515625
+          }
+        }
+      ]
+    },
+    {
+      "body": {
+        "Id": {
+          "Value": 35
+        },
+        "Seed": 99999,
+        "IsGasBody": false,
+        "MassEarth": 1,
+        "GasFraction": 0,
+        "IceFraction": 0.02,
+        "RadiusM": 6000000,
+        "SurfaceTemperatureK": 288,
+        "RotationPeriodHours": 24,
+        "AxialTiltRadians": 0.4,
+        "ClimateLocked": false
+      },
+      "descriptor": {
+        "BodyId": {
+          "Value": 35
+        },
+        "FieldVersion": 2,
+        "Seed": 99999,
+        "IsGasBody": false,
+        "RadiusM": 6000000,
+        "SurfaceTemperatureK": 323.78349091411627,
+        "Water": 0.15768837452475182,
+        "Air": 0.2571938409452108,
+        "Geo": 0.20174367888830602,
+        "Age": 0.681667891331017,
+        "Morph": 0.9837417895905674,
+        "Erosion": 0.6215631373309526,
+        "Volcanic": 0.05409450823135453,
+        "LatitudeCoolingK": 65,
+        "SeasonAmplitudeK": 42,
+        "LapseRateKPerKm": 6.5,
+        "HeatTransport": 0.7,
+        "TidalContrastK": 100,
+        "ClimateTilt": 0.3894183423086505,
+        "ClimateLocked": false,
+        "ContinentRelief": 0.034,
+        "CoastRoughness": 0.19,
+        "MountainRelief": 0.012,
+        "ValleyDepth": 0.004
+      },
+      "samples": [
+        {
+          "direction": {
+            "X": 0,
+            "Y": 1,
+            "Z": 0
+          },
+          "sample": {
+            "WarpX": -0.015303839929401875,
+            "WarpY": 0.9998736381530762,
+            "WarpZ": -0.004303081426769495,
+            "Edge": 0.42729124426841736,
+            "Land": -0.5311329364776611,
+            "Continental": 0,
+            "Upland": 0,
+            "Mountain": 0,
+            "Drainage": 0.12124548107385635,
+            "Ridge": 6.454192202909326E-08,
+            "Fine": 0.5600433349609375,
+            "Province": 0.542205810546875,
+            "CoastNoise": 0.33995819091796875,
+            "BaseHeight": -0.01622944138944149,
+            "Craters": 0,
+            "HeightFraction": -0.015708643943071365,
+            "ElevationM": -94251.86365842819,
+            "TemperatureK": 283.31292724609375,
+            "OceanMask": 1,
+            "MacroRelief": 0.526519775390625,
+            "BasinRelief": 0.4691314697265625,
+            "ChainRelief": 0.5785140991210938
+          }
+        },
+        {
+          "direction": {
+            "X": 0,
+            "Y": -1,
+            "Z": 0
+          },
+          "sample": {
+            "WarpX": 0.0021891591604799032,
+            "WarpY": -0.9997724294662476,
+            "WarpZ": 0.02122064307332039,
+            "Edge": 0.5093138217926025,
+            "Land": -1.0050437450408936,
+            "Continental": 0,
+            "Upland": 0,
+            "Mountain": 0,
+            "Drainage": 0.00036157603608444333,
+            "Ridge": 3.656569713683666E-09,
+            "Fine": 0.38417816162109375,
+            "Province": 0.43247222900390625,
+            "CoastNoise": 0.38872528076171875,
+            "BaseHeight": -0.016494689509272575,
+            "Craters": 0,
+            "HeightFraction": -0.017620505765080452,
+            "ElevationM": -105723.03459048271,
+            "TemperatureK": 284.93780517578125,
+            "OceanMask": 1,
+            "MacroRelief": 0.42485809326171875,
+            "BasinRelief": 0.5574188232421875,
+            "ChainRelief": 0.43102264404296875
+          }
+        },
+        {
+          "direction": {
+            "X": 1,
+            "Y": 0,
+            "Z": 1
+          },
+          "sample": {
+            "WarpX": 0.6858384609222412,
+            "WarpY": -0.017962057143449783,
+            "WarpZ": 0.727532148361206,
+            "Edge": 0.10440254956483841,
+            "Land": -0.924903929233551,
+            "Continental": 0,
+            "Upland": 0,
+            "Mountain": 0,
+            "Drainage": 0.008451111614704132,
+            "Ridge": 0.005222147796303034,
+            "Fine": 0.6508560180664062,
+            "Province": 0.3722076416015625,
+            "CoastNoise": 0.6476211547851562,
+            "BaseHeight": -0.01609247364103794,
+            "Craters": 0,
+            "HeightFraction": -0.015641342848539352,
+            "ElevationM": -93848.05709123611,
+            "TemperatureK": 341.5088806152344,
+            "OceanMask": 1,
+            "MacroRelief": 0.5381317138671875,
+            "BasinRelief": 0.40715789794921875,
+            "ChainRelief": 0.5582809448242188
+          }
+        },
+        {
+          "direction": {
+            "X": -1,
+            "Y": 0,
+            "Z": -1
+          },
+          "sample": {
+            "WarpX": -0.7108622193336487,
+            "WarpY": 0.009569496847689152,
+            "WarpZ": -0.7032662630081177,
+            "Edge": 0.16482651233673096,
+            "Land": 0.3763678967952728,
+            "Continental": 1,
+            "Upland": 0.8150320649147034,
+            "Mountain": 0.0009698753710836172,
+            "Drainage": 0.1861104816198349,
+            "Ridge": 0.0006300663808360696,
+            "Fine": 0.6113052368164062,
+            "Province": 0.5049057006835938,
+            "CoastNoise": 0.4502716064453125,
+            "BaseHeight": 0.01748238503932953,
+            "Craters": 0,
+            "HeightFraction": 0.014997931197285652,
+            "ElevationM": 89987.58718371391,
+            "TemperatureK": 267.9164123535156,
+            "OceanMask": 0,
+            "MacroRelief": 0.3709259033203125,
+            "BasinRelief": 0.459197998046875,
+            "ChainRelief": 0.387481689453125
+          }
+        },
+        {
+          "direction": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          },
+          "sample": {
+            "WarpX": 0.5838415026664734,
+            "WarpY": 0.5703818798065186,
+            "WarpZ": 0.5777487754821777,
+            "Edge": 0.3298855125904083,
+            "Land": -0.9698176980018616,
+            "Continental": 0,
+            "Upland": 0,
+            "Mountain": 0,
+            "Drainage": 0.023341994732618332,
+            "Ridge": 1.9518163298926083E-06,
+            "Fine": 0.431304931640625,
+            "Province": 0.41364288330078125,
+            "CoastNoise": 0.5288925170898438,
+            "BaseHeight": -0.016423610970377922,
+            "Craters": 0,
+            "HeightFraction": -0.015035736374557018,
+            "ElevationM": -90214.41824734211,
+            "TemperatureK": 319.2600402832031,
+            "OceanMask": 1,
+            "MacroRelief": 0.5906982421875,
+            "BasinRelief": 0.4380340576171875,
+            "ChainRelief": 0.45217132568359375
+          }
+        },
+        {
+          "direction": {
+            "X": 0,
+            "Y": 0,
+            "Z": 1
+          },
+          "sample": {
+            "WarpX": -0.004032619763165712,
+            "WarpY": 0.01510773878544569,
+            "WarpZ": 0.9998778104782104,
+            "Edge": 0.7855049967765808,
+            "Land": -0.3056428134441376,
+            "Continental": 0,
+            "Upland": 0,
+            "Mountain": 0,
+            "Drainage": 0.3814089000225067,
+            "Ridge": 2.316767925506641E-13,
+            "Fine": 0.37282562255859375,
+            "Province": 0.5716629028320312,
+            "CoastNoise": 0.30641937255859375,
+            "BaseHeight": -0.016511812806129456,
+            "Craters": 0,
+            "HeightFraction": -0.01659104786813259,
+            "ElevationM": -99546.28720879555,
+            "TemperatureK": 342.9164123535156,
+            "OceanMask": 1,
+            "MacroRelief": 0.5333023071289062,
+            "BasinRelief": 0.32813262939453125,
+            "ChainRelief": 0.47965240478515625
+          }
+        }
+      ]
+    },
+    {
+      "body": {
+        "Id": {
+          "Value": 35
+        },
+        "Seed": 100000,
+        "IsGasBody": false,
+        "MassEarth": 1,
+        "GasFraction": 0,
+        "IceFraction": 0.02,
+        "RadiusM": 250000,
+        "SurfaceTemperatureK": 288,
+        "RotationPeriodHours": 24,
+        "AxialTiltRadians": 0.4,
+        "ClimateLocked": false
+      },
+      "descriptor": {
+        "BodyId": {
+          "Value": 35
+        },
+        "FieldVersion": 2,
+        "Seed": 0,
+        "IsGasBody": false,
+        "RadiusM": 250000,
+        "SurfaceTemperatureK": 330.4957474028041,
+        "Water": 0.150059666917625,
+        "Air": 0.30543818445765436,
+        "Geo": 0.07366854270609716,
+        "Age": 0.47198858694173396,
+        "Morph": 0.7099637731444091,
+        "Erosion": 0.6339737964897081,
+        "Volcanic": 0.03306083571866325,
+        "LatitudeCoolingK": 65,
+        "SeasonAmplitudeK": 42,
+        "LapseRateKPerKm": 6.5,
+        "HeatTransport": 0.7,
+        "TidalContrastK": 100,
+        "ClimateTilt": 0.3894183423086505,
+        "ClimateLocked": false,
+        "ContinentRelief": 0.034,
+        "CoastRoughness": 0.19,
+        "MountainRelief": 0.012,
+        "ValleyDepth": 0.004
+      },
+      "samples": [
+        {
+          "direction": {
+            "X": 0,
+            "Y": 1,
+            "Z": 0
+          },
+          "sample": {
+            "WarpX": -0.0010061808861792088,
+            "WarpY": 0.9996915459632874,
+            "WarpZ": -0.024815870448946953,
+            "Edge": 0.17431309819221497,
+            "Land": -0.41919657588005066,
+            "Continental": 0,
+            "Upland": 0,
+            "Mountain": 0,
+            "Drainage": 1.7912765542860143E-05,
+            "Ridge": 0.00016507052350789309,
+            "Fine": 0.36684417724609375,
+            "Province": 0.5456695556640625,
+            "CoastNoise": 0.44684600830078125,
+            "BaseHeight": -0.01651686802506447,
+            "Craters": 0,
+            "HeightFraction": -0.014659234322607517,
+            "ElevationM": -3664.8085806518793,
+            "TemperatureK": 292.2910461425781,
+            "OceanMask": 1,
+            "MacroRelief": 0.6240921020507812,
+            "BasinRelief": 0.403778076171875,
+            "ChainRelief": 0.400726318359375
+          }
+        },
+        {
+          "direction": {
+            "X": 0,
+            "Y": -1,
+            "Z": 0
+          },
+          "sample": {
+            "WarpX": 0.01368590909987688,
+            "WarpY": -0.9996253252029419,
+            "WarpZ": -0.023709189146757126,
+            "Edge": 0.36497020721435547,
+            "Land": -0.3998183012008667,
+            "Continental": 0,
+            "Upland": 0,
+            "Mountain": 0,
+            "Drainage": 0.09792391210794449,
+            "Ridge": 2.0874828976502613E-07,
+            "Fine": 0.5026397705078125,
+            "Province": 0.40288543701171875,
+            "CoastNoise": 0.51519775390625,
+            "BaseHeight": -0.01631609909236431,
+            "Craters": 0,
+            "HeightFraction": -0.016162142157554626,
+            "ElevationM": -4040.5355393886566,
+            "TemperatureK": 292.51251220703125,
+            "OceanMask": 1,
+            "MacroRelief": 0.53765869140625,
+            "BasinRelief": 0.3515625,
+            "ChainRelief": 0.5606842041015625
+          }
+        },
+        {
+          "direction": {
+            "X": 1,
+            "Y": 0,
+            "Z": 1
+          },
+          "sample": {
+            "WarpX": 0.7211139798164368,
+            "WarpY": 0.002535478211939335,
+            "WarpZ": 0.6928118467330933,
+            "Edge": 0.13300596177577972,
+            "Land": 0.7221409678459167,
+            "Continental": 1,
+            "Upland": 1,
+            "Mountain": 0.001110535697080195,
+            "Drainage": 0.0015495489351451397,
+            "Ridge": 0.0007007299573160708,
+            "Fine": 0.3544769287109375,
+            "Province": 0.42833709716796875,
+            "CoastNoise": 0.48435211181640625,
+            "BaseHeight": 0.01747424714267254,
+            "Craters": 0,
+            "HeightFraction": 0.020770354196429253,
+            "ElevationM": 5192.588549107313,
+            "TemperatureK": 345.0892333984375,
+            "OceanMask": 0,
+            "MacroRelief": 0.6500625610351562,
+            "BasinRelief": 0.6309814453125,
+            "ChainRelief": 0.5993804931640625
+          }
+        },
+        {
+          "direction": {
+            "X": -1,
+            "Y": 0,
+            "Z": -1
+          },
+          "sample": {
+            "WarpX": -0.7068500518798828,
+            "WarpY": -0.030374402180314064,
+            "WarpZ": -0.7067110538482666,
+            "Edge": 0.10237957537174225,
+            "Land": 0.17515414953231812,
+            "Continental": 0.808620035648346,
+            "Upland": 0.18902704119682312,
+            "Mountain": 0.0005843968829140067,
+            "Drainage": 0.9739397168159485,
+            "Ridge": 0.002046826994046569,
+            "Fine": 0.6389312744140625,
+            "Province": 0.6987457275390625,
+            "CoastNoise": 0.47955322265625,
+            "BaseHeight": 0.010918639600276947,
+            "Craters": 0,
+            "HeightFraction": 0.009828921407461166,
+            "ElevationM": 2457.2303518652916,
+            "TemperatureK": 346.79608154296875,
+            "OceanMask": 0,
+            "MacroRelief": 0.43518829345703125,
+            "BasinRelief": 0.5196762084960938,
+            "ChainRelief": 0.4150848388671875
+          }
+        },
+        {
+          "direction": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          },
+          "sample": {
+            "WarpX": 0.5574935078620911,
+            "WarpY": 0.6134247183799744,
+            "WarpZ": 0.5593845248222351,
+            "Edge": 0.0926591157913208,
+            "Land": -0.5334984660148621,
+            "Continental": 0,
+            "Upland": 0,
+            "Mountain": 0,
+            "Drainage": 0.003260573372244835,
+            "Ridge": 0.0028763057198375463,
+            "Fine": 0.5311660766601562,
+            "Province": 0.5996780395507812,
+            "CoastNoise": 0.5365676879882812,
+            "BaseHeight": -0.016273923218250275,
+            "Craters": 0,
+            "HeightFraction": -0.013459308072924614,
+            "ElevationM": -3364.8270182311535,
+            "TemperatureK": 329.94097900390625,
+            "OceanMask": 1,
+            "MacroRelief": 0.604034423828125,
+            "BasinRelief": 0.7369155883789062,
+            "ChainRelief": 0.503204345703125
+          }
+        },
+        {
+          "direction": {
+            "X": 0,
+            "Y": 0,
+            "Z": 1
+          },
+          "sample": {
+            "WarpX": 0.014756828546524048,
+            "WarpY": 0.007746559102088213,
+            "WarpZ": 0.9998611211776733,
+            "Edge": 0.2420518696308136,
+            "Land": -0.4382825195789337,
+            "Continental": 0,
+            "Upland": 0,
+            "Mountain": 0,
+            "Drainage": 0.16640180349349976,
+            "Ridge": 1.541769779578317E-05,
+            "Fine": 0.4824371337890625,
+            "Province": 0.3638916015625,
+            "CoastNoise": 0.4849853515625,
+            "BaseHeight": -0.01634596660733223,
+            "Craters": 0,
+            "HeightFraction": -0.013071790337562561,
+            "ElevationM": -3267.9475843906403,
+            "TemperatureK": 348.7684326171875,
+            "OceanMask": 1,
+            "MacroRelief": 0.6768798828125,
+            "BasinRelief": 0.5231170654296875,
+            "ChainRelief": 0.47246551513671875
+          }
+        }
+      ]
+    },
+    {
+      "body": {
+        "Id": {
+          "Value": 35
+        },
+        "Seed": 100000,
+        "IsGasBody": false,
+        "MassEarth": 1,
+        "GasFraction": 0,
+        "IceFraction": 0.02,
+        "RadiusM": 1700000,
+        "SurfaceTemperatureK": 288,
+        "RotationPeriodHours": 24,
+        "AxialTiltRadians": 0.4,
+        "ClimateLocked": false
+      },
+      "descriptor": {
+        "BodyId": {
+          "Value": 35
+        },
+        "FieldVersion": 2,
+        "Seed": 0,
+        "IsGasBody": false,
+        "RadiusM": 1700000,
+        "SurfaceTemperatureK": 330.4957474028041,
+        "Water": 0.150059666917625,
+        "Air": 0.30543818445765436,
+        "Geo": 0.07366854270609716,
+        "Age": 0.47198858694173396,
+        "Morph": 0.7099637731444091,
+        "Erosion": 0.6339737964897081,
+        "Volcanic": 0.03306083571866325,
+        "LatitudeCoolingK": 65,
+        "SeasonAmplitudeK": 42,
+        "LapseRateKPerKm": 6.5,
+        "HeatTransport": 0.7,
+        "TidalContrastK": 100,
+        "ClimateTilt": 0.3894183423086505,
+        "ClimateLocked": false,
+        "ContinentRelief": 0.034,
+        "CoastRoughness": 0.19,
+        "MountainRelief": 0.012,
+        "ValleyDepth": 0.004
+      },
+      "samples": [
+        {
+          "direction": {
+            "X": 0,
+            "Y": 1,
+            "Z": 0
+          },
+          "sample": {
+            "WarpX": -0.0010061808861792088,
+            "WarpY": 0.9996915459632874,
+            "WarpZ": -0.024815870448946953,
+            "Edge": 0.17431309819221497,
+            "Land": -0.41919657588005066,
+            "Continental": 0,
+            "Upland": 0,
+            "Mountain": 0,
+            "Drainage": 1.7912765542860143E-05,
+            "Ridge": 0.00016507052350789309,
+            "Fine": 0.36684417724609375,
+            "Province": 0.5456695556640625,
+            "CoastNoise": 0.44684600830078125,
+            "BaseHeight": -0.01651686802506447,
+            "Craters": 0,
+            "HeightFraction": -0.014659234322607517,
+            "ElevationM": -24920.69834843278,
+            "TemperatureK": 290.890380859375,
+            "OceanMask": 1,
+            "MacroRelief": 0.6240921020507812,
+            "BasinRelief": 0.403778076171875,
+            "ChainRelief": 0.400726318359375
+          }
+        },
+        {
+          "direction": {
+            "X": 0,
+            "Y": -1,
+            "Z": 0
+          },
+          "sample": {
+            "WarpX": 0.01368590909987688,
+            "WarpY": -0.9996253252029419,
+            "WarpZ": -0.023709189146757126,
+            "Edge": 0.36497020721435547,
+            "Land": -0.3998183012008667,
+            "Continental": 0,
+            "Upland": 0,
+            "Mountain": 0,
+            "Drainage": 0.09792391210794449,
+            "Ridge": 2.0874828976502613E-07,
+            "Fine": 0.5026397705078125,
+            "Province": 0.40288543701171875,
+            "CoastNoise": 0.51519775390625,
+            "BaseHeight": -0.01631609909236431,
+            "Craters": 0,
+            "HeightFraction": -0.016162142157554626,
+            "ElevationM": -27475.641667842865,
+            "TemperatureK": 292.39642333984375,
+            "OceanMask": 1,
+            "MacroRelief": 0.53765869140625,
+            "BasinRelief": 0.3515625,
+            "ChainRelief": 0.5606842041015625
+          }
+        },
+        {
+          "direction": {
+            "X": 1,
+            "Y": 0,
+            "Z": 1
+          },
+          "sample": {
+            "WarpX": 0.7211139798164368,
+            "WarpY": 0.002535478211939335,
+            "WarpZ": 0.6928118467330933,
+            "Edge": 0.13300596177577972,
+            "Land": 0.7221409678459167,
+            "Continental": 1,
+            "Upland": 1,
+            "Mountain": 0.001110535697080195,
+            "Drainage": 0.0015495489351451397,
+            "Ridge": 0.0007007299573160708,
+            "Fine": 0.3544769287109375,
+            "Province": 0.42833709716796875,
+            "CoastNoise": 0.48435211181640625,
+            "BaseHeight": 0.01747424714267254,
+            "Craters": 0,
+            "HeightFraction": 0.020770354196429253,
+            "ElevationM": 35309.60213392973,
+            "TemperatureK": 321.28125,
+            "OceanMask": 0,
+            "MacroRelief": 0.6500625610351562,
+            "BasinRelief": 0.6309814453125,
+            "ChainRelief": 0.5993804931640625
+          }
+        },
+        {
+          "direction": {
+            "X": -1,
+            "Y": 0,
+            "Z": -1
+          },
+          "sample": {
+            "WarpX": -0.7068500518798828,
+            "WarpY": -0.030374402180314064,
+            "WarpZ": -0.7067110538482666,
+            "Edge": 0.10237957537174225,
+            "Land": 0.17515414953231812,
+            "Continental": 0.808620035648346,
+            "Upland": 0.18902704119682312,
+            "Mountain": 0.0005843968829140067,
+            "Drainage": 0.9739397168159485,
+            "Ridge": 0.002046826994046569,
+            "Fine": 0.6389312744140625,
+            "Province": 0.6987457275390625,
+            "CoastNoise": 0.47955322265625,
+            "BaseHeight": 0.010918639600276947,
+            "Craters": 0,
+            "HeightFraction": 0.009828921407461166,
+            "ElevationM": 16709.166392683983,
+            "TemperatureK": 332.8877258300781,
+            "OceanMask": 0,
+            "MacroRelief": 0.43518829345703125,
+            "BasinRelief": 0.5196762084960938,
+            "ChainRelief": 0.4150848388671875
+          }
+        },
+        {
+          "direction": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          },
+          "sample": {
+            "WarpX": 0.5574935078620911,
+            "WarpY": 0.6134247183799744,
+            "WarpZ": 0.5593845248222351,
+            "Edge": 0.0926591157913208,
+            "Land": -0.5334984660148621,
+            "Continental": 0,
+            "Upland": 0,
+            "Mountain": 0,
+            "Drainage": 0.003260573372244835,
+            "Ridge": 0.0028763057198375463,
+            "Fine": 0.5311660766601562,
+            "Province": 0.5996780395507812,
+            "CoastNoise": 0.5365676879882812,
+            "BaseHeight": -0.016273923218250275,
+            "Craters": 0,
+            "HeightFraction": -0.013459308072924614,
+            "ElevationM": -22880.823723971844,
+            "TemperatureK": 327.8187561035156,
+            "OceanMask": 1,
+            "MacroRelief": 0.604034423828125,
+            "BasinRelief": 0.7369155883789062,
+            "ChainRelief": 0.503204345703125
+          }
+        },
+        {
+          "direction": {
+            "X": 0,
+            "Y": 0,
+            "Z": 1
+          },
+          "sample": {
+            "WarpX": 0.014756828546524048,
+            "WarpY": 0.007746559102088213,
+            "WarpZ": 0.9998611211776733,
+            "Edge": 0.2420518696308136,
+            "Land": -0.4382825195789337,
+            "Continental": 0,
+            "Upland": 0,
+            "Mountain": 0,
+            "Drainage": 0.16640180349349976,
+            "Ridge": 1.541769779578317E-05,
+            "Fine": 0.4824371337890625,
+            "Province": 0.3638916015625,
+            "CoastNoise": 0.4849853515625,
+            "BaseHeight": -0.01634596660733223,
+            "Craters": 0,
+            "HeightFraction": -0.013071790337562561,
+            "ElevationM": -22222.043573856354,
+            "TemperatureK": 346.2996826171875,
+            "OceanMask": 1,
+            "MacroRelief": 0.6768798828125,
+            "BasinRelief": 0.5231170654296875,
+            "ChainRelief": 0.47246551513671875
+          }
+        }
+      ]
+    },
+    {
+      "body": {
+        "Id": {
+          "Value": 35
+        },
+        "Seed": 100000,
+        "IsGasBody": false,
+        "MassEarth": 1,
+        "GasFraction": 0,
+        "IceFraction": 0.02,
+        "RadiusM": 6000000,
+        "SurfaceTemperatureK": 288,
+        "RotationPeriodHours": 24,
+        "AxialTiltRadians": 0.4,
+        "ClimateLocked": false
+      },
+      "descriptor": {
+        "BodyId": {
+          "Value": 35
+        },
+        "FieldVersion": 2,
+        "Seed": 0,
+        "IsGasBody": false,
+        "RadiusM": 6000000,
+        "SurfaceTemperatureK": 330.4957474028041,
+        "Water": 0.150059666917625,
+        "Air": 0.30543818445765436,
+        "Geo": 0.07366854270609716,
+        "Age": 0.47198858694173396,
+        "Morph": 0.7099637731444091,
+        "Erosion": 0.6339737964897081,
+        "Volcanic": 0.03306083571866325,
+        "LatitudeCoolingK": 65,
+        "SeasonAmplitudeK": 42,
+        "LapseRateKPerKm": 6.5,
+        "HeatTransport": 0.7,
+        "TidalContrastK": 100,
+        "ClimateTilt": 0.3894183423086505,
+        "ClimateLocked": false,
+        "ContinentRelief": 0.034,
+        "CoastRoughness": 0.19,
+        "MountainRelief": 0.012,
+        "ValleyDepth": 0.004
+      },
+      "samples": [
+        {
+          "direction": {
+            "X": 0,
+            "Y": 1,
+            "Z": 0
+          },
+          "sample": {
+            "WarpX": -0.0010061808861792088,
+            "WarpY": 0.9996915459632874,
+            "WarpZ": -0.024815870448946953,
+            "Edge": 0.17431309819221497,
+            "Land": -0.41919657588005066,
+            "Continental": 0,
+            "Upland": 0,
+            "Mountain": 0,
+            "Drainage": 1.7912765542860143E-05,
+            "Ridge": 0.00016507052350789309,
+            "Fine": 0.36684417724609375,
+            "Province": 0.5456695556640625,
+            "CoastNoise": 0.44684600830078125,
+            "BaseHeight": -0.01651686802506447,
+            "Craters": 0,
+            "HeightFraction": -0.014659234322607517,
+            "ElevationM": -87955.4059356451,
+            "TemperatureK": 286.7367248535156,
+            "OceanMask": 1,
+            "MacroRelief": 0.6240921020507812,
+            "BasinRelief": 0.403778076171875,
+            "ChainRelief": 0.400726318359375
+          }
+        },
+        {
+          "direction": {
+            "X": 0,
+            "Y": -1,
+            "Z": 0
+          },
+          "sample": {
+            "WarpX": 0.01368590909987688,
+            "WarpY": -0.9996253252029419,
+            "WarpZ": -0.023709189146757126,
+            "Edge": 0.36497020721435547,
+            "Land": -0.3998183012008667,
+            "Continental": 0,
+            "Upland": 0,
+            "Mountain": 0,
+            "Drainage": 0.09792391210794449,
+            "Ridge": 2.0874828976502613E-07,
+            "Fine": 0.5026397705078125,
+            "Province": 0.40288543701171875,
+            "CoastNoise": 0.51519775390625,
+            "BaseHeight": -0.01631609909236431,
+            "Craters": 0,
+            "HeightFraction": -0.016162142157554626,
+            "ElevationM": -96972.85294532776,
+            "TemperatureK": 292.05218505859375,
+            "OceanMask": 1,
+            "MacroRelief": 0.53765869140625,
+            "BasinRelief": 0.3515625,
+            "ChainRelief": 0.5606842041015625
+          }
+        },
+        {
+          "direction": {
+            "X": 1,
+            "Y": 0,
+            "Z": 1
+          },
+          "sample": {
+            "WarpX": 0.7211139798164368,
+            "WarpY": 0.002535478211939335,
+            "WarpZ": 0.6928118467330933,
+            "Edge": 0.13300596177577972,
+            "Land": 0.7221409678459167,
+            "Continental": 1,
+            "Upland": 1,
+            "Mountain": 0.001110535697080195,
+            "Drainage": 0.0015495489351451397,
+            "Ridge": 0.0007007299573160708,
+            "Fine": 0.3544769287109375,
+            "Province": 0.42833709716796875,
+            "CoastNoise": 0.48435211181640625,
+            "BaseHeight": 0.01747424714267254,
+            "Craters": 0,
+            "HeightFraction": 0.020770354196429253,
+            "ElevationM": 124622.12517857552,
+            "TemperatureK": 263.91021728515625,
+            "OceanMask": 0,
+            "MacroRelief": 0.6500625610351562,
+            "BasinRelief": 0.6309814453125,
+            "ChainRelief": 0.5993804931640625
+          }
+        },
+        {
+          "direction": {
+            "X": -1,
+            "Y": 0,
+            "Z": -1
+          },
+          "sample": {
+            "WarpX": -0.7068500518798828,
+            "WarpY": -0.030374402180314064,
+            "WarpZ": -0.7067110538482666,
+            "Edge": 0.10237957537174225,
+            "Land": 0.17515414953231812,
+            "Continental": 0.808620035648346,
+            "Upland": 0.18902704119682312,
+            "Mountain": 0.0005843968829140067,
+            "Drainage": 0.9739397168159485,
+            "Ridge": 0.002046826994046569,
+            "Fine": 0.6389312744140625,
+            "Province": 0.6987457275390625,
+            "CoastNoise": 0.47955322265625,
+            "BaseHeight": 0.010918639600276947,
+            "Craters": 0,
+            "HeightFraction": 0.009828921407461166,
+            "ElevationM": 58973.528444767,
+            "TemperatureK": 291.642333984375,
+            "OceanMask": 0,
+            "MacroRelief": 0.43518829345703125,
+            "BasinRelief": 0.5196762084960938,
+            "ChainRelief": 0.4150848388671875
+          }
+        },
+        {
+          "direction": {
+            "X": 1,
+            "Y": 1,
+            "Z": 1
+          },
+          "sample": {
+            "WarpX": 0.5574935078620911,
+            "WarpY": 0.6134247183799744,
+            "WarpZ": 0.5593845248222351,
+            "Edge": 0.0926591157913208,
+            "Land": -0.5334984660148621,
+            "Continental": 0,
+            "Upland": 0,
+            "Mountain": 0,
+            "Drainage": 0.003260573372244835,
+            "Ridge": 0.0028763057198375463,
+            "Fine": 0.5311660766601562,
+            "Province": 0.5996780395507812,
+            "CoastNoise": 0.5365676879882812,
+            "BaseHeight": -0.016273923218250275,
+            "Craters": 0,
+            "HeightFraction": -0.013459308072924614,
+            "ElevationM": -80755.84843754768,
+            "TemperatureK": 321.5252990722656,
+            "OceanMask": 1,
+            "MacroRelief": 0.604034423828125,
+            "BasinRelief": 0.7369155883789062,
+            "ChainRelief": 0.503204345703125
+          }
+        },
+        {
+          "direction": {
+            "X": 0,
+            "Y": 0,
+            "Z": 1
+          },
+          "sample": {
+            "WarpX": 0.014756828546524048,
+            "WarpY": 0.007746559102088213,
+            "WarpZ": 0.9998611211776733,
+            "Edge": 0.2420518696308136,
+            "Land": -0.4382825195789337,
+            "Continental": 0,
+            "Upland": 0,
+            "Mountain": 0,
+            "Drainage": 0.16640180349349976,
+            "Ridge": 1.541769779578317E-05,
+            "Fine": 0.4824371337890625,
+            "Province": 0.3638916015625,
+            "CoastNoise": 0.4849853515625,
+            "BaseHeight": -0.01634596660733223,
+            "Craters": 0,
+            "HeightFraction": -0.013071790337562561,
+            "ElevationM": -78430.74202537537,
+            "TemperatureK": 338.9786376953125,
+            "OceanMask": 1,
+            "MacroRelief": 0.6768798828125,
+            "BasinRelief": 0.5231170654296875,
+            "ChainRelief": 0.47246551513671875
+          }
+        }
+      ]
+    }
+  ]
+}

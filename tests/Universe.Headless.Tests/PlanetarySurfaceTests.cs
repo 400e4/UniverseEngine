@@ -8,6 +8,45 @@ namespace Universe.Headless.Tests;
 public sealed class PlanetarySurfaceTests(ITestOutputHelper output)
 {
     [Fact]
+    public void CommittedVersionTwoCheckpointsRemainStable()
+    {
+        using var doc=JsonDocument.Parse(File.ReadAllText("morphology.v2.json"));
+        foreach(var row in doc.RootElement.GetProperty("cases").EnumerateArray())
+        {
+            var descriptor=row.GetProperty("descriptor").Deserialize<SurfaceDescriptor>()!;
+            foreach(var point in row.GetProperty("samples").EnumerateArray())
+            {
+                var q=point.GetProperty("direction").Deserialize<Vector3d>();
+                var expected=point.GetProperty("sample").Deserialize<SurfaceSample>();
+                var actual=PlanetarySurface.Query(descriptor,q);
+                Assert.InRange(Math.Abs(expected.ElevationM-actual.ElevationM),0,descriptor.RadiusM*2e-7);
+                Assert.Equal(expected.MacroRelief,actual.MacroRelief);
+                Assert.Equal(expected.BasinRelief,actual.BasinRelief);
+                Assert.Equal(expected.ChainRelief,actual.ChainRelief);
+            }
+        }
+    }
+
+    [Fact]
+    public void VersionTwoMorphologyIsDeterministicContinuousBoundedAndDiverse()
+    {
+        var descriptor = SurfaceDescriptor.Create(new StableId(35), 42, false, 6_000_000, 288, .4, .2, .3, .5, .5, .2, .1, 65, 42, 6.5, .7, 100, .4, false);
+        var v2 = descriptor with { FieldVersion = 2 };
+        var v1 = descriptor with { FieldVersion = 1 };
+        var directions = Enumerable.Range(0, 512).Select(i => SurfaceCoordinates.FromLatitudeLongitude(-89.5 + 179.0 * i / 511, i * 137.507764)).ToArray();
+        var values = directions.Select(q => PlanetarySurface.Query(v2, q).HeightFraction).ToArray();
+        Assert.Equal(values, directions.Select(q => PlanetarySurface.Query(v2, q).HeightFraction));
+        Assert.True(values.Max() - values.Min() > .004, "Expected multiscale relief diversity over the documented 512 point sphere sample.");
+        Assert.All(values, h => Assert.InRange(h, -.25, .25));
+        Assert.Equal(PlanetarySurface.Query(v1, new Vector3d(0, 1, 0)).HeightFraction,
+            PlanetarySurface.Query(descriptor with { FieldVersion = 1 }, new Vector3d(0, 1, 0)).HeightFraction);
+        var seamA = PlanetarySurface.Query(v2, new Vector3d(1, 1e-7, 1));
+        var seamB = PlanetarySurface.Query(v2, new Vector3d(1, -1e-7, 1));
+        Assert.InRange(Math.Abs(seamA.HeightFraction - seamB.HeightFraction), 0, 1e-4);
+        output.WriteLine($"N3.4 v2 6000 km body, 512 Fibonacci-like directions: range {values.Min():G6}..{values.Max():G6}; seam delta {Math.Abs(seamA.HeightFraction-seamB.HeightFraction):G6}.");
+    }
+
+    [Fact]
     public void ArchivedSurfaceFixturesMatchAllFields()
     {
         var worstErrors = new Dictionary<string, double>(StringComparer.Ordinal);
@@ -26,7 +65,8 @@ public sealed class PlanetarySurfaceTests(ITestOutputHelper output)
                 body.GetProperty("iceFraction").GetDouble(), body.GetProperty("radiusKm").GetDouble() * 1000,
                 body.GetProperty("temperatureK").GetDouble(), body.GetProperty("rotationHours").GetDouble(),
                 body.GetProperty("tiltDegrees").GetDouble() * Math.PI / 180, N("climateLocked") != 0));
-            Assert.Equal(SurfaceDescriptor.CurrentFieldVersion, d.FieldVersion);
+            // Archived source fixture remains an explicit v1 compatibility check.
+            d = d with { FieldVersion = SurfaceDescriptor.LegacyFieldVersion };
             foreach (var (field, actual) in new[] { ("surfaceTemp", d.SurfaceTemperatureK), ("water", d.Water), ("air", d.Air), ("geo", d.Geo), ("age", d.Age), ("morph", d.Morph), ("erosion", d.Erosion), ("volcanic", d.Volcanic) })
                 Assert.InRange(Math.Abs(actual - N(field)), 0, 2e-5);
             foreach (var sample in row.GetProperty("samples").EnumerateArray())
@@ -83,6 +123,7 @@ public sealed class PlanetarySurfaceTests(ITestOutputHelper output)
                 bodyProperties.GetProperty("temperatureK").GetDouble(), bodyProperties.GetProperty("rotationHours").GetDouble(),
                 bodyProperties.GetProperty("tiltDegrees").GetDouble() * Math.PI / 180,
                 row.GetProperty("climateLocked").GetBoolean()));
+            descriptor = descriptor with { FieldVersion = SurfaceDescriptor.LegacyFieldVersion };
             var point = row.GetProperty("pointId").GetString();
             var sourcePoint = sourceBody.GetProperty("samples").EnumerateArray()
                 .Single(item => item.GetProperty("point").GetProperty("id").GetString() == point).GetProperty("point").GetProperty("q");

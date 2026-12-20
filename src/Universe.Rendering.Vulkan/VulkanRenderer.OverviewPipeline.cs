@@ -24,6 +24,8 @@ public sealed unsafe partial class VulkanRenderer
     private const int OverviewSurfaceCapacity = 1024;
     private const int OverviewPatchCapacity = 64;
     private ulong[] _overviewSurfaceIds = [];
+    public int TerrainMorphologyVersion { get; set; } = 2;
+    private int _uploadedMorphologyVersion;
     private SurfaceRenderDescriptor?[] _overviewSurfaceCache = [];
     private GpuPatch[] _overviewPatchScratch = new GpuPatch[OverviewPatchCapacity];
 
@@ -101,13 +103,14 @@ public sealed unsafe partial class VulkanRenderer
         AssertOwnerThread();
         if (system.Bodies.Length > OverviewSurfaceCapacity)
             throw new InvalidOperationException($"Overview has {system.Bodies.Length} bodies; surface table limit is {OverviewSurfaceCapacity}.");
-        bool changed = system.Bodies.Length != _overviewSurfaceCache.Length;
+        bool changed = system.Bodies.Length != _overviewSurfaceCache.Length || _uploadedMorphologyVersion != TerrainMorphologyVersion;
         if (!changed)
             for (int i = 0; i < system.Bodies.Length; i++)
                 if (_overviewSurfaceIds[i] != system.Bodies[i].Id.Value || _overviewSurfaceCache[i] != system.Bodies[i].Surface)
                 { changed = true; break; }
         if (!changed) return;
         var records = new GpuQuery[system.Bodies.Length];
+        _uploadedMorphologyVersion=TerrainMorphologyVersion;
         for (int i = 0; i < records.Length; i++)
         {
             if (system.Bodies[i].Surface is not { } d) continue;
@@ -118,7 +121,7 @@ public sealed unsafe partial class VulkanRenderer
                 ErosionVolcanicLatitudeSeason = d.ErosionVolcanicLatitudeSeason,
                 LapseHeatTidalTilt = d.LapseHeatTidalTilt,
                 ReliefCoastMountainValley = d.ReliefCoastMountainValley,
-                Locked = d.Locked,
+                Locked = d.Locked, Flag1 = TerrainMorphologyVersion, Flag2 = d.IsGasBody ? 1 : 0,
             };
             float[] sites = CreateSiteTable(d.Seed % 100000);
             fixed (float* destination = records[i].Sites) sites.CopyTo(new Span<float>(destination, sites.Length));

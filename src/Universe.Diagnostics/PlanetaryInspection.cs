@@ -111,6 +111,7 @@ public static class PlanetaryInspector
             Field("fine", sample.Fine), Field("province", sample.Province),
             Field("coastNoise", sample.CoastNoise), Field("baseHeight", sample.BaseHeight),
             Field("craters", sample.Craters), Field("temperatureK", sample.TemperatureK),
+            Field("macroRelief", sample.MacroRelief), Field("basinRelief", sample.BasinRelief), Field("chainRelief", sample.ChainRelief),
             Field("oceanMask", sample.OceanMask),
             new("selectedPatch", DiagnosticAvailability.Proxy, null, "Only currently selected visible patches are matched.", selectedPatch),
             new("atmosphere", DiagnosticAvailability.Unavailable, null, "Atmosphere work belongs to N4."),
@@ -119,14 +120,29 @@ public static class PlanetaryInspector
             (descriptor.RadiusM + sample.ElevationM) * normalized, selectedPatch, fields);
     }
 
+    public static SurfaceInspection WithElevationDistribution(SurfaceInspection inspection, SurfaceDescriptor descriptor)
+    {
+        if (descriptor.IsGasBody) return inspection;
+        const int count=256, bins=16;
+        var heights=new double[count];
+        for(int i=0;i<count;i++) { double y=1-2*(i+.5)/count,r=Math.Sqrt(1-y*y),a=i*Math.PI*(3-Math.Sqrt(5)); heights[i]=PlanetarySurface.Query(descriptor,new(r*Math.Cos(a),y,r*Math.Sin(a))).ElevationM; }
+        double min=heights.Min(),max=heights.Max(); var histogram=new int[bins];
+        foreach(double h in heights) histogram[Math.Clamp((int)((h-min)/Math.Max(max-min,1e-12)*bins),0,bins-1)]++;
+        var fields=inspection.Fields.ToList();
+        fields.Add(Field("morphologyVersion",descriptor.FieldVersion)); fields.Add(Field("sampledElevationMinM",min)); fields.Add(Field("sampledElevationMaxM",max));
+        for(int i=0;i<bins;i++) fields.Add(Field($"elevationHistogram.{i:D2}",histogram[i]));
+        fields.Add(new("histogramSampling",DiagnosticAvailability.Proxy,count,"256 Fibonacci directions; sampled range is not a conservative global bound."));
+        return inspection with { Fields=fields };
+    }
+
     public static SurfaceInspection WithGpuComparison(SurfaceInspection inspection, SurfaceSample gpu, double auditedToleranceM)
     {
         if (!double.IsFinite(auditedToleranceM) || auditedToleranceM < 0) throw new ArgumentOutOfRangeException(nameof(auditedToleranceM));
         double error = Math.Abs((inspection.CpuSample ?? throw new InvalidOperationException("No solid CPU surface sample is available." )).ElevationM - gpu.ElevationM);
         SurfaceSample cpu = inspection.CpuSample.Value;
-        string[] names = ["warpX","warpY","warpZ","edge","land","continental","upland","mountain","drainage","ridge","fine","province","coastNoise","baseHeight","craters","heightFraction","elevationM","temperatureK","oceanMask"];
-        double[] c = [cpu.WarpX,cpu.WarpY,cpu.WarpZ,cpu.Edge,cpu.Land,cpu.Continental,cpu.Upland,cpu.Mountain,cpu.Drainage,cpu.Ridge,cpu.Fine,cpu.Province,cpu.CoastNoise,cpu.BaseHeight,cpu.Craters,cpu.HeightFraction,cpu.ElevationM,cpu.TemperatureK,cpu.OceanMask];
-        double[] g = [gpu.WarpX,gpu.WarpY,gpu.WarpZ,gpu.Edge,gpu.Land,gpu.Continental,gpu.Upland,gpu.Mountain,gpu.Drainage,gpu.Ridge,gpu.Fine,gpu.Province,gpu.CoastNoise,gpu.BaseHeight,gpu.Craters,gpu.HeightFraction,gpu.ElevationM,gpu.TemperatureK,gpu.OceanMask];
+        string[] names = ["warpX","warpY","warpZ","edge","land","continental","upland","mountain","drainage","ridge","fine","province","coastNoise","baseHeight","craters","heightFraction","elevationM","temperatureK","oceanMask","macroRelief","basinRelief","chainRelief"];
+        double[] c = [cpu.WarpX,cpu.WarpY,cpu.WarpZ,cpu.Edge,cpu.Land,cpu.Continental,cpu.Upland,cpu.Mountain,cpu.Drainage,cpu.Ridge,cpu.Fine,cpu.Province,cpu.CoastNoise,cpu.BaseHeight,cpu.Craters,cpu.HeightFraction,cpu.ElevationM,cpu.TemperatureK,cpu.OceanMask,cpu.MacroRelief,cpu.BasinRelief,cpu.ChainRelief];
+        double[] g = [gpu.WarpX,gpu.WarpY,gpu.WarpZ,gpu.Edge,gpu.Land,gpu.Continental,gpu.Upland,gpu.Mountain,gpu.Drainage,gpu.Ridge,gpu.Fine,gpu.Province,gpu.CoastNoise,gpu.BaseHeight,gpu.Craters,gpu.HeightFraction,gpu.ElevationM,gpu.TemperatureK,gpu.OceanMask,gpu.MacroRelief,gpu.BasinRelief,gpu.ChainRelief];
         var errors = new DiagnosticField[names.Length];
         for (int i = 0; i < names.Length; i++)
         {
@@ -149,7 +165,7 @@ public sealed record DiagnosticExport(int SchemaVersion, string? Commit, Overvie
     double? LongitudeDegrees, SurfaceSample? CpuSample, SurfaceSample? GpuSample,
     double? GpuAbsoluteElevationErrorM, OverviewCamera Camera, int? MinimumLod, int? MaximumLod,
     int? PatchCount, int? TriangleCount, double? FrameMilliseconds, string Device, string? DeviceInfo,
-    IReadOnlyList<DiagnosticField>? GpuAbsoluteErrors = null, SurfaceDescriptor? SurfaceDescriptor = null);
+    IReadOnlyList<DiagnosticField>? GpuAbsoluteErrors = null, SurfaceDescriptor? SurfaceDescriptor = null, IReadOnlyList<DiagnosticField>? InspectionFields = null);
 
 public static class DiagnosticJson
 {

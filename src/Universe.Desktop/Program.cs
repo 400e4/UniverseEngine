@@ -204,15 +204,17 @@ internal static class Program
                     diagnosticsUi.SetStatus(controls.ApplyConfiguration(requestedConfig)
                         ? $"Generated reproducible seed {requestedConfig.Seed}." : "Override rejected: input is outside the supported generation ranges.");
                 controls.SetTerrainDebugMode(diagnosticsUi.TerrainDebugMode, diagnosticsUi.TerrainDebugEnabled);
+                backend.TerrainMorphologyVersion=diagnosticsUi.MorphologyVersion;
                 if (diagnosticsUi.ConsumeCoordinateRequest() is { } coordinate)
                 {
                     if (selectedBody.Surface is { } selectedSurface)
                     {
-                        inspectedDescriptor = CreateSurfaceDescriptor(selectedSurface);
+                        inspectedDescriptor = CreateSurfaceDescriptor(selectedSurface) with { FieldVersion=diagnosticsUi.MorphologyVersion };
                         if (GeographicCoordinate.TryParse(coordinate.Latitude, coordinate.Longitude, out var geographic))
                         {
                             inspectedSurface = PlanetaryInspector.Inspect(inspectedDescriptor, geographic.Direction,
                                 PlanetaryInspector.ResolveVisiblePatch(geographic.Direction, current.TerrainPatches.IsDefault ? [] : current.TerrainPatches));
+                            inspectedSurface=PlanetaryInspector.WithElevationDistribution(inspectedSurface,inspectedDescriptor);
                             inspectedFields = inspectedSurface.Fields;
                         }
                         else { inspectedSurface = null; inspectedFields = []; }
@@ -230,7 +232,7 @@ internal static class Program
                         inspectedSurface = PlanetaryInspector.WithGpuComparison(inspectedSurface, new SurfaceSample(
                             gpu.WarpX,gpu.WarpY,gpu.WarpZ,gpu.Edge,gpu.Land,gpu.Continental,gpu.Upland,gpu.Mountain,
                             gpu.Drainage,gpu.Ridge,gpu.Fine,gpu.Province,gpu.CoastNoise,gpu.BaseHeight,gpu.Craters,
-                            gpu.HeightFraction,gpu.ElevationM,gpu.TemperatureK,gpu.OceanMask), descriptor.RadiusM * 2e-5);
+                            gpu.HeightFraction,gpu.ElevationM,gpu.TemperatureK,gpu.OceanMask,gpu.MacroRelief,gpu.BasinRelief,gpu.ChainRelief), descriptor.RadiusM * 2e-5);
                         inspectedFields = inspectedSurface.Fields.Concat([new DiagnosticField("gpuElevationErrorM",
                             DiagnosticAvailability.Available, inspectedSurface.GpuAbsoluteElevationErrorM)]).Concat(
                             inspectedSurface.GpuAbsoluteErrors ?? []).ToArray();
@@ -261,7 +263,7 @@ internal static class Program
                         exportFrame.TerrainPatches.IsDefaultOrEmpty ? null : exportFrame.TerrainPatches.Max(p => p.Level),
                         controls.TerrainPatchCount, controls.TerrainTriangleCount, frame.CpuRecordSubmitPresentMilliseconds,
                         backend.DeviceName, $"driverVersion={backend.DriverVersion}; framebuffer={size.X}x{size.Y}; scale={exportFrame.System.ScaleMode}",
-                        sample?.GpuAbsoluteErrors, body.Surface is { } surface ? CreateSurfaceDescriptor(surface) : null);
+                        sample?.GpuAbsoluteErrors, inspectedDescriptor ?? (body.Surface is { } surface ? CreateSurfaceDescriptor(surface) with { FieldVersion=diagnosticsUi.MorphologyVersion } : null), sample?.Fields);
                     File.WriteAllText(path, DiagnosticJson.Serialize(export));
                     diagnosticsUi.SetStatus($"Exported {path}");
                 }
@@ -359,6 +361,7 @@ internal static class Program
             ["mountain"] = 2e-5, ["drainage"] = 2e-5, ["ridge"] = 2e-5, ["fine"] = 2e-5,
             ["province"] = 2e-5, ["coastNoise"] = 2e-5, ["base"] = 2e-5, ["craters"] = 2e-5,
             ["height"] = 2e-5, ["elevationM"] = 120, ["temperatureK"] = 2e-3, ["oceanMask"] = 2e-5,
+            ["macroRelief"] = 2e-5, ["basinRelief"] = 2e-5, ["chainRelief"] = 2e-5,
         };
         var cases = new List<object>();
         var failures = new List<object>();
@@ -377,6 +380,7 @@ internal static class Program
                 body.GetProperty("iceFraction").GetDouble(), body.GetProperty("radiusKm").GetDouble() * 1000,
                 body.GetProperty("temperatureK").GetDouble(), body.GetProperty("rotationHours").GetDouble(),
                 body.GetProperty("tiltDegrees").GetDouble() * Math.PI / 180, visual.GetProperty("climateLocked").GetDouble() != 0));
+            descriptor = descriptor with { FieldVersion = SurfaceDescriptor.LegacyFieldVersion };
 
             var queries = new List<VulkanRenderer.SurfaceGpuQuery>();
             var labels = new List<string>();
@@ -490,6 +494,30 @@ internal static class Program
                 gasAppearance = descriptor.IsGasBody, directions = gpu.Length,
                 targetedSamples = selectedTargets.Select(t => new { t.Label, t.Score, direction = t.Probe.Direction }),
             });
+        }
+
+        // Reuse the archived inputs, but evaluate the independently versioned v2 field.
+        foreach (var row in fixtureRows)
+        {
+            var b = row.GetProperty("body"); var visual = row.GetProperty("visual");
+            var d = SurfaceDescriptor.FromBody(new SurfaceBodyProperties(new StableId(3500), b.GetProperty("seed").GetInt32(),
+                b.GetProperty("kind").GetString() == "gas", b.GetProperty("massEarth").GetDouble(), b.GetProperty("gasFraction").GetDouble(),
+                b.GetProperty("iceFraction").GetDouble(), b.GetProperty("radiusKm").GetDouble()*1000, b.GetProperty("temperatureK").GetDouble(),
+                b.GetProperty("rotationHours").GetDouble(), b.GetProperty("tiltDegrees").GetDouble()*Math.PI/180, visual.GetProperty("climateLocked").GetDouble()!=0));
+            var probes = row.GetProperty("samples").EnumerateArray().Select(x => x.GetProperty("point").GetProperty("q"))
+                .Select(q => new Vector3d(q[0].GetDouble(),q[1].GetDouble(),q[2].GetDouble())).ToList();
+            for (int i=0;i<512;i++) { double y=1-2*(i+.5)/512,r=Math.Sqrt(1-y*y),a=i*Math.PI*(3-Math.Sqrt(5)); probes.Add(new(r*Math.Cos(a),y,r*Math.Sin(a))); }
+            var batch=probes.Select(q=>new VulkanRenderer.SurfaceGpuQuery(Pack(d),q)).ToArray();
+            var result=renderer.QuerySurfaceGpu(batch);
+            for(int i=0;i<batch.Length;i++) {
+                var cpu=PlanetarySurface.EvaluateAppearanceField(d,batch[i].Direction); var c=Values(cpu);var g=GpuValues(result[i].Sample);var names=GetFieldNames();
+                for(int f=0;f<names.Length;f++) { double error=Math.Abs(c[f]-g[f]); double tol=names[f]=="elevationM"?d.RadiusM*2e-5:tolerances[names[f]];
+                    if(error>tol) { toleranceFailures++; if(failures.Count<25) failures.Add(new { version=2,seed=d.Seed,body=b.GetProperty("id").GetString(),direction=batch[i].Direction,field=names[f],error,tolerance=tol,cpu=c[f],gpu=g[f] }); }
+                }
+                if((cpu.OceanMask>0)!=(result[i].Sample.OceanMask>0)) discreteMismatches++;
+            }
+            sampleTotal+=batch.Length;
+            cases.Add(new { version=2,body=b.GetProperty("id").GetString(),seed=d.Seed,directions=batch.Length });
         }
 
         // Exercise signed 32-bit hash seed boundaries in addition to the archived
@@ -613,9 +641,9 @@ internal static class Program
             d.Volcanic, d.LatitudeCoolingK, d.SeasonAmplitudeK, d.LapseRateKPerKm, d.HeatTransport,
             d.TidalContrastK, d.ClimateTilt, d.ClimateLocked, d.ContinentRelief, d.CoastRoughness,
             d.MountainRelief, d.ValleyDepth);
-        static double[] Values(SurfaceSample s) => [s.WarpX, s.WarpY, s.WarpZ, s.Edge, s.Land, s.Continental, s.Upland, s.Mountain, s.Drainage, s.Ridge, s.Fine, s.Province, s.CoastNoise, s.BaseHeight, s.Craters, s.HeightFraction, s.ElevationM, s.TemperatureK, s.OceanMask];
-        static double[] GpuValues(VulkanRenderer.SurfaceGpuSample s) => [s.WarpX, s.WarpY, s.WarpZ, s.Edge, s.Land, s.Continental, s.Upland, s.Mountain, s.Drainage, s.Ridge, s.Fine, s.Province, s.CoastNoise, s.BaseHeight, s.Craters, s.HeightFraction, s.ElevationM, s.TemperatureK, s.OceanMask];
-        static string[] GetFieldNames() => ["warpX", "warpY", "warpZ", "edge", "land", "continental", "upland", "mountain", "drainage", "ridge", "fine", "province", "coastNoise", "base", "craters", "height", "elevationM", "temperatureK", "oceanMask"];
+        static double[] Values(SurfaceSample s) => [s.WarpX, s.WarpY, s.WarpZ, s.Edge, s.Land, s.Continental, s.Upland, s.Mountain, s.Drainage, s.Ridge, s.Fine, s.Province, s.CoastNoise, s.BaseHeight, s.Craters, s.HeightFraction, s.ElevationM, s.TemperatureK, s.OceanMask, s.MacroRelief, s.BasinRelief, s.ChainRelief];
+        static double[] GpuValues(VulkanRenderer.SurfaceGpuSample s) => [s.WarpX, s.WarpY, s.WarpZ, s.Edge, s.Land, s.Continental, s.Upland, s.Mountain, s.Drainage, s.Ridge, s.Fine, s.Province, s.CoastNoise, s.BaseHeight, s.Craters, s.HeightFraction, s.ElevationM, s.TemperatureK, s.OceanMask, s.MacroRelief, s.BasinRelief, s.ChainRelief];
+        static string[] GetFieldNames() => ["warpX", "warpY", "warpZ", "edge", "land", "continental", "upland", "mountain", "drainage", "ridge", "fine", "province", "coastNoise", "base", "craters", "height", "elevationM", "temperatureK", "oceanMask", "macroRelief", "basinRelief", "chainRelief"];
         static double Percentile(double[] values, double percentile) => values[Math.Clamp((int)Math.Ceiling(percentile * values.Length) - 1, 0, values.Length - 1)];
     }
 

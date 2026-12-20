@@ -21,6 +21,9 @@ public sealed unsafe class DiagnosticsUi : IDisposable
     private double _stellarMass = 1, _metallicity, _diskPercent = 3, _lifetime = 3;
     private int _population;
     private int _terrainMode;
+    private float _histogramScale=1;
+    private int _morphologyVersion=1;
+    public int MorphologyVersion => _morphologyVersion+1;
     private bool _showLodOverlay = true, _showPatchBoundaries = true;
     private bool _terrainDebugEnabled;
     private string _latitude = "0", _longitude = "0";
@@ -143,6 +146,8 @@ public sealed unsafe class DiagnosticsUi : IDisposable
             ImGui.TextUnformatted(summary);
             ImGui.Separator();
             ImGui.TextUnformatted("System body");
+            ImGui.Combo("Inspection morphology", ref _morphologyVersion, "Legacy v1\0Multiscale v2\0", 2);
+            ImGui.TextUnformatted("Query refreshes the 256 sample elevation distribution.");
             foreach (string body in bodyLabels)
                 if (ImGui.Selectable(body, BodyKey(body) == selectedBody)) { _status = $"Selected {body}"; SelectedBody = BodyKey(body); }
             ImGui.InputText("Latitude (deg)", ref _latitude, 32);
@@ -158,6 +163,11 @@ public sealed unsafe class DiagnosticsUi : IDisposable
             if (ImGui.Button("Compare with GPU")) GpuCompareRequested = true;
             ImGui.TextWrapped(_status);
             ImGui.Separator();
+            var distribution=fields.Where(f=>f.Name.StartsWith("elevationHistogram.",StringComparison.Ordinal)).Select(f=>(float)(f.Value??0)).ToArray();
+            if(distribution.Length>0) {
+                ImGui.SliderFloat("Histogram inspection scale",ref _histogramScale,.25f,4f);
+                ImGui.PlotHistogram("Elevation distribution",ref distribution[0],distribution.Length,0,null,0,Math.Max(1,distribution.Max()/_histogramScale),new(0,65));
+            }
             foreach (var field in fields)
             {
                 string value = field.TextValue ?? (field.Value is { } number
@@ -225,7 +235,7 @@ public sealed unsafe class DiagnosticsUi : IDisposable
         {
             ImGui.Checkbox("Enable terrain debug", ref _terrainDebugEnabled);
             ImGui.Combo("Surface field", ref _terrainMode,
-                "Elevation\0Provinces\0Coast field\0Crater contribution\0Cube face\0LOD level\0Patch boundaries\0", 7);
+                "Elevation\0Provinces\0Coast field\0Crater contribution\0Cube face\0LOD level\0Patch boundaries\0Macro relief\0Regional basins\0Ridge chains\0", 10);
             ImGui.Checkbox("LOD tint overlay", ref _showLodOverlay);
             ImGui.Checkbox("Patch boundary overlay", ref _showPatchBoundaries);
             ImGui.TextUnformatted("Culling counts: available from selector diagnostics. Residency visualization: unavailable (no terrain residency service in N3.3).");

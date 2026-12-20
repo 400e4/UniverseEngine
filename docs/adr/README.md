@@ -19,3 +19,5 @@
 | [0015](0015-vulkan-surface-query.md) | N3.2 Vulkan compute surface query and parity harness |
 | [0016](0016-adaptive-planetary-geometry.md) | Reversible adaptive planetary geometry candidate |
 | [0017](0017-developer-inspector-ui.md) | Dear ImGui and ImGui.NET for developer inspection panels |
+
+| [0018](0018-versioned-morphology.md) | Versioned morphology and shared GPU evaluation |

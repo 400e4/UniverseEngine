@@ -26,7 +26,7 @@ public sealed unsafe partial class VulkanRenderer
     [StructLayout(LayoutKind.Sequential, Pack = 4)]
     private struct GpuResult
     {
-        public Vector4 WarpEdge, Masks, Relief, Climate, Elevation;
+        public Vector4 WarpEdge, Masks, Relief, Climate, Elevation, Morphology;
     }
 
     public readonly record struct SurfaceGpuDescriptor(
@@ -39,7 +39,8 @@ public sealed unsafe partial class VulkanRenderer
     public readonly record struct SurfaceGpuSample(
         double WarpX, double WarpY, double WarpZ, double Edge, double Land, double Continental, double Upland,
         double Mountain, double Drainage, double Ridge, double Fine, double Province, double CoastNoise,
-        double BaseHeight, double Craters, double HeightFraction, double ElevationM, double TemperatureK, double OceanMask);
+        double BaseHeight, double Craters, double HeightFraction, double ElevationM, double TemperatureK, double OceanMask,
+        double MacroRelief = 0, double BasinRelief = 0, double ChainRelief = 0);
     public readonly record struct SurfaceGpuResult(SurfaceGpuSample Sample, double DispatchMilliseconds, double EndToEndMilliseconds);
 
     private void CreateSurfaceComputeShader()
@@ -83,7 +84,7 @@ public sealed unsafe partial class VulkanRenderer
         for (int i = 0; i < queries.Length; i++)
         {
             var q = queries[i]; var d = q.Descriptor;
-            if (d.FieldVersion != 1) throw new NotSupportedException($"Unsupported surface field version {d.FieldVersion}.");
+            if (d.FieldVersion is not (1 or 2)) throw new NotSupportedException($"Unsupported surface field version {d.FieldVersion}.");
             ValidateDescriptor(d, i);
             double magnitude = Math.Sqrt(q.Direction.X * q.Direction.X + q.Direction.Y * q.Direction.Y + q.Direction.Z * q.Direction.Z);
             if (!double.IsFinite(q.Season) || !double.IsFinite(q.Direction.X) || !double.IsFinite(q.Direction.Y) || !double.IsFinite(q.Direction.Z) || magnitude == 0 || !double.IsFinite(magnitude))
@@ -97,7 +98,7 @@ public sealed unsafe partial class VulkanRenderer
                 ErosionVolcanicLatitudeSeason = new((float)d.Erosion, (float)d.Volcanic, (float)d.LatitudeCoolingK, (float)d.SeasonAmplitudeK),
                 LapseHeatTidalTilt = new((float)d.LapseRateKPerKm, (float)d.HeatTransport, (float)d.TidalContrastK, (float)d.ClimateTilt),
                 ReliefCoastMountainValley = new((float)d.ContinentRelief, (float)d.CoastRoughness, (float)d.MountainRelief, (float)d.ValleyDepth),
-                Locked = d.ClimateLocked ? 1 : 0,
+                Locked = d.ClimateLocked ? 1 : 0, Flag1 = d.FieldVersion, Flag2 = d.IsGasBody ? 1 : 0,
             };
             int normalizedSeed = d.Seed % 100000;
             if (!siteCache.TryGetValue(normalizedSeed, out var sites)) siteCache[normalizedSeed] = sites = CreateSiteTable(normalizedSeed);
@@ -172,7 +173,8 @@ public sealed unsafe partial class VulkanRenderer
                 var g = gpu[i];
                 var s = new SurfaceGpuSample(g.WarpEdge.X, g.WarpEdge.Y, g.WarpEdge.Z, g.WarpEdge.W,
                     g.Masks.X, g.Masks.Y, g.Masks.Z, g.Masks.W, g.Relief.X, g.Relief.Y, g.Relief.Z, g.Relief.W,
-                    g.Climate.X, g.Climate.Y, g.Climate.Z, g.Elevation.X, g.Elevation.Y, g.Elevation.Z, g.Elevation.W);
+                    g.Climate.X, g.Climate.Y, g.Climate.Z, g.Elevation.X, g.Elevation.Y, g.Elevation.Z, g.Elevation.W,
+                    g.Morphology.X, g.Morphology.Y, g.Morphology.Z);
                 results[i] = new(s, dispatchMs, endToEndMs);
             }
             return results;
