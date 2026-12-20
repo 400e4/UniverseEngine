@@ -93,6 +93,7 @@ public static class PlanetaryInspector
                  new("solidTerrain", DiagnosticAvailability.Unavailable, null, "Gas bodies have no solid surface geography."),
                  new("atmosphere", DiagnosticAvailability.Unavailable, null, "Atmosphere work belongs to N4.")]);
         SurfaceSample sample = PlanetarySurface.Query(descriptor, normalized);
+        PlanetaryMaterialSample material = PlanetaryMaterial.Query(PlanetaryMaterialDescriptor.FromSurface(descriptor), sample, normalized);
         var fields = new List<DiagnosticField>
         {
             Field("latitudeDegrees", coordinate.LatitudeRadians * (180 / Math.PI)),
@@ -114,6 +115,11 @@ public static class PlanetaryInspector
             Field("macroBaseScaleM", descriptor.RadiusM/.72), Field("basinBaseScaleM", descriptor.RadiusM/1.35), Field("chainBaseScaleM", descriptor.RadiusM/5.25),
             Field("macroRelief", sample.MacroRelief), Field("basinRelief", sample.BasinRelief), Field("chainRelief", sample.ChainRelief),
             Field("oceanMask", sample.OceanMask),
+            Field("materialVersion", material.Version),
+            new("materialComposition", DiagnosticAvailability.Proxy, null, "No mineral assays are generated; iron, basalt, sediment and regolith weights are appearance proxies.",
+                $"rock={material.Rock:F3}, ironProxy={material.IronProxy:F3}, basalt={material.Basalt:F3}, sediment={material.Sediment:F3}, regolith={material.Regolith:F3}, ice={material.Ice:F3}"),
+            Field("albedoLinearR", material.AlbedoR), Field("albedoLinearG", material.AlbedoG), Field("albedoLinearB", material.AlbedoB),
+            Field("roughness", material.Roughness),
             new("selectedPatch", DiagnosticAvailability.Proxy, null, "Only currently selected visible patches are matched.", selectedPatch),
             new("atmosphere", DiagnosticAvailability.Unavailable, null, "Atmosphere work belongs to N4."),
         };
@@ -169,7 +175,7 @@ public sealed record DiagnosticExport(int SchemaVersion, string? Commit, Overvie
     int? PatchCount, int? TriangleCount, double? FrameMilliseconds, string Device, string? DeviceInfo,
     IReadOnlyList<DiagnosticField>? GpuAbsoluteErrors = null, SurfaceDescriptor? SurfaceDescriptor = null, IReadOnlyList<DiagnosticField>? InspectionFields = null,
     int? MorphologyVersion = null, double? SimulationSeconds = null, bool? DrawSelectedTerrain = null,
-    int? TerrainDebugMode = null);
+    int? TerrainDebugMode = null, int? MaterialVersion = null);
 
 public static class DiagnosticJson
 {

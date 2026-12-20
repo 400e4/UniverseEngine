@@ -43,7 +43,8 @@ public sealed record SystemOverview(OverviewConfiguration Configuration, string 
 
 public readonly record struct OverviewFrame(SystemOverview System, OverviewCamera Camera, StableId SelectedId,
     bool IsTracking, bool IsPaused, double TimeScale, bool TerrainDiagnostic = false,
-    ImmutableArray<SurfacePatch> TerrainPatches = default, int TerrainDebugMode = 0)
+    ImmutableArray<SurfacePatch> TerrainPatches = default, int TerrainDebugMode = 0, bool TerrainShaderDiagnostics = false,
+    double TerrainCameraClearanceM = double.NaN)
 {
     public bool DrawSelectedTerrain => System.IsPhysicalScale && !TerrainPatches.IsDefaultOrEmpty;
 }
@@ -96,13 +97,18 @@ public readonly record struct OverviewCamera(Vector3d Target, double Distance, d
         return new((float)offset.X, (float)offset.Y, (float)offset.Z);
     }
 
-    public Matrix4x4 ViewProjection(double aspect, SystemOverview scene)
+    public Matrix4x4 ViewProjection(double aspect, SystemOverview scene, double nearestSurfaceClearanceM = double.PositiveInfinity,
+        double minimumFarPlaneM = 0)
     {
         Vector3d back = Back;
         var view = Matrix4x4.CreateLookAt(Vector3.Zero, new(-(float)back.X, -(float)back.Y, -(float)back.Z),
             Vector3.UnitY);
         double near = scene.IsPhysicalScale ? Math.Max(.01, Distance * 1e-4) : .02;
+        if (scene.IsPhysicalScale && double.IsFinite(nearestSurfaceClearanceM) && nearestSurfaceClearanceM > 0)
+            near = Math.Min(near, Math.Max(.01, nearestSurfaceClearanceM * .1));
         double far = scene.IsPhysicalScale ? Distance * 1000 : Distance + scene.Extent * 24;
+        if (scene.IsPhysicalScale && double.IsFinite(minimumFarPlaneM) && minimumFarPlaneM > 0)
+            far = Math.Max(far, minimumFarPlaneM);
         far = Math.Max(far, near * 1.01);
         var projection = Matrix4x4.CreatePerspectiveFieldOfView((float)VerticalFov, (float)aspect, (float)near, (float)far);
         projection.M22 = -projection.M22; // A positive Vulkan viewport has +Y down.

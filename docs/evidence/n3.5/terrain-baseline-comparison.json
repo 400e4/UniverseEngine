@@ -1,0 +1,222 @@
+﻿{
+    "currentPhases":  [
+                          {
+                              "frame":  {
+                                            "p50":  16.6657,
+                                            "p95":  16.7136,
+                                            "p99":  16.8171
+                                        },
+                              "camera":  "stationary",
+                              "fenceWait":  {
+                                                "p50":  0.0073,
+                                                "p95":  0.0224,
+                                                "p99":  0.0431
+                                            },
+                              "managedBytes":  112640,
+                              "queuePresent":  {
+                                                   "p50":  16.4253,
+                                                   "p95":  16.5175,
+                                                   "p99":  16.5394
+                                               },
+                              "cpu":  {
+                                          "p50":  16.5813,
+                                          "p95":  16.6395,
+                                          "p99":  16.6829
+                                      },
+                              "uploadsBytes":  1392928,
+                              "gpu":  {
+                                          "p50":  9.647488,
+                                          "p95":  10.055776,
+                                          "p99":  10.243072
+                                      },
+                              "patches":  48,
+                              "phase":  0,
+                              "altitude":  "orbital",
+                              "triangles":  1648,
+                              "deviceMemoryBytes":  141955072
+                          },
+                          {
+                              "frame":  {
+                                            "p50":  16.6665,
+                                            "p95":  16.7952,
+                                            "p99":  16.926
+                                        },
+                              "camera":  "moving",
+                              "fenceWait":  {
+                                                "p50":  0.0077,
+                                                "p95":  0.0325,
+                                                "p99":  0.0467
+                                            },
+                              "managedBytes":  7098240,
+                              "queuePresent":  {
+                                                   "p50":  15.4589,
+                                                   "p95":  15.8968,
+                                                   "p99":  16.1206
+                                               },
+                              "cpu":  {
+                                          "p50":  15.9373,
+                                          "p95":  16.1156,
+                                          "p99":  16.319
+                                      },
+                              "uploadsBytes":  2775328,
+                              "gpu":  {
+                                          "p50":  9.532128,
+                                          "p95":  9.933184,
+                                          "p99":  10.098048
+                                      },
+                              "patches":  48,
+                              "phase":  1,
+                              "altitude":  "orbital",
+                              "triangles":  1648,
+                              "deviceMemoryBytes":  150409216
+                          },
+                          {
+                              "frame":  {
+                                            "p50":  16.6669,
+                                            "p95":  16.914,
+                                            "p99":  17.0008
+                                        },
+                              "camera":  "stationary",
+                              "fenceWait":  {
+                                                "p50":  0.023,
+                                                "p95":  0.0499,
+                                                "p99":  0.0791
+                                            },
+                              "managedBytes":  107520,
+                              "queuePresent":  {
+                                                   "p50":  16.0129,
+                                                   "p95":  16.4525,
+                                                   "p99":  16.5654
+                                               },
+                              "cpu":  {
+                                          "p50":  16.4086,
+                                          "p95":  16.6972,
+                                          "p99":  16.7463
+                                      },
+                              "uploadsBytes":  4359328,
+                              "gpu":  {
+                                          "p50":  10.414048,
+                                          "p95":  11.058688,
+                                          "p99":  11.163008
+                                      },
+                              "patches":  55,
+                              "phase":  2,
+                              "altitude":  "regional-20km",
+                              "triangles":  1868,
+                              "deviceMemoryBytes":  150409216
+                          },
+                          {
+                              "frame":  {
+                                            "p50":  16.6652,
+                                            "p95":  16.8306,
+                                            "p99":  17.0431
+                                        },
+                              "camera":  "moving",
+                              "fenceWait":  {
+                                                "p50":  0.0235,
+                                                "p95":  0.0485,
+                                                "p99":  0.0724
+                                            },
+                              "managedBytes":  6729136,
+                              "queuePresent":  {
+                                                   "p50":  15.2903,
+                                                   "p95":  15.8211,
+                                                   "p99":  16.0009
+                                               },
+                              "cpu":  {
+                                          "p50":  15.677,
+                                          "p95":  16.1468,
+                                          "p99":  16.2502
+                                      },
+                              "uploadsBytes":  5557216,
+                              "gpu":  {
+                                          "p50":  8.32304,
+                                          "p95":  11.364032,
+                                          "p99":  12.317024
+                                      },
+                              "patches":  24,
+                              "phase":  3,
+                              "altitude":  "regional-20km",
+                              "triangles":  768,
+                              "deviceMemoryBytes":  150409216
+                          },
+                          {
+                              "frame":  {
+                                            "p50":  16.6641,
+                                            "p95":  16.7995,
+                                            "p99":  16.8616
+                                        },
+                              "camera":  "stationary",
+                              "fenceWait":  {
+                                                "p50":  0.0191,
+                                                "p95":  0.0379,
+                                                "p99":  0.0675
+                                            },
+                              "managedBytes":  107520,
+                              "queuePresent":  {
+                                                   "p50":  16.1063,
+                                                   "p95":  16.4696,
+                                                   "p99":  16.5275
+                                               },
+                              "cpu":  {
+                                          "p50":  16.4438,
+                                          "p95":  16.6286,
+                                          "p99":  16.7017
+                                      },
+                              "uploadsBytes":  7141216,
+                              "gpu":  {
+                                          "p50":  10.301856,
+                                          "p95":  11.17216,
+                                          "p99":  11.366272
+                                      },
+                              "patches":  55,
+                              "phase":  4,
+                              "altitude":  "closer-diagnostic-200m",
+                              "triangles":  1868,
+                              "deviceMemoryBytes":  150409216
+                          },
+                          {
+                              "frame":  {
+                                            "p50":  16.6631,
+                                            "p95":  16.7672,
+                                            "p99":  16.8559
+                                        },
+                              "camera":  "moving",
+                              "fenceWait":  {
+                                                "p50":  0.0167,
+                                                "p95":  0.0335,
+                                                "p99":  0.0556
+                                            },
+                              "managedBytes":  6726568,
+                              "queuePresent":  {
+                                                   "p50":  15.7264,
+                                                   "p95":  16.1351,
+                                                   "p99":  16.2871
+                                               },
+                              "cpu":  {
+                                          "p50":  15.9791,
+                                          "p95":  16.2473,
+                                          "p99":  16.3852
+                                      },
+                              "uploadsBytes":  8342464,
+                              "gpu":  {
+                                          "p50":  8.351136,
+                                          "p95":  11.174912,
+                                          "p99":  12.008992
+                                      },
+                              "patches":  24,
+                              "phase":  5,
+                              "altitude":  "closer-diagnostic-200m",
+                              "triangles":  768,
+                              "deviceMemoryBytes":  150409216
+                          }
+                      ],
+    "description":  "Matched six-phase run against merged N3.4 terrain baseline; present-call and fence wait are separated from GPU and frame interval.",
+    "baselineTriangles":  928,
+    "analysis":  "Current selector output is 24-55 patches and camera-dependent. GPU p50 8.32-10.41 ms; GPU p99 10.10-12.32 ms. Frame p99 16.82-17.04 ms. QueuePresent p99 16.00-16.57 ms and fence wait p99 0.043-0.079 ms indicate a FIFO/presentation tail. More patches raise GPU cost versus the 27-patch baseline.",
+    "baselinePatchCount":  27,
+    "resolution":  "1920x1080",
+    "warmupFrames":  60,
+    "measuredFrames":  240,
+    "hardware":  "NVIDIA GeForce GTX 1050, driver 560.94"
+}

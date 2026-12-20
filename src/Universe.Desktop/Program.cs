@@ -15,7 +15,7 @@ namespace Universe.Desktop;
 
 internal static class Program
 {
-    private const string Usage = "Usage: Universe.Desktop [--morphology-version <1|2>] [--terrain-preview <orbit|regional|close>] [--seed <integer>] [--mass <solar>] [--metallicity <dex>] [--disk-percent <percent>] [--lifetime <Myr>] [--population <procedural|manual>] [--view <overview|physical>] [--validate] [--smoke [--no-validation] | --benchmark | --benchmark-scene | --terrain-benchmark | --surface-gpu [--surface-gpu-count <count>]]";
+    private const string Usage = "Usage: Universe.Desktop [--morphology-version <1|2>] [--terrain-preview <orbit|regional|close>] [--terrain-material-contrast <ice|iron|volcanic|sediment>] [--terrain-diagnostics] [--terrain-neutral-material] [--seed <integer>] [--mass <solar>] [--metallicity <dex>] [--disk-percent <percent>] [--lifetime <Myr>] [--population <procedural|manual>] [--view <overview|physical>] [--validate] [--smoke [--no-validation] | --benchmark | --benchmark-scene | --terrain-benchmark | --surface-gpu [--surface-gpu-count <count>]]";
 
     private static int Main(string[] args)
     {
@@ -25,9 +25,11 @@ internal static class Program
             return 0;
         }
 
-        bool smoke = false, benchmark = false, benchmarkScene = false, terrainBenchmark = false, validation = false, noValidation = false, surfaceGpu = false, diagnosticsUi = false;
+        bool smoke = false, benchmark = false, benchmarkScene = false, terrainBenchmark = false, validation = false, noValidation = false, surfaceGpu = false, diagnosticsUi = false, terrainDiagnostics=false, terrainNeutralMaterial=false;
         int surfaceGpuCount = 4096, morphologyVersion = 2;
         int? terrainPreview = null;
+        int? materialContrastMode=null;
+        bool materialDebugLayer=false;
         long seed = (long)OverviewScene.DefaultSeed;
         double massSolar = 1, metallicity = 0, diskPercent = 3, lifetimeMyr = 3;
         bool automatic = true;
@@ -40,6 +42,11 @@ internal static class Program
                 case "--benchmark": benchmark = true; break;
                 case "--benchmark-scene": benchmarkScene = true; break;
                 case "--terrain-benchmark": terrainBenchmark = true; break;
+                case "--terrain-diagnostics": terrainDiagnostics=true; break;
+                case "--terrain-neutral-material": terrainNeutralMaterial=true; break;
+                case "--terrain-material-contrast" when i+1<args.Length && args[i+1] is "ice" or "iron" or "volcanic" or "sediment":
+                    materialContrastMode=args[++i] switch {"ice"=>17,"iron"=>18,"volcanic"=>19,_=>20};break;
+                case "--terrain-material-debug-layer":materialDebugLayer=true;break;
                 case "--terrain-preview" when i + 1 < args.Length && args[i + 1] is "orbit" or "regional" or "close":
                     terrainPreview = args[++i] switch { "orbit" => 0, "regional" => 2, _ => 4 };
                     break;
@@ -88,7 +95,7 @@ internal static class Program
             var input = new StellarGenerationInput(seed, automatic, massSolar * StellarUnits.SolarMassKg,
                 metallicity, diskPercent, lifetimeMyr * StellarUnits.MyrSeconds);
             var overview = (benchmark && !terrainBenchmark) || surfaceGpu ? null : OverviewScene.Create(input);
-            return Run(smoke, benchmark || benchmarkScene || terrainBenchmark, validation || (smoke && !noValidation), overview, scaleMode, surfaceGpu, surfaceGpu || diagnosticsUi, surfaceGpuCount, terrainBenchmark, diagnosticsUi, morphologyVersion, terrainPreview);
+            return Run(smoke, benchmark || benchmarkScene || terrainBenchmark, validation || (smoke && !noValidation), overview, scaleMode, surfaceGpu, surfaceGpu || diagnosticsUi, surfaceGpuCount, terrainBenchmark, diagnosticsUi, morphologyVersion, terrainPreview, terrainDiagnostics, terrainNeutralMaterial,materialContrastMode,materialDebugLayer);
         }
         catch (Exception error)
         {
@@ -107,7 +114,7 @@ internal static class Program
     }
 
     private static int Run(bool smoke, bool benchmark, bool validation, OverviewSceneModel? overview,
-        OverviewScaleMode scaleMode, bool surfaceGpu, bool surfaceCompute, int surfaceGpuCount, bool terrainBenchmark, bool diagnosticsEnabled, int morphologyVersion, int? terrainPreview)
+        OverviewScaleMode scaleMode, bool surfaceGpu, bool surfaceCompute, int surfaceGpuCount, bool terrainBenchmark, bool diagnosticsEnabled, int morphologyVersion, int? terrainPreview, bool terrainDiagnostics, bool terrainNeutralMaterial,int? materialContrastMode,bool materialDebugLayer)
     {
         DesktopSettings settings = DesktopSettings.Load();
         var options = WindowOptions.DefaultVulkan;
@@ -132,6 +139,7 @@ internal static class Program
         FrameBenchmark? measurements = benchmark && !terrainBenchmark ? new() : null;
         TerrainBenchmark? terrainMeasurements=terrainBenchmark?new():null;
         bool completed = false;
+        bool terrainEvidencePrinted = false;
         int presentedFrames = 0;
         int resizedFrames = 0;
         (uint Width, uint Height) initialExtent = default;
@@ -154,10 +162,13 @@ internal static class Program
             {
                 controls = diagnosticsUi is null ? new OverviewControls(window, overview, scaleMode)
                     : new OverviewControls(window, overview, scaleMode, diagnosticsUi);
-                if (terrainBenchmark || terrainPreview.HasValue) controls.BeginTerrainBenchmark();
-                if (terrainPreview is { } pose)
+                if (terrainBenchmark || terrainPreview.HasValue || materialContrastMode.HasValue) controls.BeginTerrainBenchmark(terrainDiagnostics||terrainPreview.HasValue||materialContrastMode.HasValue);
+                if (terrainPreview is { } pose || materialContrastMode.HasValue)
                 {
-                    controls.SetTerrainBenchmarkPose(pose, morphologyVersion);
+                    controls.SetTerrainBenchmarkPose(terrainPreview??2, morphologyVersion);
+                    if (terrainDiagnostics) controls.SetTerrainDebugMode(5, true);
+                    if (terrainNeutralMaterial) controls.SetTerrainDebugMode(16, true);
+                    if(materialContrastMode is { } contrast) controls.SetTerrainDebugMode(contrast+(materialDebugLayer?4:0),true);
                     Console.WriteLine(JsonSerializer.Serialize(controls.BenchmarkEvidence(controls.Frame, morphologyVersion)));
                 }
                 var c = overview.Configuration;
@@ -240,11 +251,31 @@ internal static class Program
                         inspection.Fields = inspection.Sample.Fields.Concat([new DiagnosticField("gpuElevationErrorM",
                             DiagnosticAvailability.Available, inspection.Sample.GpuAbsoluteElevationErrorM)]).Concat(
                             inspection.Sample.GpuAbsoluteErrors ?? []).ToArray();
+                        var cpuMaterial = PlanetaryMaterial.Query(PlanetaryMaterialDescriptor.FromSurface(descriptor),
+                            inspection.Sample.CpuSample ?? throw new InvalidOperationException("CPU material sample is unavailable."), inspection.Sample.BodyFixedDirection);
+                        var gpuMaterial = new PlanetaryMaterialSample(gpu.AlbedoR, gpu.AlbedoG, gpu.AlbedoB, gpu.Roughness,
+                            gpu.RockWeight, gpu.IronProxyWeight, gpu.BasaltWeight, gpu.SedimentWeight, gpu.RegolithWeight, gpu.IceWeight,
+                            PlanetaryMaterialDescriptor.CurrentVersion);
+                        var materialFields = new[] { ("albedoLinearR", cpuMaterial.AlbedoR, gpuMaterial.AlbedoR),
+                            ("albedoLinearG", cpuMaterial.AlbedoG, gpuMaterial.AlbedoG), ("albedoLinearB", cpuMaterial.AlbedoB, gpuMaterial.AlbedoB),
+                            ("roughness", cpuMaterial.Roughness, gpuMaterial.Roughness), ("rockWeight", cpuMaterial.Rock, gpuMaterial.Rock),
+                            ("ironProxyWeight", cpuMaterial.IronProxy, gpuMaterial.IronProxy), ("basaltProxyWeight", cpuMaterial.Basalt, gpuMaterial.Basalt),
+                            ("sedimentProxyWeight", cpuMaterial.Sediment, gpuMaterial.Sediment), ("regolithProxyWeight", cpuMaterial.Regolith, gpuMaterial.Regolith),
+                            ("iceWeight", cpuMaterial.Ice, gpuMaterial.Ice) };
+                        inspection.Fields = inspection.Fields.Concat(materialFields.Select(x => new DiagnosticField(
+                            $"gpuAbsoluteError.material.{x.Item1}", DiagnosticAvailability.Available, Math.Abs(x.Item2 - x.Item3),
+                            "CPU/GPU material field absolute error; tolerance 2e-5."))).ToArray();
                     }
                     else diagnosticsUi.SetStatus("Run a valid solid-body CPU surface query before GPU comparison.");
                 }
             }
             FrameTiming? timing = backend.Render((uint)Math.Max(0, size.X), (uint)Math.Max(0, size.Y), renderFrame, uiPacket);
+            if (!terrainEvidencePrinted && (terrainDiagnostics || terrainPreview.HasValue) && backend.LastTerrainShaderEvidence is { } shaderEvidence)
+            {
+                Console.WriteLine(System.Text.Json.JsonSerializer.Serialize(new { renderedTerrain = shaderEvidence }));
+                terrainEvidencePrinted = true;
+            }
+            if(materialContrastMode.HasValue&&materialDebugLayer&&terrainEvidencePrinted){completed=true;window.Close();}
             if (timing is not { } frame)
                 return;
             if (diagnosticsUi is not null)
@@ -269,7 +300,7 @@ internal static class Program
                         backend.DeviceName, $"driverVersion={backend.DriverVersion}; framebuffer={size.X}x{size.Y}; scale={exportFrame.System.ScaleMode}",
                         sample?.GpuAbsoluteErrors, inspection.Descriptor, sample?.Fields,
                         backend.TerrainMorphologyVersion, exportFrame.System.TimeSeconds, exportFrame.DrawSelectedTerrain,
-                        exportFrame.TerrainDiagnostic ? exportFrame.TerrainDebugMode : null);
+                        exportFrame.TerrainDiagnostic ? exportFrame.TerrainDebugMode : null, PlanetaryMaterialDescriptor.CurrentVersion);
                     File.WriteAllText(path, DiagnosticJson.Serialize(export));
                     diagnosticsUi.SetStatus($"Exported {path}");
                 }
@@ -360,6 +391,8 @@ internal static class Program
         var sourceStats = new Dictionary<string, List<double>>(StringComparer.Ordinal);
         var worstCases = new Dictionary<string, (double Error, object Probe)>(StringComparer.Ordinal);
         var bodyElevationErrors = new Dictionary<string, List<double>>(StringComparer.Ordinal);
+        string[] materialNames = ["albedoR", "albedoG", "albedoB", "roughness", "rock", "ironProxy", "basalt", "sediment", "regolith", "ice"];
+        var materialErrors = materialNames.Select(_ => new List<double>()).ToArray();
         var tolerances = new Dictionary<string, double>(StringComparer.Ordinal)
         {
             ["warpX"] = 2e-6, ["warpY"] = 2e-6, ["warpZ"] = 2e-6,
@@ -400,6 +433,22 @@ internal static class Program
                 if (error > tolerance) { toleranceFailures++; if (failures.Count < 25) failures.Add(reproduction); }
             }
             if ((cpu.OceanMask > 0) != (gpu.OceanMask > 0)) discreteMismatches++;
+            if (!descriptor.IsGasBody)
+            {
+                var material = PlanetaryMaterial.Query(PlanetaryMaterialDescriptor.FromSurface(descriptor), cpu, query.Direction);
+                double[] cm = [material.AlbedoR, material.AlbedoG, material.AlbedoB, material.Roughness, material.Rock, material.IronProxy, material.Basalt, material.Sediment, material.Regolith, material.Ice];
+                double[] gm = [gpu.AlbedoR, gpu.AlbedoG, gpu.AlbedoB, gpu.Roughness, gpu.RockWeight, gpu.IronProxyWeight, gpu.BasaltWeight, gpu.SedimentWeight, gpu.RegolithWeight, gpu.IceWeight];
+                for (int m = 0; m < cm.Length; m++)
+                {
+                    double error = Math.Abs(cm[m] - gm[m]);
+                    materialErrors[m].Add(error);
+                    if (!double.IsFinite(gm[m]) || error > 2e-5)
+                    {
+                        toleranceFailures++;
+                        if (failures.Count < 25) failures.Add(new { version, body, point = label, field = $"material.{m}", cpu = cm[m], gpu = gm[m], tolerance = 2e-5 });
+                    }
+                }
+            }
         }
         void CheckDeterminism(int version, VulkanRenderer.SurfaceGpuQuery[] batch, VulkanRenderer.SurfaceGpuResult[] output)
         {
@@ -611,11 +660,13 @@ internal static class Program
         });
         Console.WriteLine(JsonSerializer.Serialize(new
         {
-            run = "N3.2 Vulkan surface query parity", device = renderer.DeviceName, driver = renderer.DriverVersion,
+            run = "N3.5 Vulkan surface and material parity", device = renderer.DeviceName, driver = renderer.DriverVersion,
             validationLayer = "unavailable; compute dispatch executed without validation layer",
             schemaVersion = 2, fieldVersion = SurfaceDescriptor.CurrentFieldVersion, bodyCases = cases, paritySamples = sampleTotal,
             sampleCountsByVersion = versionCounts, cpuGpuErrorsByVersion = versionStatistics.Report(), determinismByVersion = versionDeterminism,
             cpuGpuErrors = Summarize(fieldStats), gpuArchivedSourceErrors = Summarize(sourceStats),
+            materialParity = new { version = PlanetaryMaterialDescriptor.CurrentVersion, samples = materialErrors[0].Count,
+                fields = materialNames.Select((name, i) => { double[] values = materialErrors[i].Order().ToArray(); return new { name, mean = values.Average(), p95 = Percentile(values,.95), p99 = Percentile(values,.99), max = values[^1], tolerance = 2e-5 }; }).ToArray() },
             elevationErrorsByBody = bodyElevationErrors.ToDictionary(x => x.Key, x =>
             {
                 double[] values = x.Value.Order().ToArray();

@@ -96,7 +96,7 @@ public sealed unsafe partial class VulkanRenderer
             }
             draw.CenterRadius = new(center, (float)radius);
             draw.Color = new(body.Color, (float)body.RotationPhaseRadians);
-            draw.Shape = new(0, 0, star ? 1 : 0, selected ? 1 : 0);
+            draw.Shape = new(0, 0, star ? 1 : 0, (selected ? 1 : 0) | (frame.TerrainShaderDiagnostics ? 1024 : 0));
             draw.Light = new(light, gamma);
             if (frame.DrawSelectedTerrain && selected && body.Surface is { IsGasBody: false } && frame.System.IsPhysicalScale)
             {
@@ -108,6 +108,11 @@ public sealed unsafe partial class VulkanRenderer
         }
         if (diagnosticsUi is not null) DrawImGui(diagnosticsUi);
         _vk.CmdEndRenderPass(_command);
+        if(frame.TerrainShaderDiagnostics)
+        {
+            var memoryBarrier = new MemoryBarrier { SType=StructureType.MemoryBarrier, SrcAccessMask=AccessFlags.ShaderWriteBit, DstAccessMask=AccessFlags.HostReadBit };
+            _vk.CmdPipelineBarrier(_command,PipelineStageFlags.VertexShaderBit,PipelineStageFlags.HostBit,0,1,&memoryBarrier,0,null,0,null);
+        }
         _vk.CmdWriteTimestamp(_command, PipelineStageFlags.BottomOfPipeBit, _timestamps, 1);
         Check(_vk.EndCommandBuffer(_command), "finish overview commands");
     }
@@ -121,11 +126,16 @@ public sealed unsafe partial class VulkanRenderer
         LastTerrainTriangleCount = LastTerrainPatchCount * 4 * 4 * 2;
         foreach(var patch in frame.TerrainPatches)
             for(int edge=0;edge<4;edge++) if((patch.StitchEdges&(1<<edge))!=0) LastTerrainTriangleCount+=4;
-        var projection = frame.Camera.ViewProjection((double)_extent.Width/_extent.Height, frame.System);
+        double surfaceClearance = double.IsFinite(frame.TerrainCameraClearanceM)
+            ? frame.TerrainCameraClearanceM : frame.Camera.Distance - body.RadiusM;
+        var projection = frame.Camera.ViewProjection((double)_extent.Width/_extent.Height, frame.System,
+            Math.Max(.01, surfaceClearance), body.RadiusM * 2.5);
         draw.Projection = projection;
-        draw.Shape = new(5,0,0,frame.TerrainDiagnostic ? frame.TerrainDebugMode : 0);
+        draw.Shape = new(5,0,0,(frame.TerrainDiagnostic ? frame.TerrainDebugMode : 0) | (frame.TerrainShaderDiagnostics ? 1024 : 0));
         draw.Color = new(body.Color,0);
-        draw.Light = new(0,0,0,gamma);
+        Vector3 sun = frame.Camera.Relative(body.PhysicalLightPosition) - frame.Camera.Relative(body.PhysicalPosition);
+        if (sun.LengthSquared() > 0) sun = Vector3.Normalize(sun); else sun = Vector3.UnitY;
+        draw.Light = new(sun,gamma);
         OverviewDraw terrainDraw=draw;
         DrawOverviewPrimitive(&terrainDraw,4*4*6 + 4*4*6,0,(uint)LastTerrainPatchCount);
     }

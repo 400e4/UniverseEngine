@@ -240,7 +240,7 @@ public sealed unsafe class DiagnosticsUi : IDisposable
         {
             ImGui.Checkbox("Enable terrain debug", ref _terrainDebugEnabled);
             ImGui.Combo("Surface field", ref _terrainMode,
-                "Elevation\0Provinces\0Coast field\0Crater contribution\0Cube face\0LOD level\0Patch boundaries\0Macro relief\0Regional basins\0Ridge chains\0", 10);
+                "Albedo\0Provinces\0Coast field\0Crater contribution\0Cube face\0LOD level\0Patch boundaries\0Macro relief\0Regional basins\0Ridge chains\0Albedo linear\0Roughness\0Ice proxy\0Sediment proxy\0Iron proxy\0Volcanic proxy\0", 16);
             ImGui.Checkbox("LOD tint overlay", ref _showLodOverlay);
             ImGui.Checkbox("Patch boundary overlay", ref _showPatchBoundaries);
             ImGui.TextUnformatted("Culling counts: available from selector diagnostics. Residency visualization: unavailable (no terrain residency service in N3.3).");

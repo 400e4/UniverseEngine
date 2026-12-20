@@ -26,6 +26,32 @@ public sealed class PlanetarySurfaceTests(ITestOutputHelper output)
     }
 
     [Fact]
+    public void MaterialModelIsDeterministicBoundedAndPhysicallyDriven()
+    {
+        var baseSurface = SurfaceDescriptor.Create(new StableId(350), 42, false, 6_000_000, 285,
+            .35, .2, .45, .4, .5, .3, .2, 65, 42, 6.5, .7, 100, .4, false) with { IceFraction = .1 };
+        var q = SurfaceCoordinates.FromLatitudeLongitude(18, 179.999);
+        var descriptor = PlanetaryMaterialDescriptor.FromSurface(baseSurface);
+        var field = PlanetarySurface.Query(baseSurface, q);
+        var first = PlanetaryMaterial.Query(descriptor, field, q);
+        Assert.Equal(first, PlanetaryMaterial.Query(descriptor, field, q));
+        Assert.All(new[] { first.AlbedoR, first.AlbedoG, first.AlbedoB, first.Roughness, first.Rock, first.IronProxy,
+            first.Basalt, first.Sediment, first.Regolith, first.Ice }, x => Assert.True(double.IsFinite(x) && x is >= 0 and <= 1));
+        Assert.InRange(Math.Abs(first.Rock + first.IronProxy + first.Basalt + first.Sediment + first.Regolith + first.Ice - 1), 0, 1e-12);
+        var hot = baseSurface with { SurfaceTemperatureK = 700, IceFraction = 0, Water = .05, Volcanic = .95 };
+        var cold = baseSurface with { SurfaceTemperatureK = 80, IceFraction = .95, Water = .8 };
+        var hotMaterial = PlanetaryMaterial.Query(PlanetaryMaterialDescriptor.FromSurface(hot), PlanetarySurface.Query(hot, q), q);
+        var coldMaterial = PlanetaryMaterial.Query(PlanetaryMaterialDescriptor.FromSurface(cold), PlanetarySurface.Query(cold, q), q);
+        Assert.True(hotMaterial.Basalt > first.Basalt);
+        Assert.True(coldMaterial.Ice > hotMaterial.Ice);
+        var dry = baseSurface with { Water = 0, Erosion = 0 };
+        var wet = baseSurface with { Water = .9, Erosion = .95 };
+        Assert.NotEqual(PlanetaryMaterial.Query(PlanetaryMaterialDescriptor.FromSurface(dry), PlanetarySurface.Query(dry, q) with { OceanMask = 0 }, q).Sediment,
+            PlanetaryMaterial.Query(PlanetaryMaterialDescriptor.FromSurface(wet), PlanetarySurface.Query(wet, q) with { OceanMask = 0 }, q).Sediment);
+        Assert.Throws<NotSupportedException>(() => PlanetaryMaterial.Query(descriptor with { Version = 2 }, field, q));
+    }
+
+    [Fact]
     public void VersionTwoSeedAtlasIsDiverseAndRadiusUsesMetres()
     {
         var baseDescriptor=SurfaceDescriptor.FromBody(new SurfaceBodyProperties(new StableId(35),42,false,1,0,.02,6_000_000,288,24,.4,false));

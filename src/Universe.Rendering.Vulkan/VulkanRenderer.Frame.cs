@@ -129,11 +129,17 @@ public sealed unsafe partial class VulkanRenderer
             PSwapchains = &swapchain,
             PImageIndices = &imageIndex,
         };
+        long presentStart = Stopwatch.GetTimestamp();
         Result presented = _swapchainApi.QueuePresent(_queue, &present);
+        double presentMilliseconds = Stopwatch.GetElapsedTime(presentStart).TotalMilliseconds;
         double cpuMilliseconds = Stopwatch.GetElapsedTime(cpuStart).TotalMilliseconds;
 
         Fence fence = _submitted;
+        long fenceStart = Stopwatch.GetTimestamp();
         Check(_vk.WaitForFences(_device, 1, &fence, true, WaitNanoseconds), "wait for frame submission");
+        double fenceMilliseconds = Stopwatch.GetElapsedTime(fenceStart).TotalMilliseconds;
+        if (overview is { TerrainShaderDiagnostics: true } diagnosticFrame)
+            LastTerrainShaderEvidence = SummarizeTerrainShaderEvidence(diagnosticFrame);
         Check(_vk.ResetFences(_device, 1, &fence), "reset submission fence");
 
         _recreate = acquired == Result.SuboptimalKhr || presented is Result.SuboptimalKhr or Result.ErrorOutOfDateKhr;
@@ -148,7 +154,33 @@ public sealed unsafe partial class VulkanRenderer
         ulong mask = ulong.MaxValue >> (64 - (int)_timestampBits);
         ulong elapsed = unchecked(values[1] - values[0]) & mask;
         ulong imageBytes = (ulong)_extent.Width * _extent.Height * 4 * (ulong)_images.Length;
-        return new FrameTiming(cpuMilliseconds, elapsed * (double)_timestampPeriod / 1_000_000, imageBytes);
+        return new FrameTiming(cpuMilliseconds, elapsed * (double)_timestampPeriod / 1_000_000, imageBytes)
+            { QueuePresentCallMilliseconds = presentMilliseconds, FenceWaitMilliseconds = fenceMilliseconds };
+    }
+
+    public object? LastTerrainShaderEvidence { get; private set; }
+
+    private object SummarizeTerrainShaderEvidence(OverviewFrame frame)
+    {
+        var data = (TerrainVertexDiagnostic*)_overviewTerrainDiagnosticsMapped;
+        int valid=0,suppressed=0,inside=0,positiveW=0;
+        double minX=double.PositiveInfinity,minY=double.PositiveInfinity,maxX=double.NegativeInfinity,maxY=double.NegativeInfinity;
+        double minR=double.PositiveInfinity,maxR=double.NegativeInfinity,minG=double.PositiveInfinity,maxG=double.NegativeInfinity,minB=double.PositiveInfinity,maxB=double.NegativeInfinity;
+        double minElevation=double.PositiveInfinity,maxElevation=double.NegativeInfinity;
+        for(int i=0;i<frame.TerrainPatches.Length;i++) for(int v=0;v<192;v++)
+        {
+            var d=data[i*192+v]; if(d.Identity.X<0.5f) continue;
+            if(d.Weights1.W>0.5f){suppressed++;continue;} valid++;
+            var c=d.ClipPosition; if(c.W>0){positiveW++;double x=c.X/c.W,y=c.Y/c.W;minX=Math.Min(minX,x);maxX=Math.Max(maxX,x);minY=Math.Min(minY,y);maxY=Math.Max(maxY,y);if(x>=-1&&x<=1&&y>=-1&&y<=1&&c.Z>=0&&c.Z<=c.W)inside++;}
+            minElevation=Math.Min(minElevation,d.RelativePosition.W);maxElevation=Math.Max(maxElevation,d.RelativePosition.W);
+            var m=d.Material;minR=Math.Min(minR,m.X);maxR=Math.Max(maxR,m.X);minG=Math.Min(minG,m.Y);maxG=Math.Max(maxG,m.Y);minB=Math.Min(minB,m.Z);maxB=Math.Max(maxB,m.Z);
+        }
+        var body=frame.System.Bodies.Single(b=>b.Id==frame.SelectedId);
+        return new {drawPath="selected solid terrain tiles",selectedBody=body.Key,bodyId=frame.SelectedId.Value,uploadedPatchCount=frame.TerrainPatches.Length,
+            lodDistribution=frame.TerrainPatches.GroupBy(p=>p.Level).OrderBy(g=>g.Key).ToDictionary(g=>g.Key,g=>g.Count()),
+            vertexInvocations=frame.TerrainPatches.Length*192,validTerrainVertices=valid,suppressedStitchVertices=suppressed,positiveClipW=positiveW,insideClipVolume=inside,
+            ndcBounds=new {minX,maxX,minY,maxY},elevationRangeM=new{min=minElevation,max=maxElevation},
+            materialRange=new {r=new{min=minR,max=maxR},g=new{min=minG,max=maxG},b=new{min=minB,max=maxB}}};
     }
 
     private void BeginFrameCommands()
