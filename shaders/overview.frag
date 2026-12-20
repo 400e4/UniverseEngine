@@ -22,6 +22,7 @@ layout(location = 9) flat in int terrainBodyIndex;
 layout(location = 10) in vec3 bodyFixedDirection;
 layout(location = 11) in float terrainTemperature;
 layout(location = 12) in float terrainUpwindHeight;
+layout(location = 13) in vec3 terrainFieldNormal;
 layout(location = 0) out vec4 outColor;
 
 void main() {
@@ -37,7 +38,7 @@ void main() {
             vec3 q=normalize(bodyFixedDirection);
             float sea=-0.013+sqrt(max(source.seedRadiusTempWater.w,0.0))*0.030;
             float h=terrainHeight;
-            vec3 sourceNormal=normalize(cross(dFdx(position),dFdy(position)));
+            vec3 sourceNormal=normalize(terrainFieldNormal);
             if(dot(sourceNormal,normal)<0.0)sourceNormal=-sourceNormal;
             float seed=source.seedRadiusTempWater.x;
             vec3 s=q+vec3(randv(int(seed),101,0),randv(int(seed),102,0),randv(int(seed),103,0))*2.0;

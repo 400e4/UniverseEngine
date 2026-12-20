@@ -15,7 +15,7 @@ namespace Universe.Desktop;
 
 internal static class Program
 {
-    private const string Usage = "Usage: Universe.Desktop [--morphology-version <1|2>] [--terrain-preview <orbit|regional|close>] [--terrain-source-appearance] [--terrain-source-preset <rocky|icy|ocean>] [--terrain-material-contrast <ice|iron|volcanic|sediment>] [--terrain-diagnostics] [--terrain-neutral-material] [--seed <integer>] [--mass <solar>] [--metallicity <dex>] [--disk-percent <percent>] [--lifetime <Myr>] [--population <procedural|manual>] [--view <overview|physical>] [--validate] [--smoke [--no-validation] | --benchmark | --benchmark-scene | --terrain-benchmark | --surface-gpu [--surface-gpu-count <count>]]";
+    private const string Usage = "Usage: Universe.Desktop [--morphology-version <1|2>] [--terrain-preview <orbit|regional|close>] [--terrain-source-appearance] [--terrain-source-preset <rocky|icy|ocean>] [--capture <png-path>] [--terrain-material-contrast <ice|iron|volcanic|sediment>] [--terrain-diagnostics] [--terrain-neutral-material] [--seed <integer>] [--mass <solar>] [--metallicity <dex>] [--disk-percent <percent>] [--lifetime <Myr>] [--population <procedural|manual>] [--view <overview|physical>] [--validate] [--smoke [--no-validation] | --benchmark | --benchmark-scene | --terrain-benchmark | --surface-gpu [--surface-gpu-count <count>]]";
 
     private static int Main(string[] args)
     {
@@ -30,6 +30,8 @@ internal static class Program
         int? terrainPreview = null;
         int? materialContrastMode=null;
         bool sourceAppearance=false;
+        string? capturePath=null;
+        bool sourcePresetSelected=false;
         string sourcePreset="rocky";
         bool materialDebugLayer=false;
         long seed = (long)OverviewScene.DefaultSeed;
@@ -50,8 +52,9 @@ internal static class Program
                     materialContrastMode=args[++i] switch {"ice"=>17,"iron"=>18,"volcanic"=>19,_=>20};break;
                 case "--terrain-material-debug-layer":materialDebugLayer=true;break;
                 case "--terrain-source-appearance":sourceAppearance=true;break;
+                case "--capture" when i+1<args.Length: capturePath=args[++i];break;
                 case "--terrain-source-preset" when i+1<args.Length && args[i+1] is "rocky" or "icy" or "ocean":
-                    sourcePreset=args[++i];sourceAppearance=true;break;
+                    sourcePreset=args[++i];sourcePresetSelected=true;break;
                 case "--terrain-preview" when i + 1 < args.Length && args[i + 1] is "orbit" or "regional" or "close":
                     terrainPreview = args[++i] switch { "orbit" => 0, "regional" => 2, _ => 4 };
                     break;
@@ -100,8 +103,8 @@ internal static class Program
             var input = new StellarGenerationInput(seed, automatic, massSolar * StellarUnits.SolarMassKg,
                 metallicity, diskPercent, lifetimeMyr * StellarUnits.MyrSeconds);
             var overview = (benchmark && !terrainBenchmark) || surfaceGpu ? null : OverviewScene.Create(input);
-            if(sourceAppearance) overview?.SetSourceAppearancePreset(sourcePreset);
-            return Run(smoke, benchmark || benchmarkScene || terrainBenchmark, validation || (smoke && !noValidation), overview, scaleMode, surfaceGpu, surfaceGpu || diagnosticsUi, surfaceGpuCount, terrainBenchmark, diagnosticsUi, morphologyVersion, terrainPreview, terrainDiagnostics, terrainNeutralMaterial,materialContrastMode,materialDebugLayer,sourceAppearance);
+            if(sourceAppearance||sourcePresetSelected) overview?.SetSourceAppearancePreset(sourcePreset);
+            return Run(smoke, benchmark || benchmarkScene || terrainBenchmark, validation || (smoke && !noValidation), overview, scaleMode, surfaceGpu, surfaceGpu || diagnosticsUi, surfaceGpuCount, terrainBenchmark, diagnosticsUi, morphologyVersion, terrainPreview, terrainDiagnostics, terrainNeutralMaterial,materialContrastMode,materialDebugLayer,sourceAppearance,sourcePresetSelected,capturePath);
         }
         catch (Exception error)
         {
@@ -120,7 +123,7 @@ internal static class Program
     }
 
     private static int Run(bool smoke, bool benchmark, bool validation, OverviewSceneModel? overview,
-        OverviewScaleMode scaleMode, bool surfaceGpu, bool surfaceCompute, int surfaceGpuCount, bool terrainBenchmark, bool diagnosticsEnabled, int morphologyVersion, int? terrainPreview, bool terrainDiagnostics, bool terrainNeutralMaterial,int? materialContrastMode,bool materialDebugLayer,bool sourceAppearance)
+        OverviewScaleMode scaleMode, bool surfaceGpu, bool surfaceCompute, int surfaceGpuCount, bool terrainBenchmark, bool diagnosticsEnabled, int morphologyVersion, int? terrainPreview, bool terrainDiagnostics, bool terrainNeutralMaterial,int? materialContrastMode,bool materialDebugLayer,bool sourceAppearance,bool sourcePresetSelected,string? capturePath)
     {
         DesktopSettings settings = DesktopSettings.Load();
         var options = WindowOptions.DefaultVulkan;
@@ -145,6 +148,7 @@ internal static class Program
         FrameBenchmark? measurements = benchmark && !terrainBenchmark ? new() : null;
         TerrainBenchmark? terrainMeasurements=terrainBenchmark?new():null;
         bool completed = false;
+        bool closeRequested = false;
         bool terrainEvidencePrinted = false;
         int presentedFrames = 0;
         int resizedFrames = 0;
@@ -155,7 +159,8 @@ internal static class Program
         {
             renderer = new VulkanRenderer(window.VkSurface ?? throw new InvalidOperationException("GLFW did not create a Vulkan surface."),
                 validation, overview is not null, surfaceCompute);
-            renderer.TerrainMorphologyVersion=sourceAppearance?1:morphologyVersion;
+            renderer.TerrainMorphologyVersion=sourceAppearance||sourcePresetSelected?1:morphologyVersion;
+            if(capturePath is not null) renderer.RequestScreenshot(capturePath);
             Console.WriteLine($"Vulkan device: {renderer.DeviceName}. Validation enabled: {validation}.");
             if (surfaceGpu)
             {
@@ -168,15 +173,15 @@ internal static class Program
             {
                 controls = diagnosticsUi is null ? new OverviewControls(window, overview, scaleMode)
                     : new OverviewControls(window, overview, scaleMode, diagnosticsUi);
-                if (terrainBenchmark || terrainPreview.HasValue || materialContrastMode.HasValue || sourceAppearance) controls.BeginTerrainBenchmark(terrainDiagnostics||terrainPreview.HasValue||materialContrastMode.HasValue||sourceAppearance);
-                if (terrainPreview is { } pose || materialContrastMode.HasValue || sourceAppearance)
+                if (terrainBenchmark || terrainPreview.HasValue || materialContrastMode.HasValue || sourceAppearance || sourcePresetSelected) controls.BeginTerrainBenchmark(terrainDiagnostics||terrainPreview.HasValue||materialContrastMode.HasValue||sourceAppearance||sourcePresetSelected);
+                if (terrainPreview is { } pose || materialContrastMode.HasValue || sourceAppearance || sourcePresetSelected)
                 {
-                    controls.SetTerrainBenchmarkPose(terrainPreview??2, sourceAppearance?1:morphologyVersion);
+                    controls.SetTerrainBenchmarkPose(terrainPreview??2, sourceAppearance||sourcePresetSelected?1:morphologyVersion);
                     if (terrainDiagnostics) controls.SetTerrainDebugMode(5, true);
                     if (terrainNeutralMaterial) controls.SetTerrainDebugMode(16, true);
                     if(materialContrastMode is { } contrast) controls.SetTerrainDebugMode(contrast+(materialDebugLayer?4:0),true);
                     if(sourceAppearance) controls.SetTerrainDebugMode(25,true);
-                    Console.WriteLine(JsonSerializer.Serialize(controls.BenchmarkEvidence(controls.Frame, sourceAppearance?1:morphologyVersion)));
+                    Console.WriteLine(JsonSerializer.Serialize(controls.BenchmarkEvidence(controls.Frame, sourceAppearance||sourcePresetSelected?1:morphologyVersion)));
                 }
                 var c = overview.Configuration;
                 Console.WriteLine(FormattableString.Invariant(
@@ -277,12 +282,13 @@ internal static class Program
                 }
             }
             FrameTiming? timing = backend.Render((uint)Math.Max(0, size.X), (uint)Math.Max(0, size.Y), renderFrame, uiPacket);
+            if(backend.CompletedCapturePath is not null){completed=true;closeRequested=true;}
             if (!terrainEvidencePrinted && (terrainDiagnostics || terrainPreview.HasValue) && backend.LastTerrainShaderEvidence is { } shaderEvidence)
             {
                 Console.WriteLine(System.Text.Json.JsonSerializer.Serialize(new { renderedTerrain = shaderEvidence }));
                 terrainEvidencePrinted = true;
             }
-            if(materialContrastMode.HasValue&&materialDebugLayer&&terrainEvidencePrinted){completed=true;window.Close();}
+            if(materialContrastMode.HasValue&&materialDebugLayer&&terrainEvidencePrinted){completed=true;closeRequested=true;}
             if (timing is not { } frame)
                 return;
             if (diagnosticsUi is not null)
@@ -337,7 +343,7 @@ internal static class Program
                     Console.WriteLine($"Resized framebuffer: {backend.Width}x{backend.Height}. Swapchain generation: {backend.SwapchainGeneration}.");
                     Console.WriteLine($"Presented {presentedFrames} frames, including {resizedFrames} at the resized extent.");
                     completed = true;
-                    window.Close();
+                    closeRequested=true;
                 }
             }
 
@@ -346,14 +352,14 @@ internal static class Program
                 measurements.Print(backend.DeviceName, validation, backend.ReadDeviceLocalHeapUsageBytes(),
                     overview?.Configuration.Seed, backend.OverviewDepthAllocationBytes);
                 completed = true;
-                window.Close();
+                closeRequested=true;
             }
             if(terrainMeasurements is { Complete:false } terrainRun)
             {
                 ulong heap=backend.ReadDeviceLocalHeapUsageBytes()??0;
                 if(terrainRun.Add(frame,controls!.TerrainPatchCount,controls.TerrainTriangleCount,heap,
                     backend.OverviewSurfaceUploadBytes+backend.OverviewPatchUploadBytes, controls, renderFrame!.Value, backend.TerrainMorphologyVersion))
-                {completed=true;window.Close();}
+                {completed=true;closeRequested=true;}
             }
         };
 
@@ -364,6 +370,7 @@ internal static class Program
             window.Run(() =>
             {
                 window.DoEvents();
+                if (closeRequested) { window.Close(); return; }
                 if (!benchmark && !smoke && !window.IsClosing)
                     controls?.Poll();
                 if (window.IsClosing)

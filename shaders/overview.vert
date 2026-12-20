@@ -22,6 +22,7 @@ layout(location = 9) flat out int terrainBodyIndex;
 layout(location = 10) out vec3 bodyFixedDirection;
 layout(location = 11) out float terrainTemperature;
 layout(location = 12) out float terrainUpwindHeight;
+layout(location = 13) out vec3 terrainFieldNormal;
 struct TerrainPatchData { vec4 centerBodyIndex; vec4 centerDirection; vec4 bodyRotation; vec4 tintRadius; vec4 tile; vec4 edgeFlags; };
 layout(std430,set=0,binding=1) readonly buffer TerrainPatches { TerrainPatchData items[]; } patchData;
 struct TerrainVertexDiagnostic { vec4 clipPosition; vec4 relativePosition; vec4 material; vec4 weights0; vec4 weights1; vec4 identity; };
@@ -100,10 +101,31 @@ void main() {
         terrainBodyIndex=bodyIndex;
         bodyFixedDirection=q;
         terrainTemperature=field.climate.w;
-        d.directionSeason.xyz=normalize(q+vec3(0.08,0.0,0.04));
-        terrainUpwindHeight=evaluate(d).elevation.x;
-        if(mode>=7 && mode<=9) terrainDebug.x=field.morphology[mode-7];
         gl_Position=draw.viewProjection*vec4(position,1.0);
+        terrainUpwindHeight=0.0;
+        terrainFieldNormal=normal;
+        bool sourceVertexVisible=gl_Position.w>0.0 && abs(gl_Position.x)<=gl_Position.w*2.0
+            && abs(gl_Position.y)<=gl_Position.w*2.0 && gl_Position.z>=-gl_Position.w && gl_Position.z<=gl_Position.w*2.0;
+        if(mode==25 && sourceVertexVisible)
+        {
+            d.directionSeason.xyz=normalize(q+vec3(0.08,0.0,0.04));
+            terrainUpwindHeight=evaluateHeight(d);
+            vec3 tangent=normalize(vec3(q.z,0.0,-q.x));
+            vec3 bitangent=normalize(cross(q,tangent));
+            const float normalStep=0.003;
+            float sea=-0.013+sqrt(max(d.seedRadiusTempWater.w,0.0))*0.030;
+            float ocean=step(0.015,d.seedRadiusTempWater.w);
+            float h0=mix(field.elevation.x,max(field.elevation.x,sea),ocean);
+            d.directionSeason.xyz=normalize(q+tangent*normalStep);
+            float hxField=evaluateHeight(d);
+            float hx=mix(hxField,max(hxField,sea),ocean);
+            d.directionSeason.xyz=normalize(q+bitangent*normalStep);
+            float hyField=evaluateHeight(d);
+            float hy=mix(hyField,max(hyField,sea),ocean);
+            terrainFieldNormal=quatRotate(terrainPatch.bodyRotation,
+                normalize(q-tangent*((hx-h0)/normalStep)-bitangent*((hy-h0)/normalStep)));
+        }
+        if(mode>=7 && mode<=9) terrainDebug.x=field.morphology[mode-7];
         if((int(draw.shape.w+0.5)&1024)!=0)
             vertexDiagnostics.items[gl_InstanceIndex*192+vertex]=TerrainVertexDiagnostic(
                 gl_Position,vec4(position,field.elevation.x),field.material,field.materialWeights0,field.materialWeights1,vec4(face+1,level,tx,ty));

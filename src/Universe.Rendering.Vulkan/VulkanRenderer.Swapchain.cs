@@ -9,12 +9,13 @@ public sealed unsafe partial class VulkanRenderer
     private Image[] _images = [];
     private Semaphore[] _presentReady = [];
     private Extent2D _extent;
+    private Format _swapchainFormat;
     private bool _recreate = true;
     private (uint Width, uint Height) _requestedSize;
     private OverviewTargets? _overviewTargets;
 
     private ImageUsageFlags SwapchainUsage => _drawOverview
-        ? ImageUsageFlags.ColorAttachmentBit : ImageUsageFlags.TransferDstBit;
+        ? ImageUsageFlags.ColorAttachmentBit | (_capturePath is null ? 0 : ImageUsageFlags.TransferSrcBit) : ImageUsageFlags.TransferDstBit;
 
     public uint Width => _extent.Width;
     public uint Height => _extent.Height;
@@ -113,6 +114,7 @@ public sealed unsafe partial class VulkanRenderer
             _presentReady = semaphores;
             _overviewTargets = targets;
             _extent = extent;
+            _swapchainFormat = format.Format;
             _requestedSize = (width, height);
             _recreate = false;
             SwapchainGeneration++;
