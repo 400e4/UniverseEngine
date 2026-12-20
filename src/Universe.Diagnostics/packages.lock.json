@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "dependencies": {
+    "net10.0": {
+      "universe.core": {
+        "type": "Project"
+      },
+      "universe.rendering": {
+        "type": "Project",
+        "dependencies": {
+          "Universe.Core": "[1.0.0, )"
+        }
+      },
+      "universe.terrain": {
+        "type": "Project",
+        "dependencies": {
+          "Universe.Core": "[1.0.0, )"
+        }
+      }
+    }
+  }
+}

@@ -18,6 +18,7 @@ public sealed unsafe partial class VulkanRenderer
         public ImageView DepthView;
         public RenderPass Pass;
         public Pipeline Pipeline;
+        public Pipeline ImGuiPipeline;
     }
 
     private OverviewTargets CreateOverviewTargets(Image[] images, Format color, Extent2D extent)
@@ -150,6 +151,8 @@ public sealed unsafe partial class VulkanRenderer
             _vk.FreeMemory(_device, targets.DepthMemory, null);
         if (targets.Pipeline.Handle != 0)
             _vk.DestroyPipeline(_device, targets.Pipeline, null);
+        if (targets.ImGuiPipeline.Handle != 0)
+            _vk.DestroyPipeline(_device, targets.ImGuiPipeline, null);
         if (targets.Pass.Handle != 0)
             _vk.DestroyRenderPass(_device, targets.Pass, null);
     }

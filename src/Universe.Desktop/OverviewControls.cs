@@ -3,9 +3,12 @@ using Silk.NET.GLFW;
 using Silk.NET.Windowing;
 using Universe.Core;
 using Universe.Rendering;
+using Universe.Generation;
 using Universe.Simulation;
 using Universe.Terrain;
 using System.Collections.Immutable;
+using Universe.Diagnostics.UI;
+using System.Numerics;
 
 namespace Universe.Desktop;
 
@@ -15,18 +18,23 @@ internal sealed unsafe class OverviewControls : IDisposable
     private readonly Glfw _glfw = Glfw.GetApi();
     private readonly IWindow _window;
     private readonly WindowHandle* _handle;
-    private readonly OverviewSceneModel _scene;
+    private OverviewSceneModel _scene;
     private readonly SimulationTime _clock = new();
     private readonly GlfwCallbacks.ScrollCallback _scroll;
     private readonly GlfwCallbacks.ScrollCallback? _previousScroll;
     private readonly GlfwCallbacks.KeyCallback _key;
     private readonly GlfwCallbacks.KeyCallback? _previousKey;
+    private readonly GlfwCallbacks.CharCallback _char;
+    private readonly GlfwCallbacks.CharCallback? _previousChar;
+    private readonly DiagnosticsUi? _diagnosticsUi;
+    private double _uiWheelY;
     private OverviewScaleMode _scaleMode;
     private OverviewCamera _camera;
     private StableId _selectedId;
     private double _x, _y;
     private bool _orbiting, _panning, _tracking;
     private bool _terrainDiagnostic;
+    private int _terrainDebugMode;
     private long _lastPollTimestamp = Stopwatch.GetTimestamp();
     private long _lastTitleTimestamp;
     private readonly Dictionary<StableId, HashSet<PlanetTile>> _previousTerrainTiles = [];
@@ -41,8 +49,15 @@ internal sealed unsafe class OverviewControls : IDisposable
     private double _terrainSelectionMilliseconds, _terrainCpuMilliseconds, _terrainGpuMilliseconds;
     private ulong _terrainGpuBytes, _terrainUploadBytes;
     public bool TerrainDiagnostic => _terrainDiagnostic;
+    public bool IsPaused => _clock.IsPaused;
     public int TerrainPatchCount => _terrainPatchCount;
     public int TerrainTriangleCount => _terrainTriangles;
+
+    public void SetPaused(bool paused)
+    {
+        _clock.IsPaused = paused;
+        UpdateTitle(CurrentSystem);
+    }
     private OverviewBody? _terrainBenchmarkBody;
     private int _terrainBenchmarkPhase=-1;
 
@@ -78,11 +93,93 @@ internal sealed unsafe class OverviewControls : IDisposable
         _selectedId = initial.Bodies[0].Id;
         _camera = OverviewCamera.Home(initial);
         _handle = (WindowHandle*)window.Handle;
-        _scroll = (_, _, y) => _camera = _camera.Zoom(y, CurrentSystem);
+        _diagnosticsUi = null;
+        _scroll = (_, _, y) => { _uiWheelY += y; if (_diagnosticsUi?.WantCaptureMouse != true) _camera = _camera.Zoom(y, CurrentSystem); };
         _previousScroll = _glfw.SetScrollCallback(_handle, _scroll);
         _key = OnKey;
         _previousKey = _glfw.SetKeyCallback(_handle, _key);
+        _char = OnChar;
+        _previousChar = _glfw.SetCharCallback(_handle, _char);
         UpdateTitle(initial);
+    }
+
+    public OverviewControls(IWindow window, OverviewSceneModel scene, OverviewScaleMode scaleMode, DiagnosticsUi diagnosticsUi)
+        : this(window, scene, scaleMode)
+    {
+        _diagnosticsUi = diagnosticsUi;
+    }
+
+    public UiInput UiInput()
+    {
+        _glfw.GetCursorPos(_handle, out double x, out double y);
+        double wheel = _uiWheelY; _uiWheelY = 0;
+        return _diagnosticsUi!.CreateInput(new((float)x, (float)y),
+            _glfw.GetMouseButton(_handle, 0) == (int)InputAction.Press,
+            _glfw.GetMouseButton(_handle, 1) == (int)InputAction.Press,
+            _glfw.GetMouseButton(_handle, 2) == (int)InputAction.Press, 0, (float)wheel);
+    }
+
+    public void SelectBody(string key)
+    {
+        var body = CurrentSystem.Bodies.FirstOrDefault(x => x.Key == key);
+        if (body.Id.Value == 0) return;
+        if (body.Surface is { IsGasBody: false })
+        {
+            _scaleMode = OverviewScaleMode.Physical;
+        }
+        _selectedId = body.Id;
+        _camera = _camera.Focus(body, _scaleMode);
+        _terrainSelectionKey = null;
+        _tracking = false;
+        UpdateTitle(CurrentSystem);
+    }
+
+    public void SetTerrainDebugMode(int mode, bool enabled)
+    {
+        _terrainDebugMode = Math.Clamp(mode, 0, 1023);
+        var body = CurrentSystem.Bodies.FirstOrDefault(x => x.Id == _selectedId);
+        _terrainDiagnostic = enabled && body.Surface is { IsGasBody: false };
+        if (_terrainDiagnostic)
+        {
+            _scaleMode = OverviewScaleMode.Physical;
+            _camera = _camera.Focus(body, _scaleMode);
+            _tracking = true;
+        }
+        else _tracking = false;
+        UpdateTitle(CurrentSystem);
+    }
+
+    public void ApplySeed(int seed)
+    {
+        var config = CurrentSystem.Configuration;
+        ApplyConfiguration(config with { Seed = seed });
+    }
+
+    public bool ApplyConfiguration(OverviewConfiguration config)
+    {
+        if (config.StellarMassSolar is < .08 or > 60 || config.MetallicityDex is < -2.5 or > .7
+            || config.DiskPercent is < .1 or > 10 || config.DiskLifetimeMyr is < .5 or > 10
+            || Math.Abs((double)config.Seed) > 9007199254740991) return false;
+        var input = new StellarGenerationInput(config.Seed, config.Population == OverviewPopulationMode.Procedural,
+            config.StellarMassSolar * StellarUnits.SolarMassKg, config.MetallicityDex, config.DiskPercent,
+            config.DiskLifetimeMyr * StellarUnits.MyrSeconds);
+        _scene = OverviewScene.Create(input);
+        _cachedSystem = null;
+        _cachedTime = double.NaN;
+        _clock.Seek(0);
+        var system = CurrentSystem;
+        _selectedId = system.Bodies[0].Id;
+        _camera = OverviewCamera.Home(system);
+        _tracking = false;
+        _terrainSelectionKey = null;
+        UpdateTitle(system);
+        return true;
+    }
+
+    private void OnChar(WindowHandle* window, uint codepoint)
+    {
+        if (codepoint <= char.MaxValue) _diagnosticsUi?.OnText((char)codepoint);
+        _previousChar?.Invoke(window, codepoint);
     }
 
     private SystemOverview CurrentSystem
@@ -145,7 +242,8 @@ internal sealed unsafe class OverviewControls : IDisposable
                 }
             }
             else _terrainSelectionKey=null;
-            return new(system, _camera, _selectedId, _tracking, _clock.IsPaused, _clock.TimeScale, _terrainDiagnostic, patches);
+            return new(system, _camera, _selectedId, _tracking, _clock.IsPaused, _clock.TimeScale,
+                _terrainDiagnostic, patches, _terrainDebugMode);
         }
     }
 
@@ -165,8 +263,9 @@ internal sealed unsafe class OverviewControls : IDisposable
         _clock.Advance(Stopwatch.GetElapsedTime(_lastPollTimestamp, now));
         _lastPollTimestamp = now;
         _glfw.GetCursorPos(_handle, out double x, out double y);
-        bool orbit = _glfw.GetMouseButton(_handle, 0) == (int)InputAction.Press;
-        bool pan = _glfw.GetMouseButton(_handle, 1) == (int)InputAction.Press;
+        bool captured = _diagnosticsUi?.WantCaptureMouse == true;
+        bool orbit = !captured && _glfw.GetMouseButton(_handle, 0) == (int)InputAction.Press;
+        bool pan = !captured && _glfw.GetMouseButton(_handle, 1) == (int)InputAction.Press;
         if (pan && _panning)
             _camera = _camera.Pan(x - _x, y - _y, _window.Size.Y);
         else if (orbit && _orbiting)
@@ -181,6 +280,8 @@ internal sealed unsafe class OverviewControls : IDisposable
 
     private void OnKey(WindowHandle* window, Keys key, int scanCode, InputAction action, KeyModifiers modifiers)
     {
+        _diagnosticsUi?.OnKey(key.ToString(), action != InputAction.Release);
+        if (_diagnosticsUi?.WantCaptureKeyboard == true && key != Keys.Escape) return;
         if (action != InputAction.Press) return;
         var system = CurrentSystem;
         switch (key)
@@ -249,8 +350,10 @@ internal sealed unsafe class OverviewControls : IDisposable
     {
         _glfw.SetScrollCallback(_handle, _previousScroll);
         _glfw.SetKeyCallback(_handle, _previousKey);
+        _glfw.SetCharCallback(_handle, _previousChar);
         GC.KeepAlive(_scroll);
         GC.KeepAlive(_key);
+        GC.KeepAlive(_char);
         _glfw.Dispose();
     }
 }

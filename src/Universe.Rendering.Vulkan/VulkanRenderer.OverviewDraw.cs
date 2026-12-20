@@ -19,11 +19,16 @@ public sealed unsafe partial class VulkanRenderer
         public Vector4 Light;
     }
 
-    private void RecordOverview(uint imageIndex, OverviewFrame frame)
+    private void RecordOverview(uint imageIndex, OverviewFrame frame, DiagnosticsUiFrame? diagnosticsUi)
     {
         var targets = _overviewTargets!;
         BeginFrameCommands();
         _vk.CmdWriteTimestamp(_command, PipelineStageFlags.TopOfPipeBit, _timestamps, 0);
+        if (diagnosticsUi is not null)
+        {
+            RecordImGuiTextureUpload(diagnosticsUi);
+            PrepareImGuiBuffers(diagnosticsUi);
+        }
 
         var clears = stackalloc ClearValue[2];
         clears[0] = new ClearValue { Color = new() { Float32_0 = .003f, Float32_1 = .006f, Float32_2 = .015f, Float32_3 = 1 } };
@@ -101,6 +106,7 @@ public sealed unsafe partial class VulkanRenderer
             else
                 DrawOverviewPrimitive(&draw, 28 * 18 * 6);
         }
+        if (diagnosticsUi is not null) DrawImGui(diagnosticsUi);
         _vk.CmdEndRenderPass(_command);
         _vk.CmdWriteTimestamp(_command, PipelineStageFlags.BottomOfPipeBit, _timestamps, 1);
         Check(_vk.EndCommandBuffer(_command), "finish overview commands");
@@ -117,7 +123,7 @@ public sealed unsafe partial class VulkanRenderer
             for(int edge=0;edge<4;edge++) if((patch.StitchEdges&(1<<edge))!=0) LastTerrainTriangleCount+=4;
         var projection = frame.Camera.ViewProjection((double)_extent.Width/_extent.Height, frame.System);
         draw.Projection = projection;
-        draw.Shape = new(5,0,0,0);
+        draw.Shape = new(5,0,0,frame.TerrainDebugMode);
         draw.Color = new(body.Color,0);
         draw.Light = new(0,0,0,gamma);
         OverviewDraw terrainDraw=draw;

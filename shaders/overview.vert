@@ -14,6 +14,7 @@ layout(location = 1) out vec3 position;
 layout(location = 2) out vec2 surface;
 layout(location = 3) out float terrainHeight;
 layout(location = 4) out float terrainLod;
+layout(location = 5) out vec4 terrainDebug;
 struct TerrainPatchData { vec4 centerBodyIndex; vec4 centerDirection; vec4 bodyRotation; vec4 tintRadius; vec4 tile; vec4 edgeFlags; };
 layout(std430,set=0,binding=1) readonly buffer TerrainPatches { TerrainPatchData items[]; } patchData;
 
@@ -76,6 +77,7 @@ void main() {
         surface=grid/4.0;
         terrainHeight=field.elevation.x;
         terrainLod=float(level);
+        terrainDebug=vec4(field.relief.w,field.climate.x,field.climate.z,float(face));
         gl_Position=draw.viewProjection*vec4(position,1.0);
         return;
     } else if (draw.shape.x == 0) {
@@ -130,6 +132,7 @@ void main() {
             orbit += orbit / orbitRadius * ((corner.y * 2 - 1) * draw.light.y);
         surface = vec2(0);
         terrainHeight = 0.0;
+        terrainDebug = vec4(0.0);
         normal = vec3(0, 1, 0);
         position = draw.centerRadius.xyz + orbit;
     }

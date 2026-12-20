@@ -1,5 +1,6 @@
 using System.Diagnostics;
 using Silk.NET.Vulkan;
+using Universe.Rendering;
 using Semaphore = Silk.NET.Vulkan.Semaphore;
 
 namespace Universe.Rendering.Vulkan;
@@ -62,14 +63,20 @@ public sealed unsafe partial class VulkanRenderer
     }
 
     /// <summary>Returns a timing for a presented frame, or null while its surface is unavailable.</summary>
-    public FrameTiming? Render(uint framebufferWidth, uint framebufferHeight, OverviewFrame? overview = null)
+    public FrameTiming? Render(uint framebufferWidth, uint framebufferHeight, OverviewFrame? overview = null,
+        DiagnosticsUiFrame? diagnosticsUi = null)
     {
         AssertOwnerThread();
         ObjectDisposedException.ThrowIf(_disposed, this);
         if (_drawOverview != overview.HasValue)
             throw new ArgumentException("A scene frame is required for the overview pipeline only.", nameof(overview));
+        _uiFrame = diagnosticsUi;
+        _uiEnabled = diagnosticsUi is not null;
+        if (_uiEnabled) EnsureImGuiResources(diagnosticsUi!);
         if (framebufferWidth == 0 || framebufferHeight == 0 || !EnsureSwapchain(framebufferWidth, framebufferHeight))
             return null;
+        if (diagnosticsUi is not null && _overviewTargets!.ImGuiPipeline.Handle == 0)
+            _overviewTargets.ImGuiPipeline = CreateImGuiPipeline(_overviewTargets.Pass);
         if (overview is { } overviewFrame)
         {
             EnsureOverviewSurfaceData(overviewFrame.System);
@@ -90,7 +97,7 @@ public sealed unsafe partial class VulkanRenderer
 
         long cpuStart = Stopwatch.GetTimestamp();
         if (overview is { } scene)
-            RecordOverview(imageIndex, scene);
+            RecordOverview(imageIndex, scene, diagnosticsUi);
         else
             RecordClear(_images[imageIndex]);
         CommandBuffer command = _command;

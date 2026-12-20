@@ -130,6 +130,14 @@
       "universe.core": {
         "type": "Project"
       },
+      "universe.diagnostics": {
+        "type": "Project",
+        "dependencies": {
+          "Universe.Core": "[1.0.0, )",
+          "Universe.Rendering": "[1.0.0, )",
+          "Universe.Terrain": "[1.0.0, )"
+        }
+      },
       "universe.generation": {
         "type": "Project",
         "dependencies": {

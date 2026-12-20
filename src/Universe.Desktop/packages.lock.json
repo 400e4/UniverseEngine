@@ -12,6 +12,11 @@
           "Silk.NET.Windowing.Common": "2.23.0"
         }
       },
+      "ImGui.NET": {
+        "type": "Transitive",
+        "resolved": "1.91.6.1",
+        "contentHash": "Ph3j8pO6UM28PPJWP+5LEJSPVPkd8ivpVS8tRyY9b0IHn1HDIrMZ2o/FdiXaYW6YhNxMHmbevw6Jcfs+IDKi0Q=="
+      },
       "Microsoft.DotNet.PlatformAbstractions": {
         "type": "Transitive",
         "resolved": "3.1.6",
@@ -102,6 +107,22 @@
       "universe.core": {
         "type": "Project"
       },
+      "universe.diagnostics": {
+        "type": "Project",
+        "dependencies": {
+          "Universe.Core": "[1.0.0, )",
+          "Universe.Rendering": "[1.0.0, )",
+          "Universe.Terrain": "[1.0.0, )"
+        }
+      },
+      "universe.diagnostics.ui": {
+        "type": "Project",
+        "dependencies": {
+          "ImGui.NET": "[1.91.6.1, )",
+          "Universe.Diagnostics": "[1.0.0, )",
+          "Universe.Rendering": "[1.0.0, )"
+        }
+      },
       "universe.generation": {
         "type": "Project",
         "dependencies": {
@@ -121,8 +142,7 @@
           "Silk.NET.Vulkan": "[2.23.0, )",
           "Silk.NET.Vulkan.Extensions.EXT": "[2.23.0, )",
           "Silk.NET.Vulkan.Extensions.KHR": "[2.23.0, )",
-          "Universe.Rendering": "[1.0.0, )",
-          "Universe.Terrain": "[1.0.0, )"
+          "Universe.Rendering": "[1.0.0, )"
         }
       },
       "universe.simulation": {
