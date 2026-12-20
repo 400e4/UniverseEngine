@@ -15,7 +15,7 @@ namespace Universe.Desktop;
 
 internal static class Program
 {
-    private const string Usage = "Usage: Universe.Desktop [--morphology-version <1|2>] [--terrain-preview <orbit|regional|close>] [--seed <integer>] [--mass <solar>] [--metallicity <dex>] [--disk-percent <percent>] [--lifetime <Myr>] [--population <procedural|manual>] [--view <overview|physical>] [--validate] [--smoke [--no-validation] | --benchmark | --benchmark-scene | --terrain-benchmark | --surface-gpu [--surface-gpu-count <count>]]";
+    private const string Usage = "Usage: Universe.Desktop [--morphology-version <1|2>] [--terrain-preview <orbit|regional|close>] [--terrain-diagnostics] [--terrain-neutral-material] [--seed <integer>] [--mass <solar>] [--metallicity <dex>] [--disk-percent <percent>] [--lifetime <Myr>] [--population <procedural|manual>] [--view <overview|physical>] [--validate] [--smoke [--no-validation] | --benchmark | --benchmark-scene | --terrain-benchmark | --surface-gpu [--surface-gpu-count <count>]]";
 
     private static int Main(string[] args)
     {
@@ -25,7 +25,7 @@ internal static class Program
             return 0;
         }
 
-        bool smoke = false, benchmark = false, benchmarkScene = false, terrainBenchmark = false, validation = false, noValidation = false, surfaceGpu = false, diagnosticsUi = false;
+        bool smoke = false, benchmark = false, benchmarkScene = false, terrainBenchmark = false, validation = false, noValidation = false, surfaceGpu = false, diagnosticsUi = false, terrainDiagnostics=false, terrainNeutralMaterial=false;
         int surfaceGpuCount = 4096, morphologyVersion = 2;
         int? terrainPreview = null;
         long seed = (long)OverviewScene.DefaultSeed;
@@ -40,6 +40,8 @@ internal static class Program
                 case "--benchmark": benchmark = true; break;
                 case "--benchmark-scene": benchmarkScene = true; break;
                 case "--terrain-benchmark": terrainBenchmark = true; break;
+                case "--terrain-diagnostics": terrainDiagnostics=true; break;
+                case "--terrain-neutral-material": terrainNeutralMaterial=true; break;
                 case "--terrain-preview" when i + 1 < args.Length && args[i + 1] is "orbit" or "regional" or "close":
                     terrainPreview = args[++i] switch { "orbit" => 0, "regional" => 2, _ => 4 };
                     break;
@@ -88,7 +90,7 @@ internal static class Program
             var input = new StellarGenerationInput(seed, automatic, massSolar * StellarUnits.SolarMassKg,
                 metallicity, diskPercent, lifetimeMyr * StellarUnits.MyrSeconds);
             var overview = (benchmark && !terrainBenchmark) || surfaceGpu ? null : OverviewScene.Create(input);
-            return Run(smoke, benchmark || benchmarkScene || terrainBenchmark, validation || (smoke && !noValidation), overview, scaleMode, surfaceGpu, surfaceGpu || diagnosticsUi, surfaceGpuCount, terrainBenchmark, diagnosticsUi, morphologyVersion, terrainPreview);
+            return Run(smoke, benchmark || benchmarkScene || terrainBenchmark, validation || (smoke && !noValidation), overview, scaleMode, surfaceGpu, surfaceGpu || diagnosticsUi, surfaceGpuCount, terrainBenchmark, diagnosticsUi, morphologyVersion, terrainPreview, terrainDiagnostics, terrainNeutralMaterial);
         }
         catch (Exception error)
         {
@@ -107,7 +109,7 @@ internal static class Program
     }
 
     private static int Run(bool smoke, bool benchmark, bool validation, OverviewSceneModel? overview,
-        OverviewScaleMode scaleMode, bool surfaceGpu, bool surfaceCompute, int surfaceGpuCount, bool terrainBenchmark, bool diagnosticsEnabled, int morphologyVersion, int? terrainPreview)
+        OverviewScaleMode scaleMode, bool surfaceGpu, bool surfaceCompute, int surfaceGpuCount, bool terrainBenchmark, bool diagnosticsEnabled, int morphologyVersion, int? terrainPreview, bool terrainDiagnostics, bool terrainNeutralMaterial)
     {
         DesktopSettings settings = DesktopSettings.Load();
         var options = WindowOptions.DefaultVulkan;
@@ -132,6 +134,7 @@ internal static class Program
         FrameBenchmark? measurements = benchmark && !terrainBenchmark ? new() : null;
         TerrainBenchmark? terrainMeasurements=terrainBenchmark?new():null;
         bool completed = false;
+        bool terrainEvidencePrinted = false;
         int presentedFrames = 0;
         int resizedFrames = 0;
         (uint Width, uint Height) initialExtent = default;
@@ -154,10 +157,12 @@ internal static class Program
             {
                 controls = diagnosticsUi is null ? new OverviewControls(window, overview, scaleMode)
                     : new OverviewControls(window, overview, scaleMode, diagnosticsUi);
-                if (terrainBenchmark || terrainPreview.HasValue) controls.BeginTerrainBenchmark();
+                if (terrainBenchmark || terrainPreview.HasValue) controls.BeginTerrainBenchmark(terrainDiagnostics||terrainPreview.HasValue);
                 if (terrainPreview is { } pose)
                 {
                     controls.SetTerrainBenchmarkPose(pose, morphologyVersion);
+                    if (terrainDiagnostics) controls.SetTerrainDebugMode(5, true);
+                    if (terrainNeutralMaterial) controls.SetTerrainDebugMode(16, true);
                     Console.WriteLine(JsonSerializer.Serialize(controls.BenchmarkEvidence(controls.Frame, morphologyVersion)));
                 }
                 var c = overview.Configuration;
@@ -259,6 +264,11 @@ internal static class Program
                 }
             }
             FrameTiming? timing = backend.Render((uint)Math.Max(0, size.X), (uint)Math.Max(0, size.Y), renderFrame, uiPacket);
+            if (!terrainEvidencePrinted && (terrainDiagnostics || terrainPreview.HasValue) && backend.LastTerrainShaderEvidence is { } shaderEvidence)
+            {
+                Console.WriteLine(System.Text.Json.JsonSerializer.Serialize(new { renderedTerrain = shaderEvidence }));
+                terrainEvidencePrinted = true;
+            }
             if (timing is not { } frame)
                 return;
             if (diagnosticsUi is not null)

@@ -64,4 +64,24 @@ public sealed class AdaptivePlanetaryGeometryTests
         Assert.Equal(entered.Tiles,held.Tiles);
         Assert.True(AdaptivePlanetaryGeometry.AreNeighborsBalanced(near.Tiles,12));
     }
+
+    [Fact]
+    public void FixedAltitudeCameraOrientationChangesTileSelectionAndReportsRasterScale()
+    {
+        const double radius=6_000_000, altitude=20_000;
+        var radial=new Vector3d(0,0,1);
+        var lookingAtBody=AdaptivePlanetaryGeometry.Select(radius,altitude,Math.PI/4,1080,2,12,64,.15,
+            radial,cameraForwardDirection:new(0,0,-1),aspectRatio:16.0/9.0,collectDiagnostics:true);
+        var lookingAway=AdaptivePlanetaryGeometry.Select(radius,altitude,Math.PI/4,1080,2,12,64,.15,
+            radial,cameraForwardDirection:new(0,0,1),aspectRatio:16.0/9.0,collectDiagnostics:true);
+        Assert.NotNull(lookingAtBody.Diagnostics);
+        Assert.NotNull(lookingAway.Diagnostics);
+        Assert.True(lookingAtBody.Tiles.Count>0);
+        Assert.Empty(lookingAway.Tiles);
+        Assert.True(lookingAway.Diagnostics!.FrustumCulled>0);
+        Assert.True(lookingAtBody.Diagnostics!.AcceptedSplits>0);
+        Assert.InRange(lookingAtBody.Tiles.Count,1,64);
+        Assert.True(AdaptivePlanetaryGeometry.AreNeighborsBalanced(lookingAtBody.Tiles,12));
+        Assert.All(lookingAtBody.Diagnostics.FinalTiles,x=>Assert.True(double.IsFinite(x.ProjectedDiameterPixels)&&x.ProjectedDiameterPixels>0));
+    }
 }

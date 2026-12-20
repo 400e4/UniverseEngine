@@ -21,6 +21,9 @@ public sealed unsafe partial class VulkanRenderer
     private Silk.NET.Vulkan.Buffer _overviewPatchBuffer;
     private DeviceMemory _overviewPatchMemory;
     private void* _overviewPatchMapped;
+    private Silk.NET.Vulkan.Buffer _overviewTerrainDiagnosticsBuffer;
+    private DeviceMemory _overviewTerrainDiagnosticsMemory;
+    private void* _overviewTerrainDiagnosticsMapped;
     private const int OverviewSurfaceCapacity = 1024;
     private const int OverviewPatchCapacity = 64;
     private ulong[] _overviewSurfaceIds = [];
@@ -65,13 +68,14 @@ public sealed unsafe partial class VulkanRenderer
         _vk.GetPhysicalDeviceProperties(_physicalDevice, out PhysicalDeviceProperties properties);
         if (bytes > properties.Limits.MaxStorageBufferRange)
             throw new InvalidOperationException("Overview surface descriptor table exceeds maxStorageBufferRange.");
-        var bindings = stackalloc DescriptorSetLayoutBinding[2]
+        var bindings = stackalloc DescriptorSetLayoutBinding[3]
         {
             new() { Binding = 0, DescriptorType = DescriptorType.StorageBuffer, DescriptorCount = 1, StageFlags = ShaderStageFlags.VertexBit },
             new() { Binding = 1, DescriptorType = DescriptorType.StorageBuffer, DescriptorCount = 1, StageFlags = ShaderStageFlags.VertexBit },
+            new() { Binding = 2, DescriptorType = DescriptorType.StorageBuffer, DescriptorCount = 1, StageFlags = ShaderStageFlags.VertexBit },
         };
         var layoutInfo = new DescriptorSetLayoutCreateInfo
-        { SType = StructureType.DescriptorSetLayoutCreateInfo, BindingCount = 2, PBindings = bindings };
+        { SType = StructureType.DescriptorSetLayoutCreateInfo, BindingCount = 3, PBindings = bindings };
         Check(_vk.CreateDescriptorSetLayout(_device, &layoutInfo, null, out _overviewSurfaceSetLayout), "create overview surface layout");
         CreateHostStorageBuffer(bytes, out _overviewSurfaceBuffer, out _overviewSurfaceMemory);
         void* mapped = null;
@@ -82,7 +86,12 @@ public sealed unsafe partial class VulkanRenderer
         mapped=null;
         Check(_vk.MapMemory(_device,_overviewPatchMemory,0,patchBytes,0,&mapped),"map persistent terrain patch table");
         _overviewPatchMapped=mapped;
-        var poolSize = new DescriptorPoolSize { Type = DescriptorType.StorageBuffer, DescriptorCount = 2 };
+        ulong diagnosticsBytes=(ulong)(OverviewPatchCapacity*192*sizeof(TerrainVertexDiagnostic));
+        CreateHostStorageBuffer(diagnosticsBytes,out _overviewTerrainDiagnosticsBuffer,out _overviewTerrainDiagnosticsMemory);
+        mapped=null;
+        Check(_vk.MapMemory(_device,_overviewTerrainDiagnosticsMemory,0,diagnosticsBytes,0,&mapped),"map terrain vertex diagnostics");
+        _overviewTerrainDiagnosticsMapped=mapped;
+        var poolSize = new DescriptorPoolSize { Type = DescriptorType.StorageBuffer, DescriptorCount = 3 };
         var poolInfo = new DescriptorPoolCreateInfo
         { SType = StructureType.DescriptorPoolCreateInfo, MaxSets = 1, PoolSizeCount = 1, PPoolSizes = &poolSize };
         Check(_vk.CreateDescriptorPool(_device, &poolInfo, null, out _overviewSurfacePool), "create overview surface pool");
@@ -90,12 +99,12 @@ public sealed unsafe partial class VulkanRenderer
         var allocation = new DescriptorSetAllocateInfo
         { SType = StructureType.DescriptorSetAllocateInfo, DescriptorPool = _overviewSurfacePool, DescriptorSetCount = 1, PSetLayouts = &layout };
         Check(_vk.AllocateDescriptorSets(_device, &allocation, out _overviewSurfaceSet), "allocate overview surface set");
-        var bufferInfos=stackalloc DescriptorBufferInfo[2]
-        { new(){Buffer=_overviewSurfaceBuffer,Range=bytes}, new(){Buffer=_overviewPatchBuffer,Range=patchBytes} };
-        var writes=stackalloc WriteDescriptorSet[2];
-        for(uint i=0;i<2;i++) writes[i]=new(){SType=StructureType.WriteDescriptorSet,DstSet=_overviewSurfaceSet,
+        var bufferInfos=stackalloc DescriptorBufferInfo[3]
+        { new(){Buffer=_overviewSurfaceBuffer,Range=bytes}, new(){Buffer=_overviewPatchBuffer,Range=patchBytes}, new(){Buffer=_overviewTerrainDiagnosticsBuffer,Range=diagnosticsBytes} };
+        var writes=stackalloc WriteDescriptorSet[3];
+        for(uint i=0;i<3;i++) writes[i]=new(){SType=StructureType.WriteDescriptorSet,DstSet=_overviewSurfaceSet,
             DstBinding=i,DescriptorCount=1,DescriptorType=DescriptorType.StorageBuffer,PBufferInfo=&bufferInfos[i]};
-        _vk.UpdateDescriptorSets(_device, 2, writes, 0, null);
+        _vk.UpdateDescriptorSets(_device, 3, writes, 0, null);
     }
 
     private void EnsureOverviewSurfaceData(SystemOverview system)
@@ -175,6 +184,8 @@ public sealed unsafe partial class VulkanRenderer
 
     [StructLayout(LayoutKind.Sequential,Pack=4)]
     private struct GpuPatch { public Vector4 CenterBodyIndex,CenterDirection,BodyRotation,TintRadius,Tile,EdgeFlags; }
+    [StructLayout(LayoutKind.Sequential,Pack=4)]
+    private struct TerrainVertexDiagnostic { public Vector4 ClipPosition,RelativePosition,Material,Weights0,Weights1,Identity; }
 
     private void DestroyOverviewSurfaceResources()
     {
@@ -182,11 +193,15 @@ public sealed unsafe partial class VulkanRenderer
             _vk.UnmapMemory(_device, _overviewSurfaceMemory);
         if (_overviewPatchMapped != null && _overviewPatchMemory.Handle != 0)
             _vk.UnmapMemory(_device, _overviewPatchMemory);
+        if (_overviewTerrainDiagnosticsMapped != null && _overviewTerrainDiagnosticsMemory.Handle != 0)
+            _vk.UnmapMemory(_device, _overviewTerrainDiagnosticsMemory);
         if (_overviewSurfacePool.Handle != 0) _vk.DestroyDescriptorPool(_device, _overviewSurfacePool, null);
         if (_overviewSurfaceBuffer.Handle != 0) _vk.DestroyBuffer(_device, _overviewSurfaceBuffer, null);
         if (_overviewSurfaceMemory.Handle != 0) _vk.FreeMemory(_device, _overviewSurfaceMemory, null);
         if (_overviewPatchBuffer.Handle != 0) _vk.DestroyBuffer(_device,_overviewPatchBuffer,null);
         if (_overviewPatchMemory.Handle != 0) _vk.FreeMemory(_device,_overviewPatchMemory,null);
+        if (_overviewTerrainDiagnosticsBuffer.Handle != 0) _vk.DestroyBuffer(_device,_overviewTerrainDiagnosticsBuffer,null);
+        if (_overviewTerrainDiagnosticsMemory.Handle != 0) _vk.FreeMemory(_device,_overviewTerrainDiagnosticsMemory,null);
         if (_overviewSurfaceSetLayout.Handle != 0) _vk.DestroyDescriptorSetLayout(_device, _overviewSurfaceSetLayout, null);
         _overviewSurfaceMapped = null;
     }

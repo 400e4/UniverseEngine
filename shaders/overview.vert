@@ -20,6 +20,8 @@ layout(location = 7) out vec4 terrainMaterialWeights0;
 layout(location = 8) out vec2 terrainMaterialWeights1;
 struct TerrainPatchData { vec4 centerBodyIndex; vec4 centerDirection; vec4 bodyRotation; vec4 tintRadius; vec4 tile; vec4 edgeFlags; };
 layout(std430,set=0,binding=1) readonly buffer TerrainPatches { TerrainPatchData items[]; } patchData;
+struct TerrainVertexDiagnostic { vec4 clipPosition; vec4 relativePosition; vec4 material; vec4 weights0; vec4 weights1; vec4 identity; };
+layout(std430,set=0,binding=2) writeonly buffer TerrainVertexDiagnostics { TerrainVertexDiagnostic items[]; } vertexDiagnostics;
 
 const float pi = 3.14159265359;
 const ivec2 corners[6] = ivec2[](ivec2(0,0), ivec2(1,0), ivec2(1,1),
@@ -44,14 +46,18 @@ void main() {
             int bits=int(terrainPatch.edgeFlags.x);
             bool replaced=((iy==0 && (bits&4)!=0 && corner<3) || (ix==3 && (bits&2)!=0 && corner<3) ||
                 (iy==3 && (bits&8)!=0 && corner>=3) || (ix==0 && (bits&1)!=0 && corner>=3));
-            if(replaced){gl_Position=vec4(2,2,2,1);return;}
+            if(replaced){
+                if((int(draw.shape.w+0.5)&1024)!=0) vertexDiagnostics.items[gl_InstanceIndex*192+vertex]=TerrainVertexDiagnostic(
+                    vec4(2,2,2,1),vec4(0),vec4(0),vec4(0),vec4(0,0,0,1),vec4(face+1,level,tx,ty));
+                gl_Position=vec4(2,2,2,1);return;
+            }
             grid=vec2(ix+c.x,iy+c.y);
         }
         else
         {
             int extra=vertex-96,edge=extra/24,segment=(extra%24)/6,corner=extra%6;
             int bit=edge==0?1:edge==1?2:edge==2?4:8;
-            if((int(terrainPatch.edgeFlags.x)&bit)==0){gl_Position=vec4(2,2,2,1);return;}
+            if((int(terrainPatch.edgeFlags.x)&bit)==0){gl_Position=vec4(2,2,2,1);if((int(draw.shape.w+0.5)&1024)!=0)vertexDiagnostics.items[gl_InstanceIndex*192+vertex]=TerrainVertexDiagnostic(gl_Position,vec4(0),vec4(0),vec4(0),vec4(0,0,0,1),vec4(face+1,level,tx,ty));return;}
             float x=float(segment), y=float(segment), m=float(segment)+.5;
             if(edge==2){grid=corner==0?vec2(x,0):corner==1?vec2(m,0):corner==2?vec2(x+1,1):corner==3?vec2(m,0):corner==4?vec2(x+1,0):vec2(x+1,1);}
             else if(edge==1){grid=corner==0?vec2(4,y):corner==1?vec2(4,m):corner==2?vec2(3,y):corner==3?vec2(4,m):corner==4?vec2(4,y+1):vec2(3,y);}
@@ -87,6 +93,9 @@ void main() {
         terrainMaterialWeights1=field.materialWeights1.xy;
         if(mode>=7 && mode<=9) terrainDebug.x=field.morphology[mode-7];
         gl_Position=draw.viewProjection*vec4(position,1.0);
+        if((int(draw.shape.w+0.5)&1024)!=0)
+            vertexDiagnostics.items[gl_InstanceIndex*192+vertex]=TerrainVertexDiagnostic(
+                gl_Position,vec4(position,field.elevation.x),field.material,field.materialWeights0,field.materialWeights1,vec4(face+1,level,tx,ty));
         return;
     } else if (draw.shape.x == 0) {
         surface = vec2(cell % 28 + corner.x, cell / 28 + corner.y) / vec2(28, 18);

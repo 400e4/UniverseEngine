@@ -45,15 +45,17 @@ void main() {
         else if(debugMode==15)color=mix(vec3(.12,.09,.08),vec3(.82,.27,.12),terrainMaterialWeights0.z);
         if(showLod && debugMode!=5)color=mix(color,lodColor,.34);
         if(showPatch)color=mix(color,debugMode==6?vec3(.92,.92,.98):vec3(.97,.94,.86),line*.78);
-        vec3 terrainNormal=normalize(cross(dFdx(position),dFdy(position)));
-        if(dot(terrainNormal,normal)<0.0)terrainNormal=-terrainNormal;
-        float facing=max(dot(terrainNormal,normalize(-position)),0.0);
-        float rough=terrainMaterial.a;
-        vec3 lightDirection=normalize(draw.light.xyz);
-        float diffuse=max(dot(terrainNormal,lightDirection),0.0);
-        vec3 halfVector=normalize(lightDirection+normalize(-position));
-        float spec=pow(max(dot(terrainNormal,halfVector),0.0),mix(96.0,5.0,rough))*(1.0-rough)*.12;
-        color=color*(.22+.68*facing+.28*diffuse)+vec3(spec);
+        if(debugMode!=16){
+            vec3 terrainNormal=normalize(cross(dFdx(position),dFdy(position)));
+            if(dot(terrainNormal,normal)<0.0)terrainNormal=-terrainNormal;
+            float facing=max(dot(terrainNormal,normalize(-position)),0.0);
+            float rough=terrainMaterial.a;
+            vec3 lightDirection=normalize(draw.light.xyz);
+            float diffuse=max(dot(terrainNormal,lightDirection),0.0);
+            vec3 halfVector=normalize(lightDirection+normalize(-position));
+            float spec=pow(max(dot(terrainNormal,halfVector),0.0),mix(96.0,5.0,rough))*(1.0-rough)*.12;
+            color=color*(.22+.68*facing+.28*diffuse)+vec3(spec);
+        }
     } else if (draw.shape.x == 0) {
         vec3 n = normalize(normal);
         float facing = max(dot(n, normalize(-position)), 0);

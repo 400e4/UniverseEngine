@@ -34,6 +34,8 @@ internal sealed unsafe class OverviewControls : IDisposable
     private double _x, _y;
     private bool _orbiting, _panning, _tracking;
     private bool _terrainDiagnostic;
+    private bool _terrainCollectDiagnostics;
+    private PlanetTileSelectionDiagnostics? _terrainSelectionDiagnostics;
     private int _terrainDebugMode;
     private long _lastPollTimestamp = Stopwatch.GetTimestamp();
     private long _lastTitleTimestamp;
@@ -63,8 +65,9 @@ internal sealed unsafe class OverviewControls : IDisposable
     private double _benchmarkClearanceM;
     private double _benchmarkElevationM;
 
-    public void BeginTerrainBenchmark()
+    public void BeginTerrainBenchmark(bool collectDiagnostics=false)
     {
+        _terrainCollectDiagnostics=collectDiagnostics;
         var system=CurrentSystem;
         _terrainBenchmarkBody=system.Bodies.FirstOrDefault(b=>b.Surface is { IsGasBody:false });
         if(_terrainBenchmarkBody is not { } body || body.Surface is null || body.Id.Value==0)
@@ -97,17 +100,51 @@ internal sealed unsafe class OverviewControls : IDisposable
         double altitude = phase < 2 ? clearance : Math.Max(v1, v2) + clearance;
         _benchmarkClearanceM = altitude - _benchmarkElevationM;
         _camera = _camera with { Distance = body.RadiusM + altitude };
+        if (phase >= 2) AimTerrainPoseAtSurface(body, direction, altitude);
     }
 
     public object BenchmarkEvidence(OverviewFrame frame, int morphologyVersion)
     {
         var body = frame.System.Bodies.Single(b => b.Id == frame.SelectedId);
+        var surface = body.Surface is { } s ? Program.CreateSurfaceDescriptor(s) : (SurfaceDescriptor?)null;
+        double cameraRadiusM = VectorLength(frame.Camera.Position-body.PhysicalPosition);
         return new { morphologyVersion, seed = frame.System.Configuration.Seed, body = body.Key, bodyId = body.Id.Value,
             body.RadiusM, simulationSeconds = frame.System.TimeSeconds, camera = frame.Camera,
-            radialAltitudeM = frame.Camera.Distance - body.RadiusM,
+            composition = surface is { } d ? new { d.IsGasBody,d.RadiusM,d.SurfaceTemperatureK,d.Water,d.IceFraction,d.Geo,d.Age,d.Morph,d.Erosion,d.Volcanic,d.ContinentRelief,d.MountainRelief,d.ValleyDepth } : null,
+            radialAltitudeM = cameraRadiusM - body.RadiusM,
             sampledElevationM = _benchmarkElevationM, canonicalClearanceM = _benchmarkClearanceM,
-            lodDistribution = frame.TerrainPatches.GroupBy(p => p.Level).ToDictionary(g => g.Key, g => g.Count()),
+            lodDistribution = frame.TerrainPatches.GroupBy(p => p.Level).OrderBy(g=>g.Key).ToDictionary(g => g.Key, g => g.Count()),
+            tileIds = frame.TerrainPatches.Select(p=>new { p.Face,p.Level,p.X,p.Y,p.StitchEdges }).ToArray(),
+            cameraRadialBodyFixed = body.BodyFixedToWorld.ApplyInverse((1/VectorLength(frame.Camera.Position-body.PhysicalPosition))*(frame.Camera.Position-body.PhysicalPosition)),
+            cameraForwardBodyFixed = body.BodyFixedToWorld.ApplyInverse((1/VectorLength(frame.Camera.Target-frame.Camera.Position))*(frame.Camera.Target-frame.Camera.Position)),
+            viewportHeight = 1080, aspectRatio = 16.0/9.0, verticalFovRadians = Math.PI/4,
+            selector = _terrainSelectionDiagnostics,
             terrainOverlayEnabled = frame.TerrainDiagnostic, bodyFixedToWorld = new[] { body.BodyFixedToWorld.Components.X, body.BodyFixedToWorld.Components.Y, body.BodyFixedToWorld.Components.Z, body.BodyFixedToWorld.Components.W } };
+    }
+
+    private static double VectorLength(Vector3d v)=>Math.Sqrt(v.X*v.X+v.Y*v.Y+v.Z*v.Z);
+
+    private void AimTerrainPoseAtSurface(OverviewBody body, Vector3d bodyFixedRadial, double radialAltitudeM)
+    {
+        const double downwardAngleRadians = Math.PI / 15; // 12 degrees below the local horizon.
+        Vector3d radialWorld = body.BodyFixedToWorld.Apply(bodyFixedRadial);
+        Vector3d tangentFixed = Vector3d.Cross(new(0, 1, 0), bodyFixedRadial);
+        if (VectorLength(tangentFixed) < 1e-9) tangentFixed = Vector3d.Cross(new(1, 0, 0), bodyFixedRadial);
+        tangentFixed = (1 / VectorLength(tangentFixed)) * tangentFixed;
+        Vector3d tangentWorld = body.BodyFixedToWorld.Apply(tangentFixed);
+        Vector3d viewDirection = Math.Cos(downwardAngleRadians) * tangentWorld - Math.Sin(downwardAngleRadians) * radialWorld;
+        Vector3d cameraPosition = body.PhysicalPosition + (body.RadiusM + radialAltitudeM) * radialWorld;
+        double surfaceRadius = body.RadiusM + _benchmarkElevationM;
+        double cameraRadius = surfaceRadius + _benchmarkClearanceM;
+        double underRoot = surfaceRadius * surfaceRadius - cameraRadius * cameraRadius * Math.Cos(downwardAngleRadians) * Math.Cos(downwardAngleRadians);
+        if (underRoot <= 0) return;
+        double targetDistance = cameraRadius * Math.Sin(downwardAngleRadians) - Math.Sqrt(underRoot);
+        if (!double.IsFinite(targetDistance) || targetDistance <= 0) return;
+        Vector3d target = cameraPosition + targetDistance * viewDirection;
+        Vector3d back = (-1 / targetDistance) * (target - cameraPosition);
+        _camera = _camera with { Target = target, Distance = targetDistance,
+            Yaw = Math.Atan2(back.X, back.Z), Pitch = Math.Asin(Math.Clamp(back.Y, -1, 1)) };
+        _tracking = false;
     }
 
     public OverviewControls(IWindow window, OverviewSceneModel scene, OverviewScaleMode scaleMode)
@@ -238,9 +275,13 @@ internal sealed unsafe class OverviewControls : IDisposable
                     Vector3d forwardWorld=_camera.Target-_camera.Position;
                     double forwardLength=Math.Sqrt(forwardWorld.X*forwardWorld.X+forwardWorld.Y*forwardWorld.Y+forwardWorld.Z*forwardWorld.Z);
                     Vector3d forwardFixed=target.BodyFixedToWorld.ApplyInverse((1/forwardLength)*forwardWorld);
-                    var selection = AdaptivePlanetaryGeometry.Select(target.RadiusM, Math.Max(0,distance-target.RadiusM),
+                    double cameraClearance = _terrainBenchmarkBody is { } benchmarkBody && benchmarkBody.Id == target.Id
+                        ? _benchmarkClearanceM : distance-target.RadiusM;
+                    var selection = AdaptivePlanetaryGeometry.Select(target.RadiusM, Math.Max(0,cameraClearance),
                         Math.PI/4, Math.Max(1,extent.Y), 2, 12, 64, .15, radialFixed,
-                        _previousTerrainTiles.GetValueOrDefault(target.Id),forwardFixed,(double)Math.Max(1,extent.X)/Math.Max(1,extent.Y));
+                        _previousTerrainTiles.GetValueOrDefault(target.Id),forwardFixed,(double)Math.Max(1,extent.X)/Math.Max(1,extent.Y),
+                        _terrainCollectDiagnostics);
+                    _terrainSelectionDiagnostics=selection.Diagnostics;
                     if(!_previousTerrainTiles.TryGetValue(target.Id,out var oldTiles)) _previousTerrainTiles[target.Id]=oldTiles=[];
                     oldTiles.Clear();foreach(var tile in selection.Tiles)oldTiles.Add(tile);
                     _terrainSelectionMilliseconds=Stopwatch.GetElapsedTime(selectionStart).TotalMilliseconds;
@@ -265,7 +306,8 @@ internal sealed unsafe class OverviewControls : IDisposable
             }
             else _terrainSelectionKey=null;
             return new(system, _camera, _selectedId, _tracking, _clock.IsPaused, _clock.TimeScale,
-                _terrainDiagnostic, patches, _terrainDebugMode);
+                _terrainDiagnostic, patches, _terrainDebugMode, _terrainCollectDiagnostics,
+                _terrainBenchmarkBody is not null ? _benchmarkClearanceM : _camera.Distance - system.Bodies.First(b=>b.Id==_selectedId).RadiusM);
         }
     }
 
