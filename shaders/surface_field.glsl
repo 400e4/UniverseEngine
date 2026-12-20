@@ -68,3 +68,31 @@ Result evaluate(Query d) {
  float roughness=clamp(0.86-0.32*weights1.y-0.2*weights0.w-0.14*weights0.z+0.08*weights1.x,0.18,0.98);
  Result r; r.warpEdge=vec4(w,edge);r.masks=vec4(land,continental,upland,mountain);r.relief=vec4(drainage,ridge,fine,province);r.climate=vec4(coast,base,crater,t);r.elevation=vec4(h,h*radius,t,ocean);r.morphology=d.flags.y==2?vec4(morphologyNoise(s,vec3(0),0.72),morphologyNoise(s,vec3(17.25,-8.5,4.75),1.35),morphologyNoise(s,vec3(-3.5,11.75,22.0),5.25),0):vec4(0);r.material=vec4(clamp(albedo+vec3(detail),0.0,1.0),roughness);r.materialWeights0=weights0;r.materialWeights1=vec4(weights1,0,0);return r;
 }
+
+// Diagnostic material archetypes alter only the final appearance calculation.
+// The evaluated height, temperature, direction, mesh and camera remain unchanged.
+void applyMaterialContrast(inout Result r, Query d, int prototype) {
+ float geo=d.airGeoAgeMorph.y, age=d.airGeoAgeMorph.z;
+ float water=d.seedRadiusTempWater.w, erosion=d.erosionVolcanicLatitudeSeason.x;
+ float volcanic=d.erosionVolcanicLatitudeSeason.y, iceFraction=intBitsToFloat(d.flags.w);
+ if(prototype==17){water=0.0;iceFraction=0.95;}
+ else if(prototype==18){geo=0.98;volcanic=0.05;iceFraction=0.0;}
+ else if(prototype==19){geo=0.2;volcanic=0.98;iceFraction=0.0;}
+ else {water=0.95;erosion=0.98;volcanic=0.02;iceFraction=0.0;}
+ float t=prototype==17?-60.0:r.climate.w, ocean=r.elevation.w, ridge=r.relief.y;
+ float frost=clamp(iceFraction*clamp((205.0-t)/100.0,0.0,1.0),0.0,1.0);
+ float wet=clamp(water*(1.0-ocean)*clamp((t-245.0)/85.0,0.0,1.0),0.0,1.0);
+ float basalt=clamp(volcanic*(0.35+0.65*ridge),0.0,1.0);
+ float sediment=clamp(wet*(0.25+0.75*erosion)*(1.0-basalt),0.0,1.0);
+ float iron=clamp((0.10+0.48*geo+0.12*volcanic)*(1.0-0.35*iceFraction),0.0,1.0);
+ float regolith=clamp((0.25+0.5*age+0.25*(1.0-geo))*(1.0-sediment),0.0,1.0);
+ vec4 w0=vec4(1.0-max(frost,sediment),iron,basalt,sediment);vec2 w1=vec2(regolith,frost);
+ float sum=w0.x+w0.y+w0.z+w0.w+w1.x+w1.y;w0/=sum;w1/=sum;
+ float seed=d.seedRadiusTempWater.x;vec3 q=d.directionSeason.xyz;
+ float detail=sin(q.x*71.0+q.y*37.0+q.z*53.0+seed*0.017)*0.035;
+ vec3 albedo=vec3(0.24,0.20,0.17)*w0.x+vec3(0.29,0.25,0.20)*w0.y+
+  vec3(0.31,0.16,0.12)*w0.z+vec3(0.42,0.31,0.18)*w0.w+
+  vec3(0.34,0.25,0.19)*w1.x+vec3(0.72,0.78,0.86)*w1.y;
+ float rough=clamp(0.86-0.32*w1.y-0.2*w0.w-0.14*w0.z+0.08*w1.x,0.18,0.98);
+ r.material=vec4(clamp(albedo+vec3(detail),0.0,1.0),rough);r.materialWeights0=w0;r.materialWeights1=vec4(w1,0,0);
+}

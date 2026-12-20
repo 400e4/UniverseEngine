@@ -1,0 +1,1592 @@
+{
+  "device": "NVIDIA GeForce GTX 1050",
+  "resolution": "1280x720",
+  "morphologyVersion": 2,
+  "fixedAcrossAllRuns": [
+    "seed",
+    "body",
+    "body-fixed direction and camera",
+    "lighting",
+    "terrain field descriptor",
+    "morphology",
+    "selected tile IDs",
+    "mesh geometry",
+    "capture settings"
+  ],
+  "comparisonMethod": "Shared terrain field evaluated first. A shader diagnostic override then changes only material inputs before the actual terrain vertex output. Four separate normal shaded Vulkan runs and four matching material debug-layer Vulkan runs.",
+  "sameSceneAssertionsPassed": true,
+  "cases": [
+    {
+      "prototype": "ice",
+      "changedMaterialInputs": {
+        "surfaceTemperatureK": -60.0,
+        "iceFraction": 0.95
+      },
+      "meaning": "cold ice-rich diagnostic appearance",
+      "seed": 42,
+      "body": "P1",
+      "bodyId": 9226752348222770370,
+      "camera": {
+        "Target": {
+          "X": -818645704470.5289,
+          "Y": 139712698695.38394,
+          "Z": -1083159848.033508
+        },
+        "Distance": 98142.2488946924,
+        "Yaw": -2.4105836378886503,
+        "Pitch": 0.9990413847102816,
+        "Position": {
+          "X": -818645739924.9695,
+          "Y": 139712781228.36884,
+          "Z": -1083199385.2320364
+        }
+      },
+      "radialAltitudeM": -60.39908177405596,
+      "canonicalClearanceM": 20000,
+      "originalComposition": {
+        "IsGasBody": false,
+        "RadiusM": 11399695,
+        "SurfaceTemperatureK": 284.40521240234375,
+        "Water": 0.034045301377773285,
+        "IceFraction": 0,
+        "Geo": 0.7688944339752197,
+        "Age": 0.8914062976837158,
+        "Morph": 0.7364791035652161,
+        "Erosion": 0.3642590641975403,
+        "Volcanic": 0.08065442740917206,
+        "ContinentRelief": 0.03400000184774399,
+        "MountainRelief": 0.012000000104308128,
+        "ValleyDepth": 0.004000000189989805
+      },
+      "tileIds": [
+        {
+          "Face": 0,
+          "Level": 1,
+          "X": 1,
+          "Y": 0,
+          "StitchEdges": 1
+        },
+        {
+          "Face": 0,
+          "Level": 1,
+          "X": 1,
+          "Y": 1,
+          "StitchEdges": 1
+        },
+        {
+          "Face": 0,
+          "Level": 2,
+          "X": 1,
+          "Y": 0,
+          "StitchEdges": 1
+        },
+        {
+          "Face": 0,
+          "Level": 2,
+          "X": 1,
+          "Y": 1,
+          "StitchEdges": 1
+        },
+        {
+          "Face": 0,
+          "Level": 2,
+          "X": 0,
+          "Y": 2,
+          "StitchEdges": 4
+        },
+        {
+          "Face": 0,
+          "Level": 2,
+          "X": 1,
+          "Y": 2,
+          "StitchEdges": 0
+        },
+        {
+          "Face": 0,
+          "Level": 2,
+          "X": 0,
+          "Y": 3,
+          "StitchEdges": 0
+        },
+        {
+          "Face": 0,
+          "Level": 2,
+          "X": 1,
+          "Y": 3,
+          "StitchEdges": 0
+        },
+        {
+          "Face": 0,
+          "Level": 3,
+          "X": 1,
+          "Y": 1,
+          "StitchEdges": 1
+        },
+        {
+          "Face": 0,
+          "Level": 3,
+          "X": 0,
+          "Y": 2,
+          "StitchEdges": 4
+        },
+        {
+          "Face": 0,
+          "Level": 3,
+          "X": 1,
+          "Y": 2,
+          "StitchEdges": 0
+        },
+        {
+          "Face": 0,
+          "Level": 3,
+          "X": 0,
+          "Y": 3,
+          "StitchEdges": 0
+        },
+        {
+          "Face": 0,
+          "Level": 3,
+          "X": 1,
+          "Y": 3,
+          "StitchEdges": 0
+        },
+        {
+          "Face": 0,
+          "Level": 4,
+          "X": 0,
+          "Y": 0,
+          "StitchEdges": 0
+        },
+        {
+          "Face": 0,
+          "Level": 4,
+          "X": 0,
+          "Y": 1,
+          "StitchEdges": 0
+        },
+        {
+          "Face": 0,
+          "Level": 4,
+          "X": 1,
+          "Y": 1,
+          "StitchEdges": 0
+        },
+        {
+          "Face": 0,
+          "Level": 4,
+          "X": 0,
+          "Y": 2,
+          "StitchEdges": 0
+        },
+        {
+          "Face": 0,
+          "Level": 4,
+          "X": 1,
+          "Y": 2,
+          "StitchEdges": 0
+        },
+        {
+          "Face": 0,
+          "Level": 4,
+          "X": 0,
+          "Y": 3,
+          "StitchEdges": 0
+        },
+        {
+          "Face": 0,
+          "Level": 4,
+          "X": 1,
+          "Y": 3,
+          "StitchEdges": 0
+        },
+        {
+          "Face": 2,
+          "Level": 1,
+          "X": 0,
+          "Y": 0,
+          "StitchEdges": 0
+        },
+        {
+          "Face": 2,
+          "Level": 1,
+          "X": 1,
+          "Y": 0,
+          "StitchEdges": 2
+        },
+        {
+          "Face": 2,
+          "Level": 1,
+          "X": 0,
+          "Y": 1,
+          "StitchEdges": 0
+        },
+        {
+          "Face": 2,
+          "Level": 1,
+          "X": 1,
+          "Y": 1,
+          "StitchEdges": 0
+        },
+        {
+          "Face": 3,
+          "Level": 1,
+          "X": 0,
+          "Y": 0,
+          "StitchEdges": 0
+        },
+        {
+          "Face": 3,
+          "Level": 1,
+          "X": 1,
+          "Y": 0,
+          "StitchEdges": 8
+        },
+        {
+          "Face": 3,
+          "Level": 1,
+          "X": 0,
+          "Y": 1,
+          "StitchEdges": 2
+        },
+        {
+          "Face": 3,
+          "Level": 2,
+          "X": 2,
+          "Y": 2,
+          "StitchEdges": 0
+        },
+        {
+          "Face": 3,
+          "Level": 2,
+          "X": 3,
+          "Y": 2,
+          "StitchEdges": 8
+        },
+        {
+          "Face": 3,
+          "Level": 2,
+          "X": 2,
+          "Y": 3,
+          "StitchEdges": 2
+        },
+        {
+          "Face": 3,
+          "Level": 3,
+          "X": 6,
+          "Y": 6,
+          "StitchEdges": 0
+        },
+        {
+          "Face": 3,
+          "Level": 3,
+          "X": 7,
+          "Y": 6,
+          "StitchEdges": 0
+        },
+        {
+          "Face": 3,
+          "Level": 3,
+          "X": 6,
+          "Y": 7,
+          "StitchEdges": 0
+        },
+        {
+          "Face": 3,
+          "Level": 3,
+          "X": 7,
+          "Y": 7,
+          "StitchEdges": 2
+        },
+        {
+          "Face": 4,
+          "Level": 1,
+          "X": 0,
+          "Y": 0,
+          "StitchEdges": 2
+        },
+        {
+          "Face": 4,
+          "Level": 1,
+          "X": 0,
+          "Y": 1,
+          "StitchEdges": 0
+        },
+        {
+          "Face": 4,
+          "Level": 1,
+          "X": 1,
+          "Y": 1,
+          "StitchEdges": 6
+        },
+        {
+          "Face": 4,
+          "Level": 2,
+          "X": 2,
+          "Y": 0,
+          "StitchEdges": 2
+        },
+        {
+          "Face": 4,
+          "Level": 2,
+          "X": 2,
+          "Y": 1,
+          "StitchEdges": 0
+        },
+        {
+          "Face": 4,
+          "Level": 2,
+          "X": 3,
+          "Y": 1,
+          "StitchEdges": 6
+        },
+        {
+          "Face": 4,
+          "Level": 3,
+          "X": 6,
+          "Y": 0,
+          "StitchEdges": 0
+        },
+        {
+          "Face": 4,
+          "Level": 3,
+          "X": 7,
+          "Y": 0,
+          "StitchEdges": 2
+        },
+        {
+          "Face": 4,
+          "Level": 3,
+          "X": 6,
+          "Y": 1,
+          "StitchEdges": 0
+        },
+        {
+          "Face": 4,
+          "Level": 3,
+          "X": 7,
+          "Y": 1,
+          "StitchEdges": 2
+        }
+      ],
+      "lodDistribution": {
+        "1": 12,
+        "2": 12,
+        "3": 13,
+        "4": 7
+      },
+      "normalShadedVulkan": {
+        "debugMode": 17,
+        "drawPath": "selected solid terrain tiles",
+        "patches": 44,
+        "validVertices": 4482,
+        "insideClip": 199,
+        "elevationRangeM": {
+          "min": -0.013264051638543606,
+          "max": 0.010033156722784042
+        },
+        "albedoRange": {
+          "r": {
+            "min": 0.46388739347457886,
+            "max": 0.5364139676094055
+          },
+          "g": {
+            "min": 0.4477825462818146,
+            "max": 0.5222177505493164
+          },
+          "b": {
+            "min": 0.45293721556663513,
+            "max": 0.5280160903930664
+          }
+        },
+        "cleanShutdown": "Clean Vulkan shutdown. Validation warnings/errors: 0."
+      },
+      "materialDebugVulkan": {
+        "debugMode": 21,
+        "patches": 44,
+        "validVertices": 4482,
+        "insideClip": 199,
+        "cleanShutdown": "Clean Vulkan shutdown. Validation warnings/errors: 0."
+      }
+    },
+    {
+      "prototype": "iron",
+      "changedMaterialInputs": {
+        "geo": 0.98,
+        "volcanic": 0.05,
+        "iceFraction": 0.0
+      },
+      "meaning": "iron appearance proxy",
+      "seed": 42,
+      "body": "P1",
+      "bodyId": 9226752348222770370,
+      "camera": {
+        "Target": {
+          "X": -818645704470.5289,
+          "Y": 139712698695.38394,
+          "Z": -1083159848.033508
+        },
+        "Distance": 98142.2488946924,
+        "Yaw": -2.4105836378886503,
+        "Pitch": 0.9990413847102816,
+        "Position": {
+          "X": -818645739924.9695,
+          "Y": 139712781228.36884,
+          "Z": -1083199385.2320364
+        }
+      },
+      "radialAltitudeM": -60.39908177405596,
+      "canonicalClearanceM": 20000,
+      "originalComposition": {
+        "IsGasBody": false,
+        "RadiusM": 11399695,
+        "SurfaceTemperatureK": 284.40521240234375,
+        "Water": 0.034045301377773285,
+        "IceFraction": 0,
+        "Geo": 0.7688944339752197,
+        "Age": 0.8914062976837158,
+        "Morph": 0.7364791035652161,
+        "Erosion": 0.3642590641975403,
+        "Volcanic": 0.08065442740917206,
+        "ContinentRelief": 0.03400000184774399,
+        "MountainRelief": 0.012000000104308128,
+        "ValleyDepth": 0.004000000189989805
+      },
+      "tileIds": [
+        {
+          "Face": 0,
+          "Level": 1,
+          "X": 1,
+          "Y": 0,
+          "StitchEdges": 1
+        },
+        {
+          "Face": 0,
+          "Level": 1,
+          "X": 1,
+          "Y": 1,
+          "StitchEdges": 1
+        },
+        {
+          "Face": 0,
+          "Level": 2,
+          "X": 1,
+          "Y": 0,
+          "StitchEdges": 1
+        },
+        {
+          "Face": 0,
+          "Level": 2,
+          "X": 1,
+          "Y": 1,
+          "StitchEdges": 1
+        },
+        {
+          "Face": 0,
+          "Level": 2,
+          "X": 0,
+          "Y": 2,
+          "StitchEdges": 4
+        },
+        {
+          "Face": 0,
+          "Level": 2,
+          "X": 1,
+          "Y": 2,
+          "StitchEdges": 0
+        },
+        {
+          "Face": 0,
+          "Level": 2,
+          "X": 0,
+          "Y": 3,
+          "StitchEdges": 0
+        },
+        {
+          "Face": 0,
+          "Level": 2,
+          "X": 1,
+          "Y": 3,
+          "StitchEdges": 0
+        },
+        {
+          "Face": 0,
+          "Level": 3,
+          "X": 1,
+          "Y": 1,
+          "StitchEdges": 1
+        },
+        {
+          "Face": 0,
+          "Level": 3,
+          "X": 0,
+          "Y": 2,
+          "StitchEdges": 4
+        },
+        {
+          "Face": 0,
+          "Level": 3,
+          "X": 1,
+          "Y": 2,
+          "StitchEdges": 0
+        },
+        {
+          "Face": 0,
+          "Level": 3,
+          "X": 0,
+          "Y": 3,
+          "StitchEdges": 0
+        },
+        {
+          "Face": 0,
+          "Level": 3,
+          "X": 1,
+          "Y": 3,
+          "StitchEdges": 0
+        },
+        {
+          "Face": 0,
+          "Level": 4,
+          "X": 0,
+          "Y": 0,
+          "StitchEdges": 0
+        },
+        {
+          "Face": 0,
+          "Level": 4,
+          "X": 0,
+          "Y": 1,
+          "StitchEdges": 0
+        },
+        {
+          "Face": 0,
+          "Level": 4,
+          "X": 1,
+          "Y": 1,
+          "StitchEdges": 0
+        },
+        {
+          "Face": 0,
+          "Level": 4,
+          "X": 0,
+          "Y": 2,
+          "StitchEdges": 0
+        },
+        {
+          "Face": 0,
+          "Level": 4,
+          "X": 1,
+          "Y": 2,
+          "StitchEdges": 0
+        },
+        {
+          "Face": 0,
+          "Level": 4,
+          "X": 0,
+          "Y": 3,
+          "StitchEdges": 0
+        },
+        {
+          "Face": 0,
+          "Level": 4,
+          "X": 1,
+          "Y": 3,
+          "StitchEdges": 0
+        },
+        {
+          "Face": 2,
+          "Level": 1,
+          "X": 0,
+          "Y": 0,
+          "StitchEdges": 0
+        },
+        {
+          "Face": 2,
+          "Level": 1,
+          "X": 1,
+          "Y": 0,
+          "StitchEdges": 2
+        },
+        {
+          "Face": 2,
+          "Level": 1,
+          "X": 0,
+          "Y": 1,
+          "StitchEdges": 0
+        },
+        {
+          "Face": 2,
+          "Level": 1,
+          "X": 1,
+          "Y": 1,
+          "StitchEdges": 0
+        },
+        {
+          "Face": 3,
+          "Level": 1,
+          "X": 0,
+          "Y": 0,
+          "StitchEdges": 0
+        },
+        {
+          "Face": 3,
+          "Level": 1,
+          "X": 1,
+          "Y": 0,
+          "StitchEdges": 8
+        },
+        {
+          "Face": 3,
+          "Level": 1,
+          "X": 0,
+          "Y": 1,
+          "StitchEdges": 2
+        },
+        {
+          "Face": 3,
+          "Level": 2,
+          "X": 2,
+          "Y": 2,
+          "StitchEdges": 0
+        },
+        {
+          "Face": 3,
+          "Level": 2,
+          "X": 3,
+          "Y": 2,
+          "StitchEdges": 8
+        },
+        {
+          "Face": 3,
+          "Level": 2,
+          "X": 2,
+          "Y": 3,
+          "StitchEdges": 2
+        },
+        {
+          "Face": 3,
+          "Level": 3,
+          "X": 6,
+          "Y": 6,
+          "StitchEdges": 0
+        },
+        {
+          "Face": 3,
+          "Level": 3,
+          "X": 7,
+          "Y": 6,
+          "StitchEdges": 0
+        },
+        {
+          "Face": 3,
+          "Level": 3,
+          "X": 6,
+          "Y": 7,
+          "StitchEdges": 0
+        },
+        {
+          "Face": 3,
+          "Level": 3,
+          "X": 7,
+          "Y": 7,
+          "StitchEdges": 2
+        },
+        {
+          "Face": 4,
+          "Level": 1,
+          "X": 0,
+          "Y": 0,
+          "StitchEdges": 2
+        },
+        {
+          "Face": 4,
+          "Level": 1,
+          "X": 0,
+          "Y": 1,
+          "StitchEdges": 0
+        },
+        {
+          "Face": 4,
+          "Level": 1,
+          "X": 1,
+          "Y": 1,
+          "StitchEdges": 6
+        },
+        {
+          "Face": 4,
+          "Level": 2,
+          "X": 2,
+          "Y": 0,
+          "StitchEdges": 2
+        },
+        {
+          "Face": 4,
+          "Level": 2,
+          "X": 2,
+          "Y": 1,
+          "StitchEdges": 0
+        },
+        {
+          "Face": 4,
+          "Level": 2,
+          "X": 3,
+          "Y": 1,
+          "StitchEdges": 6
+        },
+        {
+          "Face": 4,
+          "Level": 3,
+          "X": 6,
+          "Y": 0,
+          "StitchEdges": 0
+        },
+        {
+          "Face": 4,
+          "Level": 3,
+          "X": 7,
+          "Y": 0,
+          "StitchEdges": 2
+        },
+        {
+          "Face": 4,
+          "Level": 3,
+          "X": 6,
+          "Y": 1,
+          "StitchEdges": 0
+        },
+        {
+          "Face": 4,
+          "Level": 3,
+          "X": 7,
+          "Y": 1,
+          "StitchEdges": 2
+        }
+      ],
+      "lodDistribution": {
+        "1": 12,
+        "2": 12,
+        "3": 13,
+        "4": 7
+      },
+      "normalShadedVulkan": {
+        "debugMode": 18,
+        "drawPath": "selected solid terrain tiles",
+        "patches": 44,
+        "validVertices": 4482,
+        "insideClip": 199,
+        "elevationRangeM": {
+          "min": -0.013264051638543606,
+          "max": 0.010033156722784042
+        },
+        "albedoRange": {
+          "r": {
+            "min": 0.2486325055360794,
+            "max": 0.3191920816898346
+          },
+          "g": {
+            "min": 0.19206351041793823,
+            "max": 0.2628885507583618
+          },
+          "b": {
+            "min": 0.14783139526844025,
+            "max": 0.21827933192253113
+          }
+        },
+        "cleanShutdown": "Clean Vulkan shutdown. Validation warnings/errors: 0."
+      },
+      "materialDebugVulkan": {
+        "debugMode": 22,
+        "patches": 44,
+        "validVertices": 4482,
+        "insideClip": 199,
+        "cleanShutdown": "Clean Vulkan shutdown. Validation warnings/errors: 0."
+      }
+    },
+    {
+      "prototype": "volcanic",
+      "changedMaterialInputs": {
+        "geo": 0.2,
+        "volcanic": 0.98,
+        "iceFraction": 0.0
+      },
+      "meaning": "basalt appearance proxy",
+      "seed": 42,
+      "body": "P1",
+      "bodyId": 9226752348222770370,
+      "camera": {
+        "Target": {
+          "X": -818645704470.5289,
+          "Y": 139712698695.38394,
+          "Z": -1083159848.033508
+        },
+        "Distance": 98142.2488946924,
+        "Yaw": -2.4105836378886503,
+        "Pitch": 0.9990413847102816,
+        "Position": {
+          "X": -818645739924.9695,
+          "Y": 139712781228.36884,
+          "Z": -1083199385.2320364
+        }
+      },
+      "radialAltitudeM": -60.39908177405596,
+      "canonicalClearanceM": 20000,
+      "originalComposition": {
+        "IsGasBody": false,
+        "RadiusM": 11399695,
+        "SurfaceTemperatureK": 284.40521240234375,
+        "Water": 0.034045301377773285,
+        "IceFraction": 0,
+        "Geo": 0.7688944339752197,
+        "Age": 0.8914062976837158,
+        "Morph": 0.7364791035652161,
+        "Erosion": 0.3642590641975403,
+        "Volcanic": 0.08065442740917206,
+        "ContinentRelief": 0.03400000184774399,
+        "MountainRelief": 0.012000000104308128,
+        "ValleyDepth": 0.004000000189989805
+      },
+      "tileIds": [
+        {
+          "Face": 0,
+          "Level": 1,
+          "X": 1,
+          "Y": 0,
+          "StitchEdges": 1
+        },
+        {
+          "Face": 0,
+          "Level": 1,
+          "X": 1,
+          "Y": 1,
+          "StitchEdges": 1
+        },
+        {
+          "Face": 0,
+          "Level": 2,
+          "X": 1,
+          "Y": 0,
+          "StitchEdges": 1
+        },
+        {
+          "Face": 0,
+          "Level": 2,
+          "X": 1,
+          "Y": 1,
+          "StitchEdges": 1
+        },
+        {
+          "Face": 0,
+          "Level": 2,
+          "X": 0,
+          "Y": 2,
+          "StitchEdges": 4
+        },
+        {
+          "Face": 0,
+          "Level": 2,
+          "X": 1,
+          "Y": 2,
+          "StitchEdges": 0
+        },
+        {
+          "Face": 0,
+          "Level": 2,
+          "X": 0,
+          "Y": 3,
+          "StitchEdges": 0
+        },
+        {
+          "Face": 0,
+          "Level": 2,
+          "X": 1,
+          "Y": 3,
+          "StitchEdges": 0
+        },
+        {
+          "Face": 0,
+          "Level": 3,
+          "X": 1,
+          "Y": 1,
+          "StitchEdges": 1
+        },
+        {
+          "Face": 0,
+          "Level": 3,
+          "X": 0,
+          "Y": 2,
+          "StitchEdges": 4
+        },
+        {
+          "Face": 0,
+          "Level": 3,
+          "X": 1,
+          "Y": 2,
+          "StitchEdges": 0
+        },
+        {
+          "Face": 0,
+          "Level": 3,
+          "X": 0,
+          "Y": 3,
+          "StitchEdges": 0
+        },
+        {
+          "Face": 0,
+          "Level": 3,
+          "X": 1,
+          "Y": 3,
+          "StitchEdges": 0
+        },
+        {
+          "Face": 0,
+          "Level": 4,
+          "X": 0,
+          "Y": 0,
+          "StitchEdges": 0
+        },
+        {
+          "Face": 0,
+          "Level": 4,
+          "X": 0,
+          "Y": 1,
+          "StitchEdges": 0
+        },
+        {
+          "Face": 0,
+          "Level": 4,
+          "X": 1,
+          "Y": 1,
+          "StitchEdges": 0
+        },
+        {
+          "Face": 0,
+          "Level": 4,
+          "X": 0,
+          "Y": 2,
+          "StitchEdges": 0
+        },
+        {
+          "Face": 0,
+          "Level": 4,
+          "X": 1,
+          "Y": 2,
+          "StitchEdges": 0
+        },
+        {
+          "Face": 0,
+          "Level": 4,
+          "X": 0,
+          "Y": 3,
+          "StitchEdges": 0
+        },
+        {
+          "Face": 0,
+          "Level": 4,
+          "X": 1,
+          "Y": 3,
+          "StitchEdges": 0
+        },
+        {
+          "Face": 2,
+          "Level": 1,
+          "X": 0,
+          "Y": 0,
+          "StitchEdges": 0
+        },
+        {
+          "Face": 2,
+          "Level": 1,
+          "X": 1,
+          "Y": 0,
+          "StitchEdges": 2
+        },
+        {
+          "Face": 2,
+          "Level": 1,
+          "X": 0,
+          "Y": 1,
+          "StitchEdges": 0
+        },
+        {
+          "Face": 2,
+          "Level": 1,
+          "X": 1,
+          "Y": 1,
+          "StitchEdges": 0
+        },
+        {
+          "Face": 3,
+          "Level": 1,
+          "X": 0,
+          "Y": 0,
+          "StitchEdges": 0
+        },
+        {
+          "Face": 3,
+          "Level": 1,
+          "X": 1,
+          "Y": 0,
+          "StitchEdges": 8
+        },
+        {
+          "Face": 3,
+          "Level": 1,
+          "X": 0,
+          "Y": 1,
+          "StitchEdges": 2
+        },
+        {
+          "Face": 3,
+          "Level": 2,
+          "X": 2,
+          "Y": 2,
+          "StitchEdges": 0
+        },
+        {
+          "Face": 3,
+          "Level": 2,
+          "X": 3,
+          "Y": 2,
+          "StitchEdges": 8
+        },
+        {
+          "Face": 3,
+          "Level": 2,
+          "X": 2,
+          "Y": 3,
+          "StitchEdges": 2
+        },
+        {
+          "Face": 3,
+          "Level": 3,
+          "X": 6,
+          "Y": 6,
+          "StitchEdges": 0
+        },
+        {
+          "Face": 3,
+          "Level": 3,
+          "X": 7,
+          "Y": 6,
+          "StitchEdges": 0
+        },
+        {
+          "Face": 3,
+          "Level": 3,
+          "X": 6,
+          "Y": 7,
+          "StitchEdges": 0
+        },
+        {
+          "Face": 3,
+          "Level": 3,
+          "X": 7,
+          "Y": 7,
+          "StitchEdges": 2
+        },
+        {
+          "Face": 4,
+          "Level": 1,
+          "X": 0,
+          "Y": 0,
+          "StitchEdges": 2
+        },
+        {
+          "Face": 4,
+          "Level": 1,
+          "X": 0,
+          "Y": 1,
+          "StitchEdges": 0
+        },
+        {
+          "Face": 4,
+          "Level": 1,
+          "X": 1,
+          "Y": 1,
+          "StitchEdges": 6
+        },
+        {
+          "Face": 4,
+          "Level": 2,
+          "X": 2,
+          "Y": 0,
+          "StitchEdges": 2
+        },
+        {
+          "Face": 4,
+          "Level": 2,
+          "X": 2,
+          "Y": 1,
+          "StitchEdges": 0
+        },
+        {
+          "Face": 4,
+          "Level": 2,
+          "X": 3,
+          "Y": 1,
+          "StitchEdges": 6
+        },
+        {
+          "Face": 4,
+          "Level": 3,
+          "X": 6,
+          "Y": 0,
+          "StitchEdges": 0
+        },
+        {
+          "Face": 4,
+          "Level": 3,
+          "X": 7,
+          "Y": 0,
+          "StitchEdges": 2
+        },
+        {
+          "Face": 4,
+          "Level": 3,
+          "X": 6,
+          "Y": 1,
+          "StitchEdges": 0
+        },
+        {
+          "Face": 4,
+          "Level": 3,
+          "X": 7,
+          "Y": 1,
+          "StitchEdges": 2
+        }
+      ],
+      "lodDistribution": {
+        "1": 12,
+        "2": 12,
+        "3": 13,
+        "4": 7
+      },
+      "normalShadedVulkan": {
+        "debugMode": 19,
+        "drawPath": "selected solid terrain tiles",
+        "patches": 44,
+        "validVertices": 4482,
+        "insideClip": 199,
+        "elevationRangeM": {
+          "min": -0.013264051638543606,
+          "max": 0.010033156722784042
+        },
+        "albedoRange": {
+          "r": {
+            "min": 0.255666583776474,
+            "max": 0.3278672397136688
+          },
+          "g": {
+            "min": 0.1762007772922516,
+            "max": 0.25348836183547974
+          },
+          "b": {
+            "min": 0.1324116438627243,
+            "max": 0.20898254215717316
+          }
+        },
+        "cleanShutdown": "Clean Vulkan shutdown. Validation warnings/errors: 0."
+      },
+      "materialDebugVulkan": {
+        "debugMode": 23,
+        "patches": 44,
+        "validVertices": 4482,
+        "insideClip": 199,
+        "cleanShutdown": "Clean Vulkan shutdown. Validation warnings/errors: 0."
+      }
+    },
+    {
+      "prototype": "sediment",
+      "changedMaterialInputs": {
+        "water": 0.95,
+        "erosion": 0.98,
+        "volcanic": 0.02,
+        "iceFraction": 0.0
+      },
+      "meaning": "sediment appearance proxy",
+      "seed": 42,
+      "body": "P1",
+      "bodyId": 9226752348222770370,
+      "camera": {
+        "Target": {
+          "X": -818645704470.5289,
+          "Y": 139712698695.38394,
+          "Z": -1083159848.033508
+        },
+        "Distance": 98142.2488946924,
+        "Yaw": -2.4105836378886503,
+        "Pitch": 0.9990413847102816,
+        "Position": {
+          "X": -818645739924.9695,
+          "Y": 139712781228.36884,
+          "Z": -1083199385.2320364
+        }
+      },
+      "radialAltitudeM": -60.39908177405596,
+      "canonicalClearanceM": 20000,
+      "originalComposition": {
+        "IsGasBody": false,
+        "RadiusM": 11399695,
+        "SurfaceTemperatureK": 284.40521240234375,
+        "Water": 0.034045301377773285,
+        "IceFraction": 0,
+        "Geo": 0.7688944339752197,
+        "Age": 0.8914062976837158,
+        "Morph": 0.7364791035652161,
+        "Erosion": 0.3642590641975403,
+        "Volcanic": 0.08065442740917206,
+        "ContinentRelief": 0.03400000184774399,
+        "MountainRelief": 0.012000000104308128,
+        "ValleyDepth": 0.004000000189989805
+      },
+      "tileIds": [
+        {
+          "Face": 0,
+          "Level": 1,
+          "X": 1,
+          "Y": 0,
+          "StitchEdges": 1
+        },
+        {
+          "Face": 0,
+          "Level": 1,
+          "X": 1,
+          "Y": 1,
+          "StitchEdges": 1
+        },
+        {
+          "Face": 0,
+          "Level": 2,
+          "X": 1,
+          "Y": 0,
+          "StitchEdges": 1
+        },
+        {
+          "Face": 0,
+          "Level": 2,
+          "X": 1,
+          "Y": 1,
+          "StitchEdges": 1
+        },
+        {
+          "Face": 0,
+          "Level": 2,
+          "X": 0,
+          "Y": 2,
+          "StitchEdges": 4
+        },
+        {
+          "Face": 0,
+          "Level": 2,
+          "X": 1,
+          "Y": 2,
+          "StitchEdges": 0
+        },
+        {
+          "Face": 0,
+          "Level": 2,
+          "X": 0,
+          "Y": 3,
+          "StitchEdges": 0
+        },
+        {
+          "Face": 0,
+          "Level": 2,
+          "X": 1,
+          "Y": 3,
+          "StitchEdges": 0
+        },
+        {
+          "Face": 0,
+          "Level": 3,
+          "X": 1,
+          "Y": 1,
+          "StitchEdges": 1
+        },
+        {
+          "Face": 0,
+          "Level": 3,
+          "X": 0,
+          "Y": 2,
+          "StitchEdges": 4
+        },
+        {
+          "Face": 0,
+          "Level": 3,
+          "X": 1,
+          "Y": 2,
+          "StitchEdges": 0
+        },
+        {
+          "Face": 0,
+          "Level": 3,
+          "X": 0,
+          "Y": 3,
+          "StitchEdges": 0
+        },
+        {
+          "Face": 0,
+          "Level": 3,
+          "X": 1,
+          "Y": 3,
+          "StitchEdges": 0
+        },
+        {
+          "Face": 0,
+          "Level": 4,
+          "X": 0,
+          "Y": 0,
+          "StitchEdges": 0
+        },
+        {
+          "Face": 0,
+          "Level": 4,
+          "X": 0,
+          "Y": 1,
+          "StitchEdges": 0
+        },
+        {
+          "Face": 0,
+          "Level": 4,
+          "X": 1,
+          "Y": 1,
+          "StitchEdges": 0
+        },
+        {
+          "Face": 0,
+          "Level": 4,
+          "X": 0,
+          "Y": 2,
+          "StitchEdges": 0
+        },
+        {
+          "Face": 0,
+          "Level": 4,
+          "X": 1,
+          "Y": 2,
+          "StitchEdges": 0
+        },
+        {
+          "Face": 0,
+          "Level": 4,
+          "X": 0,
+          "Y": 3,
+          "StitchEdges": 0
+        },
+        {
+          "Face": 0,
+          "Level": 4,
+          "X": 1,
+          "Y": 3,
+          "StitchEdges": 0
+        },
+        {
+          "Face": 2,
+          "Level": 1,
+          "X": 0,
+          "Y": 0,
+          "StitchEdges": 0
+        },
+        {
+          "Face": 2,
+          "Level": 1,
+          "X": 1,
+          "Y": 0,
+          "StitchEdges": 2
+        },
+        {
+          "Face": 2,
+          "Level": 1,
+          "X": 0,
+          "Y": 1,
+          "StitchEdges": 0
+        },
+        {
+          "Face": 2,
+          "Level": 1,
+          "X": 1,
+          "Y": 1,
+          "StitchEdges": 0
+        },
+        {
+          "Face": 3,
+          "Level": 1,
+          "X": 0,
+          "Y": 0,
+          "StitchEdges": 0
+        },
+        {
+          "Face": 3,
+          "Level": 1,
+          "X": 1,
+          "Y": 0,
+          "StitchEdges": 8
+        },
+        {
+          "Face": 3,
+          "Level": 1,
+          "X": 0,
+          "Y": 1,
+          "StitchEdges": 2
+        },
+        {
+          "Face": 3,
+          "Level": 2,
+          "X": 2,
+          "Y": 2,
+          "StitchEdges": 0
+        },
+        {
+          "Face": 3,
+          "Level": 2,
+          "X": 3,
+          "Y": 2,
+          "StitchEdges": 8
+        },
+        {
+          "Face": 3,
+          "Level": 2,
+          "X": 2,
+          "Y": 3,
+          "StitchEdges": 2
+        },
+        {
+          "Face": 3,
+          "Level": 3,
+          "X": 6,
+          "Y": 6,
+          "StitchEdges": 0
+        },
+        {
+          "Face": 3,
+          "Level": 3,
+          "X": 7,
+          "Y": 6,
+          "StitchEdges": 0
+        },
+        {
+          "Face": 3,
+          "Level": 3,
+          "X": 6,
+          "Y": 7,
+          "StitchEdges": 0
+        },
+        {
+          "Face": 3,
+          "Level": 3,
+          "X": 7,
+          "Y": 7,
+          "StitchEdges": 2
+        },
+        {
+          "Face": 4,
+          "Level": 1,
+          "X": 0,
+          "Y": 0,
+          "StitchEdges": 2
+        },
+        {
+          "Face": 4,
+          "Level": 1,
+          "X": 0,
+          "Y": 1,
+          "StitchEdges": 0
+        },
+        {
+          "Face": 4,
+          "Level": 1,
+          "X": 1,
+          "Y": 1,
+          "StitchEdges": 6
+        },
+        {
+          "Face": 4,
+          "Level": 2,
+          "X": 2,
+          "Y": 0,
+          "StitchEdges": 2
+        },
+        {
+          "Face": 4,
+          "Level": 2,
+          "X": 2,
+          "Y": 1,
+          "StitchEdges": 0
+        },
+        {
+          "Face": 4,
+          "Level": 2,
+          "X": 3,
+          "Y": 1,
+          "StitchEdges": 6
+        },
+        {
+          "Face": 4,
+          "Level": 3,
+          "X": 6,
+          "Y": 0,
+          "StitchEdges": 0
+        },
+        {
+          "Face": 4,
+          "Level": 3,
+          "X": 7,
+          "Y": 0,
+          "StitchEdges": 2
+        },
+        {
+          "Face": 4,
+          "Level": 3,
+          "X": 6,
+          "Y": 1,
+          "StitchEdges": 0
+        },
+        {
+          "Face": 4,
+          "Level": 3,
+          "X": 7,
+          "Y": 1,
+          "StitchEdges": 2
+        }
+      ],
+      "lodDistribution": {
+        "1": 12,
+        "2": 12,
+        "3": 13,
+        "4": 7
+      },
+      "normalShadedVulkan": {
+        "debugMode": 20,
+        "drawPath": "selected solid terrain tiles",
+        "patches": 44,
+        "validVertices": 4482,
+        "insideClip": 199,
+        "elevationRangeM": {
+          "min": -0.013264051638543606,
+          "max": 0.010033156722784042
+        },
+        "albedoRange": {
+          "r": {
+            "min": 0.24954088032245636,
+            "max": 0.35837697982788086
+          },
+          "g": {
+            "min": 0.19212839007377625,
+            "max": 0.2882787585258484
+          },
+          "b": {
+            "min": 0.14775705337524414,
+            "max": 0.21920327842235565
+          }
+        },
+        "cleanShutdown": "Clean Vulkan shutdown. Validation warnings/errors: 0."
+      },
+      "materialDebugVulkan": {
+        "debugMode": 24,
+        "patches": 44,
+        "validVertices": 4482,
+        "insideClip": 199,
+        "cleanShutdown": "Clean Vulkan shutdown. Validation warnings/errors: 0."
+      }
+    }
+  ]
+}

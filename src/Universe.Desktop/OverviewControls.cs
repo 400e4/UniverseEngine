@@ -109,9 +109,11 @@ internal sealed unsafe class OverviewControls : IDisposable
         var surface = body.Surface is { } s ? Program.CreateSurfaceDescriptor(s) : (SurfaceDescriptor?)null;
         double cameraRadiusM = VectorLength(frame.Camera.Position-body.PhysicalPosition);
         return new { morphologyVersion, seed = frame.System.Configuration.Seed, body = body.Key, bodyId = body.Id.Value,
+            materialContrastMode = _terrainDebugMode,
             body.RadiusM, simulationSeconds = frame.System.TimeSeconds, camera = frame.Camera,
             composition = surface is { } d ? new { d.IsGasBody,d.RadiusM,d.SurfaceTemperatureK,d.Water,d.IceFraction,d.Geo,d.Age,d.Morph,d.Erosion,d.Volcanic,d.ContinentRelief,d.MountainRelief,d.ValleyDepth } : null,
             radialAltitudeM = cameraRadiusM - body.RadiusM,
+            selectorModeledCameraRadiusM = body.RadiusM + (cameraRadiusM-body.RadiusM),
             sampledElevationM = _benchmarkElevationM, canonicalClearanceM = _benchmarkClearanceM,
             lodDistribution = frame.TerrainPatches.GroupBy(p => p.Level).OrderBy(g=>g.Key).ToDictionary(g => g.Key, g => g.Count()),
             tileIds = frame.TerrainPatches.Select(p=>new { p.Face,p.Level,p.X,p.Y,p.StitchEdges }).ToArray(),
@@ -275,11 +277,10 @@ internal sealed unsafe class OverviewControls : IDisposable
                     Vector3d forwardWorld=_camera.Target-_camera.Position;
                     double forwardLength=Math.Sqrt(forwardWorld.X*forwardWorld.X+forwardWorld.Y*forwardWorld.Y+forwardWorld.Z*forwardWorld.Z);
                     Vector3d forwardFixed=target.BodyFixedToWorld.ApplyInverse((1/forwardLength)*forwardWorld);
-                    double cameraClearance = _terrainBenchmarkBody is { } benchmarkBody && benchmarkBody.Id == target.Id
-                        ? _benchmarkClearanceM : distance-target.RadiusM;
+                    double radialAltitude = AdaptivePlanetaryGeometry.RadialAltitudeFromDistance(target.RadiusM,distance);
                     // Selection geometry must use the actual radial position, including
                     // negative datum clearance when terrain rises above the camera.
-                    var selection = AdaptivePlanetaryGeometry.Select(target.RadiusM, cameraClearance,
+                    var selection = AdaptivePlanetaryGeometry.Select(target.RadiusM, radialAltitude,
                         Math.PI/4, Math.Max(1,extent.Y), 2, 12, 64, .15, radialFixed,
                         _previousTerrainTiles.GetValueOrDefault(target.Id),forwardFixed,(double)Math.Max(1,extent.X)/Math.Max(1,extent.Y),
                         _terrainCollectDiagnostics);

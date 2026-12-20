@@ -35,6 +35,13 @@ public static class AdaptivePlanetaryGeometry
     public const int MaximumTiles = 4096;
     public const double MaximumSupportedElevationFraction = .25;
 
+    public static double RadialAltitudeFromDistance(double radiusM,double cameraCenterDistanceM)
+    {
+        if(!double.IsFinite(radiusM)||radiusM<=0||!double.IsFinite(cameraCenterDistanceM)||cameraCenterDistanceM<=0)
+            throw new ArgumentOutOfRangeException(nameof(radiusM));
+        return cameraCenterDistanceM-radiusM;
+    }
+
     public static Vector3d Direction(int face, double u, double v)
     {
         if ((uint)face >= 6 || !double.IsFinite(u) || !double.IsFinite(v) || u < -1 || u > 1 || v < -1 || v > 1)

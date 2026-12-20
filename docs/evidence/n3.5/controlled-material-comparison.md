@@ -1,0 +1,13 @@
+﻿# Controlled Vulkan material comparison
+
+Eight physical Vulkan preview runs ran on the NVIDIA GeForce GTX 1050 at 1280x720 on 2026-12-20. All use seed 42, selected body P1, morphology version 2, the same regional camera and lighting, the same body-fixed terrain field descriptor, and the exact same selected patch IDs. The shared terrain field and vertex positions are evaluated first. A shader diagnostic override changes only material inputs before the actual terrain vertex material output. This holds seed and relief fixed while changing material properties.
+
+Four runs use the normal shaded terrain path and four use matching material debug layers. Each pair uses 44 uploaded patches, LOD 1–4, 4,482 valid terrain vertices and 199 vertices inside the clip volume. Selector altitude reports actual radial camera altitude separately from canonical clearance. Structured data includes the full descriptor, camera, tile IDs, vertex albedo ranges and clean shutdown status. Assertions confirmed the fixed scene values and geometry match across all four prototypes.
+
+The material outputs differ substantially. The ice-rich, cold variant has terrain vertex albedo ranges R 0.464–0.536, G 0.448–0.522 and B 0.453–0.528. The iron-proxy variant has R 0.249–0.319, G 0.192–0.263 and B 0.148–0.218. Volcanic/basalt-proxy output has R 0.256–0.328, G 0.176–0.253 and B 0.132–0.209. Sedimentary-proxy output has R 0.250–0.358, G 0.192–0.288 and B 0.148–0.219. These ranges are reported from the actual selected terrain vertex shader diagnostics, not compute-only parity samples.
+
+Prototype inputs are diagnostic controls, not generated or assayed bodies. Ice uses a cold material temperature and high ice fraction. Iron uses high `Geo`, which is an iron appearance proxy. Volcanic uses high volcanic activity and low `Geo`, which drives the basalt proxy. Sediment uses high water and erosion and low volcanic activity. These are appearance heuristics. They do not claim mineral abundance.
+
+Run a normal shaded comparison with `dotnet run --project src/Universe.Desktop -c Release --no-build -- --seed 42 --terrain-preview regional --terrain-material-contrast <ice|iron|volcanic|sediment>`. Append `--terrain-material-debug-layer` for the matching ice, iron proxy, basalt proxy or sediment proxy Vulkan debug layer. Raw normal and debug run output is retained in the `controlled-*-vulkan.txt` files. Structured data is in `controlled-material-comparison.json`.
+
+This fixed-pose comparison validates material variation at regional scale. The preview remains coarse and ground relief is unresolved. High-resolution LOD remains deferred to N3.L.

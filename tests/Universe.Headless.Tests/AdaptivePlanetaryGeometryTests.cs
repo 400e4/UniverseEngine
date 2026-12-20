@@ -103,4 +103,21 @@ public sealed class AdaptivePlanetaryGeometryTests
         Assert.True(away.Diagnostics!.FrustumCulled>0);
         Assert.True(AdaptivePlanetaryGeometry.AreNeighborsBalanced(toward.Tiles,12));
     }
+
+    [Fact]
+    public void BenchmarkPreviewSelectionAltitudeUsesRadialCameraDistanceNotSurfaceClearance()
+    {
+        const double radius=6_000_000, sampledElevation=-1_250, canonicalClearance=200;
+        double benchmarkCameraDistance=radius+canonicalClearance+sampledElevation;
+        double radialAltitude=AdaptivePlanetaryGeometry.RadialAltitudeFromDistance(radius,benchmarkCameraDistance);
+        Assert.Equal(canonicalClearance+sampledElevation,radialAltitude);
+        Assert.NotEqual(canonicalClearance,radialAltitude);
+        var actual=AdaptivePlanetaryGeometry.Select(radius,radialAltitude,Math.PI/4,1080,2,12,64,
+            cameraRadialDirection:new(0,0,1),cameraForwardDirection:new(0,0,-1),collectDiagnostics:true);
+        var incorrectlyClearanceBased=AdaptivePlanetaryGeometry.Select(radius,canonicalClearance,Math.PI/4,1080,2,12,64,
+            cameraRadialDirection:new(0,0,1),cameraForwardDirection:new(0,0,-1),collectDiagnostics:true);
+        Assert.Equal(benchmarkCameraDistance,radius+radialAltitude);
+        Assert.NotEqual(actual.Tiles,incorrectlyClearanceBased.Tiles);
+        Assert.True(actual.Diagnostics!.FinalTiles.All(t=>double.IsFinite(t.CenterDistanceM)));
+    }
 }

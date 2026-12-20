@@ -43,9 +43,13 @@ void main() {
         else if(debugMode==13)color=mix(vec3(.18,.13,.09),vec3(.74,.54,.30),terrainMaterialWeights0.w);
         else if(debugMode==14)color=mix(vec3(.20,.25,.34),vec3(.76,.31,.15),terrainMaterialWeights0.y);
         else if(debugMode==15)color=mix(vec3(.12,.09,.08),vec3(.82,.27,.12),terrainMaterialWeights0.z);
+        else if(debugMode==21)color=mix(vec3(.14,.12,.10),vec3(.86,.94,1.0),terrainMaterialWeights1.y);
+        else if(debugMode==22)color=mix(vec3(.20,.25,.34),vec3(.76,.31,.15),terrainMaterialWeights0.y);
+        else if(debugMode==23)color=mix(vec3(.12,.09,.08),vec3(.82,.27,.12),terrainMaterialWeights0.z);
+        else if(debugMode==24)color=mix(vec3(.18,.13,.09),vec3(.74,.54,.30),terrainMaterialWeights0.w);
         if(showLod && debugMode!=5)color=mix(color,lodColor,.34);
         if(showPatch)color=mix(color,debugMode==6?vec3(.92,.92,.98):vec3(.97,.94,.86),line*.78);
-        if(debugMode!=16){
+        if(debugMode!=16 && (debugMode<21 || debugMode>24)){
             vec3 terrainNormal=normalize(cross(dFdx(position),dFdy(position)));
             if(dot(terrainNormal,normal)<0.0)terrainNormal=-terrainNormal;
             float facing=max(dot(terrainNormal,normalize(-position)),0.0);

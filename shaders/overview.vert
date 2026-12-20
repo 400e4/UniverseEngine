@@ -71,6 +71,9 @@ void main() {
         vec3 q=normalize(raw); vec3 qCenter=terrainPatch.centerDirection.xyz;
         Query d=inputData.items[bodyIndex]; d.directionSeason=vec4(q,0.0);
         Result field=evaluate(d);
+        int mode=int(draw.shape.w+0.5)&255;
+        int prototype=(mode>=17&&mode<=20)?mode:(mode>=21&&mode<=24)?mode-4:0;
+        if(prototype!=0)applyMaterialContrast(field,d,prototype);
         float radius=terrainPatch.tintRadius.w, elevation=clamp(field.elevation.y,-0.25*radius,0.25*radius);
         vec3 deltaRaw=raw-rawCenter;
         float centerLength=length(rawCenter);
@@ -86,7 +89,6 @@ void main() {
         surface=grid/4.0;
         terrainHeight=field.elevation.x;
         terrainLod=float(level);
-        int mode=int(draw.shape.w+0.5)&255;
         terrainDebug=vec4(field.relief.w,field.climate.x,field.climate.z,float(face));
         terrainMaterial=field.material;
         terrainMaterialWeights0=field.materialWeights0;

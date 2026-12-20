@@ -15,7 +15,7 @@ namespace Universe.Desktop;
 
 internal static class Program
 {
-    private const string Usage = "Usage: Universe.Desktop [--morphology-version <1|2>] [--terrain-preview <orbit|regional|close>] [--terrain-diagnostics] [--terrain-neutral-material] [--seed <integer>] [--mass <solar>] [--metallicity <dex>] [--disk-percent <percent>] [--lifetime <Myr>] [--population <procedural|manual>] [--view <overview|physical>] [--validate] [--smoke [--no-validation] | --benchmark | --benchmark-scene | --terrain-benchmark | --surface-gpu [--surface-gpu-count <count>]]";
+    private const string Usage = "Usage: Universe.Desktop [--morphology-version <1|2>] [--terrain-preview <orbit|regional|close>] [--terrain-material-contrast <ice|iron|volcanic|sediment>] [--terrain-diagnostics] [--terrain-neutral-material] [--seed <integer>] [--mass <solar>] [--metallicity <dex>] [--disk-percent <percent>] [--lifetime <Myr>] [--population <procedural|manual>] [--view <overview|physical>] [--validate] [--smoke [--no-validation] | --benchmark | --benchmark-scene | --terrain-benchmark | --surface-gpu [--surface-gpu-count <count>]]";
 
     private static int Main(string[] args)
     {
@@ -28,6 +28,8 @@ internal static class Program
         bool smoke = false, benchmark = false, benchmarkScene = false, terrainBenchmark = false, validation = false, noValidation = false, surfaceGpu = false, diagnosticsUi = false, terrainDiagnostics=false, terrainNeutralMaterial=false;
         int surfaceGpuCount = 4096, morphologyVersion = 2;
         int? terrainPreview = null;
+        int? materialContrastMode=null;
+        bool materialDebugLayer=false;
         long seed = (long)OverviewScene.DefaultSeed;
         double massSolar = 1, metallicity = 0, diskPercent = 3, lifetimeMyr = 3;
         bool automatic = true;
@@ -42,6 +44,9 @@ internal static class Program
                 case "--terrain-benchmark": terrainBenchmark = true; break;
                 case "--terrain-diagnostics": terrainDiagnostics=true; break;
                 case "--terrain-neutral-material": terrainNeutralMaterial=true; break;
+                case "--terrain-material-contrast" when i+1<args.Length && args[i+1] is "ice" or "iron" or "volcanic" or "sediment":
+                    materialContrastMode=args[++i] switch {"ice"=>17,"iron"=>18,"volcanic"=>19,_=>20};break;
+                case "--terrain-material-debug-layer":materialDebugLayer=true;break;
                 case "--terrain-preview" when i + 1 < args.Length && args[i + 1] is "orbit" or "regional" or "close":
                     terrainPreview = args[++i] switch { "orbit" => 0, "regional" => 2, _ => 4 };
                     break;
@@ -90,7 +95,7 @@ internal static class Program
             var input = new StellarGenerationInput(seed, automatic, massSolar * StellarUnits.SolarMassKg,
                 metallicity, diskPercent, lifetimeMyr * StellarUnits.MyrSeconds);
             var overview = (benchmark && !terrainBenchmark) || surfaceGpu ? null : OverviewScene.Create(input);
-            return Run(smoke, benchmark || benchmarkScene || terrainBenchmark, validation || (smoke && !noValidation), overview, scaleMode, surfaceGpu, surfaceGpu || diagnosticsUi, surfaceGpuCount, terrainBenchmark, diagnosticsUi, morphologyVersion, terrainPreview, terrainDiagnostics, terrainNeutralMaterial);
+            return Run(smoke, benchmark || benchmarkScene || terrainBenchmark, validation || (smoke && !noValidation), overview, scaleMode, surfaceGpu, surfaceGpu || diagnosticsUi, surfaceGpuCount, terrainBenchmark, diagnosticsUi, morphologyVersion, terrainPreview, terrainDiagnostics, terrainNeutralMaterial,materialContrastMode,materialDebugLayer);
         }
         catch (Exception error)
         {
@@ -109,7 +114,7 @@ internal static class Program
     }
 
     private static int Run(bool smoke, bool benchmark, bool validation, OverviewSceneModel? overview,
-        OverviewScaleMode scaleMode, bool surfaceGpu, bool surfaceCompute, int surfaceGpuCount, bool terrainBenchmark, bool diagnosticsEnabled, int morphologyVersion, int? terrainPreview, bool terrainDiagnostics, bool terrainNeutralMaterial)
+        OverviewScaleMode scaleMode, bool surfaceGpu, bool surfaceCompute, int surfaceGpuCount, bool terrainBenchmark, bool diagnosticsEnabled, int morphologyVersion, int? terrainPreview, bool terrainDiagnostics, bool terrainNeutralMaterial,int? materialContrastMode,bool materialDebugLayer)
     {
         DesktopSettings settings = DesktopSettings.Load();
         var options = WindowOptions.DefaultVulkan;
@@ -157,12 +162,13 @@ internal static class Program
             {
                 controls = diagnosticsUi is null ? new OverviewControls(window, overview, scaleMode)
                     : new OverviewControls(window, overview, scaleMode, diagnosticsUi);
-                if (terrainBenchmark || terrainPreview.HasValue) controls.BeginTerrainBenchmark(terrainDiagnostics||terrainPreview.HasValue);
-                if (terrainPreview is { } pose)
+                if (terrainBenchmark || terrainPreview.HasValue || materialContrastMode.HasValue) controls.BeginTerrainBenchmark(terrainDiagnostics||terrainPreview.HasValue||materialContrastMode.HasValue);
+                if (terrainPreview is { } pose || materialContrastMode.HasValue)
                 {
-                    controls.SetTerrainBenchmarkPose(pose, morphologyVersion);
+                    controls.SetTerrainBenchmarkPose(terrainPreview??2, morphologyVersion);
                     if (terrainDiagnostics) controls.SetTerrainDebugMode(5, true);
                     if (terrainNeutralMaterial) controls.SetTerrainDebugMode(16, true);
+                    if(materialContrastMode is { } contrast) controls.SetTerrainDebugMode(contrast+(materialDebugLayer?4:0),true);
                     Console.WriteLine(JsonSerializer.Serialize(controls.BenchmarkEvidence(controls.Frame, morphologyVersion)));
                 }
                 var c = overview.Configuration;
@@ -269,6 +275,7 @@ internal static class Program
                 Console.WriteLine(System.Text.Json.JsonSerializer.Serialize(new { renderedTerrain = shaderEvidence }));
                 terrainEvidencePrinted = true;
             }
+            if(materialContrastMode.HasValue&&materialDebugLayer&&terrainEvidencePrinted){completed=true;window.Close();}
             if (timing is not { } frame)
                 return;
             if (diagnosticsUi is not null)
