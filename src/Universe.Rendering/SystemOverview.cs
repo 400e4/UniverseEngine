@@ -43,7 +43,7 @@ public sealed record SystemOverview(OverviewConfiguration Configuration, string 
 
 public readonly record struct OverviewFrame(SystemOverview System, OverviewCamera Camera, StableId SelectedId,
     bool IsTracking, bool IsPaused, double TimeScale, bool TerrainDiagnostic = false,
-    ImmutableArray<SurfacePatch> TerrainPatches = default);
+    ImmutableArray<SurfacePatch> TerrainPatches = default, int TerrainDebugMode = 0);
 
 public readonly record struct SurfacePatch(int Face, int Level, int X, int Y, Vector3d CenterDirection,int StitchEdges);
 

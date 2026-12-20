@@ -102,7 +102,10 @@ public sealed unsafe partial class VulkanRenderer
                 semaphores[i] = CreateSemaphore();
 
             if (_drawOverview)
+            {
                 targets = CreateOverviewTargets(images, format.Format, extent);
+                if (_uiEnabled) targets.ImGuiPipeline = CreateImGuiPipeline(targets.Pass);
+            }
 
             DestroySwapchain(_swapchain, _presentReady, _overviewTargets);
             _swapchain = replacement;

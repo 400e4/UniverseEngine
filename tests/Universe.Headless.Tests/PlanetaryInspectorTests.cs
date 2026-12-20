@@ -66,13 +66,15 @@ public sealed class PlanetaryInspectorTests
         var config = new OverviewConfiguration(42, 1, 0, 3, 3, OverviewPopulationMode.Procedural);
         var export = new DiagnosticExport(1, "abc123", config, new(17), "P1", false, 6e6,
             25, -73, PlanetarySurface.Query(Descriptor(false), new(0, 0, 1)), null, null,
-            new(default, 10, .2, .7), 1, 5, 27, 928, 16.67, "GTX 1050", "driver recorded separately");
+            new(default, 10, .2, .7), 1, 5, 27, 928, 16.67, "GTX 1050", "driver recorded separately",
+            SurfaceDescriptor: Descriptor(false));
         string json = DiagnosticJson.Serialize(export);
         Assert.Equal(json, DiagnosticJson.Serialize(export));
         using var document = JsonDocument.Parse(json);
         Assert.Equal(42, document.RootElement.GetProperty("configuration").GetProperty("seed").GetInt64());
         Assert.Equal("abc123", document.RootElement.GetProperty("commit").GetString());
         Assert.Equal("P1", document.RootElement.GetProperty("bodyKey").GetString());
+        Assert.True(document.RootElement.TryGetProperty("surfaceDescriptor", out _));
     }
 
     [Fact]
@@ -104,6 +106,16 @@ public sealed class PlanetaryInspectorTests
         Assert.Equal(0, PlanetaryInspector.WithGpuComparison(inspection, inspection.CpuSample!.Value, 0).GpuAbsoluteElevationErrorM);
         Assert.Throws<InvalidOperationException>(() => PlanetaryInspector.WithGpuComparison(inspection,
             inspection.CpuSample!.Value with { ElevationM = inspection.CpuSample.Value.ElevationM + 2 }, 1));
+    }
+
+    [Fact]
+    public void VisiblePatchLookupReportsTheCubeFaceTileOrAnExplicitMiss()
+    {
+        var patch = new SurfacePatch(0, 0, 0, 0, new(1, 0, 0), 0);
+        Assert.Equal("face 0 / L0 / (0,0)", PlanetaryInspector.ResolveVisiblePatch(new(1, 0, 0), [patch]));
+        Assert.Equal("not visible: culled or not selected", PlanetaryInspector.ResolveVisiblePatch(new(0, 0, 1), [patch]));
+        Assert.Equal("face 5 / L0 / (0,0)", PlanetaryInspector.ResolveVisiblePatch(new(0, 0, -1),
+            [new SurfacePatch(5, 0, 0, 0, new(-1, 0, 0), 0)]));
     }
 
     private static SurfaceDescriptor Descriptor(bool gas) => SurfaceDescriptor.Create(new StableId(17), 42,

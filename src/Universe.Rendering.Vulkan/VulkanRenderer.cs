@@ -319,6 +319,7 @@ public sealed unsafe partial class VulkanRenderer : IDisposable
             DestroySwapchain(_swapchain, _presentReady, _overviewTargets);
             DestroyFrameResources();
             DestroyOverviewShaders();
+            DestroyImGuiResources();
             DestroySurfaceCompute();
             _swapchainApi?.Dispose();
             _vk.DestroyDevice(_device, null);

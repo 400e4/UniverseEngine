@@ -2,7 +2,7 @@
 
 ## Status
 
-Accepted for N3.D developer tools only; renderer integration remains open.
+Accepted and implemented for N3.D developer tools only.
 
 ## Decision
 
@@ -25,5 +25,13 @@ verified for docking, input capture, DPI, resize, texture/font lifetime,
 synchronization, disposal, Windows/Linux native assets, and diagnostic
 overhead before N3.D is accepted.
 
-The current renderer smoke verifies the pre-existing scene path only. It does
-not verify ImGui rendering or UI lifecycle.
+The experimental controller constraint was handled with a renderer-owned
+backend. It records ImGui draw lists into the existing overview render pass,
+command buffer and fence, and recreates swapchain-dependent objects during
+resize. The backend owns and releases its font image, descriptor, sampler,
+pipeline and vertex/index buffers. ImGui context and persistent layout remain
+in `Universe.Diagnostics.UI`; draw packets crossing into Rendering contain no
+ImGui or native UI types. The physical desktop smoke must include
+`--diagnostics-ui` to verify rendering, resize and cleanup; a scene-only smoke
+does not cover UI lifecycle. See `docs/N3.D-INSPECTOR.md` for the complete
+verification procedure and platform limits.

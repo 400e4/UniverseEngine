@@ -27,6 +27,7 @@ The default view opens the procedural system for seed 42. Use `--seed`,
 dotnet run --project src/Universe.Desktop -c Release --no-build
 dotnet run --project src/Universe.Desktop -c Release --no-build -- --seed 14
 dotnet run --project src/Universe.Desktop -c Release --no-build -- --seed 42 --mass 1 --metallicity 0 --disk-percent 3 --lifetime 3 --population procedural --view overview
+dotnet run --project src/Universe.Desktop -c Release --no-build -- --diagnostics-ui
 ```
 
 Install the Vulkan SDK validation layers for the automated smoke check.
@@ -54,3 +55,4 @@ for timing and memory collection at 1920×1080.
 - [N3.0 surface generation audit and source fixtures](docs/N3-SURFACE-AUDIT.md)
 - [N3.1 CPU surface query](docs/N3.1-SURFACE-QUERY.md)
 - [N3.2 Vulkan GPU surface query and parity results](docs/N3.2-GPU-SURFACE.md)
+- [N3.D planetary inspector and Vulkan UI verification](docs/N3.D-INSPECTOR.md)

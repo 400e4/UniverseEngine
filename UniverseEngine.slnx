@@ -3,6 +3,7 @@
     <Project Path="src/Universe.Core/Universe.Core.csproj" />
     <Project Path="src/Universe.Desktop/Universe.Desktop.csproj" />
     <Project Path="src/Universe.Diagnostics/Universe.Diagnostics.csproj" />
+    <Project Path="src/Universe.Diagnostics.UI/Universe.Diagnostics.UI.csproj" />
     <Project Path="src/Universe.Generation/Universe.Generation.csproj" />
     <Project Path="src/Universe.Rendering.Vulkan/Universe.Rendering.Vulkan.csproj" />
     <Project Path="src/Universe.Rendering/Universe.Rendering.csproj" />

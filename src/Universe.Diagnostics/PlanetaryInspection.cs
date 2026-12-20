@@ -35,14 +35,49 @@ public readonly record struct GeographicCoordinate(double LatitudeRadians, doubl
 }
 
 public enum DiagnosticAvailability { Available, Proxy, Unavailable }
-public sealed record DiagnosticField(string Name, DiagnosticAvailability Availability, double? Value, string? Explanation = null);
+public sealed record DiagnosticField(string Name, DiagnosticAvailability Availability, double? Value,
+    string? Explanation = null, string? TextValue = null);
 
 public sealed record SurfaceInspection(StableId BodyId, Vector3d BodyFixedDirection, GeographicCoordinate Coordinate,
     SurfaceSample? CpuSample, double RadiusM, Vector3d? BodyFixedPositionM, string SelectedPatch,
-    IReadOnlyList<DiagnosticField> Fields, SurfaceSample? GpuSample = null, double? GpuAbsoluteElevationErrorM = null);
+    IReadOnlyList<DiagnosticField> Fields, SurfaceSample? GpuSample = null, double? GpuAbsoluteElevationErrorM = null,
+    IReadOnlyList<DiagnosticField>? GpuAbsoluteErrors = null);
 
 public static class PlanetaryInspector
 {
+    public static string ResolveVisiblePatch(Vector3d direction, IReadOnlyList<SurfacePatch> patches)
+    {
+        var geo = GeographicCoordinate.FromDirection(direction);
+        Vector3d q = geo.Direction;
+        double ax = Math.Abs(q.X), ay = Math.Abs(q.Y), az = Math.Abs(q.Z);
+        int face; double u, v, scale;
+        if (ax >= ay && ax >= az)
+        {
+            if (q.X >= 0) { face = 0; scale = ax; u = -q.Z / scale; v = q.Y / scale; }
+            else { face = 1; scale = ax; u = q.Z / scale; v = q.Y / scale; }
+        }
+        else if (ay >= az)
+        {
+            if (q.Y >= 0) { face = 2; scale = ay; u = q.X / scale; v = -q.Z / scale; }
+            else { face = 3; scale = ay; u = q.X / scale; v = q.Z / scale; }
+        }
+        else
+        {
+            if (q.Z >= 0) { face = 4; scale = az; u = q.X / scale; v = q.Y / scale; }
+            else { face = 5; scale = az; u = -q.X / scale; v = q.Y / scale; }
+        }
+        foreach (var patch in patches)
+        {
+            if (patch.Face != face) continue;
+            int cells = 1 << patch.Level;
+            int x = Math.Clamp((int)Math.Floor((u + 1) * .5 * cells), 0, cells - 1);
+            int y = Math.Clamp((int)Math.Floor((v + 1) * .5 * cells), 0, cells - 1);
+            if (patch.X == x && patch.Y == y)
+                return $"face {face} / L{patch.Level} / ({x},{y})";
+        }
+        return "not visible: culled or not selected";
+    }
+
     public static SurfaceInspection Inspect(SurfaceDescriptor descriptor, Vector3d direction, string selectedPatch = "unavailable")
     {
         ArgumentNullException.ThrowIfNull(descriptor);
@@ -50,14 +85,34 @@ public static class PlanetaryInspector
         var normalized = coordinate.Direction;
         if (descriptor.IsGasBody)
             return new(descriptor.BodyId, normalized, coordinate, null, descriptor.RadiusM, null, selectedPatch,
-                [new("solidTerrain", DiagnosticAvailability.Unavailable, null, "Gas bodies have no solid surface geography."),
+                [Field("latitudeDegrees", coordinate.LatitudeRadians * (180 / Math.PI)),
+                 Field("longitudeDegrees", coordinate.LongitudeRadians * (180 / Math.PI)),
+                 Field("bodyFixedDirectionX", normalized.X), Field("bodyFixedDirectionY", normalized.Y),
+                 Field("bodyFixedDirectionZ", normalized.Z), Field("bodyRadiusM", descriptor.RadiusM),
+                 new("selectedPatch", DiagnosticAvailability.Proxy, null, "Gas bodies have no solid terrain patches.", selectedPatch),
+                 new("solidTerrain", DiagnosticAvailability.Unavailable, null, "Gas bodies have no solid surface geography."),
                  new("atmosphere", DiagnosticAvailability.Unavailable, null, "Atmosphere work belongs to N4.")]);
         SurfaceSample sample = PlanetarySurface.Query(descriptor, normalized);
         var fields = new List<DiagnosticField>
         {
-            Field("elevationM", sample.ElevationM), Field("heightFraction", sample.HeightFraction),
-            Field("province", sample.Province), Field("coastNoise", sample.CoastNoise),
-            Field("craters", sample.Craters), Field("oceanMask", sample.OceanMask),
+            Field("latitudeDegrees", coordinate.LatitudeRadians * (180 / Math.PI)),
+            Field("longitudeDegrees", coordinate.LongitudeRadians * (180 / Math.PI)),
+            Field("bodyFixedDirectionX", normalized.X), Field("bodyFixedDirectionY", normalized.Y),
+            Field("bodyFixedDirectionZ", normalized.Z),
+            Field("elevationM", sample.ElevationM), Field("bodyRadiusM", descriptor.RadiusM),
+            Field("bodyFixedPositionXM", (descriptor.RadiusM + sample.ElevationM) * normalized.X),
+            Field("bodyFixedPositionYM", (descriptor.RadiusM + sample.ElevationM) * normalized.Y),
+            Field("bodyFixedPositionZM", (descriptor.RadiusM + sample.ElevationM) * normalized.Z),
+            Field("heightFraction", sample.HeightFraction), Field("warpX", sample.WarpX),
+            Field("warpY", sample.WarpY), Field("warpZ", sample.WarpZ), Field("edge", sample.Edge),
+            Field("land", sample.Land), Field("continental", sample.Continental),
+            Field("upland", sample.Upland), Field("mountain", sample.Mountain),
+            Field("drainage", sample.Drainage), Field("ridge", sample.Ridge),
+            Field("fine", sample.Fine), Field("province", sample.Province),
+            Field("coastNoise", sample.CoastNoise), Field("baseHeight", sample.BaseHeight),
+            Field("craters", sample.Craters), Field("temperatureK", sample.TemperatureK),
+            Field("oceanMask", sample.OceanMask),
+            new("selectedPatch", DiagnosticAvailability.Proxy, null, "Only currently selected visible patches are matched.", selectedPatch),
             new("atmosphere", DiagnosticAvailability.Unavailable, null, "Atmosphere work belongs to N4."),
         };
         return new(descriptor.BodyId, normalized, coordinate, sample, descriptor.RadiusM,
@@ -68,8 +123,22 @@ public static class PlanetaryInspector
     {
         if (!double.IsFinite(auditedToleranceM) || auditedToleranceM < 0) throw new ArgumentOutOfRangeException(nameof(auditedToleranceM));
         double error = Math.Abs((inspection.CpuSample ?? throw new InvalidOperationException("No solid CPU surface sample is available." )).ElevationM - gpu.ElevationM);
-        if (error > auditedToleranceM) throw new InvalidOperationException($"CPU/GPU elevation error {error:G17} m exceeds audited tolerance {auditedToleranceM:G17} m.");
-        return inspection with { GpuSample = gpu, GpuAbsoluteElevationErrorM = error };
+        SurfaceSample cpu = inspection.CpuSample.Value;
+        string[] names = ["warpX","warpY","warpZ","edge","land","continental","upland","mountain","drainage","ridge","fine","province","coastNoise","baseHeight","craters","heightFraction","elevationM","temperatureK","oceanMask"];
+        double[] c = [cpu.WarpX,cpu.WarpY,cpu.WarpZ,cpu.Edge,cpu.Land,cpu.Continental,cpu.Upland,cpu.Mountain,cpu.Drainage,cpu.Ridge,cpu.Fine,cpu.Province,cpu.CoastNoise,cpu.BaseHeight,cpu.Craters,cpu.HeightFraction,cpu.ElevationM,cpu.TemperatureK,cpu.OceanMask];
+        double[] g = [gpu.WarpX,gpu.WarpY,gpu.WarpZ,gpu.Edge,gpu.Land,gpu.Continental,gpu.Upland,gpu.Mountain,gpu.Drainage,gpu.Ridge,gpu.Fine,gpu.Province,gpu.CoastNoise,gpu.BaseHeight,gpu.Craters,gpu.HeightFraction,gpu.ElevationM,gpu.TemperatureK,gpu.OceanMask];
+        var errors = new DiagnosticField[names.Length];
+        for (int i = 0; i < names.Length; i++)
+        {
+            double absolute = Math.Abs(c[i] - g[i]);
+            double tolerance = names[i] switch { "warpX" or "warpY" or "warpZ" => 2e-6,
+                "temperatureK" => 2e-3, "elevationM" => auditedToleranceM, _ => 2e-5 };
+            if (absolute > tolerance) throw new InvalidOperationException($"CPU/GPU {names[i]} error {absolute:G17} exceeds audited tolerance {tolerance:G17}.");
+            errors[i] = new($"gpuAbsoluteError.{names[i]}", DiagnosticAvailability.Available, absolute,
+                $"audited absolute tolerance {tolerance:G8}");
+        }
+        if ((cpu.OceanMask > 0) != (gpu.OceanMask > 0)) throw new InvalidOperationException("CPU/GPU ocean presence differs from the audited discrete-field checkpoint.");
+        return inspection with { GpuSample = gpu, GpuAbsoluteElevationErrorM = error, GpuAbsoluteErrors = errors };
     }
 
     private static DiagnosticField Field(string name, double value) => new(name, DiagnosticAvailability.Available, value);
@@ -79,7 +148,8 @@ public sealed record DiagnosticExport(int SchemaVersion, string? Commit, Overvie
     StableId BodyId, string BodyKey, bool IsGasBody, double RadiusM, double? LatitudeDegrees,
     double? LongitudeDegrees, SurfaceSample? CpuSample, SurfaceSample? GpuSample,
     double? GpuAbsoluteElevationErrorM, OverviewCamera Camera, int? MinimumLod, int? MaximumLod,
-    int? PatchCount, int? TriangleCount, double? FrameMilliseconds, string Device, string? DeviceInfo);
+    int? PatchCount, int? TriangleCount, double? FrameMilliseconds, string Device, string? DeviceInfo,
+    IReadOnlyList<DiagnosticField>? GpuAbsoluteErrors = null, SurfaceDescriptor? SurfaceDescriptor = null);
 
 public static class DiagnosticJson
 {
