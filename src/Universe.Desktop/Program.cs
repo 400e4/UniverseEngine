@@ -191,13 +191,14 @@ internal static class Program
                 uiPrevious = now;
                 uiPacket = diagnosticsUi.BuildFrame(Math.Max(1, logical.X), Math.Max(1, logical.Y),
                     (float)size.X / Math.Max(1, logical.X), (float)size.Y / Math.Max(1, logical.Y),
-                    delta, controls.UiInput(), current.System.Bodies.Select(b => $"{b.Key} · {b.Label}").ToArray(),
+                    delta, controls.UiInput(), current.IsPaused, current.System.Bodies.Select(b => $"{b.Key} · {b.Label}").ToArray(),
                     selectedBody.Key,
                     DescribeSelectedBody(selectedBody, current.System.Configuration, backend.DeviceName),
                     inspectedFields, uiFrameHistory.Snapshot().ToArray(), diagnosticsUi.DiagnosticsEnabled,
                     current.System.Configuration,
                     FormattableString.Invariant($"CPU record/submit/present {(latestUiTiming?.CpuRecordSubmitPresentMilliseconds.ToString("F2") ?? "unavailable")} ms · GPU {(latestUiTiming?.GpuMilliseconds.ToString("F2") ?? "unavailable")} ms\npatches {controls.TerrainPatchCount} · triangles {controls.TerrainTriangleCount} · selector queue depth unavailable · residency unavailable\nGPU heap {(latestUiHeapBytes is { } heap ? $"{heap / 1048576.0:F1} MiB" : "unavailable")} · upload bytes {backend.OverviewSurfaceUploadBytes + backend.OverviewPatchUploadBytes}"));
                 if (diagnosticsUi.ConsumeSelectedBody() is { } selectedKey) controls.SelectBody(selectedKey);
+                if (diagnosticsUi.ConsumePausedRequest() is { } paused) controls.SetPaused(paused);
                 if (diagnosticsUi.ConsumeSeedRequest() is { } requestedSeed) controls.ApplySeed(requestedSeed);
                 if (diagnosticsUi.ConsumeConfigurationRequest() is { } requestedConfig)
                     diagnosticsUi.SetStatus(controls.ApplyConfiguration(requestedConfig)

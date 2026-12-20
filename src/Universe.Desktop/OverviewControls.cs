@@ -49,8 +49,15 @@ internal sealed unsafe class OverviewControls : IDisposable
     private double _terrainSelectionMilliseconds, _terrainCpuMilliseconds, _terrainGpuMilliseconds;
     private ulong _terrainGpuBytes, _terrainUploadBytes;
     public bool TerrainDiagnostic => _terrainDiagnostic;
+    public bool IsPaused => _clock.IsPaused;
     public int TerrainPatchCount => _terrainPatchCount;
     public int TerrainTriangleCount => _terrainTriangles;
+
+    public void SetPaused(bool paused)
+    {
+        _clock.IsPaused = paused;
+        UpdateTitle(CurrentSystem);
+    }
     private OverviewBody? _terrainBenchmarkBody;
     private int _terrainBenchmarkPhase=-1;
 

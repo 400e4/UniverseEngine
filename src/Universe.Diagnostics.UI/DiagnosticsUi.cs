@@ -36,6 +36,7 @@ public sealed unsafe class DiagnosticsUi : IDisposable
     public int? RequestedSeed { get; private set; }
     public OverviewConfiguration? RequestedConfiguration { get; private set; }
     public bool ExportRequested { get; private set; }
+    public bool? RequestedPaused { get; private set; }
     public int TerrainDebugMode => _terrainMode | (_showLodOverlay ? 256 : 0) | (_showPatchBoundaries ? 512 : 0);
     public bool TerrainDebugEnabled => _terrainDebugEnabled;
     public (string Latitude, string Longitude)? ConsumeCoordinateRequest() { var value = CoordinateRequest; CoordinateRequest = null; return value; }
@@ -44,6 +45,7 @@ public sealed unsafe class DiagnosticsUi : IDisposable
     public string? ConsumeSelectedBody() { var value = SelectedBody; SelectedBody = null; return value; }
     public OverviewConfiguration? ConsumeConfigurationRequest() { var value = RequestedConfiguration; RequestedConfiguration = null; return value; }
     public bool ConsumeExportRequest() { bool value = ExportRequested; ExportRequested = false; return value; }
+    public bool? ConsumePausedRequest() { var value = RequestedPaused; RequestedPaused = null; return value; }
 
     public void OnKey(string name, bool down)
     {
@@ -91,7 +93,7 @@ public sealed unsafe class DiagnosticsUi : IDisposable
     }
 
     public DiagnosticsUiFrame BuildFrame(float width, float height, float framebufferScaleX, float framebufferScaleY,
-        float deltaSeconds, UiInput input,
+        float deltaSeconds, UiInput input, bool simulationPaused,
         string[] bodyLabels, string selectedBody, string summary, IReadOnlyList<DiagnosticField> fields,
         ReadOnlySpan<double> frameMs, bool diagnosticsEnabled, OverviewConfiguration configuration,
         string performanceDetails)
@@ -119,6 +121,9 @@ public sealed unsafe class DiagnosticsUi : IDisposable
         }
         if (ImGui.BeginMainMenuBar())
         {
+            if (ImGui.Button(simulationPaused ? "Resume days" : "Pause days"))
+                RequestedPaused = !simulationPaused;
+            ImGui.SameLine();
             if (ImGui.BeginMenu("Diagnostics"))
             {
                 ImGui.MenuItem("Planetary Inspector", null, ref _showInspector);
